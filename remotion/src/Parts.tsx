@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import {ANTON, PLEX} from './fonts';
 import {CUT, IsoStyle} from './TapFigure';
+import {VO_END, VO_LINES} from './vo';
 
 export const C = {
   bg: CUT.page, bg2: CUT.teal, grid: '#12474e', gold: CUT.amber, goldD: '#b87a0a', goldL: '#ffd27a', field: CUT.bone, cream: CUT.bone, red: '#ff5a4e', dim: CUT.mid,
@@ -114,11 +115,37 @@ export const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
   );
 };
 
-// ---------- sound: Lumina SFX cues placed on exact frames
+// ---------- voice timing: shot cuts and captions come from the voiceover's word timestamps (src/vo.ts)
+// a shot cuts 2 frames before its line starts; shot 1 starts at 0; the last shot ends at VO_END
+export const cutAt = (n: number) => (n <= 1 ? 0 : n > VO_LINES.length ? VO_END : Math.max(0, Math.round(VO_LINES[n - 1].t0) - 2));
+// block-local shot starts {s<first>..s<last>, end} plus `base` (the block's global start frame)
+export const shotsFrom = (first: number, last: number): Record<string, number> => {
+  const base = cutAt(first);
+  const o: Record<string, number> = {base};
+  for (let n = first; n <= last; n++) o[`s${n}`] = cutAt(n) - base;
+  o.end = cutAt(last + 1) - base;
+  return o;
+};
+// captions for line n: each chunk appears as its first word is spoken; the last chunk holds until the next line
+export const wordCaps = (n: number, chunks: string[], base: number): Cap[] => {
+  const L = VO_LINES[n - 1];
+  const next = n < VO_LINES.length ? VO_LINES[n].t0 : VO_END - 20;
+  let w = 0;
+  const starts = chunks.map((c) => {
+    const s = L.words[Math.min(w, L.words.length - 1)];
+    w += c.trim().split(/\s+/).length;
+    return s;
+  });
+  if (w !== L.words.length) console.warn(`wordCaps: line ${n} chunks have ${w} words, line has ${L.words.length}`);
+  return chunks.map((c, i) => [Math.round(starts[i]) - 2 - base, Math.round(i < chunks.length - 1 ? starts[i + 1] : next) - 2 - base, c] as Cap);
+};
+
+// ---------- sound: Lumina SFX cues placed on exact frames (SFX_GAIN keeps them under the voice)
+export const SFX_GAIN = 0.5;
 export type Cue = [number, string, number];
 export const Sfx: React.FC<{cues: Cue[]}> = ({cues}) => (
   <>{cues.map(([f, id, v], i) => (
-    <Sequence key={i} from={f} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v} /></Sequence>
+    <Sequence key={i} from={f} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v * SFX_GAIN} /></Sequence>
   ))}</>
 );
 

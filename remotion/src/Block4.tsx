@@ -9,10 +9,9 @@ import {at as isoAt, CARD_Z, CUT, FIELD, P, ScanFigure} from './TapFigure';
 import {ANTON} from './fonts';
 import {Cells, CELL, cellX, CELLS_W, Label} from './Block3';
 import {
-  Background, bezPts, C, Callout, Cam, camP, camT, Cap, Captions, Cue, FigFrame, FONT, lerp, lineCaps, Packet, pathLen, pointAt, Pt, Sfx, shakeAt, Stamp, Wire,
-} from './Parts';
+  Background, bezPts, C, Callout, Cam, camP, camT, Cap, Captions, Cue, FigFrame, FONT, lerp, Packet, pathLen, pointAt, Pt, Sfx, shakeAt, Stamp, Wire, shotsFrom, wordCaps} from './Parts';
 
-export const SHOTS = {s20: 0, s21: 69, s22: 111, s23: 156, s24: 216, s25: 249, s26: 276, s27: 303, s28: 345, s29: 372, s30: 432, s31: 459, end: 495};
+export const SHOTS = shotsFrom(20, 31); // cut points from the voiceover (src/vo.ts)
 const {s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, end} = SHOTS;
 
 const inOut = Easing.inOut(Easing.cubic);
@@ -551,18 +550,18 @@ const Shot31: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s20, s21, ['The message flies', "to the shop's", '*payment processor*']),
-  ...lineCaps(s21, s22, ['then to the', '*card network*']),
-  ...lineCaps(s22, s23, ['The network', '*reads the number*']),
-  ...lineCaps(s23, s24, ['and knows exactly', '*which bank*', 'to call']),
-  ...lineCaps(s24, s25, ['*Your bank*', 'checks everything']),
-  ...lineCaps(s25, s26, ['*Real chip?*']),
-  ...lineCaps(s26, s27, ['*Enough money?*']),
-  ...lineCaps(s27, s28, ['Anything *strange*', 'about this spend?']),
-  ...lineCaps(s28, s29, ['*Approved*']),
-  ...lineCaps(s29, s30, ['The answer *races*', 'all the way back']),
-  ...lineCaps(s30, s31, ['The reader *beeps*']),
-  ...lineCaps(s31, end, ["You're already", '*walking away*']),
+  ...wordCaps(20, ['The message flies', "to the shop's", '*payment processor*'], SHOTS.base),
+  ...wordCaps(21, ['then to the', '*card network*'], SHOTS.base),
+  ...wordCaps(22, ['The network', '*reads the number*'], SHOTS.base),
+  ...wordCaps(23, ['and knows exactly', '*which bank*', 'to call'], SHOTS.base),
+  ...wordCaps(24, ['*Your bank*', 'checks everything'], SHOTS.base),
+  ...wordCaps(25, ['*Real chip?*'], SHOTS.base),
+  ...wordCaps(26, ['*Enough money?*'], SHOTS.base),
+  ...wordCaps(27, ['Anything *strange*', 'about this spend?'], SHOTS.base),
+  ...wordCaps(28, ['*Approved*'], SHOTS.base),
+  ...wordCaps(29, ['The answer *races*', 'all the way back'], SHOTS.base),
+  ...wordCaps(30, ['The reader *beeps*'], SHOTS.base),
+  ...wordCaps(31, ["You're already", '*walking away*'], SHOTS.base),
 ];
 
 const CUES: Cue[] = [

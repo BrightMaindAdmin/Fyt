@@ -4,10 +4,10 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, IsoStyle, ScanFigure} from './TapFigure';
 import {ChipMacro, MACRO_ANCHOR} from './ChipMacro';
-import {Background, C, Callout, Cam, camP, Cap, Captions, ChipIcon, Cue, FigFrame, lerp, lineCaps, Meter, Sfx, shakeAt, Timer} from './Parts';
+import {Background, C, Callout, Cam, camP, Cap, Captions, ChipIcon, Cue, FigFrame, lerp, Meter, Sfx, shakeAt, Timer, shotsFrom, wordCaps} from './Parts';
 
 // shot starts (block frames) from shot_list.md
-export const SHOTS = {s1: 0, s2: 93, s3: 180, s4: 207, s5: 300, end: 369};
+export const SHOTS = shotsFrom(1, 5); // cut points from the voiceover (src/vo.ts)
 const {s1, s2, s3, s4, s5, end} = SHOTS;
 
 const inOut = Easing.inOut(Easing.cubic);
@@ -116,11 +116,11 @@ const Shot5: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s1, s2, ['A *chip*', 'with no *battery*', 'just *woke up*', 'in your hand']),
-  ...lineCaps(s2, s3, ['It has', '*half a second*', "to prove it's", 'the *real card*']),
-  ...lineCaps(s3, s4, ['Meet the *chip*']),
-  ...lineCaps(s4, s5, ['It lives', 'inside your *card*', 'wrapped in', 'a *coil of wire*']),
-  ...lineCaps(s5, end, ['On its own,', "it *can't* do a thing"]),
+  ...wordCaps(1, ['A *chip*', 'with no *battery*', 'just *woke up*', 'in your hand'], SHOTS.base),
+  ...wordCaps(2, ['It has', '*half a second*', "to prove it's", 'the *real card*'], SHOTS.base),
+  ...wordCaps(3, ['Meet the *chip*'], SHOTS.base),
+  ...wordCaps(4, ['It lives', 'inside your *card*', 'wrapped in', 'a *coil of wire*'], SHOTS.base),
+  ...wordCaps(5, ['On its own,', "it *can't* do a thing"], SHOTS.base),
 ];
 
 const CUES: Cue[] = [

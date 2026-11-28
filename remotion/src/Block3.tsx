@@ -8,10 +8,9 @@ import {CUT, IsoStyle} from './TapFigure';
 import {ChipMacro, ChipXray, MACRO_DIE} from './ChipMacro';
 import {ANTON} from './fonts';
 import {
-  Background, bezPts, C, Cam, camP, camT, Cap, Captions, ChipIcon, Cue, FONT, lerp, lineCaps, Packet, pointAt, Pt, Sfx, shakeAt, Stamp, Timer, Wire,
-} from './Parts';
+  Background, bezPts, C, Cam, camP, camT, Cap, Captions, ChipIcon, Cue, FONT, lerp, Packet, pointAt, Pt, Sfx, shakeAt, Stamp, Timer, Wire, shotsFrom, wordCaps} from './Parts';
 
-export const SHOTS = {s11: 0, s12: 33, s13: 75, s14: 102, s15: 162, s16: 240, s17: 336, s18: 402, s19: 462, end: 540};
+export const SHOTS = shotsFrom(11, 19); // cut points from the voiceover (src/vo.ts)
 const {s11, s12, s13, s14, s15, s16, s17, s18, s19, end} = SHOTS;
 
 const inOut = Easing.inOut(Easing.cubic);
@@ -365,15 +364,15 @@ const Shot19: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s11, s12, ['Now the', '*race* starts']),
-  ...lineCaps(s12, s13, ['The reader asks', '*one question*']),
-  ...lineCaps(s13, s14, ['*Who are you?*']),
-  ...lineCaps(s14, s15, ['The chip answers', 'with your', '*card number*']),
-  ...lineCaps(s15, s16, ['and a *one-time*', '*code* it has', 'never used before']),
-  ...lineCaps(s16, s17, ['The code comes', 'from a *key*', 'locked deep', 'inside the chip']),
-  ...lineCaps(s17, s18, ['Next tap,', 'it makes a', '*brand new one*']),
-  ...lineCaps(s18, s19, ['Copy this message,', "and it's already", '*useless*']),
-  ...lineCaps(s19, end, ['The reader *lets go*', 'That was', 'the *fast part*']),
+  ...wordCaps(11, ['Now the', '*race* starts'], SHOTS.base),
+  ...wordCaps(12, ['The reader asks', '*one question*'], SHOTS.base),
+  ...wordCaps(13, ['*Who are you?*'], SHOTS.base),
+  ...wordCaps(14, ['The chip answers', 'with your', '*card number*'], SHOTS.base),
+  ...wordCaps(15, ['and a *one-time*', '*code* it has', 'never used before'], SHOTS.base),
+  ...wordCaps(16, ['The code comes', 'from a *key*', 'locked deep', 'inside the chip'], SHOTS.base),
+  ...wordCaps(17, ['Next tap,', 'it makes a', '*brand new one*'], SHOTS.base),
+  ...wordCaps(18, ['Copy this message,', "and it's already", '*useless*'], SHOTS.base),
+  ...wordCaps(19, ['The reader *lets go*', 'That was', 'the *fast part*'], SHOTS.base),
 ];
 
 const CUES: Cue[] = [

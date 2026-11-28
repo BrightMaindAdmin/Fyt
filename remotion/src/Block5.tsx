@@ -7,9 +7,9 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, CUT, ScanFigure} from './TapFigure';
 import {ANTON} from './fonts';
 import {Label} from './Block3';
-import {Background, C, Cam, camT, Cap, Captions, ChipIcon, Cue, FigFrame, FONT, lerp, lineCaps, Pt, Sfx, shakeAt} from './Parts';
+import {Background, C, Cam, camT, Cap, Captions, ChipIcon, Cue, FigFrame, FONT, lerp, Pt, Sfx, shakeAt, shotsFrom, wordCaps} from './Parts';
 
-export const SHOTS = {s32: 0, s33: 60, s34: 111, s35: 204, s36: 255, end: 375};
+export const SHOTS = shotsFrom(32, 36); // cut points from the voiceover (src/vo.ts)
 const {s32, s33, s34, s35, s36, end} = SHOTS;
 
 const inOut = Easing.inOut(Easing.cubic);
@@ -273,11 +273,11 @@ const Shot36: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s32, s33, ["But here's", 'the *twist*', '*No money* moved']),
-  ...lineCaps(s33, s34, ['Your bank only', '*promised* to pay']),
-  ...lineCaps(s34, s35, ['The real cash', 'moves later,', 'in *batches*', 'over the next', '*day or two*']),
-  ...lineCaps(s35, s36, ['So a tap', "*isn't a payment*"]),
-  ...lineCaps(s36, end - 24, ["It's a *promise*", 'sealed by a chip', 'that lived for', '*half a second*']),
+  ...wordCaps(32, ["But here's", 'the *twist*', '*No money* moved'], SHOTS.base),
+  ...wordCaps(33, ['Your bank only', '*promised* to pay'], SHOTS.base),
+  ...wordCaps(34, ['The real cash', 'moves later,', 'in *batches*', 'over the next', '*day or two*'], SHOTS.base),
+  ...wordCaps(35, ['So a tap', "*isn't a payment*"], SHOTS.base),
+  ...wordCaps(36, ["It's a *promise*", 'sealed by a chip', 'that lived for', '*half a second*'], SHOTS.base),
 ];
 
 const CUES: Cue[] = [

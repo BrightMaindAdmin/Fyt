@@ -3,10 +3,10 @@
 import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, ScanFigure} from './TapFigure';
-import {Background, Battery, Callout, Cam, camP, Cap, Captions, Cue, FigFrame, lerp, lineCaps, Meter, Sfx, shakeAt} from './Parts';
+import {Background, Battery, Callout, Cam, camP, Cap, Captions, Cue, FigFrame, lerp, Meter, Sfx, shakeAt, shotsFrom, wordCaps} from './Parts';
 
 // shot starts (block frames); times from shot_list.md, relative to shot 6 at 12.3s
-export const SHOTS = {s6: 0, s7: 27, s8: 87, s9: 132, s10: 207, end: 243};
+export const SHOTS = shotsFrom(6, 10); // cut points from the voiceover (src/vo.ts)
 const {s6, s7, s8, s9, s10, end} = SHOTS;
 
 const inOut = Easing.inOut(Easing.cubic);
@@ -112,11 +112,11 @@ const Shot10: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s6, s7, ['Then you *tap*']),
-  ...lineCaps(s7, s8, ['The *reader*', 'throws out', 'a *radio field*']),
-  ...lineCaps(s8, s9, ['That field', '*hits* the coil']),
-  ...lineCaps(s9, s10, ['and makes', 'just enough *electricity*', 'to *wake* the chip']),
-  ...lineCaps(s10, end, ['No *battery*', 'Just *magnetism*']),
+  ...wordCaps(6, ['Then you *tap*'], SHOTS.base),
+  ...wordCaps(7, ['The *reader*', 'throws out', 'a *radio field*'], SHOTS.base),
+  ...wordCaps(8, ['That field', '*hits* the coil'], SHOTS.base),
+  ...wordCaps(9, ['and makes', 'just enough *electricity*', 'to *wake* the chip'], SHOTS.base),
+  ...wordCaps(10, ['No *battery*', 'Just *magnetism*'], SHOTS.base),
 ];
 
 const CUES: Cue[] = [

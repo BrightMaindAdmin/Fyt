@@ -42,3 +42,8 @@ Improve the anatomy figure, then use it in Remotion:
 - Lock the brand (Cutaway is the front-runner) and check the name is free on YouTube, TikTok and as a domain.
 - The user records the voiceover once the script is final.
 - After a good video: package the pipeline as a skill, plus a DESIGN.md for the style.
+
+## Resume here (after /clear)
+- Read CHANNEL.md, then this file. The model routing rules are in CLAUDE.md.
+- Open: name availability for Whyre (user checking), then DESIGN.md. Next build: extend the figure to shots 6–9 (tap, field, coil, wake).
+- Keep sessions short; usage was high in session 2 because of a long context.

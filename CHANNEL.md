@@ -44,7 +44,10 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
 
 ## Brand (draft, not locked)
 - Working name and look: **Cutaway**. Name availability not yet checked (YouTube, TikTok, domain).
-- Name shortlist (28 Nov 2026, not locked): 1. **Invisible Machines** (front-runner: states the promise, covers digital, robotics and AI), 2. **Inner Thread** (best brand word, but reads as fashion or wellness without the tagline), 3. **Cutaway** (weak on the AI strand). Dropped: The Hidden Layer (HiddenLayer is an AI security company). Next step: manual check of YouTube, TikTok, Instagram, domain and UK IPO for the top two.
+- Name (28 Nov 2026, not locked): **Whyre** (say "wire"; why + wire) is the user's front-runner. Earlier options considered and set aside: Invisible Machines, Inner Thread, Inside Line, Inner Loop, Innards, Lumacut, Cutaway. Dropped: The Hidden Layer (HiddenLayer is an AI security company).
+  - Brand idea to carry over: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object, the line shows how it works. Possible sign-off: "Follow the wire."
+  - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
+  - Next: the user checks @whyre on YouTube, TikTok and Instagram, whyre.com/.tv/.co, and the UK IPO trademark database (this container can't reach them). Then lock the name and write DESIGN.md.
 - Palette: deep teal #0B3A40, scan dark #072A2F, bone #E8F3EE, signal amber #FFB020, shell sand #D8C7A0.
 - Type: Anton for titles, IBM Plex Sans for labels and callouts.
 - Signature device: a **scan band** sweeping across an everyday object to reveal its working parts inside (amber on dark teal). Used in the logo, avatar, thumbnails and as the in-video transition. Plus numbered part callouts borrowed from patent drawings.

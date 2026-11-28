@@ -81,13 +81,27 @@ Build one block, check frames, then the next. Routine parts go to `builder`; new
 
 Guardrail (BRIEF.md): if block 1 takes more than about two sessions, cut the pilot to about 20 shots. Candidates to cut or merge: 3 into 4, 10, 13 into 12, 17 into 18, 22 into 23, 35.
 
-## Fact-check list (step 3, before recording)
+## Fact-check (step 3, done 28 Nov 2026)
 
-Flag, don't assert. Each item names the shots that change if the claim is wrong.
+Verdicts from web research (sources below). The `Line` column above is **not yet changed**; proposed edits wait for the user's OK.
 
-- **"Half a second"** (2, 19, 36): is ~500 ms the card-to-reader limit, and does it cover only the tap or the whole approval?
-- **What the chip sends** (14, 22): the real card number, or a token / device account number? Contactless cards and phone wallets may differ.
-- **The one-time code** (15, 17, 18): the application cryptogram (ARQC), unique per transaction via a counter.
-- **The key in the chip** (16, 25): a secret key shared with the issuing bank, never leaving the chip. Does the bank, not the network, verify it?
-- **Card network's role** (21, 22): routes on the first digits (BIN/IIN). Does it also do any checks itself?
-- **Authorisation vs settlement** (32–34): "no money moved", "in batches", "usually within a day". Check clearing/settlement timing and wording.
+| Claim | Shots | Verdict | Proposed line |
+|---|---|---|---|
+| "Half a second" | 2, 19, 36 | **OK for the card-to-reader exchange.** Visa: the reader gets the card details in under half a second; patents aim for <0.5s card-reader interaction. The bank approval comes after, so it doesn't fit inside the 0.5s. The script already splits these ("That was the fast part"). | Keep. |
+| "prove it's really you" | 2 | **Wrong.** Under the contactless limit there is no PIN; the chip proves the *card* is genuine, not the person. | "It has half a second to prove it's the real card." |
+| "your card number" | 14, 22 | **OK for a physical card** (sends the real number, the FPAN). Phone wallets send a token (DPAN) instead. The script is about a card, so it holds. | Keep. Mention tokens in long-form only. |
+| "a secret code it has never used before" | 15, 17, 18 | **OK in substance.** The application cryptogram (ARQC) includes a transaction counter, so each one is unique. "Secret" is loose: the code isn't secret, the key that makes it is. | "and a one-time code it has never used before." |
+| "key locked deep inside the chip" | 16, 25 | **OK.** Card-specific key derived from the bank's master key; the bank (or its processor) recomputes the cryptogram to check it. Network doesn't hold the key. | Keep. |
+| "Copy this message, and it's already useless" | 18 | **OK as a simplification.** Replays fail because the counter and cryptogram are single-use. Research attacks exist (pre-play), out of scope. | Keep. |
+| Network "reads the number and knows which bank to call" | 21–23 | **OK.** Routes on the card number's range (BIN). Omits that networks also risk-score each transaction and can approve on the bank's behalf if it's down. Fine to omit in a short. | Keep. |
+| "No money moved" / "only promised to pay" | 32, 33 | **OK.** Authorisation approves and holds funds; nothing moves until clearing and settlement. | Keep. |
+| "usually within a day" | 34 | **Wrong.** Merchants batch at end of day; settlement typically takes 1–3 business days. | "The real cash moves later, in batches, over the next day or two." |
+
+Not researched (well-established physics): "radio field" and "just magnetism" (shots 7, 10). NFC at 13.56 MHz powers the card by inductive coupling, so both are fair plain-English descriptions.
+
+Sources:
+- [Visa contactless opinion paper](https://bd.visa.com/dam/VCOM/regional/ap/documents/vca-contactless-opinion-paper-ap.pdf); [US patent 8770476, contactless interaction time](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8770476)
+- [Checkout.com: device account number](https://checkout.com/blog/what-is-a-device-account-number); [Stripe: card numbers with Apple Pay/Google Pay](https://support.stripe.com/questions/how-do-card-numbers-work-with-apple-pay-and-google-pay-and-what-is-dynamic-last4)
+- [IBM: EMV ARQC/ARPC service](https://www.ibm.com/docs/en/SSLTBW_2.3.0/com.ibm.zos.v2r3.csfb400/EMVTrans.htm); [AWS: verify auth request cryptogram](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/data-operations.verifyauthrequestcryptogram.html); [Chip and Skim (ATC, pre-play)](https://arxiv.org/pdf/1209.2531)
+- [Visa: routing tables](https://usa.visa.com/content/dam/VCOM/global/support-legal/documents/guidelines-for-proper-use-of-visa-tables-for-routing-and-processing.pdf); [Visa: Smarter STIP](https://www.visa.co.cr/dam/VCOM/regional/na/us/about-visa/research/documents/smarter-stip.pdf); [Visa Protect](https://www.visa.com/en-us/solutions/secure-card-payments.html)
+- [Stripe: clearing vs settlement](https://stripe.com/gb/resources/more/clearing-vs-settlement-in-payments); [Checkout.com: clearing vs settlement](https://www.checkout.com/blog/clearing-vs-settlement)

@@ -1,5 +1,7 @@
 # Handoff brief: "How things work" channel, contactless pilot
 
+Read CHANNEL.md first (the channel); this file is the pilot only.
+
 Attach this zip to a new chat and say: "Read BRIEF.md and continue."
 
 ## Where we are

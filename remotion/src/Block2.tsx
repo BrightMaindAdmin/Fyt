@@ -116,7 +116,7 @@ const Shot5: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...lineCaps(s1, s2, ['A *chip*', 'with no *battery*', 'just *woke up*', 'in your pocket']),
+  ...lineCaps(s1, s2, ['A *chip*', 'with no *battery*', 'just *woke up*', 'in your hand']),
   ...lineCaps(s2, s3, ['It has', '*half a second*', "to prove it's", 'the *real card*']),
   ...lineCaps(s3, s4, ['Meet the *chip*']),
   ...lineCaps(s4, s5, ['It lives', 'inside your *card*', 'wrapped in', 'a *coil of wire*']),

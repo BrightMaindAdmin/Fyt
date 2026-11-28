@@ -30,7 +30,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | # | Start | Line | Visual | Motion | Camera | Builds on | Caption |
 |---|---|---|---|---|---|---|---|
 | **Act 1: the chip** | | | | | | | |
-| 1 | 0.0s | A chip with no battery just woke up in your pocket. | Card alone on scan dark, shell only. Scan band sweeps down it. | Band reveals the chip; chip flashes amber once, then dims. | punch-in on the flash | `ScanFigure` (card only) | WOKE UP |
+| 1 | 0.0s | A chip with no battery just woke up in your hand. | Card alone on scan dark, shell only. Scan band sweeps down it. | Band reveals the chip; chip flashes amber once, then dims. | punch-in on the flash | `ScanFigure` (card only) | WOKE UP |
 | 2 | 3.1s | It has half a second to prove it's the real card. | `Timer` fills frame, ring at 0.50s. Chip outline small in the corner. | Ring starts draining; digits tick in hundredths. | slow push-in | `Timer` | HALF A SECOND |
 | 3 | 6.0s | Meet the chip. | `ChipMacro`: contact pads in iso. Callout ① CHIP. | Callout leader draws on, label types in. | drift left | `ChipMacro`, `Callout` | MEET THE CHIP |
 | 4 | 6.9s | It lives inside your card, wrapped in a coil of wire. | Pull back to the card in x-ray. | `Wire` traces the coil from the chip around the card edge (`cardCoil` 0→1). Callout ② COIL. | slow orbit (small rotate + drift) | `ScanFigure`, `Callout` | COIL OF WIRE |
@@ -87,7 +87,7 @@ Guardrail (BRIEF.md): if block 1 takes more than about two sessions, cut the pil
 
 ## Fact-check (step 3, done 28 Nov 2026)
 
-Verdicts from web research (sources below). The three proposed line edits are applied to the `Line` column (28 Nov 2026). Script is final for recording.
+Verdicts from web research (sources below). The three proposed line edits are applied to the `Line` column (28 Nov 2026). Script is final for recording. Shot 1 changed 28 Nov 2026 (session 7): "in your pocket" → "in your hand" (the chip only wakes at the reader, in your hand).
 
 | Claim | Shots | Verdict | Proposed line |
 |---|---|---|---|

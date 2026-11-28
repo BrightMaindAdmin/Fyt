@@ -130,7 +130,7 @@ const S4: React.FC = () => {
 
 // ---------- captions
 const CAPS: [number, number, string][] = [
-  [0, 23, 'A chip'], [23, 46, 'with no battery'], [46, 70, 'just woke up'], [70, 93, 'in your pocket'],
+  [0, 23, 'A chip'], [23, 46, 'with no battery'], [46, 70, 'just woke up'], [70, 93, 'in your hand'],
   [93, 115, 'It has'], [115, 137, 'half a second'], [137, 158, 'to prove'], [158, 180, "it's really you"],
   [180, 216, 'Meet the chip'],
   [216, 237, 'It lives'], [237, 258, 'inside your card'], [258, 279, 'wrapped in'], [279, 300, 'a coil of wire'],

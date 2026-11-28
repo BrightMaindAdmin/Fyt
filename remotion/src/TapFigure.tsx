@@ -198,7 +198,9 @@ const Loops: React.FC<{p: number; breathe: number}> = ({p, breathe}) => {
   );
 };
 
-const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean; pulse?: [number, number] | null}> = ({lift, chip, coil, wire, pulse}) => {
+const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean; pulse?: [number, number] | null; rev?: boolean; amber?: number; ink?: number}> = ({
+  lift, chip, coil, wire, pulse, rev, amber = 1, ink = 1,
+}) => {
   const [, dy] = k.axisVector(P, [0, 0, lift]);
   const chipC = at([CHIP.x + CHIP.w / 2, CHIP.y + CHIP.d / 2, CARD_Z + CARD_H]);
   const nums: Flat[] = [];
@@ -208,12 +210,14 @@ const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean; 
       <Solid paths={k.slabOf(CARD, CARD_Z, CARD_H, P, 4, 0.3)} tone="hi" wire={wire} />
       {wire ? (
         <>
-          <Line d={k.pathOf(CARD_COIL.map(at))} tone="lo" style={{strokeWidth: 2}} />
-          <Line d={partial(CARD_COIL, coil)} tone="hi" style={{stroke: CUT.amber, strokeWidth: 2.6}} />
+          <Line d={k.pathOf(CARD_COIL.map(at))} tone="lo" style={{strokeWidth: 2 * ink}} />
+          {amber > 0.01 ? (
+            <Line d={rev ? between(CARD_COIL, 1 - coil, 1) : partial(CARD_COIL, coil)} tone="hi" style={{stroke: CUT.amber, strokeWidth: 2.6 * ink, opacity: amber}} />
+          ) : null}
           {pulse ? (
             <>
-              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.amber, strokeWidth: 10, opacity: 0.35, filter: 'blur(3px)'}} />
-              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.bone, strokeWidth: 3.4}} />
+              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.amber, strokeWidth: 10 * ink, opacity: 0.35, filter: 'blur(3px)'}} />
+              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.bone, strokeWidth: 3.4 * ink}} />
             </>
           ) : null}
         </>
@@ -238,22 +242,32 @@ export interface FigureState {
   pulse?: [number, number] | null; // bright stretch of the card coil, fractions of its length (x-ray layer)
   loops?: number; // 0..1 magnetic field lines drawn on
   breathe?: number; // -1..1 small settle of the field lines
+  only?: 'card'; // draw the card alone (no counter, terminal or field)
+  coilRev?: boolean; // trace the card coil from the chip end instead of the outer end
+  coilAmber?: number; // 0..1 opacity of the traced (amber) card coil; 0 = coil reads grey
+  ink?: number; // line-weight multiplier, < 1 for close zooms so strokes don't swell with the camera
 }
 
 // One full drawing. wire=true draws the x-ray layer: outlines + insides only.
-export const Figure: React.FC<FigureState & {id: string; wire?: boolean}> = ({id, wire, lift = 0, chip = 0, field = 0, phase = 0, coilGlow = 0, cardCoil = 1, pulse = null, loops = 0, breathe = 0}) => (
-  <g>
+export const Figure: React.FC<FigureState & {id: string; wire?: boolean}> = ({
+  id, wire, lift = 0, chip = 0, field = 0, phase = 0, coilGlow = 0, cardCoil = 1, pulse = null, loops = 0, breathe = 0, only, coilRev, coilAmber = 1, ink = 1,
+}) => (
+  <g style={{['--anatomy-weight' as string]: `${2.4 * ink}px`}}>
     <defs>
       <radialGradient id="chipglow">
         <stop offset="0" stopColor={CUT.amber} stopOpacity={0.9} />
         <stop offset="1" stopColor={CUT.amber} stopOpacity={0} />
       </radialGradient>
     </defs>
-    <Counter wire={wire} />
-    <Terminal id={id} wire={wire} coilGlow={coilGlow} />
-    <Field phase={phase} strength={field} />
-    <Loops p={loops} breathe={breathe} />
-    <Card lift={lift} chip={chip} coil={cardCoil} wire={wire} pulse={pulse} />
+    {only === 'card' ? null : (
+      <>
+        <Counter wire={wire} />
+        <Terminal id={id} wire={wire} coilGlow={coilGlow} />
+        <Field phase={phase} strength={field} />
+        <Loops p={loops} breathe={breathe} />
+      </>
+    )}
+    <Card lift={lift} chip={chip} coil={cardCoil} wire={wire} pulse={pulse} rev={coilRev} amber={coilAmber} ink={ink} />
   </g>
 );
 

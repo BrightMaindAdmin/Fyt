@@ -30,9 +30,13 @@ export const Background: React.FC = () => {
 };
 
 // ---------- camera: map figure units to the 1080x1920 frame, scale s around focus point (fx, fy) placed at (cx, cy)
-export type Cam = {s: number; fx: number; fy: number; cx?: number; cy?: number};
-export const camT = ({s, fx, fy, cx = 540, cy = 860}: Cam) => `translate(${cx} ${cy}) scale(${s}) translate(${-fx} ${-fy})`;
-export const camP = ({s, fx, fy, cx = 540, cy = 860}: Cam, [x, y]: [number, number]): [number, number] => [cx + (x - fx) * s, cy + (y - fy) * s];
+// optional r = roll in degrees (the "slow orbit": small rotate + drift)
+export type Cam = {s: number; fx: number; fy: number; cx?: number; cy?: number; r?: number};
+export const camT = ({s, fx, fy, cx = 540, cy = 860, r = 0}: Cam) => `translate(${cx} ${cy}) rotate(${r}) scale(${s}) translate(${-fx} ${-fy})`;
+export const camP = ({s, fx, fy, cx = 540, cy = 860, r = 0}: Cam, [x, y]: [number, number]): [number, number] => {
+  const a = (r * Math.PI) / 180, dx = (x - fx) * s, dy = (y - fy) * s;
+  return [cx + dx * Math.cos(a) - dy * Math.sin(a), cy + dx * Math.sin(a) + dy * Math.cos(a)];
+};
 
 // whole-frame figure drawing; `blurX` gives a horizontal motion blur (whips), `shake` a screen offset
 export const FigFrame: React.FC<{cam: Cam; children: React.ReactNode; over?: React.ReactNode; blurX?: number; shake?: [number, number]}> = ({
@@ -61,9 +65,11 @@ export const shakeAt = (f: number, at: number, len: number, amp: number): [numbe
 };
 
 // ---------- numbered part callout (Cutaway signature device)
-export const Callout: React.FC<{p: number; n: number; at: [number, number]; to: [number, number]; text: string}> = ({p, n, at, to, text}) => {
+// typed = label types in letter by letter instead of fading
+export const Callout: React.FC<{p: number; n: number; at: [number, number]; to: [number, number]; text: string; typed?: boolean}> = ({p, n, at, to, text, typed}) => {
   const len = Math.hypot(to[0] - at[0], to[1] - at[1]);
   const right = to[0] >= at[0];
+  const shown = typed ? text.slice(0, Math.ceil(text.length * lerp(p, 0.6, 1, 0, 1, (x) => x))) : text;
   return (
     <g opacity={Math.min(1, p * 3)}>
       <circle cx={at[0]} cy={at[1]} r={10 * p} fill={C.gold} />
@@ -71,7 +77,7 @@ export const Callout: React.FC<{p: number; n: number; at: [number, number]; to: 
       <g opacity={lerp(p, 0.55, 1, 0, 1)} transform={`translate(${to[0]} ${to[1]})`}>
         <circle r={34} fill={CUT.scan} stroke={C.gold} strokeWidth={4} />
         <text y={14} textAnchor="middle" fill={C.gold} fontFamily={ANTON} fontSize={40}>{n}</text>
-        <text x={right ? 54 : -54} y={15} textAnchor={right ? 'start' : 'end'} fill={C.cream} fontFamily={FONT} fontWeight={600} fontSize={44}>{text}</text>
+        <text x={right ? 54 : -54} y={15} textAnchor={right ? 'start' : 'end'} fill={C.cream} fontFamily={FONT} fontWeight={600} fontSize={44}>{shown}</text>
       </g>
     </g>
   );
@@ -156,3 +162,35 @@ export const Battery: React.FC<{p?: number; strike?: number}> = ({p = 1, strike 
       strokeDasharray={280} strokeDashoffset={280 * (1 - strike)} />
   </g>
 );
+
+// ---------- 0.5s countdown: amber arc = time left; `t` = seconds left (0..0.5). Centred on origin.
+export const Timer: React.FC<{t: number; p?: number}> = ({t, p = 1}) => {
+  const R = 300, L = 2 * Math.PI * R, frac = Math.max(0, Math.min(1, t / 0.5));
+  return (
+    <g opacity={p}>
+      <circle r={R + 46} fill={CUT.scan} opacity={0.55} />
+      <circle r={R} fill="none" stroke={C.grid} strokeWidth={30} />
+      <circle r={R} fill="none" stroke={C.gold} strokeWidth={30} strokeLinecap="round" strokeDasharray={L} strokeDashoffset={-L * (1 - frac)}
+        transform="rotate(-90)" style={{filter: `drop-shadow(0 0 12px ${C.gold})`}} />
+      {Array.from({length: 50}).map((_, i) => (
+        <line key={i} x1={0} y1={-R + 34} x2={0} y2={-R + (i % 10 === 0 ? 66 : 48)} stroke={i / 50 < 1 - frac ? CUT.lo : C.cream}
+          strokeWidth={i % 10 === 0 ? 6 : 3} transform={`rotate(${i * 7.2})`} />
+      ))}
+      <text y={52} textAnchor="middle" fill={C.cream} fontFamily={FONT} fontSize={168} fontWeight={700}
+        style={{fontVariantNumeric: 'tabular-nums'}}>{t.toFixed(2)}</text>
+      <text y={128} textAnchor="middle" fill={C.dim} fontFamily={FONT} fontSize={40} fontWeight={600} letterSpacing={6}>SECONDS</text>
+    </g>
+  );
+};
+
+// ---------- flat chip glyph (corner icon, flat side views); centred on origin, 120 x 96
+export const ChipIcon: React.FC<{lit?: number; p?: number}> = ({lit = 0, p = 1}) => {
+  const col = lit > 0.5 ? C.gold : C.cream;
+  return (
+    <g opacity={p}>
+      {lit > 0.02 ? <circle r={110} fill={C.gold} opacity={0.18 * lit} style={{filter: 'blur(16px)'}} /> : null}
+      <rect x={-60} y={-48} width={120} height={96} rx={16} fill={CUT.scan} stroke={col} strokeWidth={5} />
+      <path d="M -60 -16 H -22 M -60 16 H -22 M 60 -16 H 22 M 60 16 H 22 M -22 -48 V 48 M 22 -48 V 48" stroke={col} strokeWidth={4} fill="none" />
+    </g>
+  );
+};

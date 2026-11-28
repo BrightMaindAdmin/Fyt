@@ -76,7 +76,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 Build one block, check frames, then the next. Routine parts go to `builder`; new geometry and layout stay on Opus (see CLAUDE.md).
 
 1. **Shots 6–10** (tap, field, coil, wake, no battery): **DONE 28 Nov 2026.** `src/Block1.tsx` (composition `Block1`, 243 frames). New: `pulse`, `loops`, `breathe` props on `Figure`; `Meter`, `Battery` in `src/Parts.tsx`. Output `stills/block1_shots6-10.mp4`, frames `stills/block1_frames.png`.
-2. **Shots 1–5**: card-only `ScanFigure` variant, `Timer`, `ChipMacro`, `Callout` extracted.
+2. **Shots 1–5**: **DONE 28 Nov 2026.** `src/Block2.tsx` (composition `Block2`, 369 frames, `npm run render:block2`). New: `only="card"`, `coilRev`, `coilAmber`, `ink` props on `Figure`; `r` (roll) on `Cam`; `typed` on `Callout`; `Timer`, `ChipIcon` in `Parts.tsx`; iso `ChipMacro` in `src/ChipMacro.tsx` (pads only so far; shot 16 needs an x-ray layer with the key block). Output `stills/block2_shots1-5.mp4`, frames `stills/block2_frames.png`.
 3. **Shots 11–19**: new `Wire` and `Packet`. Hardest block for layout.
 4. **Shots 20–31**: new `RouteMap`, `Ledger`, `Stamp`.
 5. **Shots 32–36**: reuse `Ledger`/`Stamp`, plus timeline and icons.

@@ -1,0 +1,20 @@
+{
+  "name": "rmt",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "render": "remotion render src/index.ts Tap out/tap.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "still": "remotion still src/index.ts Fig out/fig.png --browser-executable=/opt/pw-browsers/chromium_headless_shell"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@remotion/renderer": "^4.0.547",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547"
+  }
+}

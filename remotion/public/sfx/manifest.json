@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "engine": "wav",
+  "sounds": {
+    "capacitor-charge-up": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "9e256c40af952d0c07eef8256a06361a021752e78d5f20c128ec14162bde6e42",
+      "files": [
+        {
+          "path": "audio/capacitor-charge-up-01.wav",
+          "sha256": "154cf9376644282167aa95c223ed3586637823d820a2c85b9762d3c281056af5",
+          "seed": 104729
+        },
+        {
+          "path": "audio/capacitor-charge-up-02.wav",
+          "sha256": "d389102277520bf048d4194d35e1e2dcc5e49af0f244510554f2022772b8f7a3",
+          "seed": 112920
+        },
+        {
+          "path": "audio/capacitor-charge-up-03.wav",
+          "sha256": "38dfcc2f9e82108d57de287849cef493c181ba4c427c924d07206296ee4faaed",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "hologram-scan-ping": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "a6294c3199fb0310763a28405d7b5f199a5e4a0f47ee249cf5bb8daa5ad1c8aa",
+      "files": [
+        {
+          "path": "audio/hologram-scan-ping-01.wav",
+          "sha256": "b5a74c134940a81b87308891a27cb6449c875374149c3207aca4fcf8c24d2548",
+          "seed": 104729
+        },
+        {
+          "path": "audio/hologram-scan-ping-02.wav",
+          "sha256": "8a6d6f78b5ae672ad91d4bb07f2e5f6e9282e0d0f4dc3f2bee6972928e379575",
+          "seed": 112920
+        },
+        {
+          "path": "audio/hologram-scan-ping-03.wav",
+          "sha256": "9cc8eb804d5348e871c42aac81498d01701ce2dce5c63f5c69e8668a8564bf5e",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "paper-title-card-seat": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "9c4515404a5dfce79222bf812d8795081a02465bd366d2c22e918a7d8722e754",
+      "files": [
+        {
+          "path": "audio/paper-title-card-seat-01.wav",
+          "sha256": "7b777bd2744c77e5d28a617b1372bcae16d097fc2b388735ce859694650f3658",
+          "seed": 104729
+        },
+        {
+          "path": "audio/paper-title-card-seat-02.wav",
+          "sha256": "7b777bd2744c77e5d28a617b1372bcae16d097fc2b388735ce859694650f3658",
+          "seed": 112920
+        },
+        {
+          "path": "audio/paper-title-card-seat-03.wav",
+          "sha256": "7b777bd2744c77e5d28a617b1372bcae16d097fc2b388735ce859694650f3658",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "open-cardboard-box-compartment.wav",
+          "author": "newagesoup",
+          "url": "https://freesound.org/people/newagesoup/sounds/364740/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "power-core-spool-up": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "efc2c883c48dda335d972db6dd799aeda8c715dbc3978483a429aae8b548b9d6",
+      "files": [
+        {
+          "path": "audio/power-core-spool-up-01.wav",
+          "sha256": "65eed0e0c868fac193ac7aca130c925f2e9efd95c6d3d7dbc527822a42882fdf",
+          "seed": 104729
+        },
+        {
+          "path": "audio/power-core-spool-up-02.wav",
+          "sha256": "f54aa102c053ec73f65d850772549371232368334240ddd5f25cf72f29402e38",
+          "seed": 112920
+        },
+        {
+          "path": "audio/power-core-spool-up-03.wav",
+          "sha256": "f516216e4f5af826c3b38ae02cf3592e3676f3467361dd75ec5e026b1f47e5b1",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "radial-menu-detent-short-tick": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "a65e0d552d17ff5dd5f6f37f04b415b46420e4884bdf9263bf32f81154efafc8",
+      "files": [
+        {
+          "path": "audio/radial-menu-detent-short-tick-01.wav",
+          "sha256": "7754b8603dfbc83b6414ce5abd4b0cad6a72d76f87417f094967db33458d7774",
+          "seed": 104729
+        },
+        {
+          "path": "audio/radial-menu-detent-short-tick-02.wav",
+          "sha256": "c23ea300d9c3612603ddc921d7dd1c8e40539066a0298352603421b1ec0bbc8d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/radial-menu-detent-short-tick-03.wav",
+          "sha256": "fe6a6a8648cb09b4f2f15d4799da5f356979b52d56d4b9b47388a1cb44fc7c9f",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Normal click",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "small-door-latch-close": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "23018a8cdc943664a316662a562df21474e6cb2bc0b9343903063925b8163dd8",
+      "files": [
+        {
+          "path": "audio/small-door-latch-close-01.wav",
+          "sha256": "90dec5423554a092e6a6725b06b257a3e173b98465db24e585411f1bd20e7ecf",
+          "seed": 104729
+        },
+        {
+          "path": "audio/small-door-latch-close-02.wav",
+          "sha256": "90dec5423554a092e6a6725b06b257a3e173b98465db24e585411f1bd20e7ecf",
+          "seed": 112920
+        },
+        {
+          "path": "audio/small-door-latch-close-03.wav",
+          "sha256": "90dec5423554a092e6a6725b06b257a3e173b98465db24e585411f1bd20e7ecf",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "DoorLatchClick.wav",
+          "author": "chewiesmissus",
+          "url": "https://freesound.org/people/chewiesmissus/sounds/213394/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-27"
+        }
+      ]
+    },
+    "soft-air-match-cut": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "11fc8da7346b0a9d68dea298a048a1a9a7791462ed95b9fed6383b1ee1455aac",
+      "files": [
+        {
+          "path": "audio/soft-air-match-cut-01.wav",
+          "sha256": "52e049065da8191911db0bcba053196bfb7b294605cc9e659d99ed0c4ff18913",
+          "seed": 104729
+        },
+        {
+          "path": "audio/soft-air-match-cut-02.wav",
+          "sha256": "4ee7daad3eb579fc77f665bed58baf6d41de6a809b5ff1019e4d29f7f48ad8e0",
+          "seed": 112920
+        },
+        {
+          "path": "audio/soft-air-match-cut-03.wav",
+          "sha256": "f7a4b6b91d9dcf375c5ddeb81e7543a7ed426d1eedd793ef3f688e3b896d12a2",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "timer-complete-chime": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "f70155a85293d18b3f114960394bc0d090f37818ef7eb55eb14249ad7201f321",
+      "files": [
+        {
+          "path": "audio/timer-complete-chime-01.wav",
+          "sha256": "8df1fa3bc84d1b529eddeb3c4eb410d52d7978a65391f3973d945ea37387776d",
+          "seed": 104729
+        },
+        {
+          "path": "audio/timer-complete-chime-02.wav",
+          "sha256": "8df1fa3bc84d1b529eddeb3c4eb410d52d7978a65391f3973d945ea37387776d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/timer-complete-chime-03.wav",
+          "sha256": "8df1fa3bc84d1b529eddeb3c4eb410d52d7978a65391f3973d945ea37387776d",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    }
+  }
+}

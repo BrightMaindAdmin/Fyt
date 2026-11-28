@@ -42,12 +42,14 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
 - Lumina SFX v1.5 for sound: a fixed house sound kit placed on exact frames, so every video sounds the same.
 - Optional later: three.js via Remotion for occasional 3D, Lottie for bought icons, Manim only for maths-heavy AI topics, Blender MCP once the channel is proven.
 
-## Brand (draft, not locked)
-- Working name and look: **Cutaway**. Name availability not yet checked (YouTube, TikTok, domain).
-- Name (28 Nov 2026, not locked): **Whyre** (say "wire"; why + wire) is the user's front-runner. Earlier options considered and set aside: Invisible Machines, Inner Thread, Inside Line, Inner Loop, Innards, Lumacut, Cutaway. Dropped: The Hidden Layer (HiddenLayer is an AI security company).
+## Brand (name locked; look still draft)
+- Look: the **Cutaway** direction (scan band, palette below). Cutaway is no longer the name.
+- Name (LOCKED 28 Nov 2026): **Whyre**. YouTube handle **@whyrehq** (@whyre is taken on YouTube). Use whyrehq on every platform.
+  - Name checks: no other YouTube channel or podcast called Whyre found. Other users of the name: WHYRE, a small London venture advisory (whyre.io, Whyre Limited 12783170); Whyre Technologies (Singapore IoT); Argon Transform aka Whyre (helmet AR). No WHYRE trademark (Whyred, a Swedish fashion brand, is unrelated). whyre.com redirects to an unrelated site.
+  - Origin: say "wire"; why + wire. Earlier options considered and set aside: Invisible Machines, Inner Thread, Inside Line, Inner Loop, Innards, Lumacut, Cutaway. Dropped: The Hidden Layer (HiddenLayer is an AI security company).
   - Brand idea to carry over: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object, the line shows how it works. Possible sign-off: "Follow the wire."
   - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
-  - Next: the user checks @whyre on YouTube, TikTok and Instagram, whyre.com/.tv/.co, and the UK IPO trademark database (this container can't reach them). Then lock the name and write DESIGN.md.
+  - Still open (user): confirm whyrehq on TikTok and Instagram; pick up whyre.tv or whyre.co; recheck UK IPO/USPTO Class 41 before any paid branding.
 - Palette: deep teal #0B3A40, scan dark #072A2F, bone #E8F3EE, signal amber #FFB020, shell sand #D8C7A0.
 - Type: Anton for titles, IBM Plex Sans for labels and callouts.
 - Signature device: a **scan band** sweeping across an everyday object to reveal its working parts inside (amber on dark teal). Used in the logo, avatar, thumbnails and as the in-video transition. Plus numbered part callouts borrowed from patent drawings.

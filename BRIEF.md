@@ -54,7 +54,7 @@ Improve the anatomy figure, then use it in Remotion:
 6. After one finished video only: DESIGN.md and packaging the pipeline as a skill.
 
 ## Open decisions (user's side)
-- Name: **Whyre** is the front-runner. The user checks @whyre on YouTube, TikTok and Instagram, whyre.com/.tv/.co and the UK IPO trademark database (this container can't reach them). Don't lock the name without the user.
+- Name: LOCKED as **Whyre**, handle **@whyrehq** (28 Nov 2026). Still open: whyrehq on TikTok/Instagram, a whyre.tv or .co domain. Brand look is the Cutaway direction; DESIGN.md comes after the pilot (step 6).
 
 ## Scope and usage guardrails
 - This is a side project: ad income is 6-12 months away at best. Don't let it displace paid work.

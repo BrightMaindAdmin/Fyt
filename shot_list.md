@@ -4,7 +4,7 @@
 
 - **Kept from the old draft:** `Line`, `Start`, `Caption`. Times are estimates until the voiceover is word-timed.
 - **Script fact-checked and final** (see bottom). ⚑ marks shots whose claims were checked; keep the visuals consistent with the verdicts.
-- **Rules:** new picture every 2–3s, camera never fully still, one idea per shot, 1–3 word captions. No characters, no brand logos, no real people, no real-looking card numbers.
+- **Rules:** new picture every 2–3s, camera never fully still, one idea per shot. **Captions = the spoken line, 2–4 words at a time, timed to the voice, with one amber key word per chunk** (the `Caption` column is the key phrase to highlight, not the caption text; changed 28 Nov 2026 because keyword-only captions don't make sense with the sound off). No characters, no brand logos, no real people, no real-looking card numbers.
 
 ## Visual vocabulary
 

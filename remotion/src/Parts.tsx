@@ -77,8 +77,22 @@ export const Callout: React.FC<{p: number; n: number; at: [number, number]; to: 
   );
 };
 
-// ---------- captions: 1-3 words, pop in, arrive dim
+// ---------- captions: the spoken line, 2-4 words at a time; *word* marks the amber key word
 export type Cap = [number, number, string];
+// split a shot's frames across its chunks in proportion to word count (estimate until word-timed to the VO)
+export const lineCaps = (start: number, end: number, chunks: string[]): Cap[] => {
+  const n = chunks.map((c) => c.split(/\s+/).length);
+  const total = n.reduce((a, b) => a + b, 0);
+  let t = start;
+  return chunks.map((c, i) => {
+    const a = t;
+    t = i === chunks.length - 1 ? end : Math.round(t + ((end - start) * n[i]) / total);
+    return [a, t, c] as Cap;
+  });
+};
+const renderCap = (text: string) =>
+  text.split(/(\*[^*]+\*)/).filter(Boolean).map((part, i) =>
+    part.startsWith('*') ? <span key={i} style={{color: C.gold}}>{part.slice(1, -1)}</span> : <span key={i}>{part}</span>);
 export const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
   const f = useCurrentFrame();
   const c = caps.find(([a, b]) => f >= a && f < b);
@@ -87,9 +101,9 @@ export const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
   const s = spring({frame: local, fps: 30, config: {damping: 12, stiffness: 220}});
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 330}}>
-      <div style={{fontFamily: ANTON, fontSize: 112, color: C.cream, textTransform: 'uppercase', letterSpacing: 1,
-        textShadow: `0 6px 0 ${CUT.scan}, 0 0 18px rgba(0,0,0,0.6)`, transform: `scale(${0.85 + 0.15 * s})`,
-        opacity: local < 3 ? 0.45 : 1, paddingInline: 40, textAlign: 'center'}}>{c[2]}</div>
+      <div style={{fontFamily: ANTON, fontSize: c[2].replace(/\*/g, '').length > 18 ? 90 : 104, lineHeight: 1.05, color: C.cream, textTransform: 'uppercase', letterSpacing: 1,
+        textShadow: `0 6px 0 ${CUT.scan}, 0 0 18px rgba(0,0,0,0.6), 0 0 40px ${CUT.scan}, 0 0 70px ${CUT.scan}`, transform: `scale(${0.9 + 0.1 * s})`,
+        opacity: local < 2 ? 0.6 : 1, paddingInline: 60, textAlign: 'center'}}>{renderCap(c[2])}</div>
     </AbsoluteFill>
   );
 };

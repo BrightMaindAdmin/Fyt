@@ -1,6 +1,6 @@
 # Shot list: How a chip with no battery pays for your coffee
 
-9:16, 1080x1920, 30 fps, ~67s at 3.5 words/s. Motion graphics in Remotion (Cutaway palette, Anton captions, IBM Plex labels). Rewritten 28 Nov 2026; replaces the character-era draft.
+9:16, 1080x1920, 30 fps. Voiced take runs 80.7s (ElevenLabs, 1.1x, pauses trimmed); the `Start` column below is the original estimate, real cut points live in `remotion/src/vo.ts`. Motion graphics in Remotion (Cutaway palette, Anton captions, IBM Plex labels). Rewritten 28 Nov 2026; replaces the character-era draft.
 
 - **Kept from the old draft:** `Line`, `Start`, `Caption`. Times are estimates until the voiceover is word-timed.
 - **Script fact-checked and final** (see bottom). ⚑ marks shots whose claims were checked; keep the visuals consistent with the verdicts.

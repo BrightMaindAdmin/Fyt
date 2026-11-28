@@ -502,7 +502,7 @@ const Shot29: React.FC<{g: number}> = ({g}) => {
 const TOP_Z = CARD_Z - 66;
 const BEEP = s30 + 4;
 const figState = (g: number) => {
-  const l31 = g - s31;
+  const l31 = (g - s31) * 36 / (end - s31); // beats designed for 36 frames, stretched to the voiced length
   return {
     lift: g < s31 ? 0 : lerp(l31, 3, 30, 0, 560, Easing.in(Easing.cubic)),
     field: g < s31 ? 0.55 : lerp(l31, 2, 16, 0.55, 0),

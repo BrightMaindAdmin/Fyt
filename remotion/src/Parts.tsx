@@ -145,7 +145,7 @@ export const SFX_GAIN = 0.5;
 export type Cue = [number, string, number];
 export const Sfx: React.FC<{cues: Cue[]}> = ({cues}) => (
   <>{cues.map(([f, id, v], i) => (
-    <Sequence key={i} from={f} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v * SFX_GAIN} /></Sequence>
+    <Sequence key={i} from={Math.round(f)} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v * SFX_GAIN} /></Sequence>
   ))}</>
 );
 

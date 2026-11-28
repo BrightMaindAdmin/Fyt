@@ -11,6 +11,7 @@ import {Background, C, Cam, camT, Cap, Captions, ChipIcon, Cue, FigFrame, FONT, 
 
 export const SHOTS = shotsFrom(32, 36); // cut points from the voiceover (src/vo.ts)
 const {s32, s33, s34, s35, s36, end} = SHOTS;
+const K34 = (s35 - s34) / 93; // shot 34's beats were designed for 93 frames; stretch them to the voiced length
 
 const inOut = Easing.inOut(Easing.cubic);
 const sp = (f: number, cfg: {damping: number; stiffness?: number; mass?: number}) => (f < 0 ? 0 : spring({frame: f, fps: 30, config: cfg}));
@@ -28,11 +29,11 @@ const SLIP_A: Pt = [cx(0), 840], SLIP_B: Pt = [cx(1), 840];
 const WOBBLE = s32 + 22;
 const BLINK0 = s32 + 26;
 const SLIP0 = s33 + 6, SLIP1 = s33 + 32;
-const OTHERS = Array.from({length: 6}, (_, i) => s34 + 2 + i * 4); // other customers' promises arrive
-const MERGE0 = s34 + 28, MERGE1 = s34 + 38;
-const NIGHT0 = s34 + 30, NIGHT1 = s34 + 56, DAY2 = s34 + 84;
-const BATCH0 = s34 + 48, BATCH1 = s34 + 62;
-const COIN0 = s34 + 62, COIN1 = s34 + 80;
+const OTHERS = Array.from({length: 6}, (_, i) => s34 + K34 * (2 + i * 4)); // other customers' promises arrive
+const MERGE0 = s34 + K34 * 28, MERGE1 = s34 + K34 * 38;
+const NIGHT0 = s34 + K34 * 30, NIGHT1 = s34 + K34 * 56, DAY2 = s34 + K34 * 84;
+const BATCH0 = s34 + K34 * 48, BATCH1 = s34 + K34 * 62;
+const COIN0 = s34 + K34 * 62, COIN1 = s34 + K34 * 80;
 
 const Coin: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
@@ -138,7 +139,7 @@ const Books: React.FC<{g: number}> = ({g}) => {
 // day/night timeline over the books (shot 34); `p` = appear
 const TL = {x0: 140, x1: 940, y: 250};
 const SEG = [[TL.x0, 420, 'DAY 1'], [420, 660, 'NIGHT'], [660, TL.x1, 'DAY 2']] as const;
-const markX = (g: number) => (g < NIGHT1 ? lerp(g, s34 + 6, NIGHT1, TL.x0 + 30, 540, inOut) : lerp(g, NIGHT1 + 10, DAY2, 540, TL.x1 - 30, inOut));
+const markX = (g: number) => (g < NIGHT1 ? lerp(g, s34 + K34 * 6, NIGHT1, TL.x0 + 30, 540, inOut) : lerp(g, NIGHT1 + 10, DAY2, 540, TL.x1 - 30, inOut));
 const nightK = (g: number) => Math.min(lerp(g, NIGHT0, NIGHT1, 0, 1), lerp(g, NIGHT1 + 14, DAY2, 1, 0));
 const Timeline: React.FC<{g: number; p: number}> = ({g, p}) => {
   const n = nightK(g);
@@ -163,7 +164,7 @@ const Timeline: React.FC<{g: number; p: number}> = ({g, p}) => {
 const Counter: React.FC<{g: number}> = ({g}) => {
   const p = sp(g - (s32 + 6), {damping: 12, stiffness: 220});
   const blink = g >= BLINK0 && g < BLINK0 + 36 ? (Math.floor((g - BLINK0) / 6) % 2 === 0 ? 1 : 0.25) : 1;
-  const out = lerp(g, s34, s34 + 8, 1, 0);
+  const out = lerp(g, s34, s34 + K34 * 8, 1, 0);
   return (
     <g transform={`translate(540 270) scale(${0.85 + 0.15 * p})`} opacity={Math.min(1, p * 1.5) * out}>
       <text y={-46} textAnchor="middle" fill={CUT.mid} fontFamily={FONT} fontWeight={700} fontSize={32} letterSpacing={8}>MONEY MOVED</text>
@@ -181,7 +182,7 @@ const BooksFrame: React.FC<{g: number; cam: Cam; shake?: [number, number]}> = ({
           <Books g={g} />
         </g>
         <Counter g={g} />
-        <Timeline g={g} p={lerp(g, s34 + 2, s34 + 12, 0, 1)} />
+        <Timeline g={g} p={lerp(g, s34 + K34 * 2, s34 + K34 * 12, 0, 1)} />
       </g>
       <rect width={1080} height={1920} fill="#000" opacity={0.28 * nightK(g)} />
     </svg>
@@ -201,7 +202,7 @@ const Shot33: React.FC<{g: number}> = ({g}) => {
 };
 const Shot34: React.FC<{g: number}> = ({g}) => {
   const l = g - s34;
-  const push = lerp(l, 50, 90, 0, 1, inOut);
+  const push = lerp(l, 50 * K34, 90 * K34, 0, 1, inOut);
   const cam: Cam = {s: 0.9 + 0.08 * push, fx: 540 + 40 - l * 0.6, fy: 880 + 160 * push, cy: 960};
   return <BooksFrame g={g} cam={cam} shake={shakeAt(g, COIN1, 5, 8)} />;
 };

@@ -3,7 +3,7 @@
 9:16, 1080x1920, 30 fps, ~67s at 3.5 words/s. Motion graphics in Remotion (Cutaway palette, Anton captions, IBM Plex labels). Rewritten 28 Nov 2026; replaces the character-era draft.
 
 - **Kept from the old draft:** `Line`, `Start`, `Caption`. Times are estimates until the voiceover is word-timed.
-- **Script facts are not checked yet.** Shots marked ⚑ depend on a claim in the fact-check list (bottom). Fix the script before recording, then adjust those visuals.
+- **Script fact-checked and final** (see bottom). ⚑ marks shots whose claims were checked; keep the visuals consistent with the verdicts.
 - **Rules:** new picture every 2–3s, camera never fully still, one idea per shot, 1–3 word captions. No characters, no brand logos, no real people, no real-looking card numbers.
 
 ## Visual vocabulary
@@ -29,7 +29,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 |---|---|---|---|---|---|---|---|
 | **Act 1: the chip** | | | | | | | |
 | 1 | 0.0s | A chip with no battery just woke up in your pocket. | Card alone on scan dark, shell only. Scan band sweeps down it. | Band reveals the chip; chip flashes amber once, then dims. | punch-in on the flash | `ScanFigure` (card only) | WOKE UP |
-| 2 | 3.1s | It has half a second to prove it's really you. ⚑ | `Timer` fills frame, ring at 0.50s. Chip outline small in the corner. | Ring starts draining; digits tick in hundredths. | slow push-in | `Timer` | HALF A SECOND |
+| 2 | 3.1s | It has half a second to prove it's the real card. | `Timer` fills frame, ring at 0.50s. Chip outline small in the corner. | Ring starts draining; digits tick in hundredths. | slow push-in | `Timer` | HALF A SECOND |
 | 3 | 6.0s | Meet the chip. | `ChipMacro`: contact pads in iso. Callout ① CHIP. | Callout leader draws on, label types in. | drift left | `ChipMacro`, `Callout` | MEET THE CHIP |
 | 4 | 6.9s | It lives inside your card, wrapped in a coil of wire. | Pull back to the card in x-ray. | `Wire` traces the coil from the chip around the card edge (`cardCoil` 0→1). Callout ② COIL. | slow orbit (small rotate + drift) | `ScanFigure`, `Callout` | COIL OF WIRE |
 | 5 | 10.0s | On its own, it can't do a thing. | Same card, coil and chip go grey. Tiny voltmeter beside it reads 0. | Needle twitches, falls back to 0. | slow push-in | `ScanFigure`, meter (new, small) | CAN'T DO A THING |
@@ -44,7 +44,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | 12 | 21.5s | The reader asks one question. | Same layout. | `Packet` with "?" leaves the reader along the wire. | push-in | `Packet`, `Wire` | ONE QUESTION |
 | 13 | 22.9s | Who are you? | Close on the chip as the packet lands. | Chip pulses amber; packet dissolves into it. | punch-in | `Packet` | WHO ARE YOU? |
 | 14 | 23.8s | The chip answers with your card number ⚑ | Reply packet builds on the chip: 16 cells. | Cells fill one by one, middle digits masked (•••• •••• •••• 4821). | slide right | `Packet` | CARD NUMBER |
-| 15 | 25.8s | and a secret code it has never used before. ⚑ | Second row on the packet. | Hex code scrambles, then locks in amber. Tag: ONE-TIME. | drift up | `Packet` | SECRET CODE |
+| 15 | 25.8s | and a one-time code it has never used before. | Second row on the packet. | Hex code scrambles, then locks in amber. Tag: ONE-TIME. | drift up | `Packet` | SECRET CODE |
 | 16 | 28.4s | The code comes from a key locked deep inside the chip. ⚑ | Back to `ChipMacro`; scan band passes over it. | Band reveals a key glyph in a locked block; key turns; `Wire` runs key → code. | push-in | `ChipMacro`, scan band, `Wire` | A KEY |
 | 17 | 31.6s | Next tap, it makes a brand new one. | Stack of codes labelled TAP 1, TAP 2, TAP 3. | Each new tap pushes a different code in; old ones slide up, strike through, fade. | drift right | `Packet` | BRAND NEW ONE |
 | 18 | 33.8s | Copy this message, and it's already useless. | Copied packet (outline only) fed back to the reader. | Reader rejects it: packet flashes, greys out, stamped USED. | push-in | `Packet`, `Stamp` | USELESS |
@@ -65,7 +65,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | **Act 5: the twist** | | | | | | | |
 | 32 | 54.9s | But here's the twist. No money moved. ⚑ | `Ledger`: YOUR BANK and SHOP'S BANK columns, coin stack between. | Coins stay put; a "moved: 0" counter blinks. | punch-in | `Ledger` | NO MONEY MOVED |
 | 33 | 56.9s | Your bank only promised to pay. | Same ledger. | A sealed slip (document glyph with amber stamp) slides from your bank's column to the shop's. | push-in | `Ledger`, `Stamp` | ONLY PROMISED |
-| 34 | 58.6s | The real cash moves later, in batches, usually within a day. ⚑ | Day/night timeline across the frame. | Many slips stack into one batch block; a clock hand sweeps to night; the batch moves and the coin stack finally crosses. | drift left, then push | `Ledger`, timeline (new) | IN BATCHES |
+| 34 | 58.6s | The real cash moves later, in batches, over the next day or two. | Day/night timeline across the frame. | Many slips stack into one batch block; a clock hand sweeps to night; the batch moves and the coin stack finally crosses. | drift left, then push | `Ledger`, timeline (new) | IN BATCHES |
 | 35 | 61.7s | So a tap isn't a payment. | Tap icon and coin icon side by side. | Equals sign between them breaks into a ≠. | slow orbit | icons | NOT A PAYMENT |
 | 36 | 63.4s | It's a promise, sealed by a chip that lived for half a second. ⚑ | Back to shot 1: card alone, scan band over the chip. | Chip's amber fades out; `Wire` retracts into the chip; band closes. Hold on the dark card. | slow pull-out | `ScanFigure` | A PROMISE |
 
@@ -83,7 +83,7 @@ Guardrail (BRIEF.md): if block 1 takes more than about two sessions, cut the pil
 
 ## Fact-check (step 3, done 28 Nov 2026)
 
-Verdicts from web research (sources below). The `Line` column above is **not yet changed**; proposed edits wait for the user's OK.
+Verdicts from web research (sources below). The three proposed line edits are applied to the `Line` column (28 Nov 2026). Script is final for recording.
 
 | Claim | Shots | Verdict | Proposed line |
 |---|---|---|---|

@@ -61,7 +61,7 @@ const Shot7: React.FC<{g: number}> = ({g}) => {
   const cam: Cam = {s: 2.2 + 0.3 * punch + l * 0.002, fx: 410, fy: 345 - l * 0.35, cy: 860};
   return (
     <FigFrame cam={cam} over={
-      <Callout p={lerp(l, 12, 30, 0, 1)} n={3} at={camP(cam, ANCHOR.readerCoil)} to={[730, 1290]} text="Reader coil" />
+      <Callout p={lerp(l, 12, 30, 0, 1)} n={3} at={camP(cam, ANCHOR.readerCoil)} to={[730, 1290]} text="Reader coil" typed />
     }>
       <ScanFigure {...state(g)} />
     </FigFrame>

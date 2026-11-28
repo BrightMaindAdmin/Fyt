@@ -1,0 +1,144 @@
+// Shared Cutaway building blocks: camera, background, callouts, captions, SFX, and small diagram parts.
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {ANTON, PLEX} from './fonts';
+import {CUT, IsoStyle} from './TapFigure';
+
+export const C = {
+  bg: CUT.page, bg2: CUT.teal, grid: '#12474e', gold: CUT.amber, goldD: '#b87a0a', goldL: '#ffd27a', field: CUT.bone, cream: CUT.bone, red: '#ff5a4e', dim: CUT.mid,
+};
+export const FONT = PLEX;
+export const ease = Easing.bezier(0.22, 1, 0.36, 1);
+export const lerp = (f: number, a: number, b: number, from: number, to: number, e = ease) =>
+  interpolate(f, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+
+// ---------- background: drifting dot grid + vignette
+export const Background: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${C.bg2} 0%, ${C.bg} 70%)`}}>
+      <svg width={1080} height={1920}>
+        <defs>
+          <pattern id="dots" width={60} height={60} patternUnits="userSpaceOnUse" patternTransform={`translate(${-f * 0.6} ${-f * 0.9})`}>
+            <circle cx={30} cy={30} r={2.2} fill={C.grid} />
+          </pattern>
+        </defs>
+        <rect width={1080} height={1920} fill="url(#dots)" opacity={0.7} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- camera: map figure units to the 1080x1920 frame, scale s around focus point (fx, fy) placed at (cx, cy)
+export type Cam = {s: number; fx: number; fy: number; cx?: number; cy?: number};
+export const camT = ({s, fx, fy, cx = 540, cy = 860}: Cam) => `translate(${cx} ${cy}) scale(${s}) translate(${-fx} ${-fy})`;
+export const camP = ({s, fx, fy, cx = 540, cy = 860}: Cam, [x, y]: [number, number]): [number, number] => [cx + (x - fx) * s, cy + (y - fy) * s];
+
+// whole-frame figure drawing; `blurX` gives a horizontal motion blur (whips), `shake` a screen offset
+export const FigFrame: React.FC<{cam: Cam; children: React.ReactNode; over?: React.ReactNode; blurX?: number; shake?: [number, number]}> = ({
+  cam, children, over, blurX = 0, shake = [0, 0],
+}) => (
+  <AbsoluteFill className="iso cut">
+    <IsoStyle />
+    <svg width={1080} height={1920}>
+      <defs>
+        <filter id="whip" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation={`${blurX} 0`} /></filter>
+      </defs>
+      <g transform={`translate(${shake[0]} ${shake[1]})`} filter={blurX > 0.3 ? 'url(#whip)' : undefined}>
+        <g transform={camT(cam)}>{children}</g>
+        {over}
+      </g>
+    </svg>
+  </AbsoluteFill>
+);
+
+// deterministic shake: decays to 0 over `len` frames from `at`
+export const shakeAt = (f: number, at: number, len: number, amp: number): [number, number] => {
+  const t = f - at;
+  if (t < 0 || t >= len) return [0, 0];
+  const k = 1 - t / len;
+  return [Math.sin(t * 2.7 + 1) * amp * k, Math.cos(t * 3.3) * amp * k];
+};
+
+// ---------- numbered part callout (Cutaway signature device)
+export const Callout: React.FC<{p: number; n: number; at: [number, number]; to: [number, number]; text: string}> = ({p, n, at, to, text}) => {
+  const len = Math.hypot(to[0] - at[0], to[1] - at[1]);
+  const right = to[0] >= at[0];
+  return (
+    <g opacity={Math.min(1, p * 3)}>
+      <circle cx={at[0]} cy={at[1]} r={10 * p} fill={C.gold} />
+      <line x1={at[0]} y1={at[1]} x2={to[0]} y2={to[1]} stroke={C.gold} strokeWidth={4} strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
+      <g opacity={lerp(p, 0.55, 1, 0, 1)} transform={`translate(${to[0]} ${to[1]})`}>
+        <circle r={34} fill={CUT.scan} stroke={C.gold} strokeWidth={4} />
+        <text y={14} textAnchor="middle" fill={C.gold} fontFamily={ANTON} fontSize={40}>{n}</text>
+        <text x={right ? 54 : -54} y={15} textAnchor={right ? 'start' : 'end'} fill={C.cream} fontFamily={FONT} fontWeight={600} fontSize={44}>{text}</text>
+      </g>
+    </g>
+  );
+};
+
+// ---------- captions: 1-3 words, pop in, arrive dim
+export type Cap = [number, number, string];
+export const Captions: React.FC<{caps: Cap[]}> = ({caps}) => {
+  const f = useCurrentFrame();
+  const c = caps.find(([a, b]) => f >= a && f < b);
+  if (!c) return null;
+  const local = f - c[0];
+  const s = spring({frame: local, fps: 30, config: {damping: 12, stiffness: 220}});
+  return (
+    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 330}}>
+      <div style={{fontFamily: ANTON, fontSize: 112, color: C.cream, textTransform: 'uppercase', letterSpacing: 1,
+        textShadow: `0 6px 0 ${CUT.scan}, 0 0 18px rgba(0,0,0,0.6)`, transform: `scale(${0.85 + 0.15 * s})`,
+        opacity: local < 3 ? 0.45 : 1, paddingInline: 40, textAlign: 'center'}}>{c[2]}</div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- sound: Lumina SFX cues placed on exact frames
+export type Cue = [number, string, number];
+export const Sfx: React.FC<{cues: Cue[]}> = ({cues}) => (
+  <>{cues.map(([f, id, v], i) => (
+    <Sequence key={i} from={f} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v} /></Sequence>
+  ))}</>
+);
+
+// ---------- voltmeter: 120° dial, needle at value 0..1, centred on its pivot
+export const Meter: React.FC<{value: number; p?: number; scale?: number}> = ({value, p = 1, scale = 1}) => {
+  const R = 120, a0 = -150, a1 = -30; // degrees, SVG angles (0 = right, negative = up)
+  const ang = (v: number) => ((a0 + (a1 - a0) * v) * Math.PI) / 180;
+  const pt = (v: number, r: number): [number, number] => [Math.cos(ang(v)) * r, Math.sin(ang(v)) * r];
+  const arc = (v0: number, v1: number, r: number) => {
+    const [x0, y0] = pt(v0, r), [x1, y1] = pt(v1, r);
+    return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`;
+  };
+  const v = Math.max(-0.04, Math.min(1.06, value));
+  const tip = pt(v, R - 18);
+  const live = value > 0.15;
+  return (
+    <g opacity={p} transform={`scale(${scale * (0.8 + 0.2 * p)})`}>
+      <rect x={-170} y={-170} width={340} height={230} rx={26} fill={CUT.scan} stroke={C.cream} strokeWidth={4} opacity={0.96} />
+      <path d={arc(0, 1, R)} fill="none" stroke={CUT.lo} strokeWidth={6} />
+      <path d={arc(0.66, 1, R)} fill="none" stroke={C.gold} strokeWidth={6} opacity={0.8} />
+      {Array.from({length: 11}).map((_, i) => {
+        const [x0, y0] = pt(i / 10, R + 4), [x1, y1] = pt(i / 10, R + (i % 5 === 0 ? 26 : 16));
+        return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={C.cream} strokeWidth={i % 5 === 0 ? 5 : 3} opacity={0.8} />;
+      })}
+      <text x={pt(0, R + 50)[0]} y={pt(0, R + 50)[1] + 14} textAnchor="middle" fill={C.dim} fontFamily={FONT} fontWeight={600} fontSize={30}>0</text>
+      <line x1={0} y1={0} x2={tip[0]} y2={tip[1]} stroke={live ? C.gold : C.cream} strokeWidth={7} strokeLinecap="round" />
+      <circle r={14} fill={live ? C.gold : C.cream} />
+      <text y={44} textAnchor="middle" fill={live ? C.gold : C.dim} fontFamily={FONT} fontWeight={700} fontSize={30} letterSpacing={4}>VOLTS</text>
+    </g>
+  );
+};
+
+// ---------- battery outline with an amber strike drawn on by `strike` 0..1
+export const Battery: React.FC<{p?: number; strike?: number}> = ({p = 1, strike = 0}) => (
+  <g opacity={p}>
+    <rect x={-50} y={-86} width={100} height={172} rx={16} fill={CUT.scan} stroke={C.cream} strokeWidth={7} />
+    <rect x={-20} y={-104} width={40} height={18} rx={5} fill={C.cream} />
+    <rect x={-30} y={34} width={60} height={34} rx={6} fill={CUT.lo} />
+    <path d="M -14 -40 H 14 M 0 -54 V -26" stroke={C.cream} strokeWidth={6} strokeLinecap="round" />
+    <line x1={-88} y1={104} x2={88} y2={-104} stroke={C.gold} strokeWidth={14} strokeLinecap="round"
+      strokeDasharray={280} strokeDashoffset={280 * (1 - strike)} />
+  </g>
+);

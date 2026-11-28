@@ -45,7 +45,13 @@ export const ANCHOR = {
   cardCoil: at([CARD.x + CARD.w - 4, CARD.y + CARD.d / 2, CARD_Z + CARD_H]),
   readerCoil: at([WIN.x + WIN.w - 12, FIELD[1], FLOOR]),
   field: at([FIELD[0], FIELD[1], TOP + 30]),
+  card: at([CARD_C[0], CARD_C[1], CARD_Z + CARD_H]),
 };
+// screen-space (figure units) y extent of the card's top face at lift 0, for parking the scan band
+export const CARD_Y: [number, number] = (() => {
+  const ys = k.boxCorners(CARD, CARD_Z + CARD_H, CARD_Z + CARD_H).map((p) => at(p)[1]);
+  return [Math.min(...ys), Math.max(...ys)];
+})();
 
 // ---------- primitives (adapted from anatomy kit/react/draw.tsx, MIT)
 const Solid: React.FC<{paths: SolidPaths; tone?: Tone; crease?: Tone | 'none'; lit?: boolean; halo?: boolean; wire?: boolean}> = ({
@@ -67,20 +73,29 @@ const Solid: React.FC<{paths: SolidPaths; tone?: Tone; crease?: Tone | 'none'; l
 const Line: React.FC<{d: string; tone?: string; style?: React.CSSProperties}> = ({d, tone = 'lo', style}) =>
   d ? <path className="iso-line" data-tone={tone} d={d} style={style} /> : null;
 
-// polyline cut at fraction t of its length (for coil tracing)
-function partial(pts: Point3[], t: number): string {
-  if (t <= 0) return '';
+// stretch of a polyline between fractions a and b of its projected length
+function between(pts: Point3[], a: number, b: number): string {
+  a = Math.max(0, a); b = Math.min(1, b);
+  if (b <= a) return '';
   const flat = pts.map(at);
   const seg = flat.slice(1).map((p, i) => Math.hypot(p[0] - flat[i][0], p[1] - flat[i][1]));
-  let left = seg.reduce((a, b) => a + b, 0) * Math.min(1, t);
-  const out: Flat[] = [flat[0]];
-  for (let i = 0; i < seg.length && left > 0; i++) {
-    const f = Math.min(1, left / seg[i]);
-    out.push([flat[i][0] + (flat[i + 1][0] - flat[i][0]) * f, flat[i][1] + (flat[i + 1][1] - flat[i][1]) * f]);
-    left -= seg[i];
+  const total = seg.reduce((x, y) => x + y, 0);
+  const A0 = a * total, B0 = b * total;
+  const lerpPt = (i: number, f: number): Flat => [flat[i][0] + (flat[i + 1][0] - flat[i][0]) * f, flat[i][1] + (flat[i + 1][1] - flat[i][1]) * f];
+  const out: Flat[] = [];
+  let acc = 0;
+  for (let i = 0; i < seg.length; i++) {
+    const s0 = acc, s1 = acc + seg[i];
+    if (s1 >= A0 && s0 <= B0 && seg[i] > 0) {
+      if (!out.length) out.push(lerpPt(i, (Math.max(A0, s0) - s0) / seg[i]));
+      out.push(lerpPt(i, (Math.min(B0, s1) - s0) / seg[i]));
+    }
+    acc = s1;
   }
   return k.pathOf(out);
 }
+// polyline cut at fraction t of its length (for coil tracing)
+const partial = (pts: Point3[], t: number) => between(pts, 0, t);
 // concentric turns joined into one wire; the last turn is rotated to end nearest the lead point
 function spiral(plan: Plan, insets: number[], z: number, lead?: [number, number]): Point3[] {
   const pts: [number, number][] = [];
@@ -153,7 +168,37 @@ const Field: React.FC<{phase: number; strength: number}> = ({phase, strength}) =
   return <g>{rings}</g>;
 };
 
-const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean}> = ({lift, chip, coil, wire}) => {
+// Magnetic field lines: arcs that leave the reader coil's axis, loop over and come down outside it.
+// Drawn in the vertical plane along the camera's x axis, so they read broad-on and pass through the card.
+const LOOPS: Point3[][] = (() => {
+  const ux = Math.sin(A), uy = -Math.cos(A);
+  const out: Point3[][] = [];
+  for (const side of [1, -1]) for (const a of [18, 32, 48]) {
+    const pts: Point3[] = [];
+    for (let i = 0; i <= 40; i++) {
+      const th = Math.PI - (Math.PI * i) / 40;
+      const h = side * (a + a * Math.cos(th));
+      pts.push([FIELD[0] + ux * h, FIELD[1] + uy * h, TOP + 2 + a * 1.9 * Math.sin(th)]);
+    }
+    out.push(pts);
+  }
+  return out;
+})();
+const Loops: React.FC<{p: number; breathe: number}> = ({p, breathe}) => {
+  if (p <= 0.01) return null;
+  return (
+    <g>
+      {LOOPS.map((pts, i) => {
+        const z0 = TOP + 2;
+        const sc = 1 + breathe * (i % 3 === 1 ? 0.04 : -0.03);
+        const scaled = pts.map(([x, y, z]) => [x, y, z0 + (z - z0) * sc] as Point3);
+        return <Line key={i} d={partial(scaled, p)} tone="hi" style={{stroke: CUT.sand, strokeWidth: 2.2, opacity: 0.85, strokeDasharray: '7 6'}} />;
+      })}
+    </g>
+  );
+};
+
+const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean; pulse?: [number, number] | null}> = ({lift, chip, coil, wire, pulse}) => {
   const [, dy] = k.axisVector(P, [0, 0, lift]);
   const chipC = at([CHIP.x + CHIP.w / 2, CHIP.y + CHIP.d / 2, CARD_Z + CARD_H]);
   const nums: Flat[] = [];
@@ -165,6 +210,12 @@ const Card: React.FC<{lift: number; chip: number; coil: number; wire?: boolean}>
         <>
           <Line d={k.pathOf(CARD_COIL.map(at))} tone="lo" style={{strokeWidth: 2}} />
           <Line d={partial(CARD_COIL, coil)} tone="hi" style={{stroke: CUT.amber, strokeWidth: 2.6}} />
+          {pulse ? (
+            <>
+              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.amber, strokeWidth: 10, opacity: 0.35, filter: 'blur(3px)'}} />
+              <Line d={between(CARD_COIL, pulse[0], pulse[1])} tone="hi" style={{stroke: CUT.bone, strokeWidth: 3.4}} />
+            </>
+          ) : null}
         </>
       ) : (
         <g className="iso-dots" data-tone="lo">{nums.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.1} />)}</g>
@@ -184,10 +235,13 @@ export interface FigureState {
   phase?: number; // field ring phase (cycles)
   coilGlow?: number; // reader coil energised
   cardCoil?: number; // 0..1 traced length of the card coil (x-ray layer)
+  pulse?: [number, number] | null; // bright stretch of the card coil, fractions of its length (x-ray layer)
+  loops?: number; // 0..1 magnetic field lines drawn on
+  breathe?: number; // -1..1 small settle of the field lines
 }
 
 // One full drawing. wire=true draws the x-ray layer: outlines + insides only.
-export const Figure: React.FC<FigureState & {id: string; wire?: boolean}> = ({id, wire, lift = 0, chip = 0, field = 0, phase = 0, coilGlow = 0, cardCoil = 1}) => (
+export const Figure: React.FC<FigureState & {id: string; wire?: boolean}> = ({id, wire, lift = 0, chip = 0, field = 0, phase = 0, coilGlow = 0, cardCoil = 1, pulse = null, loops = 0, breathe = 0}) => (
   <g>
     <defs>
       <radialGradient id="chipglow">
@@ -198,7 +252,8 @@ export const Figure: React.FC<FigureState & {id: string; wire?: boolean}> = ({id
     <Counter wire={wire} />
     <Terminal id={id} wire={wire} coilGlow={coilGlow} />
     <Field phase={phase} strength={field} />
-    <Card lift={lift} chip={chip} coil={cardCoil} wire={wire} />
+    <Loops p={loops} breathe={breathe} />
+    <Card lift={lift} chip={chip} coil={cardCoil} wire={wire} pulse={pulse} />
   </g>
 );
 

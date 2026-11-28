@@ -14,10 +14,12 @@
 | `ScanFigure` | Figure with the scan band: x-ray insides clipped to a band, amber edges | Built |
 | `Timer` | Radial 0.5s timer | Built (S2 in `Tap.tsx`), restyle only |
 | `ChipMacro` | Close-up of the chip's contact pads | Built (S3 in `Tap.tsx`) |
-| `Callout` | Numbered amber dot + Plex label + leader line | Built (in `Tap.tsx`), extract to a component |
+| `Callout` | Numbered amber dot + Plex label + leader line | Built (`Parts.tsx`) |
 | `Wire` | The amber line that traces the signal; drawn on with stroke-dashoffset | New |
 | `Packet` | Small bone-coloured tile that rides along a `Wire`; can hold a glyph, digits or a code | New |
 | `RouteMap` | Four iso blocks down the frame: Reader → Processor → Network → Bank, joined by `Wire` | New |
+| `Meter` | Small voltmeter dial, needle 0..1 | Built (`Parts.tsx`) |
+| `Battery` | Battery outline with amber strike | Built (`Parts.tsx`) |
 | `Ledger` | Two account columns with tick rows; also used for the three bank checks | New |
 | `Stamp` | Amber stamp mark that lands with a 3-frame shake | New |
 
@@ -44,7 +46,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | 12 | 21.5s | The reader asks one question. | Same layout. | `Packet` with "?" leaves the reader along the wire. | push-in | `Packet`, `Wire` | ONE QUESTION |
 | 13 | 22.9s | Who are you? | Close on the chip as the packet lands. | Chip pulses amber; packet dissolves into it. | punch-in | `Packet` | WHO ARE YOU? |
 | 14 | 23.8s | The chip answers with your card number ⚑ | Reply packet builds on the chip: 16 cells. | Cells fill one by one, middle digits masked (•••• •••• •••• 4821). | slide right | `Packet` | CARD NUMBER |
-| 15 | 25.8s | and a one-time code it has never used before. | Second row on the packet. | Hex code scrambles, then locks in amber. Tag: ONE-TIME. | drift up | `Packet` | SECRET CODE |
+| 15 | 25.8s | and a one-time code it has never used before. | Second row on the packet. | Hex code scrambles, then locks in amber. Tag: ONE-TIME. | drift up | `Packet` | ONE-TIME CODE |
 | 16 | 28.4s | The code comes from a key locked deep inside the chip. ⚑ | Back to `ChipMacro`; scan band passes over it. | Band reveals a key glyph in a locked block; key turns; `Wire` runs key → code. | push-in | `ChipMacro`, scan band, `Wire` | A KEY |
 | 17 | 31.6s | Next tap, it makes a brand new one. | Stack of codes labelled TAP 1, TAP 2, TAP 3. | Each new tap pushes a different code in; old ones slide up, strike through, fade. | drift right | `Packet` | BRAND NEW ONE |
 | 18 | 33.8s | Copy this message, and it's already useless. | Copied packet (outline only) fed back to the reader. | Reader rejects it: packet flashes, greys out, stamped USED. | push-in | `Packet`, `Stamp` | USELESS |
@@ -73,7 +75,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 
 Build one block, check frames, then the next. Routine parts go to `builder`; new geometry and layout stay on Opus (see CLAUDE.md).
 
-1. **Shots 6–10** (tap, field, coil, wake, no battery): extend `Figure`. Mostly existing props; new: voltmeter, battery icon. Start here.
+1. **Shots 6–10** (tap, field, coil, wake, no battery): **DONE 28 Nov 2026.** `src/Block1.tsx` (composition `Block1`, 243 frames). New: `pulse`, `loops`, `breathe` props on `Figure`; `Meter`, `Battery` in `src/Parts.tsx`. Output `stills/block1_shots6-10.mp4`, frames `stills/block1_frames.png`.
 2. **Shots 1–5**: card-only `ScanFigure` variant, `Timer`, `ChipMacro`, `Callout` extracted.
 3. **Shots 11–19**: new `Wire` and `Packet`. Hardest block for layout.
 4. **Shots 20–31**: new `RouteMap`, `Ledger`, `Stamp`.

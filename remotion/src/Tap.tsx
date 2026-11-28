@@ -1,36 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, interpolate, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {ANTON, PLEX} from './fonts';
-import {ANCHOR, CUT, IsoStyle, ScanFigure} from './TapFigure';
-
-
-
-// ---------- house style
-// Cutaway draft palette
-const C = {
-  bg: CUT.page, bg2: CUT.teal, grid: '#12474e', gold: CUT.amber, goldD: '#b87a0a', goldL: '#ffd27a', field: CUT.bone, cream: CUT.bone, red: '#ff5a4e', dim: CUT.mid,
-};
-const FONT = PLEX;
-const ease = Easing.bezier(0.22, 1, 0.36, 1);
-const lerp = (f: number, a: number, b: number, from: number, to: number, e = ease) =>
-  interpolate(f, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
-
-// ---------- background: drifting dot grid + vignette
-const Background: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, ${C.bg2} 0%, ${C.bg} 70%)`}}>
-      <svg width={1080} height={1920}>
-        <defs>
-          <pattern id="dots" width={60} height={60} patternUnits="userSpaceOnUse" patternTransform={`translate(${-f * 0.6} ${-f * 0.9})`}>
-            <circle cx={30} cy={30} r={2.2} fill={C.grid} />
-          </pattern>
-        </defs>
-        <rect width={1080} height={1920} fill="url(#dots)" opacity={0.7} />
-      </svg>
-    </AbsoluteFill>
-  );
-};
+import {AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame} from 'remotion';
+import {ANTON} from './fonts';
+import {ANCHOR, CUT, ScanFigure} from './TapFigure';
+import {Background, C, Callout, Cam, camP, Captions, Cue, FigFrame, FONT, lerp, Sfx} from './Parts';
 
 // ---------- scene wrapper: zoom-through transition in and out
 const Scene: React.FC<{dur: number; children: React.ReactNode; first?: boolean; last?: boolean}> = ({dur, children, first, last}) => {
@@ -56,38 +28,6 @@ const Battery: React.FC<{p: number}> = ({p}) => (
 );
 
 // ---------- scenes
-// camera: map figure units to the 1080x1920 frame, scale s around focus point f
-type Cam = {s: number; fx: number; fy: number; cx?: number; cy?: number};
-const camT = ({s, fx, fy, cx = 540, cy = 860}: Cam) => `translate(${cx} ${cy}) scale(${s}) translate(${-fx} ${-fy})`;
-const camP = ({s, fx, fy, cx = 540, cy = 860}: Cam, [x, y]: [number, number]): [number, number] => [cx + (x - fx) * s, cy + (y - fy) * s];
-
-// numbered part callout (Cutaway signature device)
-const Callout: React.FC<{p: number; n: number; at: [number, number]; to: [number, number]; text: string}> = ({p, n, at, to, text}) => {
-  const len = Math.hypot(to[0] - at[0], to[1] - at[1]);
-  const right = to[0] >= at[0];
-  return (
-    <g opacity={Math.min(1, p * 3)}>
-      <circle cx={at[0]} cy={at[1]} r={10 * p} fill={C.gold} />
-      <line x1={at[0]} y1={at[1]} x2={to[0]} y2={to[1]} stroke={C.gold} strokeWidth={4} strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
-      <g opacity={lerp(p, 0.55, 1, 0, 1)} transform={`translate(${to[0]} ${to[1]})`}>
-        <circle r={34} fill={CUT.scan} stroke={C.gold} strokeWidth={4} />
-        <text y={14} textAnchor="middle" fill={C.gold} fontFamily={ANTON} fontSize={40}>{n}</text>
-        <text x={right ? 54 : -54} y={15} textAnchor={right ? 'start' : 'end'} fill={C.cream} fontFamily={FONT} fontWeight={600} fontSize={44}>{text}</text>
-      </g>
-    </g>
-  );
-};
-
-const FigFrame: React.FC<{cam: Cam; children: React.ReactNode; over?: React.ReactNode}> = ({cam, children, over}) => (
-  <AbsoluteFill className="iso cut">
-    <IsoStyle />
-    <svg width={1080} height={1920}>
-      <g transform={camT(cam)}>{children}</g>
-      {over}
-    </svg>
-  </AbsoluteFill>
-);
-
 const S1: React.FC = () => {
   const f = useCurrentFrame();
   const lift = lerp(f, 0, 24, 160, 0);
@@ -188,30 +128,15 @@ const S4: React.FC = () => {
   );
 };
 
-// ---------- captions: 1-3 words, pop in, arrive dim
+// ---------- captions
 const CAPS: [number, number, string][] = [
   [0, 23, 'A chip'], [23, 46, 'with no battery'], [46, 70, 'just woke up'], [70, 93, 'in your pocket'],
   [93, 115, 'It has'], [115, 137, 'half a second'], [137, 158, 'to prove'], [158, 180, "it's really you"],
   [180, 216, 'Meet the chip'],
   [216, 237, 'It lives'], [237, 258, 'inside your card'], [258, 279, 'wrapped in'], [279, 300, 'a coil of wire'],
 ];
-const Captions: React.FC = () => {
-  const f = useCurrentFrame();
-  const c = CAPS.find(([a, b]) => f >= a && f < b);
-  if (!c) return null;
-  const local = f - c[0];
-  const s = spring({frame: local, fps: 30, config: {damping: 12, stiffness: 220}});
-  return (
-    <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 330}}>
-      <div style={{fontFamily: ANTON, fontSize: 112, color: C.cream, textTransform: 'uppercase', letterSpacing: 1,
-        textShadow: `0 6px 0 ${CUT.scan}, 0 0 18px rgba(0,0,0,0.6)`, transform: `scale(${0.85 + 0.15 * s})`,
-        opacity: local < 3 ? 0.45 : 1, paddingInline: 40, textAlign: 'center'}}>{c[2]}</div>
-    </AbsoluteFill>
-  );
-};
-
 // ---------- sound: Lumina SFX cues placed on exact frames
-const CUES: [number, string, number][] = [
+const CUES: Cue[] = [
   [2, 'soft-air-match-cut-01', 0.5],
   [24, 'paper-title-card-seat-01', 0.7],
   [30, 'capacitor-charge-up-01', 0.55],
@@ -226,12 +151,6 @@ const CUES: [number, string, number][] = [
   [256, 'paper-title-card-seat-02', 0.8],
   [274, 'paper-title-card-seat-03', 0.8],
 ];
-const Sfx: React.FC = () => (
-  <>{CUES.map(([f, id, v], i) => (
-    <Sequence key={i} from={f} durationInFrames={60}><Audio src={staticFile(`sfx/audio/${id}.wav`)} volume={v} /></Sequence>
-  ))}</>
-);
-
 export const Tap: React.FC = () => (
   <AbsoluteFill>
     <Background />
@@ -239,7 +158,7 @@ export const Tap: React.FC = () => (
     <Sequence from={93} durationInFrames={87}><Scene dur={87}><S2 /></Scene></Sequence>
     <Sequence from={180} durationInFrames={36}><Scene dur={36}><S3 /></Scene></Sequence>
     <Sequence from={216} durationInFrames={84}><Scene dur={84} last><S4 /></Scene></Sequence>
-    <Captions />
-    <Sfx />
+    <Captions caps={CAPS} />
+    <Sfx cues={CUES} />
   </AbsoluteFill>
 );

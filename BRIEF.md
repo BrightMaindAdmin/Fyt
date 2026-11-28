@@ -15,7 +15,7 @@ Attach this zip to a new chat and say: "Read BRIEF.md and continue."
 - `remotion/public/sfx/` — WAVs rendered from Lumina SFX v1.5 (royalty-free for videos). Cue list is the `CUES` array in Tap.tsx.
 - `anatomy-figure/build.mjs` — first anatomy-skill figure: card hovering over a payment terminal; writes a default and a Cutaway-tinted page. `both.png` shows the result.
 - `stills/` — the 10s test video with sound, and the style-frame comparison.
-- `shot_list.md` — 36-shot list with the script. **STALE visuals (character-era); script, timings and captions still valid.** Being rewritten.
+- `shot_list.md` — 36-shot motion-graphic shot list with the script, visual vocabulary, build blocks and the fact-check list (rewritten 28 Nov 2026, session 3).
 
 ## Tools (re-install in the new session; user has approved running them)
 - anatomy skill: `git clone --depth 1 https://github.com/wheresryan22/anatomy.git` (MIT). Run its scripts by absolute path. Capture needs `CHROME_PATH` pointing at Remotion's headless shell.
@@ -45,10 +45,10 @@ Improve the anatomy figure, then use it in Remotion:
 
 ## Resume here (fresh Opus session, after /clear)
 1. Run `/model opus`. Read CLAUDE.md (model routing), CHANNEL.md, then this file.
-2. **First task: rewrite `shot_list.md` as motion-graphic shots.** The old visual columns are character-based and contradict the chosen direction. Keep the `Line`, `Start` and `Caption` columns. Replace the rest with diagram visuals. Judgement work, so do it on Opus.
+2. **DONE (session 3): rewrite `shot_list.md` as motion-graphic shots.** The old visual columns are character-based and contradict the chosen direction. Keep the `Line`, `Start` and `Caption` columns. Replace the rest with diagram visuals. Judgement work, so do it on Opus.
    - Visual vocabulary: isometric figure parts (card, terminal, coil, chip), the scan band, numbered amber callouts, the amber "wire" line tracing the signal, a data packet moving along a path (reader, processor, card network, bank), tick marks, a ledger, a stamp, a timer.
    - Rules: change the picture every 2-3s, camera never fully still, one idea per shot, 1-3 word captions. No characters, no brand logos, no real people.
-3. **Fact-check before recording** (flag, don't assert; errors kill an explainer channel). Verify: the "half a second" claim; what the chip actually sends (card number vs token, and the one-time cryptogram); the key held in the chip; the authorisation vs settlement split ("no money moved", batches, "usually within a day"); the card network's role.
+3. **Next task: fact-check before recording** (flag, don't assert; errors kill an explainer channel). Verify: the "half a second" claim; what the chip actually sends (card number vs token, and the one-time cryptogram); the key held in the chip; the authorisation vs settlement split ("no money moved", batches, "usually within a day"); the card network's role.
 4. Then build, in blocks of about 8 shots, looking at frames after each block. Next build: shots 6-9 (tap, field, coil, wake) extending the figure. Routine parts go to the `builder` agent.
 5. The user records the voiceover once the script is final. Then do the word-timing pass.
 6. After one finished video only: DESIGN.md and packaging the pipeline as a skill.

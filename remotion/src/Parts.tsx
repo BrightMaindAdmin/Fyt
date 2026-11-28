@@ -194,3 +194,101 @@ export const ChipIcon: React.FC<{lit?: number; p?: number}> = ({lit = 0, p = 1})
     </g>
   );
 };
+
+// ---------- 2D paths: sampled polylines so a Wire can be drawn on and a Packet can ride it
+export type Pt = [number, number];
+export const bezPts = (a: Pt, b: Pt, c: Pt, d: Pt, n = 48): Pt[] =>
+  Array.from({length: n + 1}, (_, i) => {
+    const t = i / n, u = 1 - t;
+    return [u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
+      u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]] as Pt;
+  });
+const cum = (pts: Pt[]) => {
+  const c = [0];
+  for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  return c;
+};
+export const pathLen = (pts: Pt[]) => cum(pts)[pts.length - 1];
+// point at fraction t (0..1) of the length, plus the heading in degrees
+export const pointAt = (pts: Pt[], t: number): {p: Pt; ang: number} => {
+  const c = cum(pts), L = c[c.length - 1], d = Math.max(0, Math.min(1, t)) * L;
+  let i = 1;
+  while (i < pts.length - 1 && c[i] < d) i++;
+  const seg = c[i] - c[i - 1] || 1, f = (d - c[i - 1]) / seg;
+  const [a, b] = [pts[i - 1], pts[i]];
+  return {p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], ang: (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI};
+};
+// SVG path of the stretch between fractions a and b
+export const subPath = (pts: Pt[], a: number, b: number) => {
+  a = Math.max(0, a); b = Math.min(1, b);
+  if (b <= a) return '';
+  const c = cum(pts), L = c[c.length - 1], A0 = a * L, B0 = b * L;
+  const out: Pt[] = [pointAt(pts, a).p];
+  for (let i = 1; i < pts.length - 1; i++) if (c[i] > A0 && c[i] < B0) out.push(pts[i]);
+  out.push(pointAt(pts, b).p);
+  return 'M ' + out.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ');
+};
+
+// ---------- the Wire: the amber line that traces the signal
+// p = drawn-on fraction; flow = dash offset in px (animate with frame) for a dashed, moving line; lit = solid amber 0..1;
+// pulse = bright stretch [a, b] of the length
+export const Wire: React.FC<{pts: Pt[]; p?: number; flow?: number | null; lit?: number; pulse?: [number, number] | null; w?: number}> = ({
+  pts, p = 1, flow = null, lit = 0, pulse = null, w = 6,
+}) => {
+  const d = subPath(pts, 0, p);
+  if (!d) return null;
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={CUT.lo} strokeWidth={w} opacity={0.8} />
+      {flow !== null ? <path d={d} stroke={C.gold} strokeWidth={w} strokeDasharray={`${w * 2.4} ${w * 3.2}`} strokeDashoffset={-flow} /> : null}
+      {lit > 0.01 ? (
+        <>
+          <path d={d} stroke={C.gold} strokeWidth={w * 3} opacity={0.25 * lit} style={{filter: 'blur(6px)'}} />
+          <path d={d} stroke={C.gold} strokeWidth={w} opacity={lit} />
+        </>
+      ) : null}
+      {pulse ? (
+        <>
+          <path d={subPath(pts, pulse[0], Math.min(pulse[1], p))} stroke={C.gold} strokeWidth={w * 3.4} opacity={0.4} style={{filter: 'blur(5px)'}} />
+          <path d={subPath(pts, pulse[0], Math.min(pulse[1], p))} stroke={C.cream} strokeWidth={w * 1.1} />
+        </>
+      ) : null}
+      <circle cx={pts[0][0]} cy={pts[0][1]} r={w * 1.4} fill={lit > 0.5 ? C.gold : CUT.lo} />
+      {p >= 1 ? <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r={w * 1.4} fill={lit > 0.5 ? C.gold : CUT.lo} /> : null}
+    </g>
+  );
+};
+
+// ---------- the Packet: a bone tile that rides a Wire. Centred on (x, y); children are drawn in its local frame (origin = centre).
+// ghost = outline-only copy; grey = rejected/dead
+export const Packet: React.FC<{x: number; y: number; w: number; h: number; s?: number; o?: number; rot?: number; ghost?: boolean; grey?: number; children?: React.ReactNode}> = ({
+  x, y, w, h, s = 1, o = 1, rot = 0, ghost, grey = 0, children,
+}) => {
+  if (o <= 0.005 || s <= 0.005) return null;
+  const fill = ghost ? 'none' : C.cream;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+      {ghost ? null : <rect x={-w / 2 + 6} y={-h / 2 + 12} width={w} height={h} rx={22} fill="#000" opacity={0.35} style={{filter: 'blur(10px)'}} />}
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={fill} stroke={ghost ? C.cream : C.goldL} strokeWidth={ghost ? 5 : 3}
+        strokeDasharray={ghost ? '18 12' : undefined} />
+      <g opacity={1 - 0.65 * grey}>{children}</g>
+      {grey > 0.01 ? <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={22} fill={CUT.lo} opacity={0.75 * grey} /> : null}
+    </g>
+  );
+};
+
+// ---------- the Stamp: amber stamp mark; p 0..1 = landing (big and faint -> seated). Centred on origin.
+export const Stamp: React.FC<{text: string; p: number; rot?: number; col?: string; size?: number}> = ({text, p, rot = -8, col = C.gold, size = 120}) => {
+  if (p <= 0.001) return null;
+  const e = Math.min(1, p);
+  const sc = 1 + 0.9 * (1 - e) * (1 - e);
+  const w = text.length * size * 0.52 + 90, h = size * 1.45;
+  return (
+    <g transform={`rotate(${rot}) scale(${sc})`} opacity={Math.min(1, e * 1.6)}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={18} fill={CUT.scan} opacity={0.55} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={18} fill="none" stroke={col} strokeWidth={12} />
+      <rect x={-w / 2 + 18} y={-h / 2 + 18} width={w - 36} height={h - 36} rx={10} fill="none" stroke={col} strokeWidth={4} />
+      <text y={size * 0.36} textAnchor="middle" fill={col} fontFamily={ANTON} fontSize={size} letterSpacing={8}>{text}</text>
+    </g>
+  );
+};

@@ -51,3 +51,45 @@ export const ChipMacro: React.FC<{lit?: number; lift?: number}> = ({lit = 0, lif
     </g>
   );
 };
+
+// ---------- x-ray layer (shot 16): inside a scan band the pads turn to outlines and the die shows, with the key locked in it.
+// band = screen-space y range in macro units; keyTurn 0..1 = key flips over on its shaft (a half turn); keyLit 0..1 = key glows amber
+const DIE: Plan = {x: 38, y: 30, w: 44, d: 40, r: 4};
+const DIE_Z = Z + 0.5, DIE_H = 1.4;
+export const MACRO_DIE = at([DIE.x + DIE.w / 2, DIE.y + DIE.d / 2, DIE_Z + DIE_H]);
+const Key: React.FC<{col: string}> = ({col}) => (
+  <g fill="none" stroke={col} strokeLinecap="round" strokeLinejoin="round">
+    <circle cx={-46} cy={0} r={26} strokeWidth={10} />
+    <circle cx={-46} cy={0} r={7} fill={col} stroke="none" />
+    <path d="M -20 0 H 64 M 40 0 V 20 M 58 0 V 16" strokeWidth={10} />
+  </g>
+);
+export const ChipXray: React.FC<{band: [number, number]; keyTurn?: number; keyLit?: number}> = ({band, keyTurn = 0, keyLit = 0}) => {
+  const [y0, y1] = band;
+  const dieTop = k.slabOf(DIE, DIE_Z, DIE_H, P, 4, 0.2);
+  // bond wires: die edge -> each pad's inner edge
+  const bonds = PADS.slice(0, 6).map((pad) => {
+    const left = pad.x < MOD.w / 2;
+    const from = at([left ? DIE.x : DIE.x + DIE.w, pad.y + pad.d / 2, DIE_Z + DIE_H]);
+    const to = at([left ? pad.x + pad.w - 6 : pad.x + 6, pad.y + pad.d / 2, Z + MOD_H]);
+    return `M ${from[0]} ${from[1]} L ${to[0]} ${to[1]}`;
+  });
+  const col = keyLit > 0.4 ? CUT.amber : CUT.bone;
+  return (
+    <g>
+      <clipPath id="mband"><rect x={-2000} y={y0} width={5000} height={Math.max(0, y1 - y0)} /></clipPath>
+      <g clipPath="url(#mband)">
+        <rect x={-2000} y={y0} width={5000} height={y1 - y0} fill={CUT.scan} opacity={0.94} />
+        <path d={k.slabOf(MOD, Z, MOD_H, P, 8, 0.6).outline} fill="none" stroke={CUT.mid} strokeWidth={2.4} />
+        {PADS.map((pad, i) => <path key={i} d={k.slabOf(pad, Z + MOD_H, PAD_H, P, 6, 0.3).outline} fill="none" stroke={CUT.lo} strokeWidth={2} />)}
+        {bonds.map((d, i) => <path key={i} d={d} stroke={CUT.sand} strokeWidth={2} opacity={0.8} />)}
+        <path d={dieTop.fill} fill="#06262a" />
+        <path d={dieTop.top} fill="#082f34" />
+        <path d={dieTop.outline} fill="none" stroke={CUT.amber} strokeWidth={3} />
+        {keyLit > 0.02 ? <circle cx={MACRO_DIE[0]} cy={MACRO_DIE[1]} r={150} fill="url(#macroglow)" opacity={keyLit} /> : null}
+        <g transform={`translate(${MACRO_DIE[0]} ${MACRO_DIE[1] - 6}) scale(1.15 ${1.15 * Math.cos(Math.PI * keyTurn)})`}><Key col={col} /></g>
+      </g>
+      {[y0, y1].map((y, i) => <line key={i} x1={-2000} x2={3000} y1={y} y2={y} stroke={CUT.amber} strokeWidth={3} />)}
+    </g>
+  );
+};

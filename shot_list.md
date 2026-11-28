@@ -15,13 +15,13 @@
 | `Timer` | Radial 0.5s timer | Built (S2 in `Tap.tsx`), restyle only |
 | `ChipMacro` | Close-up of the chip's contact pads | Built (S3 in `Tap.tsx`) |
 | `Callout` | Numbered amber dot + Plex label + leader line | Built (`Parts.tsx`) |
-| `Wire` | The amber line that traces the signal; drawn on with stroke-dashoffset | New |
-| `Packet` | Small bone-coloured tile that rides along a `Wire`; can hold a glyph, digits or a code | New |
+| `Wire` | The amber line that traces the signal; drawn on with stroke-dashoffset | Built (`Parts.tsx`) |
+| `Packet` | Small bone-coloured tile that rides along a `Wire`; can hold a glyph, digits or a code | Built (`Parts.tsx`) |
 | `RouteMap` | Four iso blocks down the frame: Reader → Processor → Network → Bank, joined by `Wire` | New |
 | `Meter` | Small voltmeter dial, needle 0..1 | Built (`Parts.tsx`) |
 | `Battery` | Battery outline with amber strike | Built (`Parts.tsx`) |
 | `Ledger` | Two account columns with tick rows; also used for the three bank checks | New |
-| `Stamp` | Amber stamp mark that lands with a 3-frame shake | New |
+| `Stamp` | Amber stamp mark that lands with a 3-frame shake | Built (`Parts.tsx`) |
 
 Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per second). Punch-in = 6-frame scale jump; whip = 8-frame blurred translate.
 
@@ -77,7 +77,7 @@ Build one block, check frames, then the next. Routine parts go to `builder`; new
 
 1. **Shots 6–10** (tap, field, coil, wake, no battery): **DONE 28 Nov 2026.** `src/Block1.tsx` (composition `Block1`, 243 frames). New: `pulse`, `loops`, `breathe` props on `Figure`; `Meter`, `Battery` in `src/Parts.tsx`. Output `stills/block1_shots6-10.mp4`, frames `stills/block1_frames.png`.
 2. **Shots 1–5**: **DONE 28 Nov 2026.** `src/Block2.tsx` (composition `Block2`, 369 frames, `npm run render:block2`). New: `only="card"`, `coilRev`, `coilAmber`, `ink` props on `Figure`; `r` (roll) on `Cam`; `typed` on `Callout`; `Timer`, `ChipIcon` in `Parts.tsx`; iso `ChipMacro` in `src/ChipMacro.tsx` (pads only so far; shot 16 needs an x-ray layer with the key block). Output `stills/block2_shots1-5.mp4`, frames `stills/block2_frames.png`.
-3. **Shots 11–19**: new `Wire` and `Packet`. Hardest block for layout.
+3. **Shots 11–19**: **DONE 28 Nov 2026.** `src/Block3.tsx` (composition `Block3`, 540 frames, `npm run render:block3`). Layout change from the table: the exchange is a vertical stage (card top, reader below, S-curve wire), not chip-left/reader-right, so it matches the figure and uses the 9:16 height. New in `Parts.tsx`: `Wire` (draw-on, flowing dashes, lit, pulse), `Packet` (bone tile, ghost, grey), `Stamp`, path helpers (`bezPts`, `pointAt`, `subPath`); `ChipXray` in `ChipMacro.tsx` (die, bond wires, key that flips on its shaft). A race clock in the corner drains 0.50 → 0.04 across the block and stops in shot 19; shot 19 ends with the packet leaving down a lit wire, ready for block 4's whip down. Output `stills/block3_shots11-19.mp4`, frames `stills/block3_frames.png`.
 4. **Shots 20–31**: new `RouteMap`, `Ledger`, `Stamp`.
 5. **Shots 32–36**: reuse `Ledger`/`Stamp`, plus timeline and icons.
 

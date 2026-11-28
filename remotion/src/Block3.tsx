@@ -34,10 +34,10 @@ const HEX = '0123456789ABCDEF';
 const noise = (i: number, f: number) => HEX[Math.abs(Math.floor(Math.sin(i * 12.9898 + Math.floor(f / 2) * 78.233) * 43758.5453)) % 16];
 
 // 16 cells in 4 groups, centred on x = 0; `ch(i)` gives the glyph or null (empty cell), `amber(i)` the locked style
-const CELL = 42, GAP = 6, GG = 26;
-const CELLS_W = 16 * CELL + 12 * GAP + 3 * GG;
-const cellX = (i: number) => -CELLS_W / 2 + i * (CELL + GAP) + Math.floor(i / 4) * (GG - GAP);
-const Cells: React.FC<{y: number; ch: (i: number) => string | null; amber?: (i: number) => boolean; ghost?: boolean}> = ({y, ch, amber = () => false, ghost}) => (
+export const CELL = 42, GAP = 6, GG = 26;
+export const CELLS_W = 16 * CELL + 12 * GAP + 3 * GG;
+export const cellX = (i: number) => -CELLS_W / 2 + i * (CELL + GAP) + Math.floor(i / 4) * (GG - GAP);
+export const Cells: React.FC<{y: number; ch: (i: number) => string | null; amber?: (i: number) => boolean; ghost?: boolean}> = ({y, ch, amber = () => false, ghost}) => (
   <g>
     {Array.from({length: 16}, (_, i) => {
       const c = ch(i), a = amber(i);
@@ -54,7 +54,7 @@ const Cells: React.FC<{y: number; ch: (i: number) => string | null; amber?: (i: 
     })}
   </g>
 );
-const Label: React.FC<{x: number; y: number; text: string; col?: string; anchor?: 'start' | 'end' | 'middle'; size?: number}> = ({x, y, text, col = CUT.teal, anchor = 'start', size = 28}) => (
+export const Label: React.FC<{x: number; y: number; text: string; col?: string; anchor?: 'start' | 'end' | 'middle'; size?: number}> = ({x, y, text, col = CUT.teal, anchor = 'start', size = 28}) => (
   <text x={x} y={y} textAnchor={anchor} fill={col} fontFamily={FONT} fontWeight={700} fontSize={size} letterSpacing={5}>{text}</text>
 );
 const numCh = (k: number) => (i: number) => (i < k ? (i < 12 ? '•' : LAST4[i - 12]) : null);

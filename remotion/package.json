@@ -8,7 +8,8 @@
     "still": "remotion still src/index.ts Fig out/fig.png --browser-executable=/opt/pw-browsers/chromium_headless_shell",
     "render:block1": "remotion render src/index.ts Block1 out/block1.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
     "render:block2": "remotion render src/index.ts Block2 out/block2.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
-    "render:block3": "remotion render src/index.ts Block3 out/block3.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell"
+    "render:block3": "remotion render src/index.ts Block3 out/block3.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "render:block4": "remotion render src/index.ts Block4 out/block4.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell"
   },
   "keywords": [],
   "author": "",

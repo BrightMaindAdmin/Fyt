@@ -5,6 +5,7 @@ import {FigStill} from './FigStill';
 import {Block1, BLOCK1_FRAMES} from './Block1';
 import {Block2, BLOCK2_FRAMES} from './Block2';
 import {Block3, BLOCK3_FRAMES} from './Block3';
+import {Block4, BLOCK4_FRAMES} from './Block4';
 import {Patent, XRay, Riso} from './Styles';
 export const Root: React.FC = () => (
   <>
@@ -12,6 +13,7 @@ export const Root: React.FC = () => (
   <Composition id="Block1" component={Block1} durationInFrames={BLOCK1_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Block2" component={Block2} durationInFrames={BLOCK2_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Block3" component={Block3} durationInFrames={BLOCK3_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Block4" component={Block4} durationInFrames={BLOCK4_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Patent" component={Patent} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="XRay" component={XRay} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="Riso" component={Riso} durationInFrames={1} fps={30} width={1080} height={1920} />

@@ -15,7 +15,7 @@ Attach this zip to a new chat and say: "Read BRIEF.md and continue."
 - `remotion/public/sfx/` — WAVs rendered from Lumina SFX v1.5 (royalty-free for videos). Cue list is the `CUES` array in Tap.tsx.
 - `anatomy-figure/build.mjs` — first anatomy-skill figure: card hovering over a payment terminal; writes a default and a Cutaway-tinted page. `both.png` shows the result.
 - `stills/` — the 10s test video with sound, and the style-frame comparison.
-- `shot_list.md` — 36-shot list with the script.
+- `shot_list.md` — 36-shot list with the script. **STALE visuals (character-era); script, timings and captions still valid.** Being rewritten.
 
 ## Tools (re-install in the new session; user has approved running them)
 - anatomy skill: `git clone --depth 1 https://github.com/wheresryan22/anatomy.git` (MIT). Run its scripts by absolute path. Capture needs `CHROME_PATH` pointing at Remotion's headless shell.
@@ -43,7 +43,21 @@ Improve the anatomy figure, then use it in Remotion:
 - The user records the voiceover once the script is final.
 - After a good video: package the pipeline as a skill, plus a DESIGN.md for the style.
 
-## Resume here (after /clear)
-- Read CHANNEL.md, then this file. The model routing rules are in CLAUDE.md.
-- Open: name availability for Whyre (user checking), then DESIGN.md. Next build: extend the figure to shots 6–9 (tap, field, coil, wake).
-- Keep sessions short; usage was high in session 2 because of a long context.
+## Resume here (fresh Opus session, after /clear)
+1. Run `/model opus`. Read CLAUDE.md (model routing), CHANNEL.md, then this file.
+2. **First task: rewrite `shot_list.md` as motion-graphic shots.** The old visual columns are character-based and contradict the chosen direction. Keep the `Line`, `Start` and `Caption` columns. Replace the rest with diagram visuals. Judgement work, so do it on Opus.
+   - Visual vocabulary: isometric figure parts (card, terminal, coil, chip), the scan band, numbered amber callouts, the amber "wire" line tracing the signal, a data packet moving along a path (reader, processor, card network, bank), tick marks, a ledger, a stamp, a timer.
+   - Rules: change the picture every 2-3s, camera never fully still, one idea per shot, 1-3 word captions. No characters, no brand logos, no real people.
+3. **Fact-check before recording** (flag, don't assert; errors kill an explainer channel). Verify: the "half a second" claim; what the chip actually sends (card number vs token, and the one-time cryptogram); the key held in the chip; the authorisation vs settlement split ("no money moved", batches, "usually within a day"); the card network's role.
+4. Then build, in blocks of about 8 shots, looking at frames after each block. Next build: shots 6-9 (tap, field, coil, wake) extending the figure. Routine parts go to the `builder` agent.
+5. The user records the voiceover once the script is final. Then do the word-timing pass.
+6. After one finished video only: DESIGN.md and packaging the pipeline as a skill.
+
+## Open decisions (user's side)
+- Name: **Whyre** is the front-runner. The user checks @whyre on YouTube, TikTok and Instagram, whyre.com/.tv/.co and the UK IPO trademark database (this container can't reach them). Don't lock the name without the user.
+
+## Scope and usage guardrails
+- This is a side project: ad income is 6-12 months away at best. Don't let it displace paid work.
+- Finish the pilot as one complete video, then stop and judge the result before building the skill, the AI strand or long-form.
+- If the first block of 8 shots takes more than about two sessions, cut the pilot to about 20 shots.
+- Keep sessions short and `/clear` between tasks (session 2 was expensive because of long context). Sonnet is the default model; Opus for the shot list and layout/composition judgement.

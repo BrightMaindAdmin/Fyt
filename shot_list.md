@@ -1,3 +1,9 @@
+> **STALE (28 Nov 2026): character-era draft. Do not build from the visual columns.**
+> The channel moved to motion graphics in code (Remotion, isometric figures, scan band, callouts). Characters were tested and rejected (see CHANNEL.md).
+> - **Still valid:** the `Line` column (script, ~250 words), the rough `Start` timings, and the `Caption` column.
+> - **Stale, to be replaced:** `On screen`, `Expression · action` and `Camera`. They describe Chip, Reader, Bank and Thief as characters, plus a monocle, satchel and so on.
+> - **Status:** being rewritten as a motion-graphic shot list. Facts in the script are not yet checked (see BRIEF.md, "Fact-check before recording").
+
 # Shot list: How a chip with no battery pays for your coffee
 
 9:16, 30 fps, ~67s at 3.5 words/s. Times are estimates until your voiceover is word-timed.

@@ -2,131 +2,131 @@
  {
   "n": 0,
   "text": "The people who build AI can't fully explain how it works. Here's why.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 1,
   "text": "Normal software is written line by line.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 2,
   "text": "Every rule, typed by a person.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 3,
   "text": "AI isn't made like that.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 4,
   "text": "It's grown.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 5,
   "text": "You start with billions of numbers, set at random.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 6,
   "text": "Show it some text. It guesses the next word.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 7,
   "text": "Wrong? Every number gets nudged, just a tiny bit.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 8,
   "text": "Repeat that across trillions of words.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 9,
   "text": "Nobody decides what any number means.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 10,
   "text": "Training finds that on its own.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 11,
   "text": "So what's actually in there?",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 12,
   "text": "Open it up, and it's just numbers. Billions of them.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 13,
   "text": "No rules. No labels. Nothing a person can read.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 14,
   "text": "Even a single \"neuron\" reacts to lots of unrelated things,",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 15,
   "text": "like Korean text, academic citations and web traffic, all at once.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 16,
   "text": "So researchers built a decoder.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 17,
   "text": "It untangles those signals into millions of separate ideas.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 18,
   "text": "One of them lit up for the Golden Gate Bridge.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 19,
   "text": "Turn it up, and the AI started saying it was the bridge.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 20,
   "text": "It's a start.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 21,
   "text": "But even on simple questions, they can only trace a fraction of what's going on.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 22,
   "text": "And how those ideas combine into an answer is still mostly a mystery.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 23,
   "text": "So when an AI tells you something,",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 24,
   "text": "even its makers can't fully trace why.",
-  "src": ""
+  "src": "take_1.1x"
  },
  {
   "n": 25,
   "text": "Remember: it wasn't built. It was grown.",
-  "src": ""
+  "src": "take_1.1x"
  }
 ]

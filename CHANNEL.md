@@ -19,16 +19,15 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Episode 01 is an 85s vertical short that proved the look; long-form comes after.
 - Captions: the spoken line, 2–4 words at a time, timed to the voice, bottom of frame (DESIGN.md §3).
 
-## Next episodes: AI run with angle tests (decided 29 Nov 2026)
-The next five episodes explain parts of AI, because AI is where attention is now. Each one tests a different **hook angle**. The house style, length (60–90s Short) and pipeline stay fixed, so the angle is the main thing that changes. Order (each builds on the one before):
+## Next episodes: AI run with angle tests (decided 29 Nov 2026, revised same day)
+The next four episodes are about AI, chosen for intrigue and stakes rather than "how it works" basics (the user rejected next-word prediction, tokens, hallucination, diffusion and context-window topics as not gripping enough, and also the reward-hacking boat and adversarial-sticker stories). Each tests a different **hook angle**; house style, length (60–90s) and pipeline stay fixed.
 
-| Ep | Topic | Angle under test | Draft hook line (fact-check before use) |
+| Ep | Topic | Angle under test | Draft hook (fact-check before use) |
 |---|---|---|---|
-| 02 | How a chatbot writes an answer (next-word prediction) | **Twist fact** (the control: same angle as ep01) | "A chatbot doesn't write its answer. It guesses it, one word at a time." |
-| 03 | Why AI can trip over counting letters (tokens) | **Quirk / meme** | "Ask an AI how many R's are in 'strawberry' and some still get it wrong. They can't actually see letters." |
-| 04 | Why chatbots make things up (hallucination) | **Question people already ask** | "Why does AI make things up with total confidence?" |
-| 05 | How AI image generators turn noise into a picture (diffusion) | **Visual spectacle** (the first 2s is the image appearing from static) | "Every AI image starts as pure static." |
-| 06 | Why AI forgets what you told it (context window) | **Practical tip** (ends with one thing to do differently) | "Long chats make AI worse. Here's what's going on." |
+| 02 | Nobody fully knows how AI works, not even its makers (interpretability) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
+| 03 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
+| 04 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
+| 05 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
 
 Rules for the AI strand:
 - Evergreen mechanisms only: no model-version news, no benchmark claims, no "AI will…" predictions. Name products in titles only where it helps search ("ChatGPT"); never show logos or UIs.
@@ -39,7 +38,7 @@ Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days
 - **Stayed to watch vs swiped away** (Shorts feed): the hook's job. Aim for 70%+ staying.
 - **Average % viewed:** the story's job. Aim for 80%+ on a 60–90s Short.
 - **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
-- After ep06, rank the angles and make the winner the default hook style; retire the worst.
+- After ep05, rank the angles and make the winner the default hook style; retire the worst.
 
 ## Topic backlog (after the AI run)
 1. How contactless payment works (episode 01, **locked 29 Nov 2026**: `episodes/01-contactless/final/whyre-ep01-contactless.mp4`)

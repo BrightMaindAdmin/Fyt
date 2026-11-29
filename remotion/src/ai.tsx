@@ -67,8 +67,9 @@ export const Tangle: React.FC<{x: number; y: number; w: number; h: number; n?: n
 
 // ---------- the Black Box: iso cube (top-face centre at x, y; half-width a; height H), "AI" on the lid.
 // open = 0..1: the scan band opens from the cube's middle and shows the tangle inside. glow = amber edge glow.
-export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; open?: number; glow?: number; t?: number; tangleP?: number; seed?: number; mark?: string; id?: string}> = ({
-  x, y, a, H, open = 0, glow = 0, t = 0, tangleP = 1, seed = 7, mark = 'AI', id = 'bb',
+// interior: optional custom contents drawn inside the opened box instead of the default tangle (box-space coordinates)
+export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; open?: number; glow?: number; t?: number; tangleP?: number; seed?: number; mark?: string; id?: string; interior?: React.ReactNode}> = ({
+  x, y, a, H, open = 0, glow = 0, t = 0, tangleP = 1, seed = 7, mark = 'AI', id = 'bb', interior,
 }) => {
   const b = a * ISO;
   const top = `M ${x} ${y - b} L ${x + a} ${y} L ${x} ${y + b} L ${x - a} ${y} Z`;
@@ -98,7 +99,7 @@ export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; ope
           <g clipPath={`url(#${id}-band)`}>
             <g clipPath={`url(#${id}-sil)`}>
               <rect x={x - a} y={y - b} width={2 * a} height={2 * b + H} fill={CUT.scan} />
-              <Tangle x={x - a * 0.9} y={y - b * 0.8} w={a * 1.8} h={H + b * 1.6} n={80} seed={seed} p={tangleP} t={t} />
+              {interior ?? <Tangle x={x - a * 0.9} y={y - b * 0.8} w={a * 1.8} h={H + b * 1.6} n={80} seed={seed} p={tangleP} t={t} />}
             </g>
             <path d={sil} {...edge} strokeWidth={3} />
           </g>

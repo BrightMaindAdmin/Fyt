@@ -17,7 +17,7 @@ AI isn't written line by line like normal software; it's grown from billions of 
 Sources: Anthropic, Scaling Monosemanticity (https://transformer-circuits.pub/2024/scaling-monosemanticity/) · Anthropic, Tracing the thoughts of a large language model (https://www.anthropic.com/research/tracing-thoughts-language-model) · Dario Amodei, The Urgency of Interpretability (https://darioamodei.com/post/the-urgency-of-interpretability)
 
 ## Posting
-- Slot: same weekday and time as ep01, at least 3 days later (different hook angle; keep the numbers clean).
+- Slot: same time of day as ep01, about a day later. Compare each video's own first 48h.
 - YouTube Shorts + TikTok, same day. Upload manually.
 - AI disclosure: as ep01 (AI voice, animated diagrams; label shouldn't be required; answer honestly if asked).
 

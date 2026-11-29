@@ -105,7 +105,7 @@ tools/finalize.sh <slug> v1             # renders composition, encodes -14 LUFS 
 - Write `episodes/<slug>/publish.md` from `episodes/_template/publish.md`: Shorts title (repeats the cold open's promise), an alternative title, description (2-3 plain sentences + sources for any surprising claim), hashtags (3-5), pinned comment (a question that invites topic requests), TikTok caption, thumbnail text + source frame, posting slot, AI-disclosure note.
 - Every packaging claim must already be in the fact-check table.
 - **Thumbnails:** follow CHANNEL.md (Thumbnails). If a thumbnail template or generator exists in the repo (`brand/` or `thumbnails/`), use it; don't invent a parallel one.
-- Space episodes that test different hook angles at least 3 days apart, at the same posting time, so each gets clean numbers. Post to YouTube and TikTok the same day.
+- Post about a day apart (same-day, hours apart, also works) and always at the **same time of day**, so each video gets its own first-day push and comparable audiences. Compare each video's own first 48h in YouTube Studio. Post to YouTube and TikTok the same day.
 - Uploading stays manual for now (YouTube API uploads from an unaudited project are locked private). Revisit scheduling tools when posting daily.
 - **Gate:** the user posts. Record the publish date and links in `NOTES.md`; read the 48h and 7-day numbers into CHANNEL.md's angle test.
 

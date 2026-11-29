@@ -17,7 +17,7 @@ Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packa
 Sources: <links for the surprising claims>
 
 ## Posting
-- Slot: <day, time>; at least 3 days after the previous angle test.
+- Slot: <day, time>; same time of day as the previous video, about a day after it.
 - YouTube Shorts + TikTok, same day. Upload manually.
 - AI disclosure: <note>
 

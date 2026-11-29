@@ -6,7 +6,7 @@ Status: ready to post (video locked 29 Nov 2026: `final/whyre-ep02-black-box.mp4
 |---|---|
 | Shorts title | Scientists Made an AI Think It Was the Golden Gate Bridge |
 | Alternative title (later test) | Nobody Fully Knows How AI Works. Not Even Its Makers. |
-| Thumbnail text + source frame | I AM THE BRIDGE, on the cold-open frame with the box, bubble and bridge (about 0:03); one amber circle on the bubble. Final design: per CHANNEL.md Thumbnails / the thumbnails work. |
+| Thumbnail | `thumbnails/ep02-thumb.png` (1080x1920): "I AM / THE BRIDGE" in Anton on a bone speech bubble whose tail points into the AI box; the amber circle is on the **box** (the speaker), not the bubble, since the bubble is already the loudest element; the bridge glows behind. Source: `thumbnails/src/Ep02Thumb.tsx` (thumbnails session); render with `cd remotion && npx remotion still ../thumbnails/src/index.ts ep02-thumb ../thumbnails/ep02-thumb.png --public-dir=public`. |
 | Hashtags | #ai #howitworks #explained #tech |
 | TikTok caption | They turned up one "idea" inside an AI and it started insisting it was the Golden Gate Bridge. And that's not even the weird part. #ai #howitworks #explained |
 | Pinned comment | Would you trust advice from something its own makers can't fully explain? |

@@ -1,0 +1,13 @@
+X: ep01 (post with the video attached; links go in the reply)
+
+POST
+You tap your card, it beeps, you walk away…
+
+…and no money has moved.
+
+Here's what a chip with no battery does in half a second, and why your bank only promises to pay. 💳
+
+REPLY TO YOUR OWN POST
+Sources: Visa on contactless: https://bd.visa.com/dam/VCOM/regional/ap/documents/vca-contactless-opinion-paper-ap.pdf
+Clearing vs settlement (Stripe): https://stripe.com/gb/resources/more/clearing-vs-settlement-in-payments
+Full video: <YouTube Short link>

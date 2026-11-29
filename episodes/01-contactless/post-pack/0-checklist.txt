@@ -5,5 +5,6 @@ Files: whyre-ep01-contactless.mp4 (video), ep01-cover.png (cover/thumbnail)
 1. YouTube Shorts: paste from 1-youtube.txt, then pin the comment.
 2. TikTok: paste from 2-tiktok.txt.
 3. Instagram Reels: paste from 3-instagram.txt.
-4. Tell Claude the posting time (for the check-ins).
-5. Reply to comments over the next day.
+4. X: post from 4-x.txt with the video attached; links go in a reply.
+5. Tell Claude the posting time (for the check-ins).
+6. Reply to comments over the next day.

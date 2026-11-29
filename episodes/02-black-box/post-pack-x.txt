@@ -1,0 +1,14 @@
+X: ep02 (post with the video attached; links go in the reply)
+
+POST
+Scientists turned up one "idea" inside an AI, and it started insisting it was the Golden Gate Bridge.
+
+The stranger part: the people who build AI still can't fully explain how it works. 🧵↓
+
+#AI
+
+REPLY TO YOUR OWN POST
+How researchers pulled the AI's ideas apart (sources):
+Anthropic, Scaling Monosemanticity: https://transformer-circuits.pub/2024/scaling-monosemanticity/
+Tracing the thoughts of an LLM: https://www.anthropic.com/research/tracing-thoughts-language-model
+Full video: <YouTube Short link>

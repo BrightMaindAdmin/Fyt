@@ -69,7 +69,7 @@ More AI candidates: how voice assistants hear their wake word, how AI recommends
 - Optional later: three.js via Remotion for occasional 3D, Lottie for bought icons, Manim only for maths-heavy AI topics, Blender MCP once the channel is proven.
 
 ## Brand (locked 29 Nov 2026)
-- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user; @whyre is taken on YouTube). Use whyrehq everywhere. Still to do by the user: Instagram, whyre.tv or whyre.co, recheck UK IPO/USPTO Class 41 before any paid branding.
+- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user; @whyre is taken on YouTube). Use whyrehq everywhere (YouTube, TikTok, Instagram, X). Still to do by the user: Instagram, whyre.tv or whyre.co, recheck UK IPO/USPTO Class 41 before any paid branding.
   - Name checks (28 Nov 2026, from a parallel session): no other YouTube channel or podcast called Whyre. Other users of the name: WHYRE, a small London venture advisory (whyre.io, Whyre Limited 12783170); Whyre Technologies (Singapore IoT); Argon Transform aka Whyre (helmet AR). No WHYRE trademark found (Whyred, a Swedish fashion brand, is unrelated). whyre.com redirects to an unrelated site.
 - The visual system first drafted as "Cutaway" is now simply the Whyre house style, specified in **DESIGN.md** (palette, type, devices, motion, sound, loudness). The reference is episode 01.
 - Brand idea: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object. Possible sign-off: "Follow the wire."

@@ -29,6 +29,8 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 
 | # | Start | Line | Visual | Motion | Camera | Builds on | Caption |
 |---|---|---|---|---|---|---|---|
+| **Cold open** | | | | | | | |
+| 0 | 0.0s | When you tap your card, no money moves. Here's what actually happens. ⚑ | Hook title NO MONEY MOVES WHEN YOU TAP from frame 0. Rapid flashes of later beats: tap, chip flash, APPROVED stamp, £0.00. | ~0.6s per flash, hard cuts on the beat. | punch-ins | `Figure`, `Stamp`, books | NO MONEY MOVES |
 | **Act 1: the chip** | | | | | | | |
 | 1 | 0.0s | A chip with no battery just woke up in your hand. | Card alone on scan dark, shell only. Scan band sweeps down it. | Band reveals the chip; chip flashes amber once, then dims. | punch-in on the flash | `ScanFigure` (card only) | WOKE UP |
 | 2 | 3.1s | It has half a second to prove it's the real card. | `Timer` fills frame, ring at 0.50s. Chip outline small in the corner. | Ring starts draining; digits tick in hundredths. | slow push-in | `Timer` | HALF A SECOND |
@@ -50,9 +52,9 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | 16 | 28.4s | The code comes from a key locked deep inside the chip. ⚑ | Back to `ChipMacro`; scan band passes over it. | Band reveals a key glyph in a locked block; key turns; `Wire` runs key → code. | push-in | `ChipMacro`, scan band, `Wire` | A KEY |
 | 17 | 31.6s | Next tap, it makes a brand new one. | Stack of codes labelled TAP 1, TAP 2, TAP 3. | Each new tap pushes a different code in; old ones slide up, strike through, fade. | drift right | `Packet` | BRAND NEW ONE |
 | 18 | 33.8s | Copy this message, and it's already useless. | Copied packet (outline only) fed back to the reader. | Reader rejects it: packet flashes, greys out, stamped USED. | push-in | `Packet`, `Stamp` | USELESS |
-| 19 | 35.8s | The reader lets go. That was the fast part. ⚑ | Side view again; corner timer stops just under 0.5s. | Reply packet detaches from the reader and leaves frame bottom. | pull-out | `Timer`, `Packet` | THE FAST PART |
+| 19 | 35.8s | All of that took under half a second. Now the message goes on a trip. ⚑ | Side view again; corner timer stops just under 0.5s. | Reply packet detaches from the reader and leaves frame bottom. | pull-out | `Timer`, `Packet` | THE FAST PART |
 | **Act 4: the network** | | | | | | | |
-| 20 | 38.4s | The message flies to the shop's payment processor, | `RouteMap` top to bottom: Reader, Processor, Network, Bank. | `Packet` rides the `Wire` Reader → Processor; Processor block lights. Callout ④. | whip down, then track the packet | `RouteMap` | PAYMENT PROCESSOR |
+| 20 | 38.4s | It flies to the shop's payment processor, | `RouteMap` top to bottom: Reader, Processor, Network, Bank. | `Packet` rides the `Wire` Reader → Processor; Processor block lights. Callout ④. | whip down, then track the packet | `RouteMap` | PAYMENT PROCESSOR |
 | 21 | 40.7s | then to the card network. ⚑ | Network block, shown as a hub with lines fanning out to several bank blocks. | Packet arrives at the hub; fan lines flicker. Callout ⑤. | orbit around the hub | `RouteMap` | CARD NETWORK |
 | 22 | 42.1s | The network reads the number ⚑ | Close on the packet at the hub. | Magnifier lens slides over the first six digits; they turn amber. | push-in | `Packet` | READS THE NUMBER |
 | 23 | 43.6s | and knows exactly which bank to call. | Hub with fan lines. | One line lights amber to the bank block marked YOUR BANK; others dim. | punch-in on the lit line | `RouteMap` | WHICH BANK |
@@ -65,7 +67,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | 30 | 52.8s | The reader beeps. | `Figure`: terminal screen. | Screen shows a tick; one amber ring pulses on the beep frame. | punch-in | `Figure` | BEEP |
 | 31 | 53.7s | You're already walking away. | `Figure`. | Card lifts and exits top of frame; field rings collapse; coils go dark. | drift right | `Figure` | WALKING AWAY |
 | **Act 5: the twist** | | | | | | | |
-| 32 | 54.9s | But here's the twist. No money moved. ⚑ | `Ledger`: YOUR BANK and SHOP'S BANK columns, coin stack between. | Coins stay put; a "moved: 0" counter blinks. | punch-in | `Ledger` | NO MONEY MOVED |
+| 32 | 54.9s | Remember: no money moved. ⚑ | `Ledger`: YOUR BANK and SHOP'S BANK columns, coin stack between. | Coins stay put; a "moved: 0" counter blinks. | punch-in | `Ledger` | NO MONEY MOVED |
 | 33 | 56.9s | Your bank only promised to pay. | Same ledger. | A sealed slip (document glyph with amber stamp) slides from your bank's column to the shop's. | push-in | `Ledger`, `Stamp` | ONLY PROMISED |
 | 34 | 58.6s | The real cash moves later, in batches, over the next day or two. | Day/night timeline across the frame. | Many slips stack into one batch block; a clock hand sweeps to night; the batch moves and the coin stack finally crosses. | drift left, then push | `Ledger`, timeline (new) | IN BATCHES |
 | 35 | 61.7s | So a tap isn't a payment. | Tap icon and coin icon side by side. | Equals sign between them breaks into a ≠. | slow orbit | icons | NOT A PAYMENT |

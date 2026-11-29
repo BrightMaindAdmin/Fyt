@@ -550,7 +550,7 @@ const Shot31: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...wordCaps(20, ['The message flies', "to the shop's", '*payment processor*'], SHOTS.base),
+  ...wordCaps(20, ['It flies', "to the shop's", '*payment processor*'], SHOTS.base),
   ...wordCaps(21, ['then to the', '*card network*'], SHOTS.base),
   ...wordCaps(22, ['The network', '*reads the number*'], SHOTS.base),
   ...wordCaps(23, ['and knows exactly', '*which bank*', 'to call'], SHOTS.base),
@@ -565,30 +565,14 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s20, 'soft-air-match-cut-02', 0.5],
-  [DOCK_P, 'radial-menu-detent-short-tick-01', 0.5],
-  [DOCK_P + 2, 'power-core-spool-up-01', 0.3],
-  [s21, 'soft-air-match-cut-03', 0.45],
-  [s21 + 4, 'capacitor-charge-up-02', 0.3],
-  [ARR_N, 'radial-menu-detent-short-tick-02', 0.5],
-  [s22, 'soft-air-match-cut-01', 0.4],
-  [s22 + 8, 'hologram-scan-ping-02', 0.4],
-  [s22 + 34, 'paper-title-card-seat-02', 0.55],
-  [LIGHT_F, 'hologram-scan-ping-03', 0.5],
-  [ARR_B, 'radial-menu-detent-short-tick-03', 0.5],
-  [s24, 'soft-air-match-cut-02', 0.55],
-  [s24 + 6, 'small-door-latch-close-02', 0.5],
-  [TICK_AT[0], 'radial-menu-detent-short-tick-01', 0.6],
-  [s26 + 2, 'capacitor-charge-up-01', 0.3],
-  [TICK_AT[1], 'radial-menu-detent-short-tick-02', 0.6],
-  [s27 + 20, 'hologram-scan-ping-01', 0.35],
-  [TICK_AT[2], 'radial-menu-detent-short-tick-03', 0.6],
-  [STAMP28 + 4, 'paper-title-card-seat-03', 0.85],
-  [s29, 'soft-air-match-cut-03', 0.45],
-  [BACK0, 'power-core-spool-up-02', 0.35],
-  [BACK1, 'hologram-scan-ping-03', 0.45],
-  [BEEP, 'timer-complete-chime-02', 0.65],
-  [s31, 'soft-air-match-cut-01', 0.4],
+  [DOCK_P + 2, 'power-core-spool-up-02', 0.25],
+  [LIGHT_F, 'hologram-scan-ping-03', 0.4], // the line to YOUR BANK lights
+  [s24, 'soft-air-match-cut-03', 0.5], // whip into the bank
+  [s24 + 6, 'small-door-latch-close-02', 0.45], // the vault opens
+  ...TICK_AT.map((t, i) => [t, `radial-menu-detent-short-tick-0${i + 1}`, 0.5] as Cue), // the three checks
+  [STAMP28 + 4, 'paper-title-card-seat-03', 0.85], // APPROVED
+  [BACK0, 'power-core-spool-up-03', 0.3],
+  [BEEP, 'timer-complete-chime-02', 0.6], // the beep
 ];
 
 export const Block4: React.FC = () => {

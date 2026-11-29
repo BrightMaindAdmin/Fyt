@@ -120,18 +120,10 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s6, 'soft-air-match-cut-01', 0.55],
-  [s6 + 16, 'paper-title-card-seat-01', 0.7],
-  [s7, 'power-core-spool-up-01', 0.45],
-  [s7 + 8, 'hologram-scan-ping-02', 0.4],
-  [s8, 'soft-air-match-cut-02', 0.5],
-  [s8 + 15, 'radial-menu-detent-short-tick-01', 0.5],
-  [s8 + 27, 'radial-menu-detent-short-tick-02', 0.5],
-  [s8 + 39, 'radial-menu-detent-short-tick-03', 0.5],
-  [s9, 'capacitor-charge-up-01', 0.5],
-  [CHIP_ON, 'hologram-scan-ping-01', 0.6],
-  [s10, 'soft-air-match-cut-03', 0.5],
-  [s10 + 10, 'small-door-latch-close-01', 0.5],
+  [s6, 'soft-air-match-cut-01', 0.5], // act 2 whip
+  [s6 + 16, 'paper-title-card-seat-01', 0.6], // the tap lands
+  [s7, 'power-core-spool-up-01', 0.4],
+  [CHIP_ON, 'hologram-scan-ping-01', 0.6], // signature: the chip wakes
 ];
 
 export const Block1: React.FC = () => {

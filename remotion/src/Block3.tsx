@@ -7,6 +7,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT, IsoStyle} from './TapFigure';
 import {ChipMacro, ChipXray, MACRO_DIE} from './ChipMacro';
 import {ANTON} from './fonts';
+import {VO_LINES} from './vo';
 import {
   Background, bezPts, C, Cam, camP, camT, Cap, Captions, ChipIcon, Cue, FONT, lerp, Packet, pointAt, Pt, Sfx, shakeAt, Stamp, Timer, Wire, shotsFrom, wordCaps} from './Parts';
 
@@ -100,7 +101,9 @@ const ReaderNode: React.FC<{coil: number; screen: string; flash?: number; reject
 };
 
 // race clock: 0.50 -> 0.04 in hundredths over the block, stops at STOP
-const STOP = s19 + 30;
+// line 19 word frames (block-local): All of that took under half a second. Now the message goes on a trip.
+const W19 = VO_LINES.find((l) => l.n === 19)!.words.map((w) => Math.round(w) - SHOTS.base);
+const STOP = W19[7]; // the clock stops on "second"
 const STEP = (STOP - 6) / 46;
 const raceT = (g: number) => Math.max(0.04, 0.5 - 0.01 * Math.floor(Math.max(0, g - 6) / STEP));
 const RaceClock: React.FC<{g: number}> = ({g}) => {
@@ -333,18 +336,19 @@ const Shot18: React.FC<{g: number}> = ({g}) => {
 
 // ---------- shot 19: the real reply docks in the reader, the field drops (card goes dark), the reader sends it on:
 // a lit wire drops out of the reader's base and the packet rides it off the bottom of frame; clock stops
-const DOCK = s19 + 16, DROP = s19 + 40;
+const DOCK = s19 + 16, DROP = W19[8] - 4; // the packet leaves on "Now the message..."
 const OUT: Pt[] = [[RC[0], R_TOP + RH], [RC[0], R_TOP + RH + 1400]];
 const Shot19: React.FC<{g: number}> = ({g}) => {
   const l = g - s19;
-  const cam: Cam = {...STAGE, s: STAGE.s + 0.06 - l * 0.0016, fy: STAGE.fy + l * 0.6};
+  const follow = lerp(g, DROP, end, 0, 760, Easing.in(Easing.quad)); // tilt down after the packet
+  const cam: Cam = {...STAGE, s: STAGE.s + 0.06 - Math.min(l, 60) * 0.0016, fy: STAGE.fy + Math.min(l, 60) * 0.6 + follow};
   const t = lerp(g, s19, DOCK, 0.62, 1, inOut);
   const {p} = pointAt(WIRE, t);
   const into = lerp(g, DOCK - 6, DOCK, 0, 1);
   const dark = lerp(g, s19 + 20, s19 + 36, 1, 0);
   const flash = g >= DOCK ? Math.exp(-(g - DOCK) / 8) : 0;
   const outP = lerp(g, DROP - 6, DROP + 10, 0, 1, Easing.in(Easing.quad));
-  const ride = lerp(g, DROP, DROP + 14, 0, 1, Easing.in(Easing.quad));
+  const ride = lerp(g, DROP, end, 0, 1, Easing.in(Easing.quad));
   const q = pointAt(OUT, ride * 0.9).p;
   const content = (
     <>
@@ -372,33 +376,17 @@ const CAPS: Cap[] = [
   ...wordCaps(16, ['The code comes', 'from a *key*', 'locked deep', 'inside the chip'], SHOTS.base),
   ...wordCaps(17, ['Next tap,', 'it makes a', '*brand new one*'], SHOTS.base),
   ...wordCaps(18, ['Copy this message,', "and it's already", '*useless*'], SHOTS.base),
-  ...wordCaps(19, ['The reader *lets go*', 'That was', 'the *fast part*'], SHOTS.base),
+  ...wordCaps(19, ['All of that', 'took under', '*half a second*', 'Now the message', 'goes on a *trip*'], SHOTS.base),
 ];
 
 const CUES: Cue[] = [
-  [s11, 'soft-air-match-cut-01', 0.5],
-  [s11 + 4, 'power-core-spool-up-02', 0.35],
-  [s11 + 10, 'radial-menu-detent-short-tick-01', 0.45],
-  [s12 + 6, 'hologram-scan-ping-02', 0.4],
-  [LAND, 'hologram-scan-ping-01', 0.55],
-  [s14, 'soft-air-match-cut-02', 0.45],
-  ...[0, 1, 2, 3].map((i) => [s14 + 16 + i * 9, `radial-menu-detent-short-tick-0${(i % 3) + 1}`, 0.4] as Cue),
-  [s15 + 6, 'capacitor-charge-up-03', 0.35],
-  [LOCK0 + 24, 'paper-title-card-seat-02', 0.6],
-  [s16, 'soft-air-match-cut-03', 0.5],
-  [s16 + 2, 'power-core-spool-up-03', 0.3],
-  [TURN, 'small-door-latch-close-01', 0.6],
-  [WIRE16 + 12, 'hologram-scan-ping-03', 0.45],
-  [s17, 'soft-air-match-cut-01', 0.45],
-  [ARRIVE[1], 'paper-title-card-seat-01', 0.55],
-  [ARRIVE[2], 'paper-title-card-seat-03', 0.55],
-  [s18, 'soft-air-match-cut-02', 0.45],
-  [REJECT, 'small-door-latch-close-03', 0.6],
-  [STAMP + 4, 'paper-title-card-seat-03', 0.8],
-  [s19, 'soft-air-match-cut-03', 0.45],
-  [DOCK, 'radial-menu-detent-short-tick-02', 0.5],
-  [STOP, 'timer-complete-chime-01', 0.5],
-  [DROP, 'soft-air-match-cut-01', 0.4],
+  [s11, 'soft-air-match-cut-01', 0.45], // act 3
+  [LAND, 'hologram-scan-ping-02', 0.5], // "Who are you?"
+  [s15 + 6, 'capacitor-charge-up-03', 0.3],
+  [TURN, 'small-door-latch-close-01', 0.55], // the key turns
+  [STAMP + 4, 'paper-title-card-seat-03', 0.75], // USED
+  [STOP, 'timer-complete-chime-01', 0.45], // the clock stops
+  [DROP, 'soft-air-match-cut-02', 0.35], // whip down into act 4
 ];
 
 export const Block3: React.FC = () => {

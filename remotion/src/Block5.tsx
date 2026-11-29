@@ -35,7 +35,7 @@ const NIGHT0 = s34 + K34 * 30, NIGHT1 = s34 + K34 * 56, DAY2 = s34 + K34 * 84;
 const BATCH0 = s34 + K34 * 48, BATCH1 = s34 + K34 * 62;
 const COIN0 = s34 + K34 * 62, COIN1 = s34 + K34 * 80;
 
-const Coin: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
+export const Coin: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
     <path d="M -90 0 V 18 A 90 30 0 0 0 90 18 V 0" fill={C.goldD} stroke={CUT.scan} strokeWidth={3} />
     <ellipse rx={90} ry={30} fill={C.gold} stroke={C.goldL} strokeWidth={3} />
@@ -274,7 +274,7 @@ const Shot36: React.FC<{g: number}> = ({g}) => {
 
 // spoken lines from shot_list.md, chunked; *word* = amber key word
 const CAPS: Cap[] = [
-  ...wordCaps(32, ["But here's", 'the *twist*', '*No money* moved'], SHOTS.base),
+  ...wordCaps(32, ['Remember:', '*no money* moved'], SHOTS.base),
   ...wordCaps(33, ['Your bank only', '*promised* to pay'], SHOTS.base),
   ...wordCaps(34, ['The real cash', 'moves later,', 'in *batches*', 'over the next', '*day or two*'], SHOTS.base),
   ...wordCaps(35, ['So a tap', "*isn't a payment*"], SHOTS.base),
@@ -282,23 +282,11 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s32, 'soft-air-match-cut-01', 0.5],
-  [WOBBLE, 'small-door-latch-close-01', 0.45],
-  ...[0, 1, 2].map((i) => [BLINK0 + i * 12, 'radial-menu-detent-short-tick-02', 0.4] as Cue),
-  [s33, 'soft-air-match-cut-02', 0.45],
-  [SLIP0, 'paper-title-card-seat-01', 0.5],
-  [SLIP1, 'paper-title-card-seat-02', 0.6],
-  [s34, 'soft-air-match-cut-03', 0.45],
-  ...OTHERS.filter((_, i) => i % 2 === 0).map((a, i) => [a, `paper-title-card-seat-0${(i % 3) + 1}`, 0.35] as Cue),
-  [MERGE1, 'small-door-latch-close-02', 0.55],
-  [BATCH1, 'hologram-scan-ping-02', 0.4],
-  [COIN0, 'power-core-spool-up-02', 0.3],
-  [COIN1, 'timer-complete-chime-03', 0.45],
-  [s35, 'soft-air-match-cut-01', 0.45],
-  [BREAK, 'small-door-latch-close-03', 0.7],
-  [s36, 'soft-air-match-cut-02', 0.45],
-  [s36 + 6, 'capacitor-charge-up-03', 0.25],
-  [s36 + 86, 'hologram-scan-ping-01', 0.3],
+  [s32, 'soft-air-match-cut-01', 0.45], // act 5
+  [SLIP1, 'paper-title-card-seat-02', 0.5],
+  [MERGE1, 'small-door-latch-close-02', 0.45],
+  [COIN1, 'timer-complete-chime-03', 0.45], // the cash finally moves
+  [BREAK, 'small-door-latch-close-03', 0.6], // = breaks into !=
 ];
 
 export const Block5: React.FC = () => {

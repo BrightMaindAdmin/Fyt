@@ -17,7 +17,7 @@ const MID = (CARD_Y[0] + CARD_Y[1]) / 2, HALF = (CARD_Y[1] - CARD_Y[0]) / 2 + 14
 const FULL: [number, number] = [MID - HALF, MID + HALF];
 
 // ---------- shot 1: card alone; band sweeps down and parks on the chip; chip flashes once, then dims
-const FLASH = s1 + 36;
+const FLASH = s1 + 16; // chip flashes inside the first ~0.5s of act 1 (hook)
 const Shot1: React.FC<{g: number}> = ({g}) => {
   const l = g - s1;
   const punch = sp(g - FLASH, {damping: 11, stiffness: 240});
@@ -124,18 +124,11 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s1 + 3, 'soft-air-match-cut-01', 0.45],
   [FLASH - 14, 'capacitor-charge-up-02', 0.45],
-  [FLASH, 'hologram-scan-ping-01', 0.6],
-  [s2, 'soft-air-match-cut-02', 0.5],
-  ...Array.from({length: 11}, (_, i) => [s2 + TICK0 + i * STEP, `radial-menu-detent-short-tick-0${(i % 3) + 1}`, 0.4] as Cue),
-  [s3, 'paper-title-card-seat-01', 0.6],
-  [s3 + 8, 'paper-title-card-seat-02', 0.5],
-  [s4, 'soft-air-match-cut-03', 0.5],
-  [s4 + 14, 'power-core-spool-up-01', 0.4],
-  [s4 + 58, 'paper-title-card-seat-03', 0.6],
-  [s5 + 2, 'small-door-latch-close-02', 0.45],
-  [s5 + 20, 'radial-menu-detent-short-tick-02', 0.5],
+  [FLASH, 'hologram-scan-ping-01', 0.6], // signature: the chip wakes
+  [s3, 'paper-title-card-seat-01', 0.5],
+  [s4 + 14, 'power-core-spool-up-01', 0.35],
+  [s5 + 2, 'small-door-latch-close-02', 0.4],
 ];
 
 export const Block2: React.FC = () => {

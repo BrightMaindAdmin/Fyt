@@ -1,0 +1,187 @@
+[
+ {
+  "n": 0,
+  "text": "When you tap your card, no money moves. Here's what actually happens.",
+  "src": "lines/L00"
+ },
+ {
+  "n": 1,
+  "text": "A chip with no battery just woke up in your hand.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 2,
+  "text": "It has half a second to prove it's the real card.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 3,
+  "text": "Meet the chip.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 4,
+  "text": "It lives inside your card, wrapped in a coil of wire.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 5,
+  "text": "On its own, it can't do a thing.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 6,
+  "text": "Then you tap.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 7,
+  "text": "The reader throws out a radio field.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 8,
+  "text": "That field hits the coil",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 9,
+  "text": "and makes just enough electricity to wake the chip.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 10,
+  "text": "No battery. Just magnetism.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 11,
+  "text": "Now the race starts.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 12,
+  "text": "The reader asks one question.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 13,
+  "text": "Who are you?",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 14,
+  "text": "The chip answers with your card number",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 15,
+  "text": "and a one-time code it has never used before.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 16,
+  "text": "The code comes from a key locked deep inside the chip.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 17,
+  "text": "Next tap, it makes a brand new one.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 18,
+  "text": "Copy this message, and it's already useless.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 19,
+  "text": "All of that took under half a second. Now the message goes on a trip.",
+  "src": "lines/L19"
+ },
+ {
+  "n": 20,
+  "text": "It flies to the shop's payment processor,",
+  "src": "lines/L20"
+ },
+ {
+  "n": 21,
+  "text": "then to the card network.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 22,
+  "text": "The network reads the number",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 23,
+  "text": "and knows exactly which bank to call.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 24,
+  "text": "Your bank checks everything.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 25,
+  "text": "Real chip?",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 26,
+  "text": "Enough money?",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 27,
+  "text": "Anything strange about this spend?",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 28,
+  "text": "Approved.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 29,
+  "text": "The answer races all the way back.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 30,
+  "text": "The reader beeps.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 31,
+  "text": "You're already walking away.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 32,
+  "text": "Remember: no money moved.",
+  "src": "lines/L32"
+ },
+ {
+  "n": 33,
+  "text": "Your bank only promised to pay.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 34,
+  "text": "The real cash moves later, in batches, over the next day or two.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 35,
+  "text": "So a tap isn't a payment.",
+  "src": "take_1.1x"
+ },
+ {
+  "n": 36,
+  "text": "It's a promise, sealed by a chip that lived for half a second.",
+  "src": "take_1.1x"
+ }
+]

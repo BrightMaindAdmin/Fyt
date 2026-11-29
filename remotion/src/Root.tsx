@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Tap} from './Tap';
 import {FigStill} from './FigStill';
+import {Block0, BLOCK0_FRAMES} from './Block0';
 import {Block1, BLOCK1_FRAMES} from './Block1';
 import {Block2, BLOCK2_FRAMES} from './Block2';
 import {Block3, BLOCK3_FRAMES} from './Block3';
@@ -12,6 +13,7 @@ import {Patent, XRay, Riso} from './Styles';
 export const Root: React.FC = () => (
   <>
   <Composition id="Tap" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />
+  <Composition id="Block0" component={Block0} durationInFrames={BLOCK0_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Block1" component={Block1} durationInFrames={BLOCK1_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Block2" component={Block2} durationInFrames={BLOCK2_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Block3" component={Block3} durationInFrames={BLOCK3_FRAMES} fps={30} width={1080} height={1920} />

@@ -1,0 +1,23 @@
+YOUTUBE SHORTS: ep01
+
+TITLE
+When You Tap Your Card, No Money Moves
+
+DESCRIPTION
+When you tap a contactless card, a chip with no battery wakes up from the reader's magnetic field, proves it's genuine with a one-time code, and your bank approves the payment in seconds. But no money moves yet: your bank only promises to pay, and the cash settles later in batches, usually over the next day or two.
+
+Sources:
+Visa, contactless payments: https://bd.visa.com/dam/VCOM/regional/ap/documents/vca-contactless-opinion-paper-ap.pdf
+IBM, EMV cryptograms: https://www.ibm.com/docs/en/SSLTBW_2.3.0/com.ibm.zos.v2r3.csfb400/EMVTrans.htm
+Stripe, clearing vs settlement: https://stripe.com/gb/resources/more/clearing-vs-settlement-in-payments
+
+#howitworks #contactless #explained #tech
+
+SETTINGS
+Thumbnail: if custom upload works (channel verified), use ep01-cover.png. Otherwise pick the frame that shows the card on the reader.
+Made for Kids: No
+Altered content: No (animated diagrams)
+Visibility: Public
+
+PIN THIS COMMENT AFTER POSTING
+What should we cut open next: your Wi-Fi router, noise-cancelling headphones, or GPS?

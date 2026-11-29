@@ -1,0 +1,9 @@
+POSTING ep01 (same time of day as ep02, ~21:15 UK)
+
+Files: whyre-ep01-contactless.mp4 (video), ep01-cover.png (cover/thumbnail)
+
+1. YouTube Shorts: paste from 1-youtube.txt, then pin the comment.
+2. TikTok: paste from 2-tiktok.txt.
+3. Instagram Reels: paste from 3-instagram.txt.
+4. Tell Claude the posting time (for the check-ins).
+5. Reply to comments over the next day.

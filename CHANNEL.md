@@ -24,7 +24,7 @@ The next four episodes are about AI, chosen for intrigue and stakes rather than 
 
 | Ep | Topic | Angle under test | Draft hook (fact-check before use) |
 |---|---|---|---|
-| 02 | Nobody fully knows how AI works, not even its makers (interpretability) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
+| 02 | Nobody fully knows how AI works, not even its makers (interpretability) (**locked 29 Nov 2026**) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
 | 03 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
 | 04 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
 | 05 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
@@ -41,16 +41,20 @@ Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days
 - After ep05, rank the angles and make the winner the default hook style; retire the worst.
 
 ## Topic backlog (after the AI run)
-1. How contactless payment works (episode 01, **locked 29 Nov 2026**: `episodes/01-contactless/final/whyre-ep01-contactless.mp4`)
-2. How noise-cancelling headphones work
-3. How Wi-Fi actually sends data
-4. How induction hobs heat only the pan
-5. How QR codes store information
-6. How GPS knows where you are
-7. How touchscreens detect your finger
-8. How microwaves heat food
-9. How your phone charges wirelessly
-10. How passwords are stored, or hacked
+Each topic has a packaging angle (see Packaging below; angles drafted in the parallel thumbnails conversation, 29 Nov 2026). ⚑ = check the claim at fact-check before using it.
+
+| # | Topic | Title angle | Thumbnail text | Trigger |
+|---|---|---|---|---|
+| 1 | Contactless payment (**ep01, locked**) | packaged to match its final cold open: see `episodes/01-contactless/publish.md` | | Twist fact (fact-checked) |
+| 2 | Noise-cancelling headphones | Your Headphones Make Noise to Kill Noise | ANTI-SOUND | Belief reversal |
+| 3 | Wi-Fi | Your Router Is a Radio Station That Talks Back ⚑ | IT'S A RADIO | Hidden knowledge |
+| 4 | Induction hobs | Your Hob Doesn't Heat the Pan. The Pan Heats Itself. ⚑ (glass warms from the pan) | COLD HOB | Belief reversal |
+| 5 | QR codes | Tear Off a Corner and a QR Code Still Works ⚑ (depends on error-correction level; never the 3 corner squares) | STILL WORKS | Blind mechanism |
+| 6 | GPS | Your Phone Never Talks to GPS Satellites | IT ONLY LISTENS | Belief reversal |
+| 7 | Touchscreens | Why Your Screen Ignores You in Gloves | GLOVES? | Open loop |
+| 8 | Microwaves | Microwaves Don't Cook From the Inside Out | MYTH | Belief reversal |
+| 9 | Wireless charging | Your Bank Card and Wireless Charger Use the Same Trick | SAME TRICK | Open loop, links to ep01 |
+| 10 | Passwords | Good Websites Don't Know Your Password | THEY DON'T KNOW IT | Hidden knowledge |
 
 Robotics/electromechanical candidates: how a robot vacuum maps your room, how a robot arm knows where it is (servos and encoders), how an e-bike knows how hard to help, how a self-checkout knows you skipped an item.
 
@@ -71,12 +75,22 @@ More AI candidates: how voice assistants hear their wake word, how AI recommends
 - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
 - **Logo (locked 29 Nov 2026, made in a parallel session):** Anton wordmark WH + circuit-trace Y + RE in amber; the Y's stem continues as the wire to a ring under the E. Avatar is the circuit Y alone (amber on teal). Tagline: **"Complexity, simplified"** (IBM Plex Sans 500). Sources and exports in `brand/` (`python3 brand/build.py && node brand/render.js`); on light backgrounds use amber #E09400. Banner keeps logo and tagline inside YouTube's 1546x423 safe area (check with `brand/png/banner-safe-check.png`). Concepts A–E and the comparison sheets (`brand/png/logo_options.png`, `logo_e.png`) are kept for reference.
 
+## Packaging (titles, thumbnails, hooks): decided 29 Nov 2026 (parallel thumbnails conversation)
+Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
+- **Pick the angle before designing anything.** A strong angle with plain execution beats a polished thumbnail with no angle.
+- **Our triggers, in order of fit:** belief reversal (a common myth corrected), hidden knowledge (the surprising thing inside), blind mechanism (point at a part without naming what it does), open loop with stakes.
+- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Our credibility is accuracy; every packaging claim must survive the fact-check.
+- **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
+- **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? The title should say the same thing as the cold open, not a different hook.
+
 ## Thumbnails
-- Recognisably the same style every time: dark teal, the object with the scan band, numbered callouts, the logo in a corner.
-- Topic must be obvious at phone size: "HOW X WORKS" in big Anton, plus the object itself.
+- Same house look every time: dark teal, the object cut open by the scan band, **one** part circled in amber, 2-3 words of Anton text that open a loop (see backlog column), small logo in a corner.
+- One subject, one highlighted part. No numbered callouts on thumbnails (too fine at phone size; they belong in the video).
+- The text adds tension to the image, it doesn't caption it. Test: does text + image make the viewer need the title or the click?
+- Check every thumbnail at phone size (about 160px wide) before publishing.
 
 ## Production pipeline (per video)
-Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (steps, commands, gates, lessons). Short version: topic → script with cold open → fact-check → shot list → voice first (ElevenLabs, timestamps) → build in blocks timed to the voice → sound (Lumina library first) → music bed → finalize at -14 LUFS → user lock. Each episode lives in `episodes/<NN-slug>/`; `episodes/_template/` starts a new one.
+Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (steps, commands, gates, lessons). Short version: topic → **packaging angle first** (title + thumbnail text, see Packaging) → script with cold open that pays it off → fact-check → shot list → voice first (ElevenLabs, timestamps) → build in blocks timed to the voice → sound (Lumina library first) → music bed → finalize at -14 LUFS → user lock → package and publish (`publish.md` per episode). Each episode lives in `episodes/<NN-slug>/`; `episodes/_template/` starts a new one.
 
 ## Platform facts to respect
 - YouTube Partner Program: 1,000 subscribers plus 4,000 watch hours, or 10M Shorts views in 90 days. Expect 6–12 months before meaningful ad money.

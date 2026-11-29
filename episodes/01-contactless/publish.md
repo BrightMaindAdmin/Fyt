@@ -1,0 +1,26 @@
+# Publish: ep01 How a chip with no battery pays for your coffee
+
+Status: ready to post (video locked 29 Nov 2026: `final/whyre-ep01-contactless.mp4`). Rules: CHANNEL.md → Packaging, Thumbnails. Angle under test: **twist fact**.
+
+| Field | Text |
+|---|---|
+| Shorts title | When You Tap Your Card, No Money Moves |
+| Alternative title (later test) | Your Card Has Half a Second to Prove It's Real (drafted in the thumbnails conversation against the old opening; true, but a weaker match to the final cold open) |
+| Thumbnail text + source frame | £0.00 MOVED, on the cold-open frame with the coin stack (about 0:02); one amber circle on the coins. Final design: per CHANNEL.md Thumbnails / the thumbnails work. |
+| Hashtags | #howitworks #contactless #explained #tech |
+| TikTok caption | You tap, it beeps, you leave… and no money has moved. Here's what your card actually does. #howitworks #contactless #explained |
+| Pinned comment | What should we cut open next: your Wi-Fi router, noise-cancelling headphones, or GPS? |
+
+## Description
+When you tap a contactless card, a chip with no battery wakes up from the reader's magnetic field, proves it's genuine with a one-time code, and your bank approves the payment in seconds. But no money moves yet: your bank only promises to pay, and the cash settles later in batches, usually over the next day or two.
+
+Sources: Visa contactless paper (https://bd.visa.com/dam/VCOM/regional/ap/documents/vca-contactless-opinion-paper-ap.pdf) · EMV cryptograms, IBM (https://www.ibm.com/docs/en/SSLTBW_2.3.0/com.ibm.zos.v2r3.csfb400/EMVTrans.htm) · Clearing vs settlement, Stripe (https://stripe.com/gb/resources/more/clearing-vs-settlement-in-payments)
+
+## Posting
+- Slot: first post on the channel. Pick a weekday evening (UK) and keep the same slot for ep02.
+- YouTube Shorts + TikTok, same day. Upload manually.
+- AI disclosure: voice is AI-generated (ElevenLabs), visuals are animated diagrams. As I understand YouTube's and TikTok's rules, the label is for realistic content that could be mistaken for real people or events, so it shouldn't be required here; if the upload screen asks, answer it honestly.
+
+## After posting
+- Links: YouTube <url>, TikTok <url>
+- 48h / 7d: % stayed, average % viewed, shares and subs per 1,000 views

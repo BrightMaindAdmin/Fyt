@@ -39,7 +39,8 @@ remotion/public/
 1. Copy `episodes/_template/` to `episodes/<NN-slug>/` and fill in `episode.json`. Keep the channel voice unless the user says otherwise. Set `id` (`ep02`), `composition` (`ep02`) and `paths`.
 2. Create `remotion/src/ep<NN>/` with a `timing.ts` like ep01's, and register compositions in `remotion/src/Root.tsx` with ids `ep<NN>`, `ep<NN>-b<k>`.
 
-### 1. Script (Opus)
+### 1. Packaging angle, then script (Opus)
+- **Angle first** (CHANNEL.md, Packaging): pick the title + thumbnail-text pair (outcome or open loop; trigger: belief reversal, hidden knowledge, blind mechanism, open loop with stakes) before writing. Line 0 must make the same promise as the title.
 - Shorts are 60-90s; about 3 words per second as voiced (ElevenLabs at speed 1.1 ran 250 words to 84s).
 - Line 0 is the **cold open**: the most surprising true fact plus "here's what actually happens". The last act pays it off ("Remember: ...") and the last line calls back to the first image.
 - One idea per line. Avoid lines that read as instructions to the viewer when they describe someone else ("Copy this message" became "So even if a thief copies it"). Avoid vague verbs ("the reader lets go"); say what happened.
@@ -47,6 +48,7 @@ remotion/public/
 
 ### 2. Fact-check (Opus)
 - Check every claim on the web; record a verdict, the source and any line edit in `shot_list.md` (see ep01's table). Flag, don't assert. Mark checked shots with ⚑.
+- Fact-check the title and thumbnail claim too.
 - **Gate:** no unresolved "Wrong" verdicts. The script is frozen for voicing.
 
 ### 3. Shot list (Opus)
@@ -98,6 +100,14 @@ tools/finalize.sh <slug> v1             # renders composition, encodes -14 LUFS 
 - Check that the printed loudness is -14 ±0.5 LUFS and the peak is at most -1.0 dBFS. Sample frames across the final file. Send the user the MP4.
 - Iterate on the user's notes (timestamps → shot lines in `vo.ts`), re-finalize with a new tag, and keep only the latest delivery file in the tree (older ones live in git history).
 - **Gate:** the user locks it. Record the status, decisions and resume point in `NOTES.md`, and commit.
+
+### 9. Package and publish
+- Write `episodes/<slug>/publish.md` from `episodes/_template/publish.md`: Shorts title (repeats the cold open's promise), an alternative title, description (2-3 plain sentences + sources for any surprising claim), hashtags (3-5), pinned comment (a question that invites topic requests), TikTok caption, thumbnail text + source frame, posting slot, AI-disclosure note.
+- Every packaging claim must already be in the fact-check table.
+- **Thumbnails:** follow CHANNEL.md (Thumbnails). If a thumbnail template or generator exists in the repo (`brand/` or `thumbnails/`), use it; don't invent a parallel one.
+- Space episodes that test different hook angles at least 3 days apart, at the same posting time, so each gets clean numbers. Post to YouTube and TikTok the same day.
+- Uploading stays manual for now (YouTube API uploads from an unaudited project are locked private). Revisit scheduling tools when posting daily.
+- **Gate:** the user posts. Record the publish date and links in `NOTES.md`; read the 48h and 7-day numbers into CHANNEL.md's angle test.
 
 ## Lessons from episode 01
 - Estimate shot lengths from the voice, not from words per second: ElevenLabs took 92s raw and 84s after trimming pauses for a "67s" script.

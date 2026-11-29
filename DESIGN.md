@@ -105,6 +105,6 @@ Callout and label words are sentence case in Plex ("Reader coil"); stage labels 
 
 Locked 29 Nov 2026; files in `brand/`. The wordmark is WH**Y**RE in Anton, bone on teal; the Y is an amber circuit trace (two pads, a junction node, a stem) whose stem runs on as the wire to a ring under the E. The avatar is the circuit Y alone. Tagline: "Complexity, simplified" (IBM Plex Sans 500). On light backgrounds use the deeper amber #E09400 and teal text. Never redraw it by hand; export from `brand/build.py`.
 
-## 8. Thumbnails and titles (to build)
+## 8. Thumbnails and titles
 
-The thumbnail is the hook frame: dark teal, the object with the scan band, numbered callouts, the hook line in big Anton, and the topic obvious at phone size. Titles read "How X ..." plus the surprising fact.
+Rules live in `CHANNEL.md` (Packaging, Thumbnails), agreed with the parallel thumbnails conversation on 29 Nov 2026. In short: angle first; title + thumbnail carry an outcome or an open loop; one subject cut open by the scan band with **one** part circled in amber; 2-3 words of Anton that add tension rather than caption; small circuit-Y mark in a corner; **no numbered callouts** on thumbnails; check at ~160px wide. For Shorts the cold open is the packaging, so the title repeats the cold open's promise.

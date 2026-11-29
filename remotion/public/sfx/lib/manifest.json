@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "engine": "wav",
+  "sounds": {
+    "menu-confirm-pluck": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "516c22f342667bc02d5ff6c2ddd3243e6f02667c48a62bb44ef5b71946b5e37e",
+      "files": [
+        {
+          "path": "audio/menu-confirm-pluck-01.wav",
+          "sha256": "b1954b4c6d2eeced2d5312ed37952a84f59a6698a4c0244ed6c39b98702c71ed",
+          "seed": 104729
+        },
+        {
+          "path": "audio/menu-confirm-pluck-02.wav",
+          "sha256": "e8636288c1205babfeeb7968d47b73b259469ce9e8877c54d6483eec3dae377b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/menu-confirm-pluck-03.wav",
+          "sha256": "a356ec9632040370c6d62e19acf55d4c842a850d37622892dafe5db56bae0a42",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "paper-cutaway-split-view-slide": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "5c9808628e216b6a1b77b3206bb9b1bca889dcbcf52183d1dd2fee589c21f42d",
+      "files": [
+        {
+          "path": "audio/paper-cutaway-split-view-slide-01.wav",
+          "sha256": "86a8d3e168e0db4dfe8c6069b81db7f36ab7b8e209f9ecddef731d5739841de3",
+          "seed": 104729
+        },
+        {
+          "path": "audio/paper-cutaway-split-view-slide-02.wav",
+          "sha256": "7b9e64e5f4bd8aab5bbcedca9962b429579e0f88fea2c95dc07e79864fc3ff9b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/paper-cutaway-split-view-slide-03.wav",
+          "sha256": "43ec35c098fb512702e901b270a2cd2a295305d452637ca480bbd086f6ae6825",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "wide-product-reveal-swell": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "041568905b8eafcd6dc97ff8e051f2a8168a251b7b6136c5faacd31c34408acb",
+      "files": [
+        {
+          "path": "audio/wide-product-reveal-swell-01.wav",
+          "sha256": "80ecf620ded58421139b16d7c27784d1025ffc070be09c43b34bf4f7c54aa1eb",
+          "seed": 104729
+        },
+        {
+          "path": "audio/wide-product-reveal-swell-02.wav",
+          "sha256": "b3e2da6e2f4fd5eac62b6edcf071fb55bb2df45ae0c6c5e6b69cb150e6abef07",
+          "seed": 112920
+        },
+        {
+          "path": "audio/wide-product-reveal-swell-03.wav",
+          "sha256": "83b4273d34741ac8697904fcc188a60e021798c373bd93b0b7875bafb7fc1bf8",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "armor-break-dry-crack-and-scrape": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "1bd40edf4940006922a969cfc2fa67f22c929ad2292b36ed3de1532247c54e49",
+      "files": [
+        {
+          "path": "audio/armor-break-dry-crack-and-scrape-01.wav",
+          "sha256": "ba5646abf9955ecc49f55e510ea069349aa2c568ca703cd9b93259acb7f57446",
+          "seed": 104729
+        },
+        {
+          "path": "audio/armor-break-dry-crack-and-scrape-02.wav",
+          "sha256": "272ea3e52441d5b19f187bf8728af6963d08c89c611acee308114c4abfc9fab9",
+          "seed": 112920
+        },
+        {
+          "path": "audio/armor-break-dry-crack-and-scrape-03.wav",
+          "sha256": "89e137e54100070595150c7c7b09b7cb7a08fc1e5a768d7295932e0bd1e9a492",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "armored-hatch-latch-dogs-engage": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "e8e1b374ef6d64bf0b6b5a09921cfa014226358b1b8384dab6a71ce35b105e4f",
+      "files": [
+        {
+          "path": "audio/armored-hatch-latch-dogs-engage-01.wav",
+          "sha256": "fc3aa1c2325f9655614bdf9dfcaa7bfeaae51b14aadea7af5cecb58dad4c8bab",
+          "seed": 104729
+        },
+        {
+          "path": "audio/armored-hatch-latch-dogs-engage-02.wav",
+          "sha256": "4b9174ebd11694fd11bfeab67674fe95d3bc029e30a51dcc0284c3e62ff3f5af",
+          "seed": 112920
+        },
+        {
+          "path": "audio/armored-hatch-latch-dogs-engage-03.wav",
+          "sha256": "7476a33e928dc34b893dd6fbdfea7b3f8f9510559c8f602453cb31603e4e77a2",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Metal_Hatch_Small_Fumble_Close_01",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/718442/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "mechanism.mp3",
+          "author": "Rhulk",
+          "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "brushed-metal-title-rise": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "c0261cc424e939b1cc53b5a7d550de5c78d970df8236fb9c3f0cd2b3c9771522",
+      "files": [
+        {
+          "path": "audio/brushed-metal-title-rise-01.wav",
+          "sha256": "72cc59de70b27481d7f88e595c8f5b896d890f0fec2495d87f8de327d7034311",
+          "seed": 104729
+        },
+        {
+          "path": "audio/brushed-metal-title-rise-02.wav",
+          "sha256": "98f67b4bad38d4a1a5893d6f3a5192a616b7e3c9a70d22fb59248965e6c2573b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/brushed-metal-title-rise-03.wav",
+          "sha256": "ec0aa8a09b08605df4ea32fbde5483f94e9751ab3ad1faebf6f87eeafa1545ca",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "chiclet-keyboard-typed-word": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "96d62514379e0aa99333aa504063c3c806c2fea19c0105a8bbc725226e767c33",
+      "files": [
+        {
+          "path": "audio/chiclet-keyboard-typed-word-01.wav",
+          "sha256": "7a685f050da26ccf1deff6ef15381e21dabd7ab79549819ea7fad60920bbc1ec",
+          "seed": 104729
+        },
+        {
+          "path": "audio/chiclet-keyboard-typed-word-02.wav",
+          "sha256": "bd4501e10f58edf037ba4b3a98c06438711a78f56b1d9a0e201be2164faac201",
+          "seed": 112920
+        },
+        {
+          "path": "audio/chiclet-keyboard-typed-word-03.wav",
+          "sha256": "ddf7802bbb030377cf54f117fe26dac393ee6c5d5b2c3eaf4fb5abe0805c9b79",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Keyboard typing",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/447909/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "console-error-buzz": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "7891c2a263fcbea696fbe09492b2e4a2aa3cecb7c0c3ebd7486233fc6ce33421",
+      "files": [
+        {
+          "path": "audio/console-error-buzz-01.wav",
+          "sha256": "55a006bb67d0eb7f62cd5b0314ca0b33c60d161bb604803f1fa4d01d20ac7665",
+          "seed": 104729
+        },
+        {
+          "path": "audio/console-error-buzz-02.wav",
+          "sha256": "55a006bb67d0eb7f62cd5b0314ca0b33c60d161bb604803f1fa4d01d20ac7665",
+          "seed": 112920
+        },
+        {
+          "path": "audio/console-error-buzz-03.wav",
+          "sha256": "55a006bb67d0eb7f62cd5b0314ca0b33c60d161bb604803f1fa4d01d20ac7665",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "dashboard-vent-dial-sweep": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "72d30a48870b29e6cb83080c688f08b1c21eaf132de90ac17a54ca0b0be2db9b",
+      "files": [
+        {
+          "path": "audio/dashboard-vent-dial-sweep-01.wav",
+          "sha256": "a0953b4ccdb98fddbb6631297ad014b27df77f7222b141a88e6d66fa72439eda",
+          "seed": 104729
+        },
+        {
+          "path": "audio/dashboard-vent-dial-sweep-02.wav",
+          "sha256": "b4a198516e2fccd6423351b003fa6650157c0654bfa6ab21428dc53312aa532a",
+          "seed": 112920
+        },
+        {
+          "path": "audio/dashboard-vent-dial-sweep-03.wav",
+          "sha256": "c3ee088af520d7825199d113db2f46f3ed8cf0b7b10c57e2533d5756e8ed6091",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Light Switch On Off.flac",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/183994/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "data-visualization-rising-accent": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "06615ffdad72bf5f17b6d6f35d8a92217ee5f444c5506180c2a7d0959a2dabf5",
+      "files": [
+        {
+          "path": "audio/data-visualization-rising-accent-01.wav",
+          "sha256": "368e932ac35fdea89bcb18e5edaa7854d9e3d768eed0a05492568586207be7ad",
+          "seed": 104729
+        },
+        {
+          "path": "audio/data-visualization-rising-accent-02.wav",
+          "sha256": "9d3f7b0ce7a1a268ac82d4acaa352b2282ef052e6e79668b5293821341e26a1d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/data-visualization-rising-accent-03.wav",
+          "sha256": "1f68c07252c32423b6a923bae26faf55055e8ef647aed74731506ec07321fecf",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "deep-habitat-air-mixer-connects": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "65acfd8a84c9fc072d3d3f17ebdcba177a9244d6fb486e04bf7f8a94f72ca534",
+      "files": [
+        {
+          "path": "audio/deep-habitat-air-mixer-connects-01.wav",
+          "sha256": "4105711cf953fc5eea3a0356f72a59cff03c28f42762403710001345fb72f909",
+          "seed": 104729
+        },
+        {
+          "path": "audio/deep-habitat-air-mixer-connects-02.wav",
+          "sha256": "e1e5e67eacd7a25b93e7a5c1bbd5f70a5fb31e8d644ea711e89b609407fecc17",
+          "seed": 112920
+        },
+        {
+          "path": "audio/deep-habitat-air-mixer-connects-03.wav",
+          "sha256": "6c0a67e3cfee33bdf2c991738c530b9413620afa100bd79536846ac29d1582d1",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "desktop-printer-paper-feed-engagement": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "c0a67e1862aaacff363c086395fbdd0945e7425a5c974dd36fb026148ebd26a7",
+      "files": [
+        {
+          "path": "audio/desktop-printer-paper-feed-engagement-01.wav",
+          "sha256": "cd4afdbf35877a7b1dbc91346c278bcb5e7e2f671e44df3f470927981d4f5ae1",
+          "seed": 104729
+        },
+        {
+          "path": "audio/desktop-printer-paper-feed-engagement-02.wav",
+          "sha256": "9b2ff4f47b107253235b553440a16b0171ad23e562b898fbc19daa9e5f7c2236",
+          "seed": 112920
+        },
+        {
+          "path": "audio/desktop-printer-paper-feed-engagement-03.wav",
+          "sha256": "b761e45ecf16d28c37576ec6771f4c7cfab042479c4a99242d47001c9ba6fc76",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Ratchet Wrench Fast Multiple",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "dry-rope-drawn-over-a-beam": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "0c222e5fde6a119f37a1fe54471bbaa8919c72f94a8513692a280ca22d04295a",
+      "files": [
+        {
+          "path": "audio/dry-rope-drawn-over-a-beam-01.wav",
+          "sha256": "f24889a0b5847833351e737bd16f70a67301ba00db9524f446963a0661403763",
+          "seed": 104729
+        },
+        {
+          "path": "audio/dry-rope-drawn-over-a-beam-02.wav",
+          "sha256": "8124cc421f615da80a68b530657f1db97c7aff1eee7d81f761ae4516b913a93f",
+          "seed": 112920
+        },
+        {
+          "path": "audio/dry-rope-drawn-over-a-beam-03.wav",
+          "sha256": "d2b4494f517b90c3db2aadc3e8b3d68282eddcf292cb9b77a570c58892540608",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Leather",
+          "author": "Vendarro",
+          "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "TELV 152 Burlap Bag Rustles.mp3",
+          "author": "mf_gloom",
+          "url": "https://freesound.org/people/mf_gloom/sounds/517849/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "glass-edge-title-rise": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "4ab41e76141d68d59518da562f75892260b4a736e96f7272aa5e55355e1cd3b7",
+      "files": [
+        {
+          "path": "audio/glass-edge-title-rise-01.wav",
+          "sha256": "218e08b6f45a4c092f58b203c8f50ef3b7741465fed6d2b11c050443dbbb1bca",
+          "seed": 104729
+        },
+        {
+          "path": "audio/glass-edge-title-rise-02.wav",
+          "sha256": "8b74187262d27deeaffd234bf4bc351baa57403e16d88e6626a77af8f0705830",
+          "seed": 112920
+        },
+        {
+          "path": "audio/glass-edge-title-rise-03.wav",
+          "sha256": "97fb3efc982b0339a52bb7f5f634425aaecc30ae3045d4c44b0a74df3718b11e",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "greenhouse-timer-dial-index": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "09512da165ea1768708968a5ddf6213fe084663b4bb2d9f84dc7824035061169",
+      "files": [
+        {
+          "path": "audio/greenhouse-timer-dial-index-01.wav",
+          "sha256": "952749795ba5f4c44b94c5f7f45bd82de8559fb3d5afa3885489bcd29a6f2693",
+          "seed": 104729
+        },
+        {
+          "path": "audio/greenhouse-timer-dial-index-02.wav",
+          "sha256": "bf55ffd1d1be26f90a32c36a012115ad8d08ad9aa41d8823a1f0249946c19620",
+          "seed": 112920
+        },
+        {
+          "path": "audio/greenhouse-timer-dial-index-03.wav",
+          "sha256": "5dfbb4b49ad97b9fefad4fcc3fe4afcd8b5d3984385dc4bf018c4d24aeb2174c",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Light Switch On Off.flac",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/183994/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "microwave beep.wav",
+          "author": "photogtony",
+          "url": "https://freesound.org/people/photogtony/sounds/242006/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "healing-spell-bloom": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "3c105af4b9f8c32b05bf7b9d029fdd0dfef8db561268d8001fe547f1e4881f76",
+      "files": [
+        {
+          "path": "audio/healing-spell-bloom-01.wav",
+          "sha256": "61a84c5678a0163a906d5f5e56991b62c4f81d59d76e8d3acfc2b230b6026e22",
+          "seed": 104729
+        },
+        {
+          "path": "audio/healing-spell-bloom-02.wav",
+          "sha256": "6d55287fb24f1af3d5f82382d1492cfd728ccbb730ccc8ecc18b0c4da8a7aa5d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/healing-spell-bloom-03.wav",
+          "sha256": "87247b46728951097483e299f00acd89d84a89516f24ee94602406c27beb8ec2",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "heavy-cabinet-closes-on-a-latch": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "45ca8c9713ef1a8ea0f47f63a68250be5608d421f7e5a82a46ee5c9955f09d19",
+      "files": [
+        {
+          "path": "audio/heavy-cabinet-closes-on-a-latch-01.wav",
+          "sha256": "7a58a580c3f455d851a1dcf7ee15d6071348039f4abf4d6dfa2580907d4c2d9a",
+          "seed": 104729
+        },
+        {
+          "path": "audio/heavy-cabinet-closes-on-a-latch-02.wav",
+          "sha256": "4da65fbeab09ff053671ccc7326bc8988c139963cb1f73d83d9d2df7daf9b41c",
+          "seed": 112920
+        },
+        {
+          "path": "audio/heavy-cabinet-closes-on-a-latch-03.wav",
+          "sha256": "322a4fa577cb8332cc90e83036f3c2c83fa50c8c4e390fa39c2605575c4bf3d2",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Steel Drawer Open & Close",
+          "author": "The_Isot_is_Back",
+          "url": "https://freesound.org/people/The_Isot_is_Back/sounds/643502/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "mechanism.mp3",
+          "author": "Rhulk",
+          "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Ratchet Wrench Fast Multiple",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Light Metal Chain Shake",
+          "author": "loganzsound",
+          "url": "https://freesound.org/people/loganzsound/sounds/874471/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "journal-objective-stamped-complete": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "907f73e490e51d5403ddf9f47570777c5e364f6659d270248fee7131deda3d45",
+      "files": [
+        {
+          "path": "audio/journal-objective-stamped-complete-01.wav",
+          "sha256": "fad92eaaf6d9b0e2170db27540ad8364d28e01723d12abaa18c4dbb5d1b65a8e",
+          "seed": 104729
+        },
+        {
+          "path": "audio/journal-objective-stamped-complete-02.wav",
+          "sha256": "9fbcb6a31d02cabbe7194996bdba5caed4b79a795aa470a19ee8a9c0a8374606",
+          "seed": 112920
+        },
+        {
+          "path": "audio/journal-objective-stamped-complete-03.wav",
+          "sha256": "8d505944167e473e3ace62ec623b8f53f8af3d7a8a25432ba67f2593ca207c24",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "buchklapp",
+          "author": "opriema",
+          "url": "https://freesound.org/people/opriema/sounds/749741/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "laptop-scissor-keyboard-typed-word": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "fd3842b8b9f3edacbafc3e42a2b2057e595183c95bbfaf460e8d99a2d31ca941",
+      "files": [
+        {
+          "path": "audio/laptop-scissor-keyboard-typed-word-01.wav",
+          "sha256": "a5de8b71f712e042f6aa0538a375401541195fe05fc9780fc7b142df99611026",
+          "seed": 104729
+        },
+        {
+          "path": "audio/laptop-scissor-keyboard-typed-word-02.wav",
+          "sha256": "ec97f2e4b3554042765d43d20b9b19f60d7da6570483a4a65e81dabe72737490",
+          "seed": 112920
+        },
+        {
+          "path": "audio/laptop-scissor-keyboard-typed-word-03.wav",
+          "sha256": "d0b4d8eacb93d5669a3f66fb3ff89d97e3fd541f03054b5675c0d9aac4d58377",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Keyboard typing",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/447909/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "phone-notification-pop": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "6378df232cf9dcfd95781e9502403d72274f189703c73de8a7bd9af893fa83d3",
+      "files": [
+        {
+          "path": "audio/phone-notification-pop-01.wav",
+          "sha256": "97adf3a49de1bcb7eb1f7d3320e67dcebb9b9459453187c631302459c2bc6d9e",
+          "seed": 104729
+        },
+        {
+          "path": "audio/phone-notification-pop-02.wav",
+          "sha256": "97adf3a49de1bcb7eb1f7d3320e67dcebb9b9459453187c631302459c2bc6d9e",
+          "seed": 112920
+        },
+        {
+          "path": "audio/phone-notification-pop-03.wav",
+          "sha256": "97adf3a49de1bcb7eb1f7d3320e67dcebb9b9459453187c631302459c2bc6d9e",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "rotary-dial-reaches-its-end-stop": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "363f7318ea8e0c608f7c4e721c446f980b19819433ba76d4c741fdf7e3524f25",
+      "files": [
+        {
+          "path": "audio/rotary-dial-reaches-its-end-stop-01.wav",
+          "sha256": "befdd19781ad32a9c5796b72e629b81f25d01a91242976208eabc95d1c4f6eaa",
+          "seed": 104729
+        },
+        {
+          "path": "audio/rotary-dial-reaches-its-end-stop-02.wav",
+          "sha256": "bdd716fce801583c1d903d0594321adb6ec6f0c82bff8b01f6d85b6a78a06df4",
+          "seed": 112920
+        },
+        {
+          "path": "audio/rotary-dial-reaches-its-end-stop-03.wav",
+          "sha256": "5ef35ad796ba2c0b252699f01daff22c85ca35fd9bbfd66a6245b69c6570d0cf",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Ratchet Wrench Fast Multiple",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "scanner-focus-acquired": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "bd721383a68de7fbd0a48cea28527a4b66334ca61caf4f43e13a68638c52e8c8",
+      "files": [
+        {
+          "path": "audio/scanner-focus-acquired-01.wav",
+          "sha256": "7ef4b8b0dff1e69032fdba447bc734b3167b13ab4b60f83ca89273a869d5b040",
+          "seed": 104729
+        },
+        {
+          "path": "audio/scanner-focus-acquired-02.wav",
+          "sha256": "ada14110872c4d3a54cb7712af57437935152bc22fabeed12aadbd20c4ec7f21",
+          "seed": 112920
+        },
+        {
+          "path": "audio/scanner-focus-acquired-03.wav",
+          "sha256": "da11dafa66dcae5df504971da3de2950970295df28517ad84814d21c26dd9119",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "scanner-partial-detection": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "8e5fc3c68e1ca8a280e811e91dacdd53eef54192e6bc8676510bf9066e85ed36",
+      "files": [
+        {
+          "path": "audio/scanner-partial-detection-01.wav",
+          "sha256": "7a27afe3ee055e8f6870dbac7643526bd43191dc6527b21e71fd9fa4cacb1203",
+          "seed": 104729
+        },
+        {
+          "path": "audio/scanner-partial-detection-02.wav",
+          "sha256": "56502eac9abd6c611a0e11f64b13ee76a2f57acb6e1dd55dfaf271423e3e7f54",
+          "seed": 112920
+        },
+        {
+          "path": "audio/scanner-partial-detection-03.wav",
+          "sha256": "2c8f246e1090cb1a51f6fb352fe0eb3f6e5598ec0ce1f8dd058912e1b5002a23",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "tracing-paper-match-cut": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "b360858e6d730fbf32b11ac901b8bc6aa65f624147a23c5d38fb2bd597a33bda",
+      "files": [
+        {
+          "path": "audio/tracing-paper-match-cut-01.wav",
+          "sha256": "293111ea06f344f88a1e9a8352a4613dcec07ed63d6ce92ae4c1b1357b3113cb",
+          "seed": 104729
+        },
+        {
+          "path": "audio/tracing-paper-match-cut-02.wav",
+          "sha256": "1e646fde3dbd0bbfa75163d80249e2dfe23af3ae09239e7a6ec4ef9b18c4d245",
+          "seed": 112920
+        },
+        {
+          "path": "audio/tracing-paper-match-cut-03.wav",
+          "sha256": "edccc8c0a6b9b3333049fe6ceb65a7a047f7df92c4bc991bef43b36edce08294",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "tracing-paper-swipe-left": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "ad6e7d6aa6863dd08878375475cc01582deae677d3d50b8ddbe461d34c710c78",
+      "files": [
+        {
+          "path": "audio/tracing-paper-swipe-left-01.wav",
+          "sha256": "ada8da91ceff6eea2dc7480fc24b07172fdc6b9036123a867378ee965de6b200",
+          "seed": 104729
+        },
+        {
+          "path": "audio/tracing-paper-swipe-left-02.wav",
+          "sha256": "4eaf526153124b0c4aa1dd9c7adc6e3392b9e355f644903649f5492d231bcc83",
+          "seed": 112920
+        },
+        {
+          "path": "audio/tracing-paper-swipe-left-03.wav",
+          "sha256": "a1decffe28b32d6138be1e49998480f206c30f1e2d17f6bc55994a788f0441cb",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "tracing-paper-swipe-right": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "12099ebc1789a7d26ee375743c1d86f4edc2bd0ec7511e1ee9e5ae2b5647653f",
+      "files": [
+        {
+          "path": "audio/tracing-paper-swipe-right-01.wav",
+          "sha256": "54bb5b7d198e7fc92532bdc1e24b71f51f82f579a3903338ded1acf787b90589",
+          "seed": 104729
+        },
+        {
+          "path": "audio/tracing-paper-swipe-right-02.wav",
+          "sha256": "79e771f4e2566d04e4db04a501ea5ae052a3ff2ed188370d5bdb6d8eeaf15d86",
+          "seed": 112920
+        },
+        {
+          "path": "audio/tracing-paper-swipe-right-03.wav",
+          "sha256": "dfbe9bbc024ff92fab56fb8b6ee449e84088c84b9c386ce7f0070dfb0d78872c",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    }
+  }
+}

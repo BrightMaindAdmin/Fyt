@@ -7,7 +7,7 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Angle: **everyday tech you use daily but don't understand.** Mostly digital and electrical things (payments, wireless, sensors, audio), explained with clean diagrams of signals, flows and layers.
 - Why that angle: big search demand, and the big mechanical-engineering channels (Branch Education, Animagraffs, Jared Owen, Real Engineering) own high-end 3D cutaways of engines and machines. Don't compete there; win on everyday digital/electrical topics where clear 2D/isometric diagrams beat 3D.
 - Scope extension (decided 28 Nov 2026): **robotics and electromechanical tech** is in, where the explanation is sensors, control and signals (robot vacuums, robot arms, servos, e-bikes, lifts, self-checkout scales). **Purely mechanical topics** (engines, gearboxes, watches) are out as a pillar. That's where the 3D channels win; do one only occasionally.
-- Second strand (planned): **how AI works, in plain English.** Runs inside the same channel, not as a separate one. Evergreen concepts first (how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work). Avoid model-specific news, which dates fast. 3Blue1Brown, Welch Labs and IBM Technology own the deep end; our gap is plain-English and practical.
+- Second strand (now leading the next five episodes): **how AI works, in plain English.** Runs inside the same channel, not as a separate one. Evergreen concepts first (how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work). Avoid model-specific news, which dates fast. 3Blue1Brown, Welch Labs and IBM Technology own the deep end; our gap is plain-English and practical.
 
 ## Audience and promise
 - General viewers who are curious about the devices in their pocket and house. No prior knowledge assumed.
@@ -16,15 +16,36 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 ## Format
 - Long-form: 6–10 min, 16:9, 1920x1080. This is where watch time and ad money come from.
 - Shorts/TikTok: 2–3 vertical cuts (1080x1920, 30–60s) from each long video, for discovery.
-- The pilot is a ~67s vertical short to prove the look first; long-form comes after.
-- Captions: 1–3 words, timed to the voice, lower middle.
+- Episode 01 is an 85s vertical short that proved the look; long-form comes after.
+- Captions: the spoken line, 2–4 words at a time, timed to the voice, bottom of frame (DESIGN.md §3).
 
-## Topic backlog (first 10)
-Each topic has a packaging angle (see Packaging below). ⚑ = check the claim at fact-check before using it.
+## Next episodes: AI run with angle tests (decided 29 Nov 2026, revised same day)
+The next four episodes are about AI, chosen for intrigue and stakes rather than "how it works" basics (the user rejected next-word prediction, tokens, hallucination, diffusion and context-window topics as not gripping enough, and also the reward-hacking boat and adversarial-sticker stories). Each tests a different **hook angle**; house style, length (60–90s) and pipeline stay fixed.
+
+| Ep | Topic | Angle under test | Draft hook (fact-check before use) |
+|---|---|---|---|
+| 02 | Nobody fully knows how AI works, not even its makers (interpretability) (**locked 29 Nov 2026**) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
+| 03 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
+| 04 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
+| 05 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
+
+Rules for the AI strand:
+- Evergreen mechanisms only: no model-version news, no benchmark claims, no "AI will…" predictions. Name products in titles only where it helps search ("ChatGPT"); never show logos or UIs.
+- Fact-check harder than ep01. The AI field moves fast, so date-sensitive claims (e.g. "can't count letters") need hedging that stays true ("some models", "often").
+- New visual vocabulary to build once and reuse: token tiles (a `Packet` variant), probability bars, the model as a stack of iso layers, attention as `Wire`s between tokens, a noise field that resolves into an image. Add each to DESIGN.md when it's built.
+
+Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days):
+- **Stayed to watch vs swiped away** (Shorts feed): the hook's job. Aim for 70%+ staying.
+- **Average % viewed:** the story's job. Aim for 80%+ on a 60–90s Short.
+- **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
+- After ep05, rank the angles and make the winner the default hook style; retire the worst.
+
+## Topic backlog (after the AI run)
+Each topic has a packaging angle (see Packaging below; angles drafted in the parallel thumbnails conversation, 29 Nov 2026). ⚑ = check the claim at fact-check before using it.
 
 | # | Topic | Title angle | Thumbnail text | Trigger |
 |---|---|---|---|---|
-| 1 | Contactless payment (pilot, in progress) | Your Card Has Half a Second to Prove It's Real | 0.5 SEC | Open loop + stakes (fact-checked) |
+| 1 | Contactless payment (**ep01, locked**) | packaged to match its final cold open: see `episodes/01-contactless/publish.md` | | Twist fact (fact-checked) |
 | 2 | Noise-cancelling headphones | Your Headphones Make Noise to Kill Noise | ANTI-SOUND | Belief reversal |
 | 3 | Wi-Fi | Your Router Is a Radio Station That Talks Back ⚑ | IT'S A RADIO | Hidden knowledge |
 | 4 | Induction hobs | Your Hob Doesn't Heat the Pan. The Pan Heats Itself. ⚑ (glass warms from the pan) | COLD HOB | Belief reversal |
@@ -32,35 +53,35 @@ Each topic has a packaging angle (see Packaging below). ⚑ = check the claim at
 | 6 | GPS | Your Phone Never Talks to GPS Satellites | IT ONLY LISTENS | Belief reversal |
 | 7 | Touchscreens | Why Your Screen Ignores You in Gloves | GLOVES? | Open loop |
 | 8 | Microwaves | Microwaves Don't Cook From the Inside Out | MYTH | Belief reversal |
-| 9 | Wireless charging | Your Bank Card and Wireless Charger Use the Same Trick | SAME TRICK | Open loop, links to the pilot |
+| 9 | Wireless charging | Your Bank Card and Wireless Charger Use the Same Trick | SAME TRICK | Open loop, links to ep01 |
 | 10 | Passwords | Good Websites Don't Know Your Password | THEY DON'T KNOW IT | Hidden knowledge |
 
 Robotics/electromechanical candidates: how a robot vacuum maps your room, how a robot arm knows where it is (servos and encoders), how an e-bike knows how hard to help, how a self-checkout knows you skipped an item.
 
-AI strand candidates: how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work.
+More AI candidates: how voice assistants hear their wake word, how AI recommends your next video, how a chatbot is trained to be helpful, what "parameters" actually are.
 
 ## Visual approach (decided)
 - **Motion graphics built in code, not character animation.** A hand-drawn caricature cartoon was tested and rejected: drawing characters by code looked poor. Don't go back to characters.
 - Remotion is the core renderer (React, frame-exact, deterministic).
 - anatomy skill for hero figures: detailed isometric machines whose working *is* the explanation. Retinted to the channel palette.
-- Lumina SFX v1.5 for sound: a fixed house sound kit placed on exact frames, so every video sounds the same.
+- Sound: Lumina SFX library first, ElevenLabs-generated sounds for gaps, ElevenLabs voice and music (DESIGN.md §6).
 - Optional later: three.js via Remotion for occasional 3D, Lottie for bought icons, Manim only for maths-heavy AI topics, Blender MCP once the channel is proven.
 
-## Brand (name locked; look still draft)
-- Look: the **Cutaway** direction (scan band, palette below). Cutaway is no longer the name.
-- Name (LOCKED 28 Nov 2026): **Whyre**. YouTube handle **@whyrehq** (@whyre is taken on YouTube). Use whyrehq on every platform.
-  - Name checks: no other YouTube channel or podcast called Whyre found. Other users of the name: WHYRE, a small London venture advisory (whyre.io, Whyre Limited 12783170); Whyre Technologies (Singapore IoT); Argon Transform aka Whyre (helmet AR). No WHYRE trademark (Whyred, a Swedish fashion brand, is unrelated). whyre.com redirects to an unrelated site.
-  - Origin: say "wire"; why + wire. Earlier options considered and set aside: Invisible Machines, Inner Thread, Inside Line, Inner Loop, Innards, Lumacut, Cutaway. Dropped: The Hidden Layer (HiddenLayer is an AI security company).
-  - Brand idea to carry over: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object, the line shows how it works. Possible sign-off: "Follow the wire."
-  - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
-  - Still open (user): confirm whyrehq on TikTok and Instagram; pick up whyre.tv or whyre.co; recheck UK IPO/USPTO Class 41 before any paid branding.
-- Logo (LOCKED 29 Nov 2026): Anton wordmark WH + circuit-trace Y + RE in amber; the Y's stem continues as the wire to a ring under the E. Avatar is the circuit Y alone (amber on teal). Tagline: "Complexity, simplified" (IBM Plex Sans 500). Sources and exports in `brand/` (`python3 brand/build.py && node brand/render.js`); on light backgrounds use amber #E09400. Banner keeps logo and tagline inside YouTube's 1546x423 safe area (check with brand/png/banner-safe-check.png).
-- Palette: deep teal #0B3A40, scan dark #072A2F, bone #E8F3EE, signal amber #FFB020, shell sand #D8C7A0.
-- Type: Anton for titles, IBM Plex Sans for labels and callouts.
-- Signature device: a **scan band** sweeping across an everyday object to reveal its working parts inside (amber on dark teal). Used in the logo, avatar, thumbnails and as the in-video transition. Plus numbered part callouts borrowed from patent drawings.
-- Alternatives considered: "Exploded View" (patent drawing on paper, magenta, numbered "Fig." episodes) and "Gubbins" (two-ink riso, objects split open). The user wants a mixture overall, with Cutaway leading.
-- Mockups (logo, avatar, palette, two thumbnails per direction) are on the "Channel brand mockups" Design canvas in claude.ai.
-- When locked: write it as a DESIGN.md (Google Labs spec) so the style travels with the project.
+## Brand (locked 29 Nov 2026)
+- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user; @whyre is taken on YouTube). Use whyrehq everywhere. Still to do by the user: Instagram, whyre.tv or whyre.co, recheck UK IPO/USPTO Class 41 before any paid branding.
+  - Name checks (28 Nov 2026, from a parallel session): no other YouTube channel or podcast called Whyre. Other users of the name: WHYRE, a small London venture advisory (whyre.io, Whyre Limited 12783170); Whyre Technologies (Singapore IoT); Argon Transform aka Whyre (helmet AR). No WHYRE trademark found (Whyred, a Swedish fashion brand, is unrelated). whyre.com redirects to an unrelated site.
+- The visual system first drafted as "Cutaway" is now simply the Whyre house style, specified in **DESIGN.md** (palette, type, devices, motion, sound, loudness). The reference is episode 01.
+- Brand idea: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object. Possible sign-off: "Follow the wire."
+- Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
+- **Logo (locked 29 Nov 2026, made in a parallel session):** Anton wordmark WH + circuit-trace Y + RE in amber; the Y's stem continues as the wire to a ring under the E. Avatar is the circuit Y alone (amber on teal). Tagline: **"Complexity, simplified"** (IBM Plex Sans 500). Sources and exports in `brand/` (`python3 brand/build.py && node brand/render.js`); on light backgrounds use amber #E09400. Banner keeps logo and tagline inside YouTube's 1546x423 safe area (check with `brand/png/banner-safe-check.png`). Concepts A–E and the comparison sheets (`brand/png/logo_options.png`, `logo_e.png`) are kept for reference.
+
+## Packaging (titles, thumbnails, hooks): decided 29 Nov 2026 (parallel thumbnails conversation)
+Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
+- **Pick the angle before designing anything.** A strong angle with plain execution beats a polished thumbnail with no angle.
+- **Our triggers, in order of fit:** belief reversal (a common myth corrected), hidden knowledge (the surprising thing inside), blind mechanism (point at a part without naming what it does), open loop with stakes.
+- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Our credibility is accuracy; every packaging claim must survive the fact-check.
+- **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
+- **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? The title should say the same thing as the cold open, not a different hook.
 
 ## Packaging (titles, thumbnails, hooks) — decided 29 Nov 2026
 Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
@@ -77,16 +98,7 @@ Rule: every title + thumbnail pair must carry an **outcome** or an **open loop**
 - Check every thumbnail at phone size (about 160px wide) before publishing.
 
 ## Production pipeline (per video)
-1. Pick a topic from the backlog.
-2. Pick the packaging angle first (title + thumbnail text, see Packaging), then research and write the script to pay it off (brisk, ~3.5 words/sec, no filler). Open on the strangest moment, end on a line that lands the point.
-3. Fact-check and flag anything unconfirmed, including the title and thumbnail claim. Errors kill an explainer channel.
-4. Voiceover: the user records it, or uses a text-to-speech tool. Time every shot and caption to the words.
-5. Shot list: every clause gets a visual; change the picture roughly every 2–3s; camera never fully still.
-6. Build scenes from the reusable Remotion components (card, chip, labels, timer, transitions, scan band).
-7. Sound: place house SFX cues on exact frames, mixed under the voice.
-8. Render, review stills and the full cut, fix, re-render.
-9. Thumbnail and title: house thumbnail look plus the angle chosen in step 2; check at phone size.
-Once one video comes out well, package this pipeline as a Claude skill so each new topic starts from the kit.
+Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (steps, commands, gates, lessons). Short version: topic → **packaging angle first** (title + thumbnail text, see Packaging) → script with cold open that pays it off → fact-check → shot list → voice first (ElevenLabs, timestamps) → build in blocks timed to the voice → sound (Lumina library first) → music bed → finalize at -14 LUFS → user lock → package and publish (`publish.md` per episode). Each episode lives in `episodes/<NN-slug>/`; `episodes/_template/` starts a new one.
 
 ## Platform facts to respect
 - YouTube Partner Program: 1,000 subscribers plus 4,000 watch hours, or 10M Shorts views in 90 days. Expect 6–12 months before meaningful ad money.

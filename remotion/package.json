@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "render": "remotion render src/index.ts Tap out/tap.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
-    "still": "remotion still src/index.ts Fig out/fig.png --browser-executable=/opt/pw-browsers/chromium_headless_shell"
+    "render": "remotion render src/index.ts --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "still": "remotion still src/index.ts --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "compositions": "remotion compositions src/index.ts --browser-executable=/opt/pw-browsers/chromium_headless_shell",
+    "render:ep01": "remotion render src/index.ts ep01 out/ep01.mp4 --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell"
   },
   "keywords": [],
   "author": "",

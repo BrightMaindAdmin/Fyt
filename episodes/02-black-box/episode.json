@@ -1,0 +1,40 @@
+{
+  "id": "ep02",
+  "slug": "02-black-box",
+  "title": "Nobody fully knows how AI works, not even its makers",
+  "status": "script draft",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
+    "model_id": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.15,
+      "use_speaker_boost": true,
+      "speed": 1.1
+    }
+  },
+  "gaps": {
+    "default": 0.18,
+    "after": {
+      "0": 0.45,
+      "3": 0.35,
+      "9": 0.5,
+      "14": 0.45,
+      "19": 0.45,
+      "20": 0.25,
+      "23": 0.3
+    }
+  },
+  "paths": {
+    "remotion_src": "remotion/src/ep02",
+    "remotion_public": "remotion/public/ep02"
+  },
+  "composition": "ep02",
+  "music_prompt": "Instrumental underscore for a mysterious, eerie science explainer short about the unknown inside AI. Dark minimal electronic: low sustained drones, a slow pulsing synth heartbeat, glassy detuned plucks, distant reversed textures, subtle granular shimmer, sparse ticking percussion entering after 6 seconds, about 90 BPM, unsettling but not horror, quiet tension that builds gently towards 55 seconds then thins out, ending unresolved on a single held low note. No vocals, no big drops, no melodies that compete with a voiceover."
+}

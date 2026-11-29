@@ -1,0 +1,127 @@
+[
+ {
+  "n": 0,
+  "text": "Scientists once made an AI believe it was the Golden Gate Bridge. And they still can't fully explain how it works.",
+  "src": "take_take2"
+ },
+ {
+  "n": 1,
+  "text": "Here's the strange part: nobody actually wrote it.",
+  "src": "take_take2"
+ },
+ {
+  "n": 2,
+  "text": "Normal apps are coded by people, rule by rule.",
+  "src": "take_take2"
+ },
+ {
+  "n": 3,
+  "text": "AI isn't coded. It's grown.",
+  "src": "take_take2"
+ },
+ {
+  "n": 4,
+  "text": "You start with billions of random numbers.",
+  "src": "take_take2"
+ },
+ {
+  "n": 5,
+  "text": "Feed it text, and it guesses the next word.",
+  "src": "take_take2"
+ },
+ {
+  "n": 6,
+  "text": "Every wrong guess, every number shifts, just a little.",
+  "src": "take_take2"
+ },
+ {
+  "n": 7,
+  "text": "Do that across trillions of words,",
+  "src": "take_take2"
+ },
+ {
+  "n": 8,
+  "text": "and out comes something that can write, chat and code.",
+  "src": "take_take2"
+ },
+ {
+  "n": 9,
+  "text": "But nobody can say what most of those numbers actually do.",
+  "src": "lines/L09"
+ },
+ {
+  "n": 10,
+  "text": "So open it up. What's in there?",
+  "src": "take_take2"
+ },
+ {
+  "n": 11,
+  "text": "Just numbers. No rules. No labels. Nothing you can read.",
+  "src": "take_take2"
+ },
+ {
+  "n": 12,
+  "text": "And it's tangled.",
+  "src": "take_take2"
+ },
+ {
+  "n": 13,
+  "text": "One tiny part can react to Korean text, academic citations and web traffic, all at once.",
+  "src": "take_take2"
+ },
+ {
+  "n": 14,
+  "text": "It's like a library where every book has been shredded and mixed together.",
+  "src": "take_take2"
+ },
+ {
+  "n": 15,
+  "text": "So researchers built a decoder to pull the threads apart.",
+  "src": "take_take2"
+ },
+ {
+  "n": 16,
+  "text": "Inside one AI, it found millions of separate ideas.",
+  "src": "take_take2"
+ },
+ {
+  "n": 17,
+  "text": "One of them was the Golden Gate Bridge.",
+  "src": "take_take2"
+ },
+ {
+  "n": 18,
+  "text": "They turned it up,",
+  "src": "take_take2"
+ },
+ {
+  "n": 19,
+  "text": "and the AI started insisting it was the bridge.",
+  "src": "take_take2"
+ },
+ {
+  "n": 20,
+  "text": "So, solved? Not even close.",
+  "src": "take_take2"
+ },
+ {
+  "n": 21,
+  "text": "Even on simple questions, they can only trace a fraction of what's going on.",
+  "src": "take_take2"
+ },
+ {
+  "n": 22,
+  "text": "Yet hundreds of millions of people ask AI for advice every week.",
+  "src": "take_take2"
+ },
+ {
+  "n": 23,
+  "text": "When it answers, even its makers can't fully trace why.",
+  "src": "take_take2"
+ },
+ {
+  "n": 24,
+  "text": "Because nobody built it. It was grown.",
+  "src": "take_take2"
+ }
+]

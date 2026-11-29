@@ -16,6 +16,7 @@ import {Block2 as E2B2, BLOCK2_FRAMES as E2B2_F} from './ep02/Block2';
 import {Block3 as E2B3, BLOCK3_FRAMES as E2B3_F} from './ep02/Block3';
 import {Block4 as E2B4, BLOCK4_FRAMES as E2B4_F} from './ep02/Block4';
 import {Pilot as E2, PILOT_FRAMES as E2_F} from './ep02/Pilot';
+import {Ep01ThumbA, Ep01ThumbB} from './thumbs/Ep01Thumb';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />
@@ -30,6 +31,8 @@ export const Root: React.FC = () => (
   <Composition id="ep01-style-xray" component={XRay} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep01-style-riso" component={Riso} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep01-fig" component={FigStill} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{band: true}} />
+  <Composition id="ep01-thumb-a" component={Ep01ThumbA} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="ep01-thumb-b" component={Ep01ThumbB} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep02-b0" component={E2B0} durationInFrames={E2B0_F} fps={30} width={1080} height={1920} />
   <Composition id="ep02-b1" component={E2B1} durationInFrames={E2B1_F} fps={30} width={1080} height={1920} />
   <Composition id="ep02-b2" component={E2B2} durationInFrames={E2B2_F} fps={30} width={1080} height={1920} />

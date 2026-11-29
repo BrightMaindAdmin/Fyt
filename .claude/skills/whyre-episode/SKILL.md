@@ -43,7 +43,7 @@ remotion/public/
 - **Angle first** (CHANNEL.md, Packaging): pick the title + thumbnail-text pair (outcome or open loop; trigger: belief reversal, hidden knowledge, blind mechanism, open loop with stakes) before writing. Line 0 must make the same promise as the title.
 - Shorts are 60-90s; about 3 words per second as voiced (ElevenLabs at speed 1.1 ran 250 words to 84s).
 - Line 0 is the **cold open**: the most surprising true fact plus "here's what actually happens". The last act pays it off ("Remember: ...") and the last line calls back to the first image.
-- Consider the **build-it-from-scratch chain** (CHANNEL.md, Competitor notes): naive version fails with a vivid physical simile → fix → the part is named, every 3-5s; our callouts name the parts.
+- **Default structure: build it from scratch** (CHANNEL.md, Default body structure) for machines and processes; use another structure only for idea topics: naive version fails with a vivid physical simile → fix → the part is named, every 3-5s; our callouts name the parts.
 - End on a **share prompt** in our voice ("Send this to the friend who…") unless the payoff line is stronger on its own.
 - One idea per line. Avoid lines that read as instructions to the viewer when they describe someone else ("Copy this message" became "So even if a thief copies it"). Avoid vague verbs ("the reader lets go"); say what happened.
 - **Gate:** the user approves the script.

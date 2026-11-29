@@ -84,6 +84,12 @@ Rule: every title + thumbnail pair must carry an **outcome** or an **open loop**
 - **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
 - **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? The title should say the same thing as the cold open, not a different hook.
 
+## Default body structure (provisional, 29 Nov 2026)
+- **"Let's build it from scratch"** is the default for any topic that is a machine or a process you can assemble: start from the naive version, and each problem (with a vivid physical comparison) → fix → the part named on screen with a numbered callout. Fits the backlog (headphones, induction hobs, wireless charging, touchscreens, Wi-Fi, GPS) and most of the AI run (ep04 "build a voice cloner", ep05 "build a keyboard spy", ep06 "build an AI assistant, then hijack it").
+- **Not for idea topics** where the story is a mystery or a reveal (ep02 is the model): use the structure that fits.
+- Hooks stay angle-first and varied; titles never use competitors' formulas. "Build it from scratch" can be a playlist name and a cold-open line.
+- **Confirm with ep03's numbers** (first chain video): lock it in if its average % viewed beats ep01 and ep02.
+
 ## Competitor notes
 - **GlimpseLab** (TikTok @glimpselab1, thousands of followers; YouTube @glimpse.lab1, 50 subs, ~50 Shorts mostly ~1K views, best 4.6K: success is TikTok-specific). Researched 29 Nov 2026 with TubeAlfred (two transcripts: parachute, air conditioner).
   - Structure: **"build it from scratch" chain**. Every 3-5s: naive version fails with a vivid physical simile ("snap you in half like a folded lawn chair") → the fix → the part is named as the payoff ("…the harness"). Second person throughout.

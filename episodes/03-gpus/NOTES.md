@@ -40,5 +40,26 @@
 17. thousands of simple workers, each doing one tiny sum, all at once.
 18. So the chatbot on your phone runs on a trick invented for video games. [F]
 
+## Script draft v2 (build-from-scratch chain; awaiting user approval) — ~243 words, ~85s
+0. The AI boom started on two gaming graphics cards. To see why, let's build one from scratch.
+1. Start with your computer's main chip, the CPU.
+2. A handful of brilliant cores, racing through tricky jobs one at a time.
+3. Now ask it to draw a video game.
+4. Every frame is two million pixels, each needing its own little sum, sixty times a second. [F]
+5. One at a time, that's a queue at a single checkout.
+6. So you swap brilliance for numbers: thousands of simple cores, each doing a sum at the same moment. The shader cores. [F]
+7. But thousands of cores grabbing data at once jam like a stadium emptying through one door.
+8. So you give them their own memory, on a road hundreds of lanes wide. The video memory. [F]
+9. And instructing every core separately takes forever, so they march in squads of thirty-two, all doing the same step. The warp. [F]
+10. That's a graphics card.
+11. Then, in 2012, researchers tried teaching an AI to recognise photos.
+12. Inside, that's just multiplying giant grids of numbers: identical little sums, exactly like pixels. [F]
+13. So they ran it on two gaming graphics cards. [F]
+14. In under a week, it beat every rival by a mile. [F]
+15. That moment kicked off the AI boom. [F]
+16. Today's biggest AIs train on tens of thousands of them. [F]
+17. So the chatbot on your phone mostly runs on a trick invented for video games. [F]
+18. Send this to the gamer who thinks their graphics card is just for games.
+
 ## Resume here
 Say: "Use the whyre-episode skill to continue ep03 (GPUs) from episodes/03-gpus/NOTES.md." TubeAlfred is enabled on the account.

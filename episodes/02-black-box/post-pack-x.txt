@@ -11,4 +11,4 @@ REPLY TO YOUR OWN POST
 How researchers pulled the AI's ideas apart (sources):
 Anthropic, Scaling Monosemanticity: https://transformer-circuits.pub/2024/scaling-monosemanticity/
 Tracing the thoughts of an LLM: https://www.anthropic.com/research/tracing-thoughts-language-model
-Full video: <YouTube Short link>
+More explainers like this: youtube.com/@whyrehq

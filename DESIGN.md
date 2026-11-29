@@ -45,7 +45,7 @@ audio:
   delivery: "-14 LUFS integrated, -1.5 dBTP"
   voice: "-16 LUFS before the mix; gaps between lines 0.18 s, 0.3-0.55 s at act breaks"
   music: "about -17 dB under the voice while speaking, about -11 dB in gaps, 6-frame ramps"
-  sfx: "SFX_GAIN 0.7; one signature sound per key moment"
+  sfx: "SFX_GAIN 0.45 (lowered from 0.7 after ep02 v1); one signature sound per key moment"
 ---
 
 # Whyre design system

@@ -169,7 +169,7 @@ export const makeMusicVol = (VO_LINES: VoLine[], VO_END: number, under = 0.13, g
 // "lib/<id>-0N" = Lumina library render in public/sfx/lib/audio (install-sfx.mjs --engine wav);
 // any other id = the original Lumina WAVs in public/sfx/audio. Optional 4th value = playback rate (pitch).
 // SFX_GAIN keeps them under the voice.
-export const SFX_GAIN = 0.7;
+export const SFX_GAIN = 0.45; // was 0.7 until ep02 v1; the user found effects a touch too loud (-3.8 dB)
 export type Cue = [number, string, number] | [number, string, number, number];
 const sfxSrc = (id: string) =>
   id.startsWith('el/') ? staticFile(`sfx/${id}.mp3`) : id.startsWith('lib/') ? staticFile(`sfx/lib/audio/${id.slice(4)}.wav`) : staticFile(`sfx/audio/${id}.wav`);

@@ -201,6 +201,9 @@ const growSegs = (seed: number, roots: number, depth: number, len: number): Seg[
   }
   return growCache.get(key)!;
 };
+// end points of the outermost branches (for handing the tree over to another shape)
+export const growTips = (seed = 3, roots = 6, depth = 6, len = 120): [number, number][] =>
+  growSegs(seed, roots, depth, len).filter((g) => g.d === depth - 1).map((g) => [g.x1, g.y1] as [number, number]);
 export const Grow: React.FC<{x: number; y: number; p: number; seed?: number; roots?: number; depth?: number; len?: number; dim?: number; nodes?: boolean}> = ({
   x, y, p, seed = 3, roots = 6, depth = 6, len = 120, dim = 0, nodes = true,
 }) => {

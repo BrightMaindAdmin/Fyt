@@ -7,7 +7,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
-import {ChatBubble, CodePanel, Grow, NumberGrid, Ripple} from '../ai';
+import {ChatBubble, CodePanel, Grow, growTips, gridVal, NumberGrid, Ripple} from '../ai';
 import {Background, C, Captions, Cap, Cue, FONT, lerp, Packet, Sfx, shakeAt, Stamp, Wire} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 
@@ -23,6 +23,51 @@ const RULES = ['when card is tapped:', '  ask the chip for its code', '  check t
 const RULE_CHARS = RULES.reduce((a, l) => a + l.length, 0);
 const STRIKE = W3[1]; // "isn't"
 const GROWN = W3[4]; // "grown"
+const GC = {x: 540, y: 940}, COLS = 26, ROWS = 44, PW = 120, PH = 64;
+// ---------- handover: each outermost branch tip sprouts a number, then the numbers fly into the grid's first cells
+const M0 = s4 - 4, M1 = s4 + 12;
+const TIPS = growTips(5, 7, 6, 118);
+// grid cells visible at the grid's opening zoom (1.5), nearest the centre first, matched to tips by angle
+const handover = (() => {
+  const cells: {i: number; j: number; x: number; y: number}[] = [];
+  for (let j = 0; j < 44; j++) for (let i = 0; i < 26; i++) {
+    const x = 540 + (i - 12.5) * 120 * 1.5, y = 930 + (j - 21.5) * 64 * 1.5;
+    if (x > 40 && x < 1040 && y > 120 && y < 1380) cells.push({i, j, x, y});
+  }
+  const n = Math.min(cells.length, TIPS.length);
+  const ang = (x: number, y: number) => Math.atan2(y, x);
+  const all = TIPS.map(([x, y], k) => ({k, a: ang(x, y)})).sort((a, b) => a.a - b.a);
+  const tips = Array.from({length: n}, (_, q) => all[Math.floor((q * all.length) / n)]); // spread evenly round the tree
+  const pick = cells.sort((a, b) => Math.hypot(a.x - 540, a.y - 930) - Math.hypot(b.x - 540, b.y - 930)).slice(0, n)
+    .map((c) => ({...c, a: ang(c.x - 540, c.y - 930)})).sort((a, b) => a.a - b.a);
+  return tips.map((t, q) => ({tip: TIPS[t.k], cell: pick[q]}));
+})();
+const TipsToGrid: React.FC<{g: number; m: number; sc: number}> = ({g, m, sc}) => {
+  const appear = lerp(g, M0 - 8, M0 + 2, 0, 1);
+  const rest = lerp(m, 0.55, 1, 0, 1); // the rest of the grid fades in underneath, static values, same layout as the grid scene
+  return (
+    <g>
+      {rest > 0 ? (
+        <g opacity={rest} transform="translate(540 930) scale(1.5) translate(-540 -940)">
+          <NumberGrid cx={GC.x} cy={GC.y} cols={COLS} rows={ROWS} pw={PW} ph={PH} g={g} zoom={1.5} />
+        </g>
+      ) : null}
+      <defs><linearGradient id="capfade0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={CUT.page} stopOpacity={0} /><stop offset="0.45" stopColor={CUT.page} stopOpacity={0.85} /><stop offset="1" stopColor={CUT.page} stopOpacity={0.9} /></linearGradient></defs>
+      <rect x={0} y={1360} width={1080} height={560} fill="url(#capfade0)" opacity={rest} />
+      {handover.map(({tip, cell}, k) => {
+        const tx = 540 + tip[0] * sc, ty = 940 + tip[1] * sc;
+        const e = Math.max(0, Math.min(1, m * 1.3 - (k % 7) * 0.05));
+        const x = tx + (cell.x - tx) * e, y = ty + (cell.y - ty) * e;
+        const fs = 18 + (51 - 18) * e;
+        return (
+          <text key={k} x={x} y={y + fs * 0.35} textAnchor="middle" fill={e > 0.6 ? C.cream : C.goldL} opacity={appear * (0.55 + 0.45 * (1 - e * 0.2))}
+            fontFamily={FONT} fontWeight={600} fontSize={fs} style={{fontVariantNumeric: 'tabular-nums'}}>{gridVal(cell.i, cell.j).toFixed(2)}</text>
+        );
+      })}
+    </g>
+  );
+};
+
 const SceneA: React.FC<{g: number}> = ({g}) => {
   const inK = sp(g - s1, {damping: 14, stiffness: 200});
   const app = g >= s2;
@@ -30,7 +75,8 @@ const SceneA: React.FC<{g: number}> = ({g}) => {
   const ticks = app ? [W2[6], W2[7], W2[8], W2[8] + 5, W2[8] + 10].filter((f) => g >= f).length : 0;
   const strike = lerp(g, STRIKE - 2, STRIKE + 12, 0, 1);
   const away = lerp(g, GROWN - 16, GROWN - 4, 0, 1, Easing.in(Easing.cubic));
-  const growP = lerp(g, GROWN - 6, s4 + 10, 0, 1, Easing.out(Easing.quad));
+  const growP = lerp(g, GROWN - 6, s4 - 6, 0, 1, Easing.out(Easing.quad));
+  const m = lerp(g, M0, M1, 0, 1, inOut); // tips -> grid cells
   const punch = sp(g - GROWN, {damping: 11, stiffness: 240});
   const panelY = 900 + (1 - inK) * 80;
   return (
@@ -43,16 +89,16 @@ const SceneA: React.FC<{g: number}> = ({g}) => {
         </g>
         {growP > 0 ? (
           <g transform={`translate(540 940) scale(${0.9 + 0.12 * punch}) translate(-540 -940)`}>
-            <Grow x={540} y={940} p={growP} seed={5} roots={7} depth={6} len={118} />
+            <g opacity={1 - lerp(g, M0 + 4, M1 - 2, 0, 1)}><Grow x={540} y={940} p={growP} seed={5} roots={7} depth={6} len={118} /></g>
           </g>
         ) : null}
+        {g >= M0 - 8 ? <TipsToGrid g={g} m={m} sc={0.9 + 0.12 * punch} /> : null}
       </svg>
     </AbsoluteFill>
   );
 };
 
 // ---------- scene B and C: the number grid (world space; camera below)
-const GC = {x: 540, y: 940}, COLS = 26, ROWS = 44, PW = 120, PH = 64;
 const cellXY = (i: number, j: number): [number, number] => [GC.x - ((COLS - 1) * PW) / 2 + i * PW, GC.y - ((ROWS - 1) * PH) / 2 + j * PH];
 const FOCUS: [number, number] = [13, 22];
 const WRONG = W6[1], RIPPLE0 = W6[3] - 4;
@@ -214,7 +260,7 @@ const CUES: Cue[] = [
 
 export const Block1: React.FC = () => {
   const g = useCurrentFrame();
-  const Scene = g < s4 ? SceneA : GridScene;
+  const Scene = g < M1 ? SceneA : GridScene;
   return (
     <AbsoluteFill>
       <Background />

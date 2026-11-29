@@ -27,16 +27,19 @@ export const Bridge: React.FC<{x: number; deckY: number; span?: number; towerH?:
   }
   const tower = (tx: number) => `M ${tx - 16} ${deckY + 60} V ${topY} H ${tx + 16} V ${deckY + 60} M ${tx - 16} ${topY + 70} H ${tx + 16} M ${tx - 16} ${topY + 150} H ${tx + 16} M ${tx - 16} ${topY + 230} H ${tx + 16}`;
   const pT = seg(p, 0, 0.35), pD = seg(p, 0.1, 0.45), pC = seg(p, 0.3, 0.75), pH = seg(p, 0.6, 1);
+  if (p <= 0.001) return null;
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       {glow > 0.01 ? <path d={cable} stroke={C.gold} strokeWidth={22} opacity={0.25 * glow} style={{filter: 'blur(10px)'}} /> : null}
-      <path d={`M ${aL - 40} ${deckY} H ${aR + 40}`} pathLength={1} stroke={C.cream} strokeWidth={7} strokeDasharray={`${pD} 1`} />
-      <path d={`M ${aL - 40} ${deckY + 18} H ${aR + 40}`} pathLength={1} stroke={C.cream} strokeWidth={3} opacity={0.6} strokeDasharray={`${pD} 1`} />
-      {[tL, tR].map((tx, i) => <path key={i} d={tower(tx)} pathLength={1} stroke={C.gold} strokeWidth={6} strokeDasharray={`${pT} 1`} />)}
-      <path d={cable} pathLength={1} stroke={C.gold} strokeWidth={6} strokeDasharray={`${pC} 1`} />
-      {hangers.map(([xx, cy], i) => (
-        <line key={i} x1={xx} y1={cy} x2={xx} y2={cy + (deckY - cy) * Math.max(0, Math.min(1, pH * hangers.length - i))} stroke={C.gold} strokeWidth={2.5} opacity={0.8} />
-      ))}
+      {pD > 0 ? <path d={`M ${aL - 40} ${deckY} H ${aR + 40}`} pathLength={1} stroke={C.cream} strokeWidth={7} strokeDasharray={`${pD} 1`} /> : null}
+      {pD > 0 ? <path d={`M ${aL - 40} ${deckY + 18} H ${aR + 40}`} pathLength={1} stroke={C.cream} strokeWidth={3} opacity={0.6} strokeDasharray={`${pD} 1`} /> : null}
+      {pT > 0 && [tL, tR].map((tx, i) => <path key={i} d={tower(tx)} pathLength={1} stroke={C.gold} strokeWidth={6} strokeDasharray={`${pT} 1`} />)}
+      {pC > 0 ? <path d={cable} pathLength={1} stroke={C.gold} strokeWidth={6} strokeDasharray={`${pC} 1`} /> : null}
+      {hangers.map(([xx, cy], i) => {
+        const k = Math.max(0, Math.min(1, pH * hangers.length - i));
+        return k <= 0 ? null : (
+        <line key={i} x1={xx} y1={cy} x2={xx} y2={cy + (deckY - cy) * k} stroke={C.gold} strokeWidth={2.5} opacity={0.8} />
+      );})}
     </g>
   );
 };

@@ -102,7 +102,8 @@ export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; ope
             </g>
             <path d={sil} {...edge} strokeWidth={3} />
           </g>
-          {[yc - half, yc + half].map((yy, i) => <line key={i} x1={x - a - 60} x2={x + a + 60} y1={yy} y2={yy} stroke={C.gold} strokeWidth={4} />)}
+          {/* band edges only while opening; once fully open the box outline carries it */}
+          {open < 0.999 ? [yc - half, yc + half].map((yy, i) => <line key={i} x1={x - a - 60} x2={x + a + 60} y1={yy} y2={yy} stroke={C.gold} strokeWidth={4} opacity={Math.min(1, (1 - open) * 4)} />) : null}
         </>
       ) : null}
     </g>

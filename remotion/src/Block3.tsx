@@ -380,13 +380,13 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s11, 'soft-air-match-cut-01', 0.45], // act 3
-  [LAND, 'hologram-scan-ping-02', 0.5], // "Who are you?"
-  [s15 + 6, 'capacitor-charge-up-03', 0.3],
-  [TURN, 'small-door-latch-close-01', 0.55], // the key turns
-  [STAMP + 4, 'paper-title-card-seat-03', 0.75], // USED
-  [STOP, 'timer-complete-chime-01', 0.45], // the clock stops
-  [DROP, 'soft-air-match-cut-02', 0.35], // whip down into act 4
+  [s11, 'el/whoosh_b', 0.35], // act 3
+  [LAND, 'el/blip', 0.6], // "Who are you?"
+  [s15 + 6, 'el/scramble', 0.5],
+  [TURN, 'el/key_turn', 0.9], // the key turns
+  [STAMP + 4, 'el/stamp_used', 0.9], // USED
+  [STOP, 'el/clock_stop', 0.9], // the clock stops
+  [DROP, 'el/whip_down', 0.3], // down into act 4
 ];
 
 export const Block3: React.FC = () => {

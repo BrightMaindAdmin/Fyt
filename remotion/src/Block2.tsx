@@ -124,11 +124,11 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [FLASH - 14, 'capacitor-charge-up-02', 0.45],
-  [FLASH, 'hologram-scan-ping-01', 0.6], // signature: the chip wakes
-  [s3, 'paper-title-card-seat-01', 0.5],
-  [s4 + 14, 'power-core-spool-up-01', 0.35],
-  [s5 + 2, 'small-door-latch-close-02', 0.4],
+  [s1 + 3, 'el/reveal', 0.6],
+  [FLASH, 'el/chip_wake', 0.7], // signature: the chip wakes
+  [s3, 'el/blip', 0.4],
+  [s4 + 14, 'el/zip', 0.35], // the coil traces out
+  [s5 + 2, 'el/power_down', 0.6],
 ];
 
 export const Block2: React.FC = () => {

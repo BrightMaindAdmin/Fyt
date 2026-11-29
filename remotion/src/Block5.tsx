@@ -282,11 +282,11 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s32, 'soft-air-match-cut-01', 0.45], // act 5
-  [SLIP1, 'paper-title-card-seat-02', 0.5],
-  [MERGE1, 'small-door-latch-close-02', 0.45],
-  [COIN1, 'timer-complete-chime-03', 0.45], // the cash finally moves
-  [BREAK, 'small-door-latch-close-03', 0.6], // = breaks into !=
+  [s32, 'el/whoosh_b', 0.3, 0.9], // act 5
+  [SLIP1, 'el/paper_slide', 0.6],
+  [MERGE1, 'el/paper_stack', 0.8],
+  [COIN1 - 8, 'el/coins', 0.8], // the cash finally moves
+  [BREAK, 'el/snap', 0.7], // = breaks into !=
 ];
 
 export const Block5: React.FC = () => {

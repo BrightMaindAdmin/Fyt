@@ -99,11 +99,11 @@ const Flash4: React.FC<{g: number}> = ({g}) => {
 
 const CAPS: Cap[] = wordCaps(0, ['When you *tap*', 'your card,', '*no money*', 'moves', "Here's what", '*actually* happens'], SHOTS.base);
 const CUES: Cue[] = [
-  [TAP, 'paper-title-card-seat-01', 0.6],
-  [TAP + 2, 'hologram-scan-ping-01', 0.45],
-  [F2, 'small-door-latch-close-02', 0.5],
-  [F3 + 6, 'paper-title-card-seat-03', 0.85],
-  [F4, 'power-core-spool-up-03', 0.35],
+  [TAP, 'el/tap', 0.9],
+  [TAP + 2, 'el/chip_wake', 0.6],
+  [F2 + 8, 'el/coin_wobble', 0.8],
+  [F3 + 6, 'el/stamp_ok', 1.0],
+  [F4, 'el/scramble', 0.45],
 ];
 
 export const Block0: React.FC = () => {

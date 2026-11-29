@@ -120,10 +120,10 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [s6, 'soft-air-match-cut-01', 0.5], // act 2 whip
-  [s6 + 16, 'paper-title-card-seat-01', 0.6], // the tap lands
-  [s7, 'power-core-spool-up-01', 0.4],
-  [CHIP_ON, 'hologram-scan-ping-01', 0.6], // signature: the chip wakes
+  [s6, 'el/whoosh_a', 0.35], // act 2 whip
+  [s6 + 16, 'el/tap', 0.9], // the tap lands
+  [s7, 'el/field_on', 0.5],
+  [CHIP_ON, 'el/chip_wake', 0.7, 1.08], // signature: the chip wakes
 ];
 
 export const Block1: React.FC = () => {

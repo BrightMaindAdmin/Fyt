@@ -565,14 +565,14 @@ const CAPS: Cap[] = [
 ];
 
 const CUES: Cue[] = [
-  [DOCK_P + 2, 'power-core-spool-up-02', 0.25],
-  [LIGHT_F, 'hologram-scan-ping-03', 0.4], // the line to YOUR BANK lights
-  [s24, 'soft-air-match-cut-03', 0.5], // whip into the bank
-  [s24 + 6, 'small-door-latch-close-02', 0.45], // the vault opens
-  ...TICK_AT.map((t, i) => [t, `radial-menu-detent-short-tick-0${i + 1}`, 0.5] as Cue), // the three checks
-  [STAMP28 + 4, 'paper-title-card-seat-03', 0.85], // APPROVED
-  [BACK0, 'power-core-spool-up-03', 0.3],
-  [BEEP, 'timer-complete-chime-02', 0.6], // the beep
+  [DOCK_P + 2, 'el/process', 0.6],
+  [LIGHT_F, 'el/zip', 0.4, 1.15], // the line to YOUR BANK lights
+  [s24, 'el/whoosh_c', 0.3], // whip into the bank
+  [s24 + 6, 'el/vault', 0.6], // the vault opens
+  ...TICK_AT.map((t, i) => [t, 'el/check', 0.6, [1, 1.12, 1.26][i]] as Cue), // the three checks, rising
+  [STAMP28 + 4, 'el/stamp_ok', 1.0], // APPROVED
+  [BACK0, 'el/riser', 0.25],
+  [BEEP, 'el/beep', 0.8], // the beep
 ];
 
 export const Block4: React.FC = () => {

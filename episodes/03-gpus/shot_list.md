@@ -1,6 +1,6 @@
 # Shot list: The AI boom started on two gaming graphics cards (how GPUs work)
 
-9:16, 1080x1920, 30 fps. Script v3 approved by the user 29 Nov 2026 (build-it-from-scratch chain, angle A). Fact-checked and frozen for voicing; no line edits needed. Visual columns: step 3.
+9:16, 1080x1920, 30 fps. Script v3 approved by the user 29 Nov 2026 (build-it-from-scratch chain, angle A). Fact-checked and frozen for voicing; no line edits needed. Line 15 (share prompt) cut at the user's request: the video ends on the chatbot payoff. Visual columns: step 3.
 
 ## Shots
 
@@ -21,7 +21,6 @@
 | 12 | That moment kicked off the AI boom. ⚑ | | | | | |
 | 13 | Today's biggest AIs train on tens of thousands of them. ⚑ | | | | | |
 | 14 | So the chatbot on your phone mostly runs on a trick invented for video games. ⚑ | | | | | |
-| 15 | Send this to the gamer who thinks their graphics card is just for games. | | | | | |
 
 ## Fact-check (29 Nov 2026)
 

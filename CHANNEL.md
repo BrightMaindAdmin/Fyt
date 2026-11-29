@@ -95,7 +95,8 @@ Rule: every title + thumbnail pair must carry an **outcome** or an **open loop**
   - Structure: **"build it from scratch" chain**. Every 3-5s: naive version fails with a vivid physical simile ("snap you in half like a folded lawn chair") → the fix → the part is named as the payoff ("…the harness"). Second person throughout.
   - Ending: share prompt ("Send this to that friend who is terrified of skydiving").
   - Series titles ("The Genius Engineering Inside Your ___", "How to Actually Survive ___"); high volume across loose topics; no sources.
-  - **Adopt:** the problem → fix → named-part chain (our numbered callouts already name parts); a share prompt as the last line, in our voice; one vivid physical comparison per idea; a recognisable series title for the AI run. **Don't adopt:** topic sprawl, unsourced claims. Lesson on volume: get faster, not sloppier.
+  - Share prompts ("Send this to…"): tried on ep03, **rejected by the user**; end on the payoff line instead.
+  - **Adopt:** the problem → fix → named-part chain (our numbered callouts already name parts); one vivid physical comparison per idea; a recognisable series title for the AI run. **Don't adopt:** topic sprawl, unsourced claims. Lesson on volume: get faster, not sloppier.
 
 ## Thumbnails
 - Same house look every time: dark teal, the object cut open by the scan band, **one** part circled in amber, 2-3 words of Anton text that open a loop (see backlog column), small logo in a corner.

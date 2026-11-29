@@ -7,7 +7,7 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Angle: **everyday tech you use daily but don't understand.** Mostly digital and electrical things (payments, wireless, sensors, audio), explained with clean diagrams of signals, flows and layers.
 - Why that angle: big search demand, and the big mechanical-engineering channels (Branch Education, Animagraffs, Jared Owen, Real Engineering) own high-end 3D cutaways of engines and machines. Don't compete there; win on everyday digital/electrical topics where clear 2D/isometric diagrams beat 3D.
 - Scope extension (decided 28 Nov 2026): **robotics and electromechanical tech** is in, where the explanation is sensors, control and signals (robot vacuums, robot arms, servos, e-bikes, lifts, self-checkout scales). **Purely mechanical topics** (engines, gearboxes, watches) are out as a pillar. That's where the 3D channels win; do one only occasionally.
-- Second strand (planned): **how AI works, in plain English.** Runs inside the same channel, not as a separate one. Evergreen concepts first (how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work). Avoid model-specific news, which dates fast. 3Blue1Brown, Welch Labs and IBM Technology own the deep end; our gap is plain-English and practical.
+- Second strand (now leading the next five episodes): **how AI works, in plain English.** Runs inside the same channel, not as a separate one. Evergreen concepts first (how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work). Avoid model-specific news, which dates fast. 3Blue1Brown, Welch Labs and IBM Technology own the deep end; our gap is plain-English and practical.
 
 ## Audience and promise
 - General viewers who are curious about the devices in their pocket and house. No prior knowledge assumed.
@@ -19,7 +19,29 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Episode 01 is an 85s vertical short that proved the look; long-form comes after.
 - Captions: the spoken line, 2–4 words at a time, timed to the voice, bottom of frame (DESIGN.md §3).
 
-## Topic backlog (first 10)
+## Next episodes: AI run with angle tests (decided 29 Nov 2026)
+The next five episodes explain parts of AI, because AI is where attention is now. Each one tests a different **hook angle**. The house style, length (60–90s Short) and pipeline stay fixed, so the angle is the main thing that changes. Order (each builds on the one before):
+
+| Ep | Topic | Angle under test | Draft hook line (fact-check before use) |
+|---|---|---|---|
+| 02 | How a chatbot writes an answer (next-word prediction) | **Twist fact** (the control: same angle as ep01) | "A chatbot doesn't write its answer. It guesses it, one word at a time." |
+| 03 | Why AI can trip over counting letters (tokens) | **Quirk / meme** | "Ask an AI how many R's are in 'strawberry' and some still get it wrong. They can't actually see letters." |
+| 04 | Why chatbots make things up (hallucination) | **Question people already ask** | "Why does AI make things up with total confidence?" |
+| 05 | How AI image generators turn noise into a picture (diffusion) | **Visual spectacle** (the first 2s is the image appearing from static) | "Every AI image starts as pure static." |
+| 06 | Why AI forgets what you told it (context window) | **Practical tip** (ends with one thing to do differently) | "Long chats make AI worse. Here's what's going on." |
+
+Rules for the AI strand:
+- Evergreen mechanisms only: no model-version news, no benchmark claims, no "AI will…" predictions. Name products in titles only where it helps search ("ChatGPT"); never show logos or UIs.
+- Fact-check harder than ep01. The AI field moves fast, so date-sensitive claims (e.g. "can't count letters") need hedging that stays true ("some models", "often").
+- New visual vocabulary to build once and reuse: token tiles (a `Packet` variant), probability bars, the model as a stack of iso layers, attention as `Wire`s between tokens, a noise field that resolves into an image. Add each to DESIGN.md when it's built.
+
+Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days):
+- **Stayed to watch vs swiped away** (Shorts feed): the hook's job. Aim for 70%+ staying.
+- **Average % viewed:** the story's job. Aim for 80%+ on a 60–90s Short.
+- **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
+- After ep06, rank the angles and make the winner the default hook style; retire the worst.
+
+## Topic backlog (after the AI run)
 1. How contactless payment works (episode 01, **locked 29 Nov 2026**: `episodes/01-contactless/final/whyre-ep01-contactless.mp4`)
 2. How noise-cancelling headphones work
 3. How Wi-Fi actually sends data
@@ -33,7 +55,7 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 
 Robotics/electromechanical candidates: how a robot vacuum maps your room, how a robot arm knows where it is (servos and encoders), how an e-bike knows how hard to help, how a self-checkout knows you skipped an item.
 
-AI strand candidates: how a chatbot picks its next word, what a context window is, why chatbots make things up, how image generators work.
+More AI candidates: how voice assistants hear their wake word, how AI recommends your next video, how a chatbot is trained to be helpful, what "parameters" actually are.
 
 ## Visual approach (decided)
 - **Motion graphics built in code, not character animation.** A hand-drawn caricature cartoon was tested and rejected: drawing characters by code looked poor. Don't go back to characters.
@@ -43,7 +65,8 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
 - Optional later: three.js via Remotion for occasional 3D, Lottie for bought icons, Manim only for maths-heavy AI topics, Blender MCP once the channel is proven.
 
 ## Brand (locked 29 Nov 2026)
-- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user). Still to do by the user: Instagram, domains, UK IPO trademark check.
+- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user; @whyre is taken on YouTube). Use whyrehq everywhere. Still to do by the user: Instagram, whyre.tv or whyre.co, recheck UK IPO/USPTO Class 41 before any paid branding.
+  - Name checks (28 Nov 2026, from a parallel session): no other YouTube channel or podcast called Whyre. Other users of the name: WHYRE, a small London venture advisory (whyre.io, Whyre Limited 12783170); Whyre Technologies (Singapore IoT); Argon Transform aka Whyre (helmet AR). No WHYRE trademark found (Whyred, a Swedish fashion brand, is unrelated). whyre.com redirects to an unrelated site.
 - The visual system first drafted as "Cutaway" is now simply the Whyre house style, specified in **DESIGN.md** (palette, type, devices, motion, sound, loudness). The reference is episode 01.
 - Brand idea: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object. Possible sign-off: "Follow the wire."
 - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.

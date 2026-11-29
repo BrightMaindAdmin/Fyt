@@ -17,7 +17,7 @@
 | 6 | Every wrong guess, every number shifts, just a little. ⚑ | Guess tile stamped WRONG; a ripple runs across the grid as every number ticks ±0.01. | ripple across the grid | shake on WRONG, then drift | `NumberGrid`, `Stamp` | SHIFTS A LITTLE |
 | 7 | Do that across trillions of words, ⚑ | Text strips stream through fast; counter climbs to TRILLIONS OF WORDS. | stream accelerates, counter spins | track with the stream | `Packet`, counter | TRILLIONS OF WORDS |
 | 8 | and out comes something that can write, chat and code. ⚑ | Out of the box: three tiles pop, a paragraph, a chat bubble, a code snippet. | tiles pop in rhythm on write/chat/code | punch-ins | tiles, chat bubble | WRITE, CHAT AND CODE |
-| 9 | But nobody ever told a single number what to do. | Zoom into one number; its label slot stays empty '???'. | label slot blinks empty | push-in | `NumberGrid` | NOBODY TOLD IT |
+| 9 | But nobody can say what most of those numbers actually do. | Zoom into one number; its label slot stays empty '???', then the camera pulls back and every number has an empty '???' slot. | label slots blink empty | push-in, then pull back | `NumberGrid` | NOBODY CAN SAY |
 | **Act 2: look inside** | | | | | | |
 | 10 | So open it up. What's in there? | Sealed black box, big; question mark pulses. | box turns slightly | push-in | `BlackBox` | WHAT'S IN THERE? |
 | 11 | Just numbers. No rules. No labels. Nothing you can read. | Scan band opens it: just numbers. RULES, LABELS, READABLE tags each struck through on the words. | band opens; tag, strike ×3 | small punch per strike | `BlackBox`, scan band, `NumberGrid` | NOTHING YOU CAN READ |

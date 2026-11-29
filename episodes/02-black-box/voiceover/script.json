@@ -1,4 +1,132 @@
 [
- {"n": 0, "text": "Cold open: the most surprising true fact. Here's what actually happens.", "src": ""},
- {"n": 1, "text": "First line of act 1.", "src": ""}
+ {
+  "n": 0,
+  "text": "The people who build AI can't fully explain how it works. Here's why.",
+  "src": ""
+ },
+ {
+  "n": 1,
+  "text": "Normal software is written line by line.",
+  "src": ""
+ },
+ {
+  "n": 2,
+  "text": "Every rule, typed by a person.",
+  "src": ""
+ },
+ {
+  "n": 3,
+  "text": "AI isn't made like that.",
+  "src": ""
+ },
+ {
+  "n": 4,
+  "text": "It's grown.",
+  "src": ""
+ },
+ {
+  "n": 5,
+  "text": "You start with billions of numbers, set at random.",
+  "src": ""
+ },
+ {
+  "n": 6,
+  "text": "Show it some text. It guesses the next word.",
+  "src": ""
+ },
+ {
+  "n": 7,
+  "text": "Wrong? Every number gets nudged, just a tiny bit.",
+  "src": ""
+ },
+ {
+  "n": 8,
+  "text": "Repeat that across trillions of words.",
+  "src": ""
+ },
+ {
+  "n": 9,
+  "text": "Nobody decides what any number means.",
+  "src": ""
+ },
+ {
+  "n": 10,
+  "text": "Training finds that on its own.",
+  "src": ""
+ },
+ {
+  "n": 11,
+  "text": "So what's actually in there?",
+  "src": ""
+ },
+ {
+  "n": 12,
+  "text": "Open it up, and it's just numbers. Billions of them.",
+  "src": ""
+ },
+ {
+  "n": 13,
+  "text": "No rules. No labels. Nothing a person can read.",
+  "src": ""
+ },
+ {
+  "n": 14,
+  "text": "Even a single \"neuron\" reacts to lots of unrelated things,",
+  "src": ""
+ },
+ {
+  "n": 15,
+  "text": "like Korean text, academic citations and web traffic, all at once.",
+  "src": ""
+ },
+ {
+  "n": 16,
+  "text": "So researchers built a decoder.",
+  "src": ""
+ },
+ {
+  "n": 17,
+  "text": "It untangles those signals into millions of separate ideas.",
+  "src": ""
+ },
+ {
+  "n": 18,
+  "text": "One of them lit up for the Golden Gate Bridge.",
+  "src": ""
+ },
+ {
+  "n": 19,
+  "text": "Turn it up, and the AI started saying it was the bridge.",
+  "src": ""
+ },
+ {
+  "n": 20,
+  "text": "It's a start.",
+  "src": ""
+ },
+ {
+  "n": 21,
+  "text": "But even on simple questions, they can only trace a fraction of what's going on.",
+  "src": ""
+ },
+ {
+  "n": 22,
+  "text": "And how those ideas combine into an answer is still mostly a mystery.",
+  "src": ""
+ },
+ {
+  "n": 23,
+  "text": "So when an AI tells you something,",
+  "src": ""
+ },
+ {
+  "n": 24,
+  "text": "even its makers can't fully trace why.",
+  "src": ""
+ },
+ {
+  "n": 25,
+  "text": "Remember: it wasn't built. It was grown.",
+  "src": ""
+ }
 ]

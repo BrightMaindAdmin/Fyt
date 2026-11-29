@@ -61,11 +61,6 @@ Improve the anatomy figure, then use it in Remotion:
 5. The user records the voiceover once the script is final. Then do the word-timing pass.
 6. After one finished video only: DESIGN.md and packaging the pipeline as a skill.
 
-## Pilot packaging (29 Nov 2026)
-- Opening line passes the 2-second test (open loop + stakes): keep it.
-- Short title: "Your Card Has Half a Second to Prove It's Real". TikTok/Shorts caption can add "#howitworks".
-- Rules live in CHANNEL.md (Packaging).
-
 ## Open decisions (user's side)
 - Name: LOCKED as **Whyre**, handle **@whyrehq** (28 Nov 2026). Still open: whyrehq on TikTok/Instagram, a whyre.tv or .co domain. Brand look is the Cutaway direction; DESIGN.md comes after the pilot (step 6).
 

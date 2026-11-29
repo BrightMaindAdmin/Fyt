@@ -23,5 +23,5 @@ Sources: Anthropic, Scaling Monosemanticity (https://transformer-circuits.pub/20
 - AI disclosure: as ep01 (AI voice, animated diagrams; label shouldn't be required; answer honestly if asked).
 
 ## After posting
-- Links: YouTube <url>, TikTok <url>
+- Posted ~21:16 UTC, 29 Nov 2026 (YouTube, TikTok, Instagram). Links: YouTube <url>, TikTok <url>, Instagram <url>
 - 48h / 7d: % stayed, average % viewed, shares and subs per 1,000 views

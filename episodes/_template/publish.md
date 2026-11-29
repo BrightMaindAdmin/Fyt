@@ -8,7 +8,7 @@ Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packa
 | Alternative title (for a later test) | |
 | Thumbnail text (2-3 words, Anton) + source frame | |
 | Hashtags (3-5) | |
-| TikTok caption | |
+| TikTok caption (end on the comment question: TikTok often won't let new accounts pin their own comment) | |
 | Pinned comment | |
 | Instagram Reels caption (hook in the first ~125 chars; sources → "YouTube description, link in bio"; end on a question; 4-5 hashtags) | |
 
@@ -20,7 +20,7 @@ Sources: <links for the surprising claims>
 ## Posting
 - Slot: <day, time>; same time of day as the previous video, about a day after it.
 - YouTube Shorts + TikTok + Instagram Reels, same day. Upload manually.
-- AI disclosure: <note>
+- AI disclosure: YouTube "altered content" = No (animated diagrams, not realistic); TikTok "AI-generated content" label = On (AI voiceover counts as realistic audio there); answer honestly if asked.
 
 ## After posting
 - Links: YouTube <url>, TikTok <url>

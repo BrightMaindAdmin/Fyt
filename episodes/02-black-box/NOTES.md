@@ -1,7 +1,7 @@
 # NOTES: ep02 Nobody fully knows how AI works, not even its makers
 
 ## Status: LOCKED 29 Nov 2026
-- Delivery file: `final/whyre-ep02-black-box.mp4` (83.1s, 1080x1920, -14.0 LUFS / -1.5 dBTP). Packaging: `publish.md`. Not yet published.
+- Delivery file: `final/whyre-ep02-black-box.mp4` (83.1s, 1080x1920, -14.0 LUFS / -1.5 dBTP). Packaging: `publish.md`. **Published ~21:16 UTC 29 Nov 2026** on YouTube Shorts, TikTok and Instagram (first video on the channel). YouTube thumbnail: auto frame at 0:03 (custom thumbnail locked until the channel is phone-verified); TikTok: AI-generated label on. Check-ins scheduled for 1 Dec and 6 Dec 21:16 UTC.
 - Rebuild: `tools/build_vo.py 02-black-box` (only if the voice changes), then `tools/finalize.sh 02-black-box <tag>`. Composition `ep02`, code in `remotion/src/ep02/`, shared AI kit in `remotion/src/ai.tsx`.
 
 ## Status

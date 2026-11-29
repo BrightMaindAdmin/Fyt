@@ -20,16 +20,20 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Captions: 1–3 words, timed to the voice, lower middle.
 
 ## Topic backlog (first 10)
-1. How contactless payment works (pilot, in progress)
-2. How noise-cancelling headphones work
-3. How Wi-Fi actually sends data
-4. How induction hobs heat only the pan
-5. How QR codes store information
-6. How GPS knows where you are
-7. How touchscreens detect your finger
-8. How microwaves heat food
-9. How your phone charges wirelessly
-10. How passwords are stored, or hacked
+Each topic has a packaging angle (see Packaging below). ⚑ = check the claim at fact-check before using it.
+
+| # | Topic | Title angle | Thumbnail text | Trigger |
+|---|---|---|---|---|
+| 1 | Contactless payment (pilot, in progress) | Your Card Has Half a Second to Prove It's Real | 0.5 SEC | Open loop + stakes (fact-checked) |
+| 2 | Noise-cancelling headphones | Your Headphones Make Noise to Kill Noise | ANTI-SOUND | Belief reversal |
+| 3 | Wi-Fi | Your Router Is a Radio Station That Talks Back ⚑ | IT'S A RADIO | Hidden knowledge |
+| 4 | Induction hobs | Your Hob Doesn't Heat the Pan. The Pan Heats Itself. ⚑ (glass warms from the pan) | COLD HOB | Belief reversal |
+| 5 | QR codes | Tear Off a Corner and a QR Code Still Works ⚑ (depends on error-correction level; never the 3 corner squares) | STILL WORKS | Blind mechanism |
+| 6 | GPS | Your Phone Never Talks to GPS Satellites | IT ONLY LISTENS | Belief reversal |
+| 7 | Touchscreens | Why Your Screen Ignores You in Gloves | GLOVES? | Open loop |
+| 8 | Microwaves | Microwaves Don't Cook From the Inside Out | MYTH | Belief reversal |
+| 9 | Wireless charging | Your Bank Card and Wireless Charger Use the Same Trick | SAME TRICK | Open loop, links to the pilot |
+| 10 | Passwords | Good Websites Don't Know Your Password | THEY DON'T KNOW IT | Hidden knowledge |
 
 Robotics/electromechanical candidates: how a robot vacuum maps your room, how a robot arm knows where it is (servos and encoders), how an e-bike knows how hard to help, how a self-checkout knows you skipped an item.
 
@@ -58,20 +62,30 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
 - Mockups (logo, avatar, palette, two thumbnails per direction) are on the "Channel brand mockups" Design canvas in claude.ai.
 - When locked: write it as a DESIGN.md (Google Labs spec) so the style travels with the project.
 
+## Packaging (titles, thumbnails, hooks) — decided 29 Nov 2026
+Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
+- **Pick the angle before designing anything.** A strong angle with plain execution beats a polished thumbnail with no angle.
+- **Our triggers, in order of fit:** belief reversal (a common myth corrected), hidden knowledge (the surprising thing inside), blind mechanism (point at a part without naming what it does), open loop with stakes.
+- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Our credibility is accuracy; every packaging claim must survive the fact-check.
+- **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
+- **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? Pilot passes: "A chip with no battery just woke up in your pocket. It has half a second to prove it's the real card."
+
 ## Thumbnails
-- Recognisably the same style every time: dark teal, the object with the scan band, numbered callouts, the logo in a corner.
-- Topic must be obvious at phone size: "HOW X WORKS" in big Anton, plus the object itself.
+- Same house look every time: dark teal, the object cut open by the scan band, **one** part circled in amber, 2-3 words of Anton text that open a loop (see backlog column), small logo in a corner.
+- One subject, one highlighted part. No numbered callouts on thumbnails (too fine at phone size; they belong in the video).
+- The text adds tension to the image, it doesn't caption it. Test: does text + image make the viewer need the title or the click?
+- Check every thumbnail at phone size (about 160px wide) before publishing.
 
 ## Production pipeline (per video)
 1. Pick a topic from the backlog.
-2. Research and write the script (brisk, ~3.5 words/sec, no filler). Open on the strangest moment, end on a line that lands the point.
-3. Fact-check and flag anything unconfirmed. Errors kill an explainer channel.
+2. Pick the packaging angle first (title + thumbnail text, see Packaging), then research and write the script to pay it off (brisk, ~3.5 words/sec, no filler). Open on the strangest moment, end on a line that lands the point.
+3. Fact-check and flag anything unconfirmed, including the title and thumbnail claim. Errors kill an explainer channel.
 4. Voiceover: the user records it, or uses a text-to-speech tool. Time every shot and caption to the words.
 5. Shot list: every clause gets a visual; change the picture roughly every 2–3s; camera never fully still.
 6. Build scenes from the reusable Remotion components (card, chip, labels, timer, transitions, scan band).
 7. Sound: place house SFX cues on exact frames, mixed under the voice.
 8. Render, review stills and the full cut, fix, re-render.
-9. Thumbnail and title from the template.
+9. Thumbnail and title: house thumbnail look plus the angle chosen in step 2; check at phone size.
 Once one video comes out well, package this pipeline as a Claude skill so each new topic starts from the kit.
 
 ## Platform facts to respect

@@ -306,7 +306,9 @@ const Shot17: React.FC<{g: number}> = ({g}) => {
 };
 
 // ---------- shot 18: a copied (outline) packet is fed back to the reader; it bounces, greys, stamped USED
-const REJECT = s18 + 32, STAMP = s18 + 36;
+// line 18 word frames (block-local): So even if a thief copies it, it's already useless.
+const W18 = VO_LINES.find((l) => l.n === 18)!.words.map((w) => Math.round(w) - SHOTS.base);
+const REJECT = W18[8] - 2, STAMP = W18[9] - 4; // rejected on "already", USED lands on "useless"
 const Shot18: React.FC<{g: number}> = ({g}) => {
   const l = g - s18;
   const cam: Cam = {...STAGE, s: STAGE.s + 0.04 + l * 0.0035, fy: STAGE.fy + l * 0.8};
@@ -327,7 +329,7 @@ const Shot18: React.FC<{g: number}> = ({g}) => {
       </Packet>
       <Packet x={x} y={y} w={880} h={120} s={0.72} ghost grey={grey * 0.6}>
         <Cells y={-32} ch={(i) => CODES[0][i]} ghost />
-        <Label x={-420} y={-78} text="COPY" col={C.cream} size={30} />
+        <Label x={-420} y={-78} text="THIEF'S COPY" col={C.cream} size={30} />
       </Packet>
       <g transform={`translate(${x} ${y})`}><Stamp text="USED" p={stamp} size={96} /></g>
     </Stage>
@@ -375,7 +377,7 @@ const CAPS: Cap[] = [
   ...wordCaps(15, ['and a *one-time*', '*code* it has', 'never used before'], SHOTS.base),
   ...wordCaps(16, ['The code comes', 'from a *key*', 'locked deep', 'inside the chip'], SHOTS.base),
   ...wordCaps(17, ['Next tap,', 'it makes a', '*brand new one*'], SHOTS.base),
-  ...wordCaps(18, ['Copy this message,', "and it's already", '*useless*'], SHOTS.base),
+  ...wordCaps(18, ['So even if', 'a *thief* copies it,', "it's already", '*useless*'], SHOTS.base),
   ...wordCaps(19, ['All of that', 'took under', '*half a second*', 'Now the message', 'goes on a *trip*'], SHOTS.base),
 ];
 

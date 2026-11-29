@@ -51,7 +51,7 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 | 15 | 25.8s | and a one-time code it has never used before. | Second row on the packet. | Hex code scrambles, then locks in amber. Tag: ONE-TIME. | drift up | `Packet` | ONE-TIME CODE |
 | 16 | 28.4s | The code comes from a key locked deep inside the chip. ⚑ | Back to `ChipMacro`; scan band passes over it. | Band reveals a key glyph in a locked block; key turns; `Wire` runs key → code. | push-in | `ChipMacro`, scan band, `Wire` | A KEY |
 | 17 | 31.6s | Next tap, it makes a brand new one. | Stack of codes labelled TAP 1, TAP 2, TAP 3. | Each new tap pushes a different code in; old ones slide up, strike through, fade. | drift right | `Packet` | BRAND NEW ONE |
-| 18 | 33.8s | Copy this message, and it's already useless. | Copied packet (outline only) fed back to the reader. | Reader rejects it: packet flashes, greys out, stamped USED. | push-in | `Packet`, `Stamp` | USELESS |
+| 18 | 33.8s | So even if a thief copies it, it's already useless. | Copied packet (outline only) fed back to the reader. | Reader rejects it: packet flashes, greys out, stamped USED. | push-in | `Packet`, `Stamp` | USELESS |
 | 19 | 35.8s | All of that took under half a second. Now the message goes on a trip. ⚑ | Side view again; corner timer stops just under 0.5s. | Reply packet detaches from the reader and leaves frame bottom. | pull-out | `Timer`, `Packet` | THE FAST PART |
 | **Act 4: the network** | | | | | | | |
 | 20 | 38.4s | It flies to the shop's payment processor, | `RouteMap` top to bottom: Reader, Processor, Network, Bank. | `Packet` rides the `Wire` Reader → Processor; Processor block lights. Callout ④. | whip down, then track the packet | `RouteMap` | PAYMENT PROCESSOR |

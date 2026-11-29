@@ -93,6 +93,8 @@ Callout and label words are sentence case in Plex ("Reader coil"); stage labels 
 3. **Payoff:** the last act returns to the hook ("Remember: ...") and the final shot calls back to the first image, then closes down to dark with a short hold.
 4. The script is fact-checked line by line before any voice is generated. Plain English, about 3 words per second as voiced.
 
+**Source tag (from ep03):** in the cold open, a small Plex label under the hook title naming the source of the hook's claim (e.g. "AlexNet · University of Toronto, 2012"), on frame 0. It answers "why trust this?" for a faceless channel.
+
 ## 6. Sound
 
 - **Voice:** ElevenLabs, one voice across the channel (`episode.json` → `voice`). Ep01: voice `B9Az3Pwxoz7W9XqHK8yD`, `eleven_multilingual_v2`, speed 1.1, stability 0.5, similarity 0.75, style 0.15.

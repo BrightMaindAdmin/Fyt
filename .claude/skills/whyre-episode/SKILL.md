@@ -46,6 +46,11 @@ remotion/public/
 - **Default structure: build it from scratch** (CHANNEL.md, Default body structure) for machines and processes; use another structure only for idea topics: naive version fails with a vivid physical simile → fix → the part is named, every 3-5s; our callouts name the parts.
 - **End on the payoff line** (the callback to the hook). No "Send this to…" share prompts: the user rejected them (ep03).
 - One idea per line. Avoid lines that read as instructions to the viewer when they describe someone else ("Copy this message" became "So even if a thief copies it"). Avoid vague verbs ("the reader lets go"); say what happened.
+- **Script checks before showing the user** (from Tuan Le's five-step storytelling framework, 29 Nov 2026):
+  1. *Stop/Stay:* the cold open asks a question in the first 2s and the answer is held until late; the first frame orients the viewer (what object, what's at stake) and carries a **source tag** for authority (e.g. "AlexNet · University of Toronto, 2012"): our fact-checking is our credential.
+  2. *Feel:* close-your-eyes test, every line must be picturable; make it about the viewer's life ("your game", "your phone").
+  3. *Finish:* every beat connects to the next with **"but" or "therefore", never "and then"**; everything set up pays off; cut lines that add no new information.
+  4. *Send:* the story retells in one sentence, and the sharer gets to say something smart about themselves; include one wry line. (No explicit share prompts.)
 - **Gate:** the user approves the script.
 
 ### 2. Fact-check (Opus)

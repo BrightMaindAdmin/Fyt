@@ -133,15 +133,16 @@ const CAPS: Cap[] = [
   ...wordCaps(18, ['They *turned it up*,'], SHOTS.base),
   ...wordCaps(19, ['and the AI', 'started *insisting*', 'it *was the bridge*'], SHOTS.base),
 ];
-// placeholder cues from the house kit; the sound pass (skill step 6) swaps in library sounds
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
 const CUES: Cue[] = [
-  [DECODER - 8, 'el/reveal', 0.5],
-  [PULL, 'el/riser', 0.25],
-  [APART, 'el/process', 0.5],
-  [MILLIONS, 'el/scramble', 0.4],
-  [LIGHT, 'el/chip_wake', 0.5],
-  [UP - 6, 'el/field_on', 0.5],
-  [BRIDGE, 'el/stamp_ok', 0.6],
+  [DECODER - 8, 'lib/deep-habitat-air-mixer-connects-01', 0.55], // the decoder rises
+  [PULL, 'lib/brushed-metal-title-rise-01', 0.5], // pull the threads
+  [APART, 'el/process', 0.45], // apart
+  [MILLIONS - 10, 'lib/glass-edge-title-rise-01', 0.45], // millions
+  [LIGHT, 'lib/scanner-focus-acquired-01', 0.6, 1.12], // the bridge idea found (callback to the cold open, pitched up)
+  [W18[1] - 4, 'lib/dashboard-vent-dial-sweep-01', 0.55], // the dial turns
+  [UP, 'lib/rotary-dial-reaches-its-end-stop-01', 0.7], // MAX
+  [BRIDGE, 'el/stamp_ok', 0.55], // it WAS the bridge
 ];
 
 export const Block3: React.FC = () => {

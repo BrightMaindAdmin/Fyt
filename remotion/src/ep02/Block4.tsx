@@ -144,16 +144,16 @@ const CAPS: Cap[] = [
   ...wordCaps(23, ['When it answers,', 'even its *makers*', "*can't* fully *trace why*"], SHOTS.base),
   ...wordCaps(24, ['Because', '*nobody built it*', 'It was *grown*'], SHOTS.base),
 ];
-// placeholder cues from the house kit; the sound pass (skill step 6) swaps in library sounds
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
 const CUES: Cue[] = [
-  [SOLVED + 1, 'el/stamp_used', 0.7],
-  [NOT + 3, 'el/stamp_ok', 0.9],
-  [W21[3] + 20, 'el/blip', 0.4],
-  [FRACTION, 'el/check', 0.5],
-  [MILLIONS - 10, 'el/riser', 0.25],
-  [ANSWER, 'el/blip', 0.45, 1.1],
-  [TRACE1, 'el/power_down', 0.5],
-  [BUILT, 'el/vault', 0.6],
-  [GROWN, 'el/chip_wake', 0.6, 0.9],
+  [SOLVED + 1, 'lib/journal-objective-stamped-complete-01', 0.7], // SOLVED?
+  [NOT + 3, 'lib/armor-break-dry-crack-and-scrape-01', 0.75], // NOT EVEN CLOSE
+  [W21[3] + 20, 'el/blip', 0.4], // the question drops in
+  [FRACTION, 'lib/greenhouse-timer-dial-index-01', 0.7], // a fraction
+  [MILLIONS - 10, 'el/riser', 0.25], // the questions pour in
+  [ANSWER, 'lib/phone-notification-pop-01', 0.55, 0.9], // the answer (callback to the cold-open bubble)
+  [TRACE1, 'el/power_down', 0.5], // the trace dies
+  [BUILT, 'lib/heavy-cabinet-closes-on-a-latch-01', 0.6], // the box seals
+  [GROWN, 'lib/healing-spell-bloom-01', 0.6, 0.85], // grown (callback to Act 1, lower)
 ];
 export const BLOCK4_FRAMES = end;

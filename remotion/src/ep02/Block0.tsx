@@ -75,11 +75,11 @@ const Scene: React.FC<{g: number}> = ({g}) => {
 };
 
 const CAPS: Cap[] = wordCaps(0, ['Scientists once', 'made an *AI*', 'believe it was', 'the *Golden Gate Bridge*', 'And they still', "*can't* fully", 'explain', 'how it works'], SHOTS.base);
-// placeholder cues from the house kit; the sound pass (skill step 6) swaps in library sounds
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
 const CUES: Cue[] = [
-  [AI, 'el/blip', 0.45],
-  [BELIEVE, 'el/reveal', 0.5],
-  [CANT, 'el/whoosh_c', 0.4],
+  [AI, 'lib/scanner-focus-acquired-01', 0.5], // the box glows on "AI"
+  [BELIEVE - 6, 'lib/phone-notification-pop-01', 0.6], // the bubble
+  [CANT, 'el/whoosh_c', 0.4], // the scan band rips it open
 ];
 
 export const Block0: React.FC = () => {

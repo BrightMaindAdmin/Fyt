@@ -245,17 +245,18 @@ const CAPS: Cap[] = [
   ...wordCaps(8, ['and out comes', 'something that can', '*write*,', '*chat*', 'and *code*'], SHOTS.base),
   ...wordCaps(9, ['But *nobody* can say', 'what most', 'of those *numbers*', 'actually do'], SHOTS.base),
 ];
-// placeholder cues from the house kit; the sound pass (skill step 6) swaps in library sounds
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
 const CUES: Cue[] = [
-  [s2, 'el/blip', 0.3],
-  [STRIKE, 'el/snap', 0.4],
-  [GROWN, 'el/chip_wake', 0.55],
-  [W4[3], 'el/whoosh_b', 0.3],
-  [W5[5], 'el/blip', 0.45],
-  [WRONG, 'el/stamp_used', 0.8],
-  [RIPPLE0, 'el/field_on', 0.4],
-  [W7[3], 'el/scramble', 0.45],
-  [W9[1], 'el/reveal', 0.4],
+  [W2[0], 'lib/chiclet-keyboard-typed-word-01', 0.5], // the rules type in
+  [W2[3], 'lib/laptop-scissor-keyboard-typed-word-01', 0.45],
+  [STRIKE, 'lib/tracing-paper-swipe-right-01', 0.6], // struck through
+  [GROWN, 'lib/healing-spell-bloom-01', 0.55], // signature: it's grown
+  [W4[3], 'lib/data-visualization-rising-accent-01', 0.5], // billions
+  [W5[5], 'lib/menu-confirm-pluck-01', 0.8], // the guess pops out
+  [WRONG, 'lib/console-error-buzz-01', 0.55], // WRONG
+  [RIPPLE0, 'el/field_on', 0.4], // every number shifts
+  [W7[3], 'el/scramble', 0.4], // trillions
+  [W9[3], 'lib/scanner-partial-detection-01', 0.55], // ??? 
 ];
 
 export const Block1: React.FC = () => {

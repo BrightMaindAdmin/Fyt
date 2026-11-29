@@ -176,15 +176,15 @@ const CAPS: Cap[] = [
   ...wordCaps(13, ['One *tiny part*', 'can react to', '*Korean* text,', '*academic citations*', 'and *web traffic*,', '*all at once*'], SHOTS.base),
   ...wordCaps(14, ["It's like a *library*", 'where every book', 'has been *shredded*', 'and *mixed together*'], SHOTS.base),
 ];
-// placeholder cues from the house kit; the sound pass (skill step 6) swaps in library sounds
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
 const CUES: Cue[] = [
-  [OPEN0, 'el/vault', 0.5],
-  ...TAGS.map(([, f]) => [f, 'el/snap', 0.35] as Cue),
-  [KNOT - 6, 'el/zip', 0.3],
-  [PUSH0, 'el/whoosh_c', 0.35],
-  ...ARRIVE.map((a, k) => [a + 6, 'el/check', 0.5, [1, 1.12, 1.26][k]] as Cue),
-  [ALL, 'el/chip_wake', 0.5],
-  [SHRED, 'el/paper_stack', 0.6],
+  [OPEN0, 'lib/armored-hatch-latch-dogs-engage-01', 0.55], // the box opens
+  ...TAGS.map(([, f], k) => [f, ['lib/tracing-paper-swipe-left-01', 'lib/tracing-paper-swipe-right-01', 'lib/tracing-paper-match-cut-01'][k], 0.55] as Cue), // struck tags
+  [KNOT - 8, 'lib/dry-rope-drawn-over-a-beam-01', 0.45], // tangled
+  [PUSH0, 'el/whoosh_b', 0.35], // push through into the tangle
+  ...ARRIVE.map((a, k) => [a + 4, 'el/check', 0.5, [1, 1.12, 1.26][k]] as Cue), // each source lights the node, rising
+  [ALL, 'el/chip_wake', 0.5], // all at once
+  [SHRED - 4, 'lib/desktop-printer-paper-feed-engagement-01', 0.6], // shredded
 ];
 
 export const Block2: React.FC = () => {

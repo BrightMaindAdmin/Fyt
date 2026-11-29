@@ -5,9 +5,10 @@
 import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, CUT, ScanFigure} from './TapFigure';
-import {ANTON} from './fonts';
+import {ANTON} from '../fonts';
 import {Label} from './Block3';
-import {Background, C, Cam, camT, Cap, Captions, ChipIcon, Cue, FigFrame, FONT, lerp, Pt, Sfx, shakeAt, shotsFrom, wordCaps} from './Parts';
+import {Background, C, Cam, camT, Cap, Captions, ChipIcon, Cue, FigFrame, FONT, lerp, Pt, Sfx, shakeAt} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 
 export const SHOTS = shotsFrom(32, 36); // cut points from the voiceover (src/vo.ts)
 const {s32, s33, s34, s35, s36, end} = SHOTS;

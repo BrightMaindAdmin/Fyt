@@ -1,5 +1,6 @@
-# Generate the pilot's signature sound effects with ElevenLabs Sound Effects -> remotion/public/sfx/el/<name>.mp3
-# usage: python3 gen_sfx.py [name ...]   (no args = all missing)
+# House sound kit, part 2: sounds the Lumina library lacks, generated with ElevenLabs Sound Effects -> remotion/public/sfx/el/<name>.mp3
+# Search Lumina first (see the whyre-episode skill); add a sound here only for a gap. Peak-normalise new files to -3 dBFS.
+# usage: python3 tools/gen_sfx.py [name ...]   (no args = all missing)
 import json,urllib.request,sys,os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','remotion','public','sfx','el')
 SFX={

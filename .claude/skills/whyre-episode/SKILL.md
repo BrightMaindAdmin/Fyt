@@ -1,0 +1,106 @@
+---
+name: whyre-episode
+description: Make a Whyre explainer video (everyday tech, motion graphics in Remotion, ElevenLabs voice, Lumina SFX) from topic to a locked, loudness-correct MP4. Use when starting a new Whyre episode, or resuming, revising or re-voicing one; covers script, fact-check, shot list, block-by-block build, voiceover timing, sound, music and delivery.
+---
+
+# Whyre episode pipeline
+
+Read `CHANNEL.md` (what the channel is), `DESIGN.md` (the locked house style) and the episode's `NOTES.md` if it exists. Episode 01 (`episodes/01-contactless/`) is the reference implementation for every step below; copy its patterns before inventing new ones.
+
+**Model routing (CLAUDE.md):** script, fact-check, shot list, new geometry, layout and judging frames are done on Opus. Mechanical renders, moves and applying a specified change go to the `builder` agent.
+
+**Ground rules:** fact-check before voicing; tie motion to words; check frames yourself after every block; ask the user before locking brand, name or script decisions; never invent facts or sounds you haven't checked.
+
+## Layout
+
+```
+DESIGN.md                      house style (tokens + rules)
+tools/                         el.py, gen_take.py, gen_line.py, build_vo.py, gen_music.py, gen_sfx.py, finalize.sh
+episodes/<NN-slug>/
+  episode.json                 id, title, voice, gaps, paths, composition, music_prompt
+  NOTES.md                     status, decisions, resume point
+  shot_list.md                 script (Line column) + visuals + fact-check verdicts
+  voiceover/script.json        [{n, text, src}]: the script as voiced, one entry per line
+  voiceover/take_*.mp3/.json, lines/L<nn>.*   ElevenLabs audio + character alignment
+  music/bed_<n>.mp3            generated beds
+  stills/                      block renders + contact sheets
+  final/whyre-<id>-<tag>.mp4   delivery files
+remotion/src/
+  brand.tsx, Parts.tsx, fonts.ts, iso/      shared kit (all episodes)
+  ep<NN>/Block<k>.tsx, Pilot.tsx, timing.ts, vo.ts (generated), episode-only figures
+remotion/public/
+  fonts/, sfx/el/ (generated kit), sfx/lib/ (Lumina renders), sfx/audio/ (legacy)
+  ep<NN>/vo.mp3, ep<NN>/music.mp3
+```
+
+## Steps and gates
+
+### 0. Set up the episode
+1. Copy `episodes/_template/` to `episodes/<NN-slug>/` and fill in `episode.json`. Keep the channel voice unless the user says otherwise. Set `id` (`ep02`), `composition` (`ep02`) and `paths`.
+2. Create `remotion/src/ep<NN>/` with a `timing.ts` like ep01's, and register compositions in `remotion/src/Root.tsx` with ids `ep<NN>`, `ep<NN>-b<k>`.
+
+### 1. Script (Opus)
+- Shorts are 60-90s; about 3 words per second as voiced (ElevenLabs at speed 1.1 ran 250 words to 84s).
+- Line 0 is the **cold open**: the most surprising true fact plus "here's what actually happens". The last act pays it off ("Remember: ...") and the last line calls back to the first image.
+- One idea per line. Avoid lines that read as instructions to the viewer when they describe someone else ("Copy this message" became "So even if a thief copies it"). Avoid vague verbs ("the reader lets go"); say what happened.
+- **Gate:** the user approves the script.
+
+### 2. Fact-check (Opus)
+- Check every claim on the web; record a verdict, the source and any line edit in `shot_list.md` (see ep01's table). Flag, don't assert. Mark checked shots with ⚑.
+- **Gate:** no unresolved "Wrong" verdicts. The script is frozen for voicing.
+
+### 3. Shot list (Opus)
+- One shot per line. Columns: `#`, `Line`, `Visual`, `Motion`, `Camera`, `Builds on`, `Caption` (the key phrase). Group shots into build blocks of 5-12. Use the DESIGN.md devices first.
+- Plan the cold open as 3-4 word-synced flashes of later beats, with the hook title from frame 0.
+
+### 4. Voice first (before building)
+```sh
+python3 tools/gen_take.py <slug>          # full take, consistent delivery
+python3 tools/build_vo.py <slug>          # trims pauses, -16 LUFS, writes ep<NN>/vo.ts + public/ep<NN>/vo.mp3
+```
+- `script.json` is the script as voiced: one entry per shot line, `n` = shot number, line 0 = cold open.
+- The key is a network secret on the cloud environment (host `api.elevenlabs.io`, header `xi-api-key`) with TTS, Music and Sound Effects permissions. The tools send the placeholder `proxy-injected`. HTTP 401 `missing_permissions` means the key lacks that scope: the user edits it in ElevenLabs. They can't list voices, so ask the user for the voice ID.
+- Send the user the take and ask about pace and any mis-stressed words. Fix single lines with `python3 tools/gen_line.py <slug> <n> ["new text"]` (it uses the neighbouring lines as context), then `build_vo.py` again.
+- **Gate:** the user approves the voice. Shot lengths now come from `vo.ts`, so build to them.
+
+### 5. Build block by block (Opus for new geometry/layout, builder for mechanical work)
+- Every block starts `export const SHOTS = shotsFrom(first, last)` and captions with `wordCaps(n, chunks, SHOTS.base)`; chunks must cover the line's words exactly (a warning prints if not).
+- Key beats (stamps, rejections, clock stops, departures) key off `wordsOf(n, SHOTS.base)`. If a shot is much longer than its animation, stretch the beats (`K = (next - s) / designedFrames`); never leave a static hold over 1s.
+- After each block, render 6-16 frames into a contact sheet and **look at it**: text clipped at the edges, content under captions, things covering the subject, static frames, beats landing before their words.
+```sh
+cd remotion && npm run compositions
+npx remotion still src/index.ts ep<NN>-b<k> /abs/out.png --frame=<f> --browser-executable=/opt/pw-browsers/chromium_headless_shell
+montage frames/*.png -tile 8x2 -geometry 400x711+4+4 -background '#111' sheet.jpg
+```
+- **Gate:** every block's sheet is clean. Send the user the block render if it's a new kind of scene.
+
+### 6. Sound effects
+- About 25-35 cues total (DESIGN.md §6). For each key moment, search the **Lumina library first**:
+```sh
+git clone --depth 1 https://github.com/LuminaBench/lumina-sfx.git <scratchpad>/lumina-sfx   # once per session, never commit it
+node <scratchpad>/lumina-sfx/scripts/search.mjs --intent "<what is heard>" --isolated --limit 5 --json
+node <scratchpad>/lumina-sfx/scripts/install-sfx.mjs <id> [<id>...] --engine wav --dest /home/user/Fyt/remotion/public/sfx/lib
+```
+  Running these is allowed by `.claude/settings.json`; in Auto mode the safety check can still refuse, in which case ask the user to switch to Accept edits. Cue id: `lib/<id>-01` (variants -02, -03).
+- Only if the library has nothing that fits: add a prompt to `tools/gen_sfx.py`, run `python3 tools/gen_sfx.py <name>`, and peak-normalise to -3 dBFS. Cue id: `el/<name>`. I can't hear the results: tell the user which sounds were generated and ask them to flag any that are wrong by timestamp.
+- Cues: `[frame, id, volume, rate?]`, with each block's `CUES` array mixed through `SFX_GAIN`.
+
+### 7. Music
+```sh
+python3 tools/gen_music.py <slug>      # prompt from episode.json, length from vo.ts
+```
+The `Pilot.tsx` pattern ducks it under speech. Send the user the bed on its own as well as in the mix.
+
+### 8. Deliver
+```sh
+tools/finalize.sh <slug> v1             # renders composition, encodes -14 LUFS / -1.5 dBTP into final/
+```
+- Check that the printed loudness is -14 ±0.5 LUFS and the peak is at most -1.0 dBFS. Sample frames across the final file. Send the user the MP4.
+- Iterate on the user's notes (timestamps → shot lines in `vo.ts`), re-finalize with a new tag, and keep only the latest delivery file in the tree (older ones live in git history).
+- **Gate:** the user locks it. Record the status, decisions and resume point in `NOTES.md`, and commit.
+
+## Lessons from episode 01
+- Estimate shot lengths from the voice, not from words per second: ElevenLabs took 92s raw and 84s after trimming pauses for a "67s" script.
+- Repetition is the main sound problem. 8 sounds × 105 cues felt cheap; 35 distinct cues worked.
+- A branded intro hurts Shorts; a cold open with the twist fact as the first line works.
+- Most visual fixes were geometric: labels clipped at the frame edge, packets covering the node they dock on, stamps overflowing tiles. Check for these on every sheet.

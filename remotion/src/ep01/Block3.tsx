@@ -6,10 +6,10 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT, IsoStyle} from './TapFigure';
 import {ChipMacro, ChipXray, MACRO_DIE} from './ChipMacro';
-import {ANTON} from './fonts';
+import {ANTON} from '../fonts';
 import {VO_LINES} from './vo';
-import {
-  Background, bezPts, C, Cam, camP, camT, Cap, Captions, ChipIcon, Cue, FONT, lerp, Packet, pointAt, Pt, Sfx, shakeAt, Stamp, Timer, Wire, shotsFrom, wordCaps} from './Parts';
+import {Background, bezPts, C, Cam, camP, camT, Cap, Captions, ChipIcon, Cue, FONT, lerp, Packet, pointAt, Pt, Sfx, shakeAt, Stamp, Timer, Wire} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 
 export const SHOTS = shotsFrom(11, 19); // cut points from the voiceover (src/vo.ts)
 const {s11, s12, s13, s14, s15, s16, s17, s18, s19, end} = SHOTS;

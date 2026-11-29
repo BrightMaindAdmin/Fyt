@@ -28,7 +28,7 @@ export const Pilot: React.FC = () => (
     <Series>
       {ORDER.map(([B, n], i) => <Series.Sequence key={i} durationInFrames={n}><B /></Series.Sequence>)}
     </Series>
-    <Audio src={staticFile('vo/pilot_vo.mp3')} />
-    <Audio src={staticFile('music/bed.mp3')} volume={musicVol} />
+    <Audio src={staticFile('ep01/vo.mp3')} />
+    <Audio src={staticFile('ep01/music.mp3')} volume={musicVol} />
   </AbsoluteFill>
 );

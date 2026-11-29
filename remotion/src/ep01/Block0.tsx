@@ -4,10 +4,11 @@
 import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT, ScanFigure} from './TapFigure';
-import {ANTON} from './fonts';
+import {ANTON} from '../fonts';
 import {Coin} from './Block5';
 import {Label} from './Block3';
-import {Background, C, Cam, Captions, Cap, Cue, FigFrame, FONT, lerp, Packet, Sfx, shakeAt, shotsFrom, Stamp, Timer, wordCaps} from './Parts';
+import {Background, C, Cam, Captions, Cap, Cue, FigFrame, FONT, lerp, Packet, Sfx, shakeAt, Stamp, Timer} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 import {VO_LINES} from './vo';
 
 export const SHOTS = shotsFrom(0, 0);

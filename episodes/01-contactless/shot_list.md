@@ -75,6 +75,8 @@ Camera = a slow transform on the whole scene (scale/translate, ~2–4% drift per
 
 ## Build blocks
 
+> Since 29 Nov 2026 the code is in `remotion/src/ep01/` and compositions are `ep01-b0` … `ep01-b5` and `ep01` (old ids and `npm run render:*` scripts below are historical).
+
 Build one block, check frames, then the next. Routine parts go to `builder`; new geometry and layout stay on Opus (see CLAUDE.md).
 
 1. **Shots 6–10** (tap, field, coil, wake, no battery): **DONE 28 Nov 2026.** `src/Block1.tsx` (composition `Block1`, 243 frames). New: `pulse`, `loops`, `breathe` props on `Figure`; `Meter`, `Battery` in `src/Parts.tsx`. Output `stills/block1_shots6-10.mp4`, frames `stills/block1_frames.png`.

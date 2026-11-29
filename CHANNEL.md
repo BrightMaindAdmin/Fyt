@@ -16,11 +16,11 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 ## Format
 - Long-form: 6–10 min, 16:9, 1920x1080. This is where watch time and ad money come from.
 - Shorts/TikTok: 2–3 vertical cuts (1080x1920, 30–60s) from each long video, for discovery.
-- The pilot is a ~67s vertical short to prove the look first; long-form comes after.
-- Captions: 1–3 words, timed to the voice, lower middle.
+- Episode 01 is an 85s vertical short that proved the look; long-form comes after.
+- Captions: the spoken line, 2–4 words at a time, timed to the voice, bottom of frame (DESIGN.md §3).
 
 ## Topic backlog (first 10)
-1. How contactless payment works (pilot, in progress)
+1. How contactless payment works (episode 01, **locked 29 Nov 2026**: `episodes/01-contactless/final/whyre-ep01-contactless.mp4`)
 2. How noise-cancelling headphones work
 3. How Wi-Fi actually sends data
 4. How induction hobs heat only the pan
@@ -39,37 +39,22 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
 - **Motion graphics built in code, not character animation.** A hand-drawn caricature cartoon was tested and rejected: drawing characters by code looked poor. Don't go back to characters.
 - Remotion is the core renderer (React, frame-exact, deterministic).
 - anatomy skill for hero figures: detailed isometric machines whose working *is* the explanation. Retinted to the channel palette.
-- Lumina SFX v1.5 for sound: a fixed house sound kit placed on exact frames, so every video sounds the same.
+- Sound: Lumina SFX library first, ElevenLabs-generated sounds for gaps, ElevenLabs voice and music (DESIGN.md §6).
 - Optional later: three.js via Remotion for occasional 3D, Lottie for bought icons, Manim only for maths-heavy AI topics, Blender MCP once the channel is proven.
 
-## Brand (draft, not locked)
-- Working name and look: **Cutaway**. Name availability not yet checked (YouTube, TikTok, domain).
-- Name (28 Nov 2026, not locked): **Whyre** (say "wire"; why + wire) is the user's front-runner. Earlier options considered and set aside: Invisible Machines, Inner Thread, Inside Line, Inner Loop, Innards, Lumacut, Cutaway. Dropped: The Hidden Layer (HiddenLayer is an AI security company).
-  - Brand idea to carry over: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object, the line shows how it works. Possible sign-off: "Follow the wire."
-  - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
-  - Next: the user checks @whyre on YouTube, TikTok and Instagram, whyre.com/.tv/.co, and the UK IPO trademark database (this container can't reach them). Then lock the name and write DESIGN.md.
-- Palette: deep teal #0B3A40, scan dark #072A2F, bone #E8F3EE, signal amber #FFB020, shell sand #D8C7A0.
-- Type: Anton for titles, IBM Plex Sans for labels and callouts.
-- Signature device: a **scan band** sweeping across an everyday object to reveal its working parts inside (amber on dark teal). Used in the logo, avatar, thumbnails and as the in-video transition. Plus numbered part callouts borrowed from patent drawings.
-- Alternatives considered: "Exploded View" (patent drawing on paper, magenta, numbered "Fig." episodes) and "Gubbins" (two-ink riso, objects split open). The user wants a mixture overall, with Cutaway leading.
-- Mockups (logo, avatar, palette, two thumbnails per direction) are on the "Channel brand mockups" Design canvas in claude.ai.
-- When locked: write it as a DESIGN.md (Google Labs spec) so the style travels with the project.
+## Brand (locked 29 Nov 2026)
+- **Name: Whyre** (say "wire"; why + wire). Handles: **@whyrehq** on YouTube and TikTok (secured by the user). Still to do by the user: Instagram, domains, UK IPO trademark check.
+- The visual system first drafted as "Cutaway" is now simply the Whyre house style, specified in **DESIGN.md** (palette, type, devices, motion, sound, loudness). The reference is episode 01.
+- Brand idea: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object. Possible sign-off: "Follow the wire."
+- Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
+- Mockups (logo, avatar, palette, thumbnails) are on the "Channel brand mockups" Design canvas in claude.ai; update them to the Whyre name when building the channel art.
 
 ## Thumbnails
 - Recognisably the same style every time: dark teal, the object with the scan band, numbered callouts, the logo in a corner.
 - Topic must be obvious at phone size: "HOW X WORKS" in big Anton, plus the object itself.
 
 ## Production pipeline (per video)
-1. Pick a topic from the backlog.
-2. Research and write the script (brisk, ~3.5 words/sec, no filler). Open on the strangest moment, end on a line that lands the point.
-3. Fact-check and flag anything unconfirmed. Errors kill an explainer channel.
-4. Voiceover: the user records it, or uses a text-to-speech tool. Time every shot and caption to the words.
-5. Shot list: every clause gets a visual; change the picture roughly every 2–3s; camera never fully still.
-6. Build scenes from the reusable Remotion components (card, chip, labels, timer, transitions, scan band).
-7. Sound: place house SFX cues on exact frames, mixed under the voice.
-8. Render, review stills and the full cut, fix, re-render.
-9. Thumbnail and title from the template.
-Once one video comes out well, package this pipeline as a Claude skill so each new topic starts from the kit.
+Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (steps, commands, gates, lessons). Short version: topic → script with cold open → fact-check → shot list → voice first (ElevenLabs, timestamps) → build in blocks timed to the voice → sound (Lumina library first) → music bed → finalize at -14 LUFS → user lock. Each episode lives in `episodes/<NN-slug>/`; `episodes/_template/` starts a new one.
 
 ## Platform facts to respect
 - YouTube Partner Program: 1,000 subscribers plus 4,000 watch hours, or 10M Shorts views in 90 days. Expect 6–12 months before meaningful ad money.

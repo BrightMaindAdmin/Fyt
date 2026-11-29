@@ -4,7 +4,8 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, IsoStyle, ScanFigure} from './TapFigure';
 import {ChipMacro, MACRO_ANCHOR} from './ChipMacro';
-import {Background, C, Callout, Cam, camP, Cap, Captions, ChipIcon, Cue, FigFrame, lerp, Meter, Sfx, shakeAt, Timer, shotsFrom, wordCaps} from './Parts';
+import {Background, C, Callout, Cam, camP, Cap, Captions, ChipIcon, Cue, FigFrame, lerp, Meter, Sfx, shakeAt, Timer} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 
 // shot starts (block frames) from shot_list.md
 export const SHOTS = shotsFrom(1, 5); // cut points from the voiceover (src/vo.ts)

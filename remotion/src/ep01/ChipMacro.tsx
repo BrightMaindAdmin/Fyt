@@ -1,8 +1,8 @@
 // Close-up of the chip's contact pads, drawn with the anatomy iso-kit (own projection, same azimuth as the figure).
 // Pads are sand at rest and amber when powered. Reused in shot 16 (key inside the chip).
 import React from 'react';
-import * as k from './iso/iso-kit';
-import type {Plan, Point3, SolidPaths} from './iso/iso-kit';
+import * as k from '../iso/iso-kit';
+import type {Plan, Point3, SolidPaths} from '../iso/iso-kit';
 import {CUT} from './TapFigure';
 
 const MOD: Plan = {x: 0, y: 0, w: 120, d: 100, r: 12}; // chip module on the card

@@ -1,4 +1,12 @@
-# Handoff brief: "How things work" channel, contactless pilot
+# NOTES: ep01 How a chip with no battery pays for your coffee
+
+## Status: LOCKED 29 Nov 2026
+- Delivery file: `final/whyre-ep01-contactless.mp4` (85.1s, 1080x1920, -14.1 LUFS / -1.3 dBTP). Not yet published.
+- Rebuild: `tools/build_vo.py 01-contactless` (only if the voice changes), then `tools/finalize.sh 01-contactless <tag>`. Composition `ep01`, code in `remotion/src/ep01/`.
+- Restructured into `episodes/01-contactless/` on 29 Nov 2026; the re-render matched the locked cut (61 dB average PSNR, audio difference -91 dB). Paths in the history below predate the move: `shot_list.md`, `voiceover/`, `stills/` and `anatomy-figure/` are now in this folder; `remotion/src/Block*.tsx` etc. are now in `remotion/src/ep01/`; `vo/pilot_vo.mp3` → `public/ep01/vo.mp3`, `music/bed.mp3` → `public/ep01/music.mp3`; the voice/music/sfx scripts are now in `tools/`.
+- Next for the channel: publish ep01 on @whyrehq, then episode 02 with the `whyre-episode` skill.
+
+## History (sessions 1-7, as written at the time)
 
 Read CHANNEL.md first (the channel); this file is the pilot only.
 

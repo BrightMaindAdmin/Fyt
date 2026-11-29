@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame} from 'remotion';
-import {ANTON} from './fonts';
+import {ANTON} from '../fonts';
 import {ANCHOR, CUT, ScanFigure} from './TapFigure';
-import {Background, C, Callout, Cam, camP, Captions, Cue, FigFrame, FONT, lerp, Sfx} from './Parts';
+import {Background, C, Callout, Cam, camP, Captions, Cue, FigFrame, FONT, lerp, Sfx} from '../Parts';
 
 // ---------- scene wrapper: zoom-through transition in and out
 const Scene: React.FC<{dur: number; children: React.ReactNode; first?: boolean; last?: boolean}> = ({dur, children, first, last}) => {

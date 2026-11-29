@@ -3,7 +3,8 @@
 import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {ANCHOR, CARD_Y, ScanFigure} from './TapFigure';
-import {Background, Battery, Callout, Cam, camP, Cap, Captions, Cue, FigFrame, lerp, Meter, Sfx, shakeAt, shotsFrom, wordCaps} from './Parts';
+import {Background, Battery, Callout, Cam, camP, Cap, Captions, Cue, FigFrame, lerp, Meter, Sfx, shakeAt} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 
 // shot starts (block frames); times from shot_list.md, relative to shot 6 at 12.3s
 export const SHOTS = shotsFrom(6, 10); // cut points from the voiceover (src/vo.ts)

@@ -1,3 +1,6 @@
+# Whyre project
+- Making a video: use the `whyre-episode` skill (`.claude/skills/whyre-episode/SKILL.md`). House style: `DESIGN.md`. Channel: `CHANNEL.md`. Each episode: `episodes/<NN-slug>/` (`NOTES.md` = resume point).
+
 # Model routing for build work
 Main session should run on Opus (`/model opus`). Route each build step by difficulty:
 - **Routine and well-specified** (renders, installs, moving or renaming files, mechanical edits, applying a given change, running checks): delegate to the `builder` agent (Sonnet).

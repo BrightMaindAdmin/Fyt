@@ -4,12 +4,12 @@
 // Shots 24-28 are the bank's Ledger (three check rows) revealed by the scan band; 30-31 go back to the figure.
 import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
-import * as k from './iso/iso-kit';
+import * as k from '../iso/iso-kit';
 import {at as isoAt, CARD_Z, CUT, FIELD, P, ScanFigure} from './TapFigure';
-import {ANTON} from './fonts';
+import {ANTON} from '../fonts';
 import {Cells, CELL, cellX, CELLS_W, Label} from './Block3';
-import {
-  Background, bezPts, C, Callout, Cam, camP, camT, Cap, Captions, Cue, FigFrame, FONT, lerp, Packet, pathLen, pointAt, Pt, Sfx, shakeAt, Stamp, Wire, shotsFrom, wordCaps} from './Parts';
+import {Background, bezPts, C, Callout, Cam, camP, camT, Cap, Captions, Cue, FigFrame, FONT, lerp, Packet, pathLen, pointAt, Pt, Sfx, shakeAt, Stamp, Wire} from '../Parts';
+import {shotsFrom, wordCaps} from './timing';
 
 export const SHOTS = shotsFrom(20, 31); // cut points from the voiceover (src/vo.ts)
 const {s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, end} = SHOTS;

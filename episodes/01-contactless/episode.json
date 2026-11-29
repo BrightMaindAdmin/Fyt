@@ -1,0 +1,16 @@
+{
+  "id": "ep01",
+  "slug": "01-contactless",
+  "title": "How a chip with no battery pays for your coffee",
+  "status": "locked 29 Nov 2026",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "voice": {
+    "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
+    "model_id": "eleven_multilingual_v2",
+    "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.15, "use_speaker_boost": true, "speed": 1.1}
+  },
+  "gaps": {"default": 0.18, "after": {"0": 0.35, "5": 0.5, "10": 0.5, "13": 0.3, "19": 0.45, "28": 0.35, "31": 0.55, "32": 0.3}},
+  "paths": {"remotion_src": "remotion/src/ep01", "remotion_public": "remotion/public/ep01"},
+  "composition": "ep01",
+  "music_prompt": "Instrumental background underscore for a curious science explainer short. Modern minimal electronic: soft plucked synth arpeggio, warm pads, gentle sub bass, light clicky percussion entering after 4 seconds, steady 100 BPM, inquisitive and slightly playful, a small lift around 40 seconds, then settles and resolves softly at the end. No vocals, no big drops, sits under a voiceover."
+}

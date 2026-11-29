@@ -1,7 +1,7 @@
 # NOTES: ep03 How GPUs work
 
 ## Status
-- Stage: research done; script draft v1 written (below), awaiting user approval. Next: fact-check with the deep-research skill, then voice.
+- Stage: script v3 approved and fact-checked (no edits); voice take 1 generated (77.7s, `voiceover/ep03_vo_take1.mp3`), awaiting the user's approval. Next: shot list, then build.
 
 ## Decisions
 - Topic: how GPUs work, inserted as ep03 of the AI run (user's choice; GPUs are why modern AI is possible, so it extends ep02's audience).

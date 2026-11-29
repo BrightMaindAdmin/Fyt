@@ -1,4 +1,82 @@
 [
- {"n": 0, "text": "Cold open: the most surprising true fact. Here's what actually happens.", "src": ""},
- {"n": 1, "text": "First line of act 1.", "src": ""}
+ {
+  "n": 0,
+  "text": "The AI boom started on two gaming graphics cards. To see why, let's build one from scratch.",
+  "src": "take_take1"
+ },
+ {
+  "n": 1,
+  "text": "Your computer's main chip, the CPU, has a few brilliant cores. Ask it to run a game, and it chokes.",
+  "src": "take_take1"
+ },
+ {
+  "n": 2,
+  "text": "Every frame is two million pixels, each needing its own little sum, sixty times a second.",
+  "src": "take_take1"
+ },
+ {
+  "n": 3,
+  "text": "One at a time, your game becomes a slideshow.",
+  "src": "take_take1"
+ },
+ {
+  "n": 4,
+  "text": "So you swap brilliance for numbers: thousands of simple cores, each doing one sum at the same moment. The shader cores.",
+  "src": "take_take1"
+ },
+ {
+  "n": 5,
+  "text": "But thousands of cores grabbing data at once jam like a stadium emptying through one door.",
+  "src": "take_take1"
+ },
+ {
+  "n": 6,
+  "text": "So you give them their own memory, on a road hundreds of lanes wide. The video memory.",
+  "src": "take_take1"
+ },
+ {
+  "n": 7,
+  "text": "Congratulations: you've built a graphics card. And you've accidentally built something else.",
+  "src": "take_take1"
+ },
+ {
+  "n": 8,
+  "text": "In 2012, researchers tried teaching an AI to recognise photos.",
+  "src": "take_take1"
+ },
+ {
+  "n": 9,
+  "text": "Inside, that's just multiplying giant grids of numbers: identical little sums, exactly like pixels.",
+  "src": "take_take1"
+ },
+ {
+  "n": 10,
+  "text": "So they ran it on two gaming graphics cards.",
+  "src": "take_take1"
+ },
+ {
+  "n": 11,
+  "text": "In under a week, it beat every rival by a mile.",
+  "src": "take_take1"
+ },
+ {
+  "n": 12,
+  "text": "That moment kicked off the AI boom.",
+  "src": "take_take1"
+ },
+ {
+  "n": 13,
+  "text": "Today's biggest AIs train on tens of thousands of them.",
+  "src": "take_take1"
+ },
+ {
+  "n": 14,
+  "text": "So the chatbot on your phone mostly runs on a trick invented for video games.",
+  "src": "take_take1"
+ },
+ {
+  "n": 15,
+  "text": "Send this to the gamer who thinks their graphics card is just for games.",
+  "src": "take_take1"
+ }
 ]

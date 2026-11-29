@@ -69,7 +69,7 @@ More AI candidates: how voice assistants hear their wake word, how AI recommends
 - The visual system first drafted as "Cutaway" is now simply the Whyre house style, specified in **DESIGN.md** (palette, type, devices, motion, sound, loudness). The reference is episode 01.
 - Brand idea: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object. Possible sign-off: "Follow the wire."
 - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
-- Mockups (logo, avatar, palette, thumbnails) are on the "Channel brand mockups" Design canvas in claude.ai; update them to the Whyre name when building the channel art.
+- **Logo (locked 29 Nov 2026, made in a parallel session):** Anton wordmark WH + circuit-trace Y + RE in amber; the Y's stem continues as the wire to a ring under the E. Avatar is the circuit Y alone (amber on teal). Tagline: **"Complexity, simplified"** (IBM Plex Sans 500). Sources and exports in `brand/` (`python3 brand/build.py && node brand/render.js`); on light backgrounds use amber #E09400. Banner keeps logo and tagline inside YouTube's 1546x423 safe area (check with `brand/png/banner-safe-check.png`). Concepts A–E and the comparison sheets (`brand/png/logo_options.png`, `logo_e.png`) are kept for reference.
 
 ## Thumbnails
 - Recognisably the same style every time: dark teal, the object with the scan band, numbered callouts, the logo in a corner.

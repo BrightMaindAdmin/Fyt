@@ -10,6 +10,7 @@ Status: ready to post (video locked 29 Nov 2026: `final/whyre-ep02-black-box.mp4
 | Hashtags | #ai #howitworks #explained #tech |
 | TikTok caption | They turned up one "idea" inside an AI and it started insisting it was the Golden Gate Bridge. And that's not even the weird part. #ai #howitworks #explained |
 | Pinned comment | Would you trust advice from something its own makers can't fully explain? |
+| Instagram Reels caption | They turned up one "idea" inside an AI, and it started insisting it was the Golden Gate Bridge. 🌉 / And that's not even the weird part: the people who build AI still can't fully explain how it works. / Every claim is fact-checked; the sources are in the YouTube description (link in bio). / Would you trust advice from something its own makers can't fully explain? / #ai #howitworks #explained #tech #artificialintelligence |
 
 ## Description
 AI isn't written line by line like normal software; it's grown from billions of numbers that tune themselves on trillions of words. Researchers built a decoder to pull its ideas apart, and found millions, including one for the Golden Gate Bridge. Turn that up and the AI insists it is the bridge. But they can still only trace a fraction of what's going on.
@@ -18,7 +19,7 @@ Sources: Anthropic, Scaling Monosemanticity (https://transformer-circuits.pub/20
 
 ## Posting
 - Slot: **posted first** (user's decision, 29 Nov 2026: leading with AI matches the next episodes). ep01 follows about a day later at the same time. Compare each video's own first 48h.
-- YouTube Shorts + TikTok, same day. Upload manually.
+- YouTube Shorts + TikTok + Instagram Reels, same day. Upload manually. (Lines in the Instagram caption are separated by " / " here: put each on its own line.)
 - AI disclosure: as ep01 (AI voice, animated diagrams; label shouldn't be required; answer honestly if asked).
 
 ## After posting

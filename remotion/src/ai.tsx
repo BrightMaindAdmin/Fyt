@@ -68,8 +68,8 @@ export const Tangle: React.FC<{x: number; y: number; w: number; h: number; n?: n
 // ---------- the Black Box: iso cube (top-face centre at x, y; half-width a; height H), "AI" on the lid.
 // open = 0..1: the scan band opens from the cube's middle and shows the tangle inside. glow = amber edge glow.
 // interior: optional custom contents drawn inside the opened box instead of the default tangle (box-space coordinates)
-export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; open?: number; glow?: number; t?: number; tangleP?: number; seed?: number; mark?: string; id?: string; interior?: React.ReactNode}> = ({
-  x, y, a, H, open = 0, glow = 0, t = 0, tangleP = 1, seed = 7, mark = 'AI', id = 'bb', interior,
+export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; open?: number; glow?: number; t?: number; tangleP?: number; seed?: number; mark?: string; markSize?: number; id?: string; interior?: React.ReactNode}> = ({
+  x, y, a, H, open = 0, glow = 0, t = 0, tangleP = 1, seed = 7, mark = 'AI', markSize = 62, id = 'bb', interior,
 }) => {
   const b = a * ISO;
   const top = `M ${x} ${y - b} L ${x + a} ${y} L ${x} ${y + b} L ${x - a} ${y} Z`;
@@ -90,7 +90,7 @@ export const BlackBox: React.FC<{x: number; y: number; a: number; H: number; ope
       <path d={`M ${x - a} ${y} L ${x} ${y + b} L ${x + a} ${y} M ${x} ${y + b} V ${y + b + H}`} {...edge} strokeWidth={3} opacity={0.75} />
       {glow > 0.01 ? <path d={sil} fill="none" stroke={C.gold} strokeWidth={5} opacity={glow} strokeLinejoin="round" /> : null}
       <g transform={`matrix(${0.866 * k} ${0.5 * k} ${-0.866 * k} ${0.5 * k} ${x} ${y})`}>
-        <text y={22} textAnchor="middle" fontFamily={ANTON} fontSize={62} fill={glow > 0.5 ? C.gold : C.cream} letterSpacing={4}>{mark}</text>
+        <text y={markSize * 0.35} textAnchor="middle" fontFamily={ANTON} fontSize={markSize} fill={glow > 0.5 ? C.gold : C.cream} letterSpacing={4}>{mark}</text>
       </g>
       {half > 0.5 ? (
         <>
@@ -265,4 +265,29 @@ export const NumberGrid: React.FC<{cx: number; cy: number; cols: number; rows: n
     );
   }
   return <g>{cells}</g>;
+};
+
+// ---------- Knob: a strength dial, 270° sweep, value 0..1. Centred at (x, y), radius r.
+export const Knob: React.FC<{x: number; y: number; r?: number; value: number; label?: string; s?: number}> = ({x, y, r = 90, value, label = 'STRENGTH', s = 1}) => {
+  if (s <= 0.01) return null;
+  const a0 = 135, sweep = 270; // degrees, SVG (0 = right, clockwise)
+  const pt = (v: number, rr: number): [number, number] => { const a = ((a0 + sweep * v) * Math.PI) / 180; return [Math.cos(a) * rr, Math.sin(a) * rr]; };
+  const arc = (v0: number, v1: number, rr: number) => {
+    const [x0, y0] = pt(v0, rr), [x1, y1] = pt(v1, rr);
+    return `M ${x0} ${y0} A ${rr} ${rr} 0 ${sweep * (v1 - v0) > 180 ? 1 : 0} 1 ${x1} ${y1}`;
+  };
+  const v = Math.max(0, Math.min(1, value));
+  const tip = pt(v, r * 0.62);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle r={r + 40} fill={CUT.scan} opacity={0.9} stroke={C.cream} strokeWidth={4} />
+      <path d={arc(0, 1, r + 14)} fill="none" stroke={CUT.lo} strokeWidth={10} strokeLinecap="round" />
+      {v > 0.005 ? <path d={arc(0, v, r + 14)} fill="none" stroke={C.gold} strokeWidth={10} strokeLinecap="round" style={{filter: `drop-shadow(0 0 10px ${C.gold})`}} /> : null}
+      <circle r={r * 0.78} fill="#0f4a52" stroke={C.cream} strokeWidth={4} />
+      <line x1={0} y1={0} x2={tip[0]} y2={tip[1]} stroke={v > 0.6 ? C.gold : C.cream} strokeWidth={10} strokeLinecap="round" />
+      <circle r={12} fill={v > 0.6 ? C.gold : C.cream} />
+      <text y={r + 90} textAnchor="middle" fill={v > 0.6 ? C.gold : C.cream} fontFamily={FONT} fontWeight={700} fontSize={30} letterSpacing={6}>{label}</text>
+      {v > 0.95 ? <text y={-r - 58} textAnchor="middle" fill={C.gold} fontFamily={ANTON} fontSize={40} letterSpacing={4}>MAX</text> : null}
+    </g>
+  );
 };

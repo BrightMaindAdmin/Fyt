@@ -153,6 +153,18 @@ export const makeTiming = (VO_LINES: VoLine[], VO_END: number) => {
   return {lineOf, cutAt, shotsFrom, wordCaps, wordsOf};
 };
 
+// ---------- music bed ducking: `under` while a line is spoken, `gap` between lines, 6-frame ramps,
+// 6-frame fade in, 1s fade out at VO_END. Tune under/gap per bed so it sits ~17 dB under the voice (~11 dB in gaps).
+export const makeMusicVol = (VO_LINES: VoLine[], VO_END: number, under = 0.13, gap = 0.26, ramp = 6) => {
+  const speak = VO_LINES.map((l) => [l.t0 - 3, l.t1 + 3] as [number, number]);
+  return (f: number) => {
+    let d = Infinity;
+    for (const [a, b] of speak) d = Math.min(d, f < a ? a - f : f > b ? f - b : 0);
+    const v = under + (gap - under) * Math.min(1, d / ramp);
+    return v * Math.min(1, f / 6, Math.max(0, (VO_END - f) / 30));
+  };
+};
+
 // ---------- sound: cues placed on exact frames. id "el/<name>" = ElevenLabs set in public/sfx/el (sfx/gen_sfx.py);
 // "lib/<id>-0N" = Lumina library render in public/sfx/lib/audio (install-sfx.mjs --engine wav);
 // any other id = the original Lumina WAVs in public/sfx/audio. Optional 4th value = playback rate (pitch).

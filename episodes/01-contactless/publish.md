@@ -6,7 +6,7 @@ Status: ready to post (video locked 29 Nov 2026: `final/whyre-ep01-contactless.m
 |---|---|
 | Shorts title | When You Tap Your Card, No Money Moves |
 | Alternative title (later test) | Your Card Has Half a Second to Prove It's Real (drafted in the thumbnails conversation against the old opening; true, but a weaker match to the final cold open) |
-| Thumbnail text + source frame | £0.00 MOVED, on the cold-open frame with the coin stack (about 0:02); one amber circle on the coins. Final design: per CHANNEL.md Thumbnails / the thumbnails work. |
+| Thumbnail | £0.00 MOVED. Two built (1080x1920, `thumbnails/ep01-thumb-a.png` coin stack ringed; `thumbnails/ep01-thumb-b.png` card on the reader, cut open, card ringed). Recommended: **B** (shows the tap, so £0.00 creates the tension). Source: `remotion/src/thumbs/Ep01Thumb.tsx`, render with `npx remotion still src/index.ts ep01-thumb-b`. |
 | Hashtags | #howitworks #contactless #explained #tech |
 | TikTok caption | You tap, it beeps, you leave… and no money has moved. Here's what your card actually does. #howitworks #contactless #explained |
 | Pinned comment | What should we cut open next: your Wi-Fi router, noise-cancelling headphones, or GPS? |

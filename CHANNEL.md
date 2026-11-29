@@ -20,14 +20,15 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - Captions: the spoken line, 2–4 words at a time, timed to the voice, bottom of frame (DESIGN.md §3).
 
 ## Next episodes: AI run with angle tests (decided 29 Nov 2026, revised same day)
-The next four episodes are about AI, chosen for intrigue and stakes rather than "how it works" basics (the user rejected next-word prediction, tokens, hallucination, diffusion and context-window topics as not gripping enough, and also the reward-hacking boat and adversarial-sticker stories). Each tests a different **hook angle**; house style, length (60–90s) and pipeline stay fixed.
+The next episodes are about AI, chosen for intrigue and stakes rather than "how it works" basics (the user rejected next-word prediction, tokens, hallucination, diffusion and context-window topics as not gripping enough, and also the reward-hacking boat and adversarial-sticker stories). Each tests a different **hook angle**; house style, length (60–90s) and pipeline stay fixed.
 
 | Ep | Topic | Angle under test | Draft hook (fact-check before use) |
 |---|---|---|---|
 | 02 | Nobody fully knows how AI works, not even its makers (interpretability) (**locked 29 Nov 2026**) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
-| 03 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
-| 04 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
-| 05 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
+| 03 | How GPUs work (`episodes/03-gpus/`) | **Hidden origin**: "The AI boom started on two gaming graphics cards." (AlexNet 2012, two GTX 580s) | The AI Boom Started on Two Gaming Graphics Cards |
+| 04 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
+| 05 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
+| 06 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
 
 Rules for the AI strand:
 - Evergreen mechanisms only: no model-version news, no benchmark claims, no "AI will…" predictions. Name products in titles only where it helps search ("ChatGPT"); never show logos or UIs.
@@ -38,7 +39,7 @@ Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days
 - **Stayed to watch vs swiped away** (Shorts feed): the hook's job. Aim for 70%+ staying.
 - **Average % viewed:** the story's job. Aim for 80%+ on a 60–90s Short.
 - **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
-- After ep05, rank the angles and make the winner the default hook style; retire the worst.
+- After ep06, rank the angles and make the winner the default hook style; retire the worst.
 
 ## Topic backlog (after the AI run)
 Each topic has a packaging angle (see Packaging below; angles drafted in the parallel thumbnails conversation, 29 Nov 2026). ⚑ = check the claim at fact-check before using it.

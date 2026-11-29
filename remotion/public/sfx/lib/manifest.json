@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "engine": "wav",
+  "sounds": {
+    "menu-confirm-pluck": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "516c22f342667bc02d5ff6c2ddd3243e6f02667c48a62bb44ef5b71946b5e37e",
+      "files": [
+        {
+          "path": "audio/menu-confirm-pluck-01.wav",
+          "sha256": "b1954b4c6d2eeced2d5312ed37952a84f59a6698a4c0244ed6c39b98702c71ed",
+          "seed": 104729
+        },
+        {
+          "path": "audio/menu-confirm-pluck-02.wav",
+          "sha256": "e8636288c1205babfeeb7968d47b73b259469ce9e8877c54d6483eec3dae377b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/menu-confirm-pluck-03.wav",
+          "sha256": "a356ec9632040370c6d62e19acf55d4c842a850d37622892dafe5db56bae0a42",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "paper-cutaway-split-view-slide": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "5c9808628e216b6a1b77b3206bb9b1bca889dcbcf52183d1dd2fee589c21f42d",
+      "files": [
+        {
+          "path": "audio/paper-cutaway-split-view-slide-01.wav",
+          "sha256": "86a8d3e168e0db4dfe8c6069b81db7f36ab7b8e209f9ecddef731d5739841de3",
+          "seed": 104729
+        },
+        {
+          "path": "audio/paper-cutaway-split-view-slide-02.wav",
+          "sha256": "7b9e64e5f4bd8aab5bbcedca9962b429579e0f88fea2c95dc07e79864fc3ff9b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/paper-cutaway-split-view-slide-03.wav",
+          "sha256": "43ec35c098fb512702e901b270a2cd2a295305d452637ca480bbd086f6ae6825",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "wide-product-reveal-swell": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "041568905b8eafcd6dc97ff8e051f2a8168a251b7b6136c5faacd31c34408acb",
+      "files": [
+        {
+          "path": "audio/wide-product-reveal-swell-01.wav",
+          "sha256": "80ecf620ded58421139b16d7c27784d1025ffc070be09c43b34bf4f7c54aa1eb",
+          "seed": 104729
+        },
+        {
+          "path": "audio/wide-product-reveal-swell-02.wav",
+          "sha256": "b3e2da6e2f4fd5eac62b6edcf071fb55bb2df45ae0c6c5e6b69cb150e6abef07",
+          "seed": 112920
+        },
+        {
+          "path": "audio/wide-product-reveal-swell-03.wav",
+          "sha256": "83b4273d34741ac8697904fcc188a60e021798c373bd93b0b7875bafb7fc1bf8",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    }
+  }
+}

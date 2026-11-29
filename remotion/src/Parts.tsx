@@ -148,11 +148,13 @@ export const wordCaps = (n: number, chunks: string[], base: number): Cap[] => {
 };
 
 // ---------- sound: cues placed on exact frames. id "el/<name>" = ElevenLabs set in public/sfx/el (sfx/gen_sfx.py);
+// "lib/<id>-0N" = Lumina library render in public/sfx/lib/audio (install-sfx.mjs --engine wav);
 // any other id = the original Lumina WAVs in public/sfx/audio. Optional 4th value = playback rate (pitch).
 // SFX_GAIN keeps them under the voice.
 export const SFX_GAIN = 0.7;
 export type Cue = [number, string, number] | [number, string, number, number];
-const sfxSrc = (id: string) => (id.startsWith('el/') ? staticFile(`sfx/${id}.mp3`) : staticFile(`sfx/audio/${id}.wav`));
+const sfxSrc = (id: string) =>
+  id.startsWith('el/') ? staticFile(`sfx/${id}.mp3`) : id.startsWith('lib/') ? staticFile(`sfx/lib/audio/${id.slice(4)}.wav`) : staticFile(`sfx/audio/${id}.wav`);
 export const Sfx: React.FC<{cues: Cue[]}> = ({cues}) => (
   <>{cues.map(([f, id, v, rate = 1], i) => (
     <Sequence key={i} from={Math.round(f)} durationInFrames={75}><Audio src={sfxSrc(id)} volume={v * SFX_GAIN} playbackRate={rate} /></Sequence>

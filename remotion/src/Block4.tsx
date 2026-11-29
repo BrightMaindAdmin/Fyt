@@ -566,7 +566,7 @@ const CAPS: Cap[] = [
 
 const CUES: Cue[] = [
   [DOCK_P + 2, 'el/process', 0.6],
-  [LIGHT_F, 'el/zip', 0.4, 1.15], // the line to YOUR BANK lights
+  [LIGHT_F, 'lib/menu-confirm-pluck-01', 1.0], // the line to YOUR BANK lights
   [s24, 'el/whoosh_c', 0.3], // whip into the bank
   [s24 + 6, 'el/vault', 0.6], // the vault opens
   ...TICK_AT.map((t, i) => [t, 'el/check', 0.6, [1, 1.12, 1.26][i]] as Cue), // the three checks, rising

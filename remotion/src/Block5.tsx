@@ -283,7 +283,7 @@ const CAPS: Cap[] = [
 
 const CUES: Cue[] = [
   [s32, 'el/whoosh_b', 0.3, 0.9], // act 5
-  [SLIP1, 'el/paper_slide', 0.6],
+  [SLIP0, 'lib/paper-cutaway-split-view-slide-01', 1.0], // the promise slip crosses
   [MERGE1, 'el/paper_stack', 0.8],
   [COIN1 - 8, 'el/coins', 0.8], // the cash finally moves
   [BREAK, 'el/snap', 0.7], // = breaks into !=

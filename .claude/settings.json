@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node */lumina-sfx/scripts/*)",
+      "Bash(git clone --depth 1 https://github.com/LuminaBench/lumina-sfx.git*)"
+    ]
+  }
+}

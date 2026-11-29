@@ -127,7 +127,7 @@ const CUES: Cue[] = [
   [s1 + 3, 'el/reveal', 0.6],
   [FLASH, 'el/chip_wake', 0.7], // signature: the chip wakes
   [s3, 'el/blip', 0.4],
-  [s4 + 14, 'el/zip', 0.35], // the coil traces out
+  [s4 + 14, 'lib/wide-product-reveal-swell-01', 0.6], // the coil traces out
   [s5 + 2, 'el/power_down', 0.6],
 ];
 

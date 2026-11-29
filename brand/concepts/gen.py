@@ -130,3 +130,46 @@ for n, fn in [('a_word', concept_a), ('b_word', concept_b), ('c_word', concept_c
               ('a_avatar', avatar_a), ('b_avatar', avatar_b), ('c_avatar', avatar_c)]:
     save(n + '.svg', fn())
 print('ok')
+
+# ---------- E: D with the Y drawn as the circuit trace (user pick, 29 Nov 2026).
+def trace_glyph(x, base, cap, w, sw, r, color=AMBER, bg=TEAL):
+    """Circuit-trace Y filling a letter box [x, x+w] x [base-cap, base]. Returns (svg, stem_cx)."""
+    cx = x + w/2
+    py = base - cap + r + sw/2            # pad top touches cap height
+    px = w/2 - r - sw/2                   # pad centre offset from cx
+    jy = py + px + cap*0.08               # short vertical drop, then 45deg into the junction
+    d = (f'M{cx-px:.1f} {py:.1f} V{jy-px:.1f} L{cx:.1f} {jy:.1f} '
+         f'M{cx+px:.1f} {py:.1f} V{jy-px:.1f} L{cx:.1f} {jy:.1f} M{cx:.1f} {jy:.1f} V{base:.1f}')
+    s = (f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linejoin="round"/>'
+         f'<circle cx="{cx:.1f}" cy="{jy:.1f}" r="{sw*0.9:.1f}" fill="{color}"/>'
+         + ''.join(f'<circle cx="{cx+sx*px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{bg}" stroke="{color}" stroke-width="{sw*0.8:.1f}"/>' for sx in (-1, 1)))
+    return s, cx
+
+def concept_e(W=1600, H=600, bg=TEAL, fg=BONE, wire=AMBER, yw=250, sw=34, r=30):
+    cap = 300; track = 0.04; wsw = 16
+    gap = track*cap
+    w1 = width('WH', cap, track) + gap; w2 = width('RE', cap, track)
+    tw = w1 + yw + gap + w2
+    x0 = (W - tw)/2 - 20; base = H/2 + cap/2 - 30
+    gl, x = glyphs('WH', x0, base, cap, track)
+    body = ''.join(f'<path d="{d}" fill="{fg}"/>' for _, d, _ in gl)
+    ys, cx = trace_glyph(x, base, cap, yw, sw, r, wire, bg or TEAL)
+    gl2, _ = glyphs('RE', x + yw + gap, base, cap, track)
+    body += ''.join(f'<path d="{d}" fill="{fg}"/>' for _, d, _ in gl2)
+    ex = gl2[-1][2][2]; wy = base + 48
+    body += (f'<path d="M{cx:.1f} {base-sw/2:.1f} V{base:.1f}" stroke="{wire}" stroke-width="{sw}"/>'
+             f'<path d="M{cx:.1f} {base-1:.1f} V{wy:.1f} H{ex+30:.1f}" fill="none" stroke="{wire}" stroke-width="{wsw}" stroke-linejoin="round"/>'
+             f'<circle cx="{ex+30:.1f}" cy="{wy:.1f}" r="21" fill="{bg or TEAL}" stroke="{wire}" stroke-width="{wsw}"/>')
+    return svg(W, H, ys + body, bg)
+
+save('e_word.svg', concept_e())
+save('e_word_light.svg', concept_e(bg='#E8F3EE', fg='#0B3A40', wire='#E09400'))
+
+def avatar_e(S=800, bg=TEAL, color=AMBER):
+    # Same geometry as the wordmark Y, scaled up; stem ends in a pad.
+    cap = 470; sw = 62; r = 50; yw = 400
+    base = S/2 + cap/2 - 20
+    ys, cx = trace_glyph(S/2 - yw/2, base, cap, yw, sw, r, color, bg)
+    ys += f'<circle cx="{cx:.1f}" cy="{base:.1f}" r="{r:.1f}" fill="{bg}" stroke="{color}" stroke-width="{sw*0.8:.1f}"/>'
+    return svg(S, S, ys, bg)
+save('e_avatar.svg', avatar_e())

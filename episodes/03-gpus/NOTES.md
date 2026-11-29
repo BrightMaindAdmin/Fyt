@@ -1,7 +1,7 @@
 # NOTES: ep03 How GPUs work
 
 ## Status
-- Stage: angle chosen (29 Nov 2026). Next: research (TubeAlfred if enabled, then the deep-research skill for the fact-check), then script for the user's approval.
+- Stage: research done; script draft v1 written (below), awaiting user approval. Next: fact-check with the deep-research skill, then voice.
 
 ## Decisions
 - Topic: how GPUs work, inserted as ep03 of the AI run (user's choice; GPUs are why modern AI is possible, so it extends ep02's audience).
@@ -14,5 +14,31 @@
 - RTX 4090: 16,384 CUDA cores, each a simple arithmetic lane; slower than a CPU on single-threaded work, far faster on parallel matrix maths (AI's core operation); modern AI work mainly on Tensor Cores.
 - Avoid: GPU counts for GPT-4 (rumours only, never confirmed by OpenAI). Llama 3 405B: about 16K H100s (Meta paper) if a scale number is needed.
 
+## Research (TubeAlfred, 29 Nov 2026; 14 of 50 free credits used, comment pulls cost 5)
+- Competitors: Branch Education "How do Graphics Cards Work?" (28:30, 8.0M views, 2024); CNBC "How Nvidia Grew From Gaming To A.I. Giant" (17:54, 5.1M, 2023) = evidence the gaming-to-AI story pulls; Fireship "CPU vs GPU vs TPU vs DPU vs QPU" (8:25, 2.6M); Fireship "Nvidia CUDA in 100 Seconds" (3:13, 2.5M). Nobody owns a sharp sub-90s version.
+- Comment patterns: scale awe ("my GPU rendering 1 frame does more math than I will in my entire life", 951 likes); one strong analogy wins (cargo ship vs plane; trains vs cars); lineage graphics -> crypto -> AI noticed by viewers; many admit being lost in the long versions (our gap: plain English).
+- Search suggestions: "gpu vs cpu explained", "gpu vs cpu ai", "gpu vs cpu mythbusters" (famous paint-robot demo: don't copy it).
+
+## Script draft v1 (awaiting user approval; [F] = fact-check)
+0. The AI boom started on two gaming graphics cards. [F] Here's why that wasn't luck.
+1. Your computer's main chip, the CPU, is a handful of very clever cores.
+2. They take tricky jobs one after another, fast.
+3. But a video game needs something else.
+4. Every frame is millions of pixels, and each pixel needs the same little sum. [F]
+5. Sixty times a second. [F]
+6. So graphics cards went the other way:
+7. thousands of simple cores, all doing that same sum at the same moment. [F]
+8. Each one is slower than a CPU core. Together, they win on sheer numbers. [F]
+9. Then, in 2012, a team of researchers hit a wall.
+10. Teaching an AI to recognise photos meant billions upon billions of tiny multiplications. [F]
+11. The same kind of sum as a pixel.
+12. So they ran it on two gaming graphics cards. [F]
+13. In under a week, it trained an AI that beat every rival by a mile. [F] (recall: AlexNet top-5 error ~15.3% vs ~26.2% runner-up, ILSVRC 2012)
+14. That moment kicked off the AI boom. [F]
+15. Today's AIs train on tens of thousands of the same kind of chip. [F]
+16. Still doing one thing:
+17. thousands of simple workers, each doing one tiny sum, all at once.
+18. So the chatbot on your phone runs on a trick invented for video games. [F]
+
 ## Resume here
-Start a new session (so TubeAlfred loads if the user enabled it) and say: "Use the whyre-episode skill to continue ep03 (GPUs) from episodes/03-gpus/NOTES.md."
+Say: "Use the whyre-episode skill to continue ep03 (GPUs) from episodes/03-gpus/NOTES.md." TubeAlfred is enabled on the account.

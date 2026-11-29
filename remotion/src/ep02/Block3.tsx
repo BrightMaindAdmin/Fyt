@@ -20,12 +20,18 @@ const inOut = Easing.inOut(Easing.cubic);
 const sp = (f: number, cfg: {damping: number; stiffness?: number}) => (f < 0 ? 0 : spring({frame: f, fps: 30, config: cfg}));
 
 // ---------- layout (world = screen at camera scale 1)
-const DX = 540, DY = 610, DA = 190, DH = 110; // decoder (iso slab), lid centre
+const DX = 540, DY = 600, DA = 230, DH = 110; // decoder (iso slab), lid centre
 const DB = DY + DA * Math.tan(Math.PI / 6) + DH; // decoder's bottom vertex
 const LABELS = ['CITIES', 'CODE ERRORS', 'DECEPTION', 'FLATTERY', 'GOLDEN GATE BRIDGE', 'DNA', 'LEGAL TEXT', 'HEBREW', 'FAMOUS PEOPLE'];
 const GG = 4;
-const rowY = (k: number) => 900 + k * 58;
-const rowPath = (k: number): Pt[] => [...bezPts([DX, DB], [DX, DB + 50], [250, rowY(k) - 40], [270, rowY(k)], 24), [1010, rowY(k)]];
+const rowY = (k: number) => 920 + k * 58;
+// threads leave the decoder, run down a trunk at the left edge (clear of every label), then turn right into their own row
+const TRUNK = 110;
+const rowPath = (k: number): Pt[] => [
+  ...bezPts([DX, DB], [DX, DB + 40], [TRUNK, DB + 10], [TRUNK, DB + 70], 16),
+  ...bezPts([TRUNK, DB + 70], [TRUNK, rowY(k) - 20], [TRUNK, rowY(k) - 4], [TRUNK + 40, rowY(k)], 12).slice(1),
+  [1010, rowY(k)],
+];
 const inflow: Pt[][] = (() => {
   const r = rng(55);
   return Array.from({length: 7}, () => {
@@ -71,7 +77,7 @@ export const Block3Scene: React.FC<{g: number}> = ({g}) => {
             <g opacity={0.55}><Tangle x={90} y={150} w={900} h={360} n={70} seed={61} t={g} wiggle={10} stroke={3} /></g>
             {inflow.map((pts, k) => <Wire key={k} pts={pts} p={lerp(g, PULL - 6 + k * 2, PULL + 10 + k * 2, 0, 1)} flow={g * 4} lit={0.3} w={5} />)}
             <g transform={`translate(0 ${(1 - decK) * 80})`} opacity={Math.min(1, decK * 1.4)}>
-              <BlackBox x={DX} y={DY} a={DA} H={DH} glow={0.4 + 0.6 * lerp(g, PULL, APART, 0, 1)} mark="DECODER" markSize={30} id="dec" />
+              <BlackBox x={DX} y={DY} a={DA} H={DH} glow={0.4 + 0.6 * lerp(g, PULL, APART, 0, 1)} mark="DECODER" markSize={19} id="dec" />
             </g>
           </g>
           {LABELS.map((lab, k) => {
@@ -85,17 +91,17 @@ export const Block3Scene: React.FC<{g: number}> = ({g}) => {
                 {isG && lit > 0 ? (
                   <>
                     <g opacity={upper}><Wire pts={rowPath(k).slice(0, -1)} p={1} lit={0.35} w={5} /></g>
-                    <Wire pts={[[270, rowY(k)], [1010, rowY(k)]]} p={1} lit={0.35 + 0.65 * lit} w={8} />
+                    <Wire pts={[[TRUNK + 40, rowY(k)], [1010, rowY(k)]]} p={1} lit={0.35 + 0.65 * lit} w={8} />
                   </>
                 ) : <Wire pts={rowPath(k)} p={p} lit={0.35} w={5} />}
-                <text x={300} y={rowY(k) - 14} fill={isG && lit > 0.5 ? C.gold : C.cream} fontFamily={FONT} fontWeight={700} fontSize={isG && lit > 0.5 ? 42 : 36} letterSpacing={3}>{shown}</text>
+                <text x={TRUNK + 70} y={rowY(k) - 14} fill={isG && lit > 0.5 ? C.gold : C.cream} fontFamily={FONT} fontWeight={700} fontSize={isG && lit > 0.5 ? 42 : 36} letterSpacing={3}>{shown}</text>
               </g>
             );
           })}
         </g>
         {/* screen-space overlays */}
         {g < s16 + 10 ? (
-          <Callout p={Math.min(lerp(g, DECODER, DECODER + 16, 0, 1), 1 - lerp(g, s16, s16 + 10, 0, 1))} n={2} at={[DX + DA - 10, DY + 40]} to={[860, 520]} text="Decoder" typed />
+          <Callout p={Math.min(lerp(g, DECODER, DECODER + 16, 0, 1), 1 - lerp(g, s16, s16 + 10, 0, 1))} n={2} at={[DX + DA - 10, DY + 40]} to={[770, 470]} text="Decoder" typed />
         ) : null}
         {counterO > 0.01 ? (
           <g transform="translate(540 220)" opacity={counterO}>

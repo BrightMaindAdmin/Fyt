@@ -10,6 +10,7 @@ import {Block4, BLOCK4_FRAMES} from './ep01/Block4';
 import {Block5, BLOCK5_FRAMES} from './ep01/Block5';
 import {Pilot, PILOT_FRAMES} from './ep01/Pilot';
 import {Patent, XRay, Riso} from './ep01/Styles';
+import {Block0 as E2B0, BLOCK0_FRAMES as E2B0_F} from './ep02/Block0';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />
@@ -24,5 +25,6 @@ export const Root: React.FC = () => (
   <Composition id="ep01-style-xray" component={XRay} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep01-style-riso" component={Riso} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep01-fig" component={FigStill} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{band: true}} />
+  <Composition id="ep02-b0" component={E2B0} durationInFrames={E2B0_F} fps={30} width={1080} height={1920} />
   </>
 );

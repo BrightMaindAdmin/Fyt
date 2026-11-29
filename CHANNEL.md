@@ -50,6 +50,7 @@ AI strand candidates: how a chatbot picks its next word, what a context window i
   - Brand idea to carry over: one amber line ("the wire") traces the hidden mechanism through every video; the scan band opens the object, the line shows how it works. Possible sign-off: "Follow the wire."
   - Risk: spoken as "wire", so people will type it wrong; secure `wire` lookalikes where possible.
   - Still open (user): confirm whyrehq on TikTok and Instagram; pick up whyre.tv or whyre.co; recheck UK IPO/USPTO Class 41 before any paid branding.
+- Logo (LOCKED 29 Nov 2026): Anton wordmark WH + circuit-trace Y + RE in amber; the Y's stem continues as the wire to a ring under the E. Avatar is the circuit Y alone (amber on teal). Tagline: "Complexity, simplified" (IBM Plex Sans 500). Sources and exports in `brand/` (`python3 brand/build.py && node brand/render.js`); on light backgrounds use amber #E09400. Banner keeps logo and tagline inside YouTube's 1546x423 safe area (check with brand/png/banner-safe-check.png).
 - Palette: deep teal #0B3A40, scan dark #072A2F, bone #E8F3EE, signal amber #FFB020, shell sand #D8C7A0.
 - Type: Anton for titles, IBM Plex Sans for labels and callouts.
 - Signature device: a **scan band** sweeping across an everyday object to reveal its working parts inside (amber on dark teal). Used in the logo, avatar, thumbnails and as the in-video transition. Plus numbered part callouts borrowed from patent drawings.

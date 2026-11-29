@@ -17,7 +17,7 @@ When you tap a contactless card, a chip with no battery wakes up from the reader
 Sources: Visa contactless paper (https://bd.visa.com/dam/VCOM/regional/ap/documents/vca-contactless-opinion-paper-ap.pdf) · EMV cryptograms, IBM (https://www.ibm.com/docs/en/SSLTBW_2.3.0/com.ibm.zos.v2r3.csfb400/EMVTrans.htm) · Clearing vs settlement, Stripe (https://stripe.com/gb/resources/more/clearing-vs-settlement-in-payments)
 
 ## Posting
-- Slot: first post on the channel. Pick a weekday evening (UK) and keep the same slot for ep02.
+- Slot: **second post**, about a day after ep02, same time of day (ep02 goes first: user's decision, 29 Nov 2026).
 - YouTube Shorts + TikTok, same day. Upload manually.
 - AI disclosure: voice is AI-generated (ElevenLabs), visuals are animated diagrams. As I understand YouTube's and TikTok's rules, the label is for realistic content that could be mistaken for real people or events, so it shouldn't be required here; if the upload screen asks, answer it honestly.
 

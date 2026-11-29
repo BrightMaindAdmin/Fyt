@@ -139,3 +139,126 @@ export const ChatBubble: React.FC<{x: number; y: number; w: number; text: string
     </g>
   );
 };
+
+// ---------- CodePanel: a flat file window with numbered lines that type on. Centred at (x, y).
+// typed = characters shown so far across all lines (in order); ticks = number of lines with an amber gutter tick;
+// strike = 0..1 strike-through across every line; footer = optional small note under the panel.
+export const CodePanel: React.FC<{x: number; y: number; w: number; h: number; file: string; lines: string[]; typed: number; ticks?: number; strike?: number;
+  cursor?: boolean; t?: number; footer?: string; footerP?: number; o?: number}> = ({x, y, w, h, file, lines, typed, ticks = 0, strike = 0, cursor = true, t = 0, footer, footerP = 0, o = 1}) => {
+  const L0 = x - w / 2, T0 = y - h / 2, LH = 62, head = 70;
+  let left = typed;
+  const shown = lines.map((l) => { const k = Math.max(0, Math.min(l.length, left)); left -= l.length; return l.slice(0, k); });
+  const curLine = Math.min(lines.length - 1, shown.findIndex((s, i) => s.length < lines[i].length) === -1 ? lines.length - 1 : shown.findIndex((s, i) => s.length < lines[i].length));
+  const blink = Math.floor(t / 15) % 2 === 0;
+  return (
+    <g opacity={o}>
+      <rect x={L0 + 10} y={T0 + 16} width={w} height={h} rx={26} fill="#000" opacity={0.4} style={{filter: 'blur(14px)'}} />
+      <rect x={L0} y={T0} width={w} height={h} rx={26} fill={CUT.scan} stroke={C.cream} strokeWidth={4} />
+      <path d={`M ${L0} ${T0 + head} H ${L0 + w}`} stroke={CUT.lo} strokeWidth={3} />
+      {[0, 1, 2].map((i) => <circle key={i} cx={L0 + 40 + i * 30} cy={T0 + head / 2} r={9} fill={i === 0 ? C.gold : CUT.lo} />)}
+      <text x={L0 + 140} y={T0 + head / 2 + 11} fill={CUT.mid} fontFamily={FONT} fontWeight={700} fontSize={30} letterSpacing={3}>{file}</text>
+      {lines.map((l, i) => {
+        const yy = T0 + head + 60 + i * LH;
+        return (
+          <g key={i}>
+            <text x={L0 + 50} y={yy} textAnchor="end" fill={CUT.lo} fontFamily={FONT} fontWeight={600} fontSize={30}>{i + 1}</text>
+            <text x={L0 + 80} y={yy} fill={C.cream} fontFamily={FONT} fontWeight={600} fontSize={36} style={{whiteSpace: 'pre'}}>{shown[i]}</text>
+            {i < ticks ? <path d={`M ${L0 + w - 70} ${yy - 12} l 12 12 l 24 -26`} fill="none" stroke={C.gold} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /> : null}
+            {strike > 0 && shown[i].length ? <line x1={L0 + 74} x2={L0 + 74 + (w - 170) * Math.min(1, Math.max(0, strike * lines.length - i))} y1={yy - 12} y2={yy - 12} stroke={C.gold} strokeWidth={6} strokeLinecap="round" /> : null}
+          </g>
+        );
+      })}
+      {cursor && blink ? (() => {
+        const i = Math.max(0, curLine);
+        const yy = T0 + head + 60 + i * LH;
+        return <rect x={L0 + 82 + shown[i].length * 19.5} y={yy - 34} width={18} height={42} fill={C.gold} />;
+      })() : null}
+      {footer && footerP > 0.01 ? (
+        <text x={x} y={T0 + h + 70} textAnchor="middle" fill={C.gold} opacity={footerP} fontFamily={FONT} fontWeight={700} fontSize={40} letterSpacing={4}>{footer}</text>
+      ) : null}
+    </g>
+  );
+};
+
+// ---------- Grow: branching wires bursting from a seed (radial tree), drawn on by p (0..1, depth by depth)
+type Seg = {x0: number; y0: number; x1: number; y1: number; d: number};
+const growCache = new Map<string, Seg[]>();
+const growSegs = (seed: number, roots: number, depth: number, len: number): Seg[] => {
+  const key = `${seed}:${roots}:${depth}:${len}`;
+  if (!growCache.has(key)) {
+    const r = rng(seed);
+    const out: Seg[] = [];
+    const gen = (x: number, y: number, ang: number, l: number, d: number) => {
+      const x1 = x + Math.cos(ang) * l, y1 = y + Math.sin(ang) * l;
+      out.push({x0: x, y0: y, x1, y1, d});
+      if (d < depth - 1) {
+        const k = r() < 0.35 ? 3 : 2;
+        for (let i = 0; i < k; i++) gen(x1, y1, ang + (i - (k - 1) / 2) * (0.5 + r() * 0.4) + (r() - 0.5) * 0.3, l * (0.68 + r() * 0.12), d + 1);
+      }
+    };
+    for (let i = 0; i < roots; i++) gen(0, 0, (i / roots) * Math.PI * 2 - Math.PI / 2 + (r() - 0.5) * 0.4, len, 0);
+    growCache.set(key, out);
+  }
+  return growCache.get(key)!;
+};
+export const Grow: React.FC<{x: number; y: number; p: number; seed?: number; roots?: number; depth?: number; len?: number; dim?: number; nodes?: boolean}> = ({
+  x, y, p, seed = 3, roots = 6, depth = 6, len = 120, dim = 0, nodes = true,
+}) => {
+  const S = growSegs(seed, roots, depth, len);
+  const reach = p * depth;
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none" strokeLinecap="round">
+      {S.map((s, i) => {
+        const k = Math.max(0, Math.min(1, reach - s.d));
+        if (k <= 0) return null;
+        const xe = s.x0 + (s.x1 - s.x0) * k, ye = s.y0 + (s.y1 - s.y0) * k;
+        const w = Math.max(1.5, 7 - s.d * 1.1);
+        return (
+          <g key={i}>
+            <line x1={s.x0} y1={s.y0} x2={xe} y2={ye} stroke={dim > 0.5 ? CUT.lo : C.gold} strokeWidth={w} opacity={1 - 0.5 * dim} />
+            {nodes && k >= 1 ? <circle cx={s.x1} cy={s.y1} r={w * 0.9} fill={dim > 0.5 ? CUT.lo : C.goldL} /> : null}
+          </g>
+        );
+      })}
+      <circle r={16} fill={C.goldL} style={{filter: `drop-shadow(0 0 16px ${C.gold})`}} />
+    </g>
+  );
+};
+
+// ---------- NumberGrid: the model's numbers. World-space grid centred at (cx, cy), cols x rows cells of pw x ph.
+// scrambleUntil: frame before which digits shuffle every 2 frames; ripples: [{t0, x, y}] waves (speed px/frame) that nudge
+// every number by ±0.01 and flash it amber as they pass; q = 0..1 "?" tags on every cell; focus = [i, j] cell drawn large-lit.
+// zoom = camera scale (screen px per world px): below 0.45 cells draw as dots.
+export type Ripple = {t0: number; x: number; y: number};
+export const gridVal = (i: number, j: number) => {
+  const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
+  return ((h - Math.floor(h)) * 3 - 1.5);
+};
+export const NumberGrid: React.FC<{cx: number; cy: number; cols: number; rows: number; pw?: number; ph?: number; g: number; zoom: number; scrambleUntil?: number;
+  ripples?: Ripple[]; speed?: number; q?: number; focus?: [number, number] | null; fade?: number}> = ({
+  cx, cy, cols, rows, pw = 120, ph = 64, g, zoom, scrambleUntil = -1, ripples = [], speed = 26, q = 0, focus = null, fade = 0,
+}) => {
+  const x0 = cx - ((cols - 1) * pw) / 2, y0 = cy - ((rows - 1) * ph) / 2;
+  const dots = zoom < 0.45;
+  const cells: React.ReactNode[] = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const x = x0 + i * pw, y = y0 + j * ph;
+    let v = gridVal(i, j), flash = 0;
+    if (g < scrambleUntil) { const h = Math.sin(i * 12.9898 + j * 78.233 + Math.floor(g / 2) * 4.1) * 43758.5453; v = (h - Math.floor(h)) * 3 - 1.5; }
+    for (const r of ripples) {
+      const d = Math.hypot(x - r.x, y - r.y), front = (g - r.t0) * speed;
+      if (front >= d) { v += (gridVal(j + 7, i + 3) > 0 ? 0.01 : -0.01); const k = (front - d) / 120; if (k < 1) flash = Math.max(flash, 1 - k); }
+    }
+    const isF = focus && focus[0] === i && focus[1] === j;
+    const col = isF ? C.gold : flash > 0.05 ? C.gold : C.cream;
+    const op = (isF ? 1 : 0.55 + 0.45 * flash) * (1 - fade);
+    if (dots) cells.push(<circle key={`${i}-${j}`} cx={x} cy={y} r={6 + 6 * flash} fill={col} opacity={op} />);
+    else cells.push(
+      <g key={`${i}-${j}`} opacity={op}>
+        <text x={x} y={y + 12} textAnchor="middle" fill={col} fontFamily={FONT} fontWeight={600} fontSize={34} style={{fontVariantNumeric: 'tabular-nums'}}>{v.toFixed(2)}</text>
+        {q > 0.01 ? <text x={x + 50} y={y - 4} fill={C.gold} opacity={q} fontFamily={ANTON} fontSize={44}>?</text> : null}
+      </g>,
+    );
+  }
+  return <g>{cells}</g>;
+};

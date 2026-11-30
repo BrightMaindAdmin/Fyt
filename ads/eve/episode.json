@@ -1,0 +1,15 @@
+{
+  "slug": "eve",
+  "id": "eve",
+  "title": "Eve Matchmaking: Coffee for two",
+  "format": {"fps": 30, "width": 1080, "height": 1920},
+  "voice": {
+    "voice_id": "FUfBrNit0NNZAwb58KWH",
+    "name": "Angela - Conversational and Friendly (Voice Library)",
+    "model_id": "eleven_v4",
+    "settings": {"stability": 0.5, "similarity_boost": 0.8}
+  },
+  "gaps": {"default": 0.4, "after": {"0": 0.7, "1": 0.3, "2": 0.6, "3": 0.8, "4": 0.4, "5": 0.5, "6": 0.8, "7": 0.9, "8": 0.5}},
+  "paths": {"remotion_src": "remotion/src/ads/eve", "remotion_public": "remotion/public/ads-eve"},
+  "composition": "eve-ad-916"
+}

@@ -18,15 +18,18 @@
 ## Brand (sampled from site screenshots; logo files still to come)
 cream #F8F7EC · olive #7A8C55 · sage #DDE0C9 · CTA yellow #FFF200 (CTA only) · Montserrat (OFL, self-hosted at `remotion/public/ads-eve/fonts/`).
 
-## Cast (status: awaiting Stefan's sign-off)
+## Cast (approved)
 - Ruth, 64 (`remotion/src/ads/eve/Ruth.tsx`) and Walter, 67 (`Walter.tsx`). Shared rig: `rig.tsx`.
 - Rig: head tilt, body lean, 2-joint arms per side, hands (relaxed/open/mug), 5 expressions + blink, eye look.
 - Sheets: compositions `eve-cast`, `eve-faces` (renders in `ads/eve/review/`).
 
 ## Build status
 - Cast: approved.
-- Block 0 "Coffee for one" (`Opening.tsx`, comp `eve-916-b0`, 135f/4.5s): built to Matilda audition timing; preview `review/eve-b0-opening-preview.mp4`. Re-time to the final voice.
-- Voice: auditions in `voice/auditions/` (Matilda, Rachel, Brian; eleven_multilingual_v2, speed 1.0). Awaiting pick. Full script reads 31-34s raw, short of 45s.
+- Voice (locked): **Angela** (Voice Library, id FUfBrNit0NNZAwb58KWH), model **eleven_v4**, stability 0.5. Stock voices and v2/v3 rejected as too AI-sounding.
+- VO built with the Whyre tools: `cd tools && python3 gen_take.py ../ads/eve <tag> && python3 build_vo.py ../ads/eve`, then fix the import in `remotion/src/ads/eve/vo.ts` to `'../../Parts'` (build_vo writes `'../Parts'`). Track: `remotion/public/ads-eve/vo.mp3`. 38.4s of voice; end card holds to 45s.
+- Length: 45s, with the added line "No apps. No endless swiping. Just a real person who listens." (line 5).
+- Block 0 "Coffee for one" (`Opening.tsx`, comp `eve-916-b0`): timed from `vo.ts`, ends as line 1 starts (frame 108). Preview `review/eve-b0-opening-preview.mp4`.
+- Next: block 1-2 (Ruth's garden/market, Walter's tomatoes/jokes; keep the split screen), block 3 "Five miles apart" (map), block 4-6 Eve + matchmaker, block 7 coffee for two, block 8-9 end card.
 
 ## Assets and licences
 - Characters, props: original SVG drawn in code for this project. No third-party art, no licence limits.

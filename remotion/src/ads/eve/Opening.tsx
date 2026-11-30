@@ -7,8 +7,12 @@ import {EVE, MONT} from './theme';
 import {Ruth} from './Ruth';
 import {Walter} from './Walter';
 import {Mug} from './rig';
+import {VO_LINES} from './vo';
 
-export const OPENING_FRAMES = 135;
+// cut to block 1 as line 1 ("She loves her garden...") starts
+const SO_DOES_HE = Math.round(VO_LINES[0].words[5]);
+
+export const OPENING_FRAMES = Math.round(VO_LINES[1].t0) - 2;
 
 const W = 1080;
 const PANEL_H = 952;
@@ -210,10 +214,10 @@ const Caption: React.FC<{text: string; y: number; at: number}> = ({text, y, at})
 type Pour = {start: number; G: (f: number) => [number, number]; tilt: (f: number) => number; level: (f: number) => number; fill: (f: number) => number; stream: (f: number) => [number, number]};
 
 // key frames: lift (rest -> pour position), tilt in, pour, tilt out, lower
-const makePour = (rest: [number, number], pourAt: [number, number], after: [number, number], t0: number, dir: 1 | -1, preLifted: boolean): Pour => {
+const makePour = (rest: [number, number], pourAt: [number, number], after: [number, number], t0: number, dir: 1 | -1, preLifted: boolean, pourLen = 30): Pour => {
   const lift0 = t0, lift1 = t0 + 12;
   const tiltIn = lift1 - 2, tiltFull = tiltIn + 12;
-  const pourEnd = tiltFull + 30;
+  const pourEnd = tiltFull + pourLen;
   const tiltOut = pourEnd + 12;
   const lower1 = tiltOut + 14;
   return {
@@ -257,20 +261,20 @@ export const Opening: React.FC = () => {
   const rLocal = (p: [number, number]): [number, number] => [(p[0] - R.x) / K, (p[1] - R.feet) / K];
   const ruthLook = frame < 58 ? 0.7 : lerp(frame, 58, 72, 0.7, 0);
   const ruthHead = frame < 58 ? 5 : lerp(frame, 58, 74, 5, -2);
-  const ruthBlink = frame >= 86 && frame <= 90 ? 1 : 0;
+  const ruthBlink = frame >= 80 && frame <= 84 ? 1 : 0;
 
   // Walter (bottom panel): stands right, mug to his right (viewer left), pours with his right hand (viewer left).
   const Wt = {x: 750, feet: 2360};
   const wCounter = 1740;
   const wMug: [number, number] = [320, wCounter];
-  const wPour = makePour([520, 1606], [433, 1516], [490, 1570], 52, -1, false);
+  const wPour = makePour([520, 1606], [433, 1516], [490, 1570], SO_DOES_HE - 12, -1, false, 20);
   const wG = wPour.G(frame), wTilt = wPour.tilt(frame);
   const wSpout = spoutAt(wG, wTilt, -1);
   const [wa, wb] = wPour.stream(frame);
   const wLocal = (p: [number, number]): [number, number] => [(p[0] - Wt.x) / K, (p[1] - Wt.feet) / K];
-  const walterLook = frame < 46 ? -0.8 : -0.5;
-  const walterHead = frame < 46 ? -4 : lerp(frame, 46, 60, -4, -6);
-  const walterBlink = (frame >= 36 && frame <= 40) || (frame >= 116 && frame <= 120) ? 1 : 0;
+  const walterLook = frame < SO_DOES_HE - 16 ? -0.8 : -0.5;
+  const walterHead = lerp(frame, SO_DOES_HE - 16, SO_DOES_HE - 2, -4, -6);
+  const walterBlink = frame >= 34 && frame <= 38 ? 1 : 0;
 
   const push = interpolate(frame, [0, OPENING_FRAMES], [1, 1.035]);
   const mugScreen = (m: [number, number]) => `translate(${m[0] - 15 * MUG_K} ${m[1] - 42 * MUG_K}) scale(${MUG_K})`;
@@ -356,7 +360,7 @@ export const Opening: React.FC = () => {
         <rect x={0} y={PANEL_H + DIV / 2 - 1} width={W} height={2} fill={EVE.sageDeep} />
       </svg>
       <Caption text="Coffee for one." y={866} at={8} />
-      <Caption text="So does he." y={1050} at={60} />
+      <Caption text="So does he." y={1050} at={SO_DOES_HE - 3} />
     </AbsoluteFill>
   );
 };

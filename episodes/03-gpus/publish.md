@@ -1,6 +1,6 @@
 # Publish: ep03 Two gaming cards beat the AI labs (how GPUs work)
 
-Status: ready to post (video locked 30 Nov 2026: `final/whyre-ep03-gpus.mp4`, 61.5 s, -14.0 LUFS). Rules: CHANNEL.md → Packaging, Thumbnails. Angle under test: **hidden origin, told as a story** (first ep with eleven_v3 voice and a one-word comment ask).
+Status: ready to post (video locked 30 Nov 2026: `final/whyre-ep03-gpus.mp4`, 65.4 s, -14.0 LUFS). Rules: CHANNEL.md → Packaging, Thumbnails. Angle under test: **hidden origin, told as a story** (first ep with eleven_v3 voice and a one-word comment ask).
 
 | Field | Text |
 |---|---|
@@ -24,4 +24,4 @@ Sources: AlexNet paper (https://papers.nips.cc/paper_files/paper/2012/hash/c3998
 
 ## After posting
 - Links: YouTube <url>, TikTok <url>, Instagram <url>, X <url>
-- 48h / 7d: stayed-to-watch %, average view duration vs 61.5 s, the second the retention curve drops, comments (how many say GPU), shares and subs per 1,000 views.
+- 48h / 7d: stayed-to-watch %, average view duration vs 65.4 s, the second the retention curve drops, comments (how many say GPU), shares and subs per 1,000 views.

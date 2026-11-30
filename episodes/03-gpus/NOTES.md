@@ -5,6 +5,8 @@
 - What changed from the plan (30 Nov 2026): rewritten as a story (script v5, hook 1: "a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth") after the user judged v4 not engaging enough; voice moved to eleven_v3 with audio tags (channel-wide); first episode with a one-word comment ask ("Comment GPU"), as a test from the Matheus Celtic article.
 - Build: `remotion/src/ep03/` (kit.tsx: iso GPU card, CPU, bedroom, labs, core grid, Whip; Block0-3; Pilot). Shot list and fact-check: `shot_list.md`. Sound: 36 Lumina library cues + 4 house whooshes; music `music/bed_1.mp3` (-15.6 LUFS, ducked 0.095 / 0.19).
 
+- **Re-voiced 30 Nov 2026 (user's request):** eleven_v4, no tags, stability 0.7 (take B), the new channel voice. Final now 65.4 s, -14.0 LUFS, -1.3 dBFS; every block re-checked on a 16-frame sheet.
+
 ## Older notes (superseded by script v5)
 ## Decisions
 - Topic: how GPUs work, inserted as ep03 of the AI run (user's choice; GPUs are why modern AI is possible, so it extends ep02's audience).

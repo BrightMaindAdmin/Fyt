@@ -1,62 +1,62 @@
 [
  {
   "n": 0,
-  "text": "[curious] In 2012, a student with two gaming graphics cards in his bedroom [excited] beat the best AI labs on Earth. [lowers voice] What he found still runs every chatbot you use.",
-  "src": "take_v5b"
+  "text": "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth. What he found still runs every chatbot you use.",
+  "src": "take_v4b"
  },
  {
   "n": 1,
   "text": "The contest: teach a computer to recognise a million photos.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 2,
   "text": "The big labs hand-wrote the rules: edges, shapes, textures.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 3,
-  "text": "[intrigued] He tried something wilder: a neural network that teaches itself. But that takes hundreds of quadrillions of tiny sums.",
-  "src": "take_v5a"
+  "text": "He tried something wilder: a neural network that teaches itself. But that takes hundreds of quadrillions of tiny sums.",
+  "src": "take_v4b"
  },
  {
   "n": 4,
   "text": "A normal processor does those sums a few at a time. That could take months.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 5,
   "text": "But a gaming card has hundreds of tiny cores, built to colour millions of pixels at once.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 6,
-  "text": "[realising] And a neural network? Same job: millions of identical little sums.",
-  "src": "take_v5a"
+  "text": "And a neural network? Same job: millions of identical little sums.",
+  "src": "take_v4b"
  },
  {
   "n": 7,
   "text": "So he ran it on two gaming cards. Six days later, it was ready.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 8,
-  "text": "[excited] It made 40 percent fewer mistakes than the runner-up.",
-  "src": "take_v5a"
+  "text": "It made 40 percent fewer mistakes than the runner-up.",
+  "src": "take_v4b"
  },
  {
   "n": 9,
   "text": "Google bought their tiny startup. His teammate co-founded OpenAI. And Nvidia became one of the most valuable companies on Earth.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  },
  {
   "n": 10,
-  "text": "[lowers voice] Because every chatbot you use still runs on his trick: thousands of tiny cores, doing sums at once.",
-  "src": "take_v5a"
+  "text": "Because every chatbot you use still runs on his trick: thousands of tiny cores, doing sums at once.",
+  "src": "take_v4b"
  },
  {
   "n": 11,
   "text": "Comment GPU if that just clicked.",
-  "src": "take_v5a"
+  "src": "take_v4b"
  }
 ]

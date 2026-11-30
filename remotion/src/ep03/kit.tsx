@@ -223,3 +223,19 @@ export const Room: React.FC<{ox: number; oy: number; t: number; cards?: number; 
 };
 // screen point of the middle of the tower's glass panel (where the cards sit)
 export const towerPanel = (ox: number, oy: number): [number, number] => P(ox, oy, TOWER.X0 + TOWER.W / 2, TOWER.Y0 + TOWER.D, TOWER.Z0 + TOWER.H / 2);
+
+// ---------- Whip: shows a shot between frames a and b with a short horizontal whip in and out (blurred slide)
+export const Whip: React.FC<{g: number; a: number; b: number; children: React.ReactNode; first?: boolean; last?: boolean; id: string}> = ({g, a, b, children, first, last, id}) => {
+  if (g < a - 1 || g >= b + 4) return null;
+  const k = (x: number, x0: number, x1: number) => Math.min(1, Math.max(0, (x - x0) / (x1 - x0)));
+  const inP = first ? 1 : 1 - Math.pow(1 - k(g, a - 1, a + 5), 3);
+  const outP = last ? 0 : Math.pow(k(g, b - 2, b + 4), 3);
+  const dx = (1 - inP) * 700 - outP * 700;
+  const blur = Math.round(Math.abs(dx) / 18);
+  return (
+    <g transform={`translate(${dx} 0)`} opacity={Math.min(inP * 1.5, 1 - outP)} filter={blur > 0 ? `url(#${id}-w${blur})` : undefined}>
+      {blur > 0 ? <defs><filter id={`${id}-w${blur}`} x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation={`${blur} 0`} /></filter></defs> : null}
+      {children}
+    </g>
+  );
+};

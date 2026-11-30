@@ -26,3 +26,5 @@
 | 11 | The only thing fast enough to catch an AI is another AI | OK as framing (detectors are trained AI classifiers; 27M songs is beyond human listening) | - |
 
 - Thumbnail: `thumbnails/ep04-thumb.png` (merged 30 Nov). **Match it in the video:** spectrum on dark scan fill, grey noise floor, 4 evenly spaced amber spikes with dot tips, equal-spacing ticks under them; the waveform as bone vertical bars either side of the band.
+
+- **Voice v2 (30 Nov 2026):** switched to eleven_v4 (released 28 Sep 2026), no tags, stability 0.7 (user's pick from a v3/v4 test: `voiceover/v4-test/`, clip 5). Take B for all lines, gaps widened slightly so the video runs over 61 s. Tags removed from script.json.

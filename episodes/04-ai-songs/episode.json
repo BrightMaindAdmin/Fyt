@@ -2,7 +2,7 @@
   "id": "ep04",
   "slug": "04-ai-songs",
   "title": "Tidal Is Deleting 27 Million Songs Nobody Played (how AI songs get caught)",
-  "status": "script v1 approved; voicing",
+  "status": "voice v2 (eleven_v4, no tags) awaiting approval",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -10,9 +10,9 @@
   },
   "voice": {
     "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
-    "model_id": "eleven_v3",
+    "model_id": "eleven_v4",
     "settings": {
-      "stability": 0.5,
+      "stability": 0.7,
       "similarity_boost": 0.75,
       "style": 0.0,
       "use_speaker_boost": true
@@ -23,13 +23,13 @@
     }
   },
   "gaps": {
-    "default": 0.18,
+    "default": 0.22,
     "after": {
-      "0": 0.3,
-      "5": 0.3,
-      "7": 0.25,
-      "10": 0.3,
-      "11": 0.45
+      "0": 0.45,
+      "5": 0.4,
+      "7": 0.35,
+      "10": 0.4,
+      "11": 0.55
     }
   },
   "paths": {

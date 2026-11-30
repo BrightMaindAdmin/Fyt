@@ -1,7 +1,8 @@
-// Ep04 block 0: the cold open (line 0). "On 9 December, Tidal starts deleting 27 million songs. Almost nobody has ever
-// played them. So who made them, and why?"
+// Ep04 block 0: the cold open (line 0). "Tidal is about to delete 27 million songs. Almost nobody has ever played them.
+// So who made them, and why?" (re-voiced 30 Nov 2026 so the first word is the news, not the date)
 // One continuous scene. Frame 0: a tall generic music library fills the stage, every row "0 plays"; hook title + source
-// tag on top. "9 December": a date chip pins to the list. "deleting": rows are struck and slide out, faster and faster;
+// tag on top, the 9 DEC chip and rows already being struck out (the first second decides: TikTok ep02 data, 30 Nov 2026);
+// "delete": the deletions accelerate;
 // a DELETED counter runs to 27,000,000. "Almost nobody… played": the list freezes, one row lifts, "0 PLAYS" in amber.
 // "who": its artist field becomes "?"; "why": a big amber "?" pops.
 import React from 'react';
@@ -15,7 +16,8 @@ import {ROW_H, SongRow} from './kit';
 export const SHOTS = shotsFrom(0, 0);
 const {end} = SHOTS;
 const W = wordsOf(0, SHOTS.base);
-const DEC = W[1], DELETING = W[5], MILLION = W[7], ALMOST = W[9], PLAYED = W[13], WHO = W[16], WHY = W[20];
+// "Tidal is about to delete 27 million songs. Almost nobody has ever played them. So who made them, and why?"
+const DELETING = W[4], MILLION = W[6], ALMOST = W[8], WHO = W[15], WHY = W[19];
 const sp = (f: number, cfg: {damping: number; stiffness?: number}) => (f < 0 ? 0 : spring({frame: f, fps: 30, config: cfg}));
 
 const PX = 90, PW = 900, PTOP = 470, PBOT = 1400; // the library panel
@@ -38,15 +40,15 @@ const Title: React.FC<{g: number}> = ({g}) => {
 const FREEZE = ALMOST - 4;
 const del = (g: number) => {
   const d = Math.max(0, Math.min(g, FREEZE) - DELETING);
-  return 0.012 * Math.min(g, FREEZE) + 0.012 * Math.pow(d, 1.75); // a slow scroll from frame 0, then the deletions accelerate
+  return 0.5 + 0.03 * Math.min(g, FREEZE) + 0.012 * Math.pow(d, 1.75); // already deleting on frame 0 (TikTok data: viewers decide in 1 s), accelerating on "delete"
 };
 
 const Scene: React.FC<{g: number}> = ({g}) => {
   const s = del(g);
   const pick = Math.ceil(s) + 3; // the row that gets singled out (fully on screen when the list freezes)
   const focus = lerp(g, FREEZE, FREEZE + 12, 0, 1, Easing.inOut(Easing.cubic));
-  const chip = sp(g - (DEC - 2), {damping: 12, stiffness: 240});
-  const count = lerp(g, DELETING, MILLION + 14, 0, 1, Easing.in(Easing.quad));
+  const chip = 1; // the date is on screen from frame 0 (no longer spoken)
+  const count = lerp(g, 0, MILLION + 14, 0.02, 1, Easing.in(Easing.quad));
   const q = sp(g - (WHY - 3), {damping: 10, stiffness: 240});
   const drift = 1 + 0.0004 * g;
   const rows: React.ReactNode[] = [];
@@ -78,7 +80,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
         </g>
       ) : null}
       {/* deleted counter */}
-      <g transform={`translate(540 ${PBOT - 62})`} opacity={g >= DELETING - 2 ? 1 : 0.0}>
+      <g transform={`translate(540 ${PBOT - 62})`}>
         <text textAnchor="middle" y={16} fontFamily={ANTON} fontSize={60} letterSpacing={2} fill={C.cream}>
           <tspan fill={C.red}>DELETED </tspan>{count >= 1 ? '27,000,000' : Math.floor(2.7e7 * count * count).toLocaleString('en-GB')}
         </text>
@@ -90,7 +92,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
   );
 };
 
-const CAPS: Cap[] = wordCaps(0, ['On 9 December,', 'Tidal starts *deleting*', '*27 million* songs.', 'Almost *nobody*', 'has ever played them.', 'So *who* made them,', 'and *why*?'], SHOTS.base);
+const CAPS: Cap[] = wordCaps(0, ['Tidal is about', 'to *delete*', '*27 million* songs.', 'Almost *nobody*', 'has ever played them.', 'So *who* made them,', 'and *why*?'], SHOTS.base);
 
 export const Block0: React.FC = () => {
   const g = useCurrentFrame();

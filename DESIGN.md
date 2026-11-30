@@ -88,7 +88,7 @@ Callout and label words are sentence case in Plex ("Reader coil"); stage labels 
 
 ## 5. Story shape (Shorts)
 
-1. **Cold open (3-5s):** the most surprising true fact as the first spoken line, with a hook title (Anton, top band) on frame 0. Then 3-4 hard-cut flashes of later beats, landing on the words. No logo sting or channel intro.
+1. **Cold open (3-5s):** the first spoken *words* are the surprise (no date or setup first: ep02 lost most TikTok viewers at 0:01); frame 0 already mid-action, high contrast, with a sound on frame 0. The most surprising true fact as the first spoken line, with a hook title (Anton, top band) on frame 0. Then 3-4 hard-cut flashes of later beats, landing on the words. No logo sting or channel intro.
 2. **Acts:** the mechanism in order, with each act opened by a whoosh and a new place.
 3. **Payoff:** the last act returns to the hook ("Remember: ...") and the final shot calls back to the first image, then closes down to dark with a short hold.
 4. **Length: 61-65 s** (decided 30 Nov 2026): TikTok's Creator Rewards only pay for videos over 1 minute, so every episode stays just over it; YouTube Shorts have no minimum.

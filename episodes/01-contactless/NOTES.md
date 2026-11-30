@@ -73,4 +73,4 @@ Improve the anatomy figure, then use it in Remotion:
 - If the first block of 8 shots takes more than about two sessions, cut the pilot to about 20 shots.
 - Keep sessions short and `/clear` between tasks (session 2 was expensive because of long context). Sonnet is the default model; Opus for the shot list and layout/composition judgement.
 
-- **Posted ~21:15 UK on 30 Nov 2026** to YouTube Shorts, TikTok, Instagram and X. Check-ins scheduled: 48h on 2 Dec, 7-day on 7 Dec (21:31 UTC).
+- **Benched (30 Nov 2026):** not posted for now (user's decision). Its post pack is ready if it comes back.

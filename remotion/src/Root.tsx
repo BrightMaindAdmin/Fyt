@@ -24,6 +24,7 @@ import {Pilot as E3, PILOT_FRAMES as E3_F} from './ep03/Pilot';
 import {Block0 as E4B0, BLOCK0_FRAMES as E4B0_F} from './ep04/Block0';
 import {Block1 as E4B1, BLOCK1_FRAMES as E4B1_F} from './ep04/Block1';
 import {Ep01ThumbA, Ep01ThumbB} from './thumbs/Ep01Thumb';
+import {EveCast, EveFaces} from './ads/eve/CastSheet';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />
@@ -53,5 +54,7 @@ export const Root: React.FC = () => (
   <Composition id="ep03" component={E3} durationInFrames={E3_F} fps={30} width={1080} height={1920} />
   <Composition id="ep04-b0" component={E4B0} durationInFrames={E4B0_F} fps={30} width={1080} height={1920} />
   <Composition id="ep04-b1" component={E4B1} durationInFrames={E4B1_F} fps={30} width={1080} height={1920} />
+  <Composition id="eve-cast" component={EveCast} durationInFrames={1} fps={30} width={1920} height={1080} />
+  <Composition id="eve-faces" component={EveFaces} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );

@@ -1,0 +1,67 @@
+[
+ {
+  "n": 0,
+  "text": "[curious] On 9 December, Tidal starts deleting 27 million songs. [lowers voice] Almost nobody has ever played them. So who made them, and why?",
+  "src": "take_b"
+ },
+ {
+  "n": 1,
+  "text": "One sentence typed into an AI music app makes a finished song in under a minute.",
+  "src": "take_a"
+ },
+ {
+  "n": 2,
+  "text": "So one man in America got hundreds of thousands of them.",
+  "src": "take_a"
+ },
+ {
+  "n": 3,
+  "text": "He had thousands of bot accounts play them on repeat.",
+  "src": "take_a"
+ },
+ {
+  "n": 4,
+  "text": "Every play paid a tiny royalty, spread so thin that nobody noticed.",
+  "src": "take_a"
+ },
+ {
+  "n": 5,
+  "text": "[excited] By the time he was caught, he'd made millions.",
+  "src": "take_a"
+ },
+ {
+  "n": 6,
+  "text": "So how do you catch a fake song that sounds real?",
+  "src": "take_b"
+ },
+ {
+  "n": 7,
+  "text": "You open it up.",
+  "src": "take_a"
+ },
+ {
+  "n": 8,
+  "text": "AI music tools build the sound in steps, stretching it bigger each time.",
+  "src": "take_a"
+ },
+ {
+  "n": 9,
+  "text": "Every stretch leaves faint, evenly spaced spikes. No ear can hear them. A detector can.",
+  "src": "take_a"
+ },
+ {
+  "n": 10,
+  "text": "[lowers voice] But edit a song and the spikes blur. So Tidal only deletes the ones it's sure are fully AI.",
+  "src": "take_a"
+ },
+ {
+  "n": 11,
+  "text": "Fake songs, fake listeners, real money. And the only thing fast enough to catch an AI is another AI.",
+  "src": "take_a"
+ },
+ {
+  "n": 12,
+  "text": "Comment HUMAN if you'd still pick a person over a machine.",
+  "src": "take_b"
+ }
+]

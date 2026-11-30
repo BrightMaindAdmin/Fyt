@@ -24,3 +24,5 @@
 | 8-9 | AI tools build sound in steps; each step leaves evenly spaced spikes; detectors find them | OK as the published mechanism (Deezer research), hedged "AI music tools" | arXiv 2501.10111, 2506.19108 |
 | 10 | Editing blurs the spikes; Tidal only deletes what it's sure is fully AI | OK (detectors weaken under edits; Tidal acts on fully generated tracks to avoid false positives). No evasion method stated. | arXiv 2026 robustness paper; Tidal |
 | 11 | The only thing fast enough to catch an AI is another AI | OK as framing (detectors are trained AI classifiers; 27M songs is beyond human listening) | - |
+
+- Thumbnail: `thumbnails/ep04-thumb.png` (merged 30 Nov). **Match it in the video:** spectrum on dark scan fill, grey noise floor, 4 evenly spaced amber spikes with dot tips, equal-spacing ticks under them; the waveform as bone vertical bars either side of the band.

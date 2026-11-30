@@ -6,7 +6,7 @@ Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packa
 |---|---|
 | Shorts title (≤60 chars, repeats the cold open's promise) | |
 | Alternative title (for a later test) | |
-| Thumbnail text (2-3 words, Anton) + source frame | |
+| Thumbnail text (2-3 words, Anton) + source frame | 27M GONE: `thumbnails/ep04-thumb.png` (thumbnails session, 30 Nov 2026; source `thumbnails/src/Ep04Thumb.tsx`, composition `ep04-thumb`). A waveform cut open by the scan band, a spectrum with a noise floor and 4 evenly spaced amber spikes, one circled. |
 | Hashtags (3-5) | |
 | TikTok caption (end on the comment question: TikTok often won't let new accounts pin their own comment) | |
 | Pinned comment | |

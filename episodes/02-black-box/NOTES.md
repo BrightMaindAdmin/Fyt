@@ -12,3 +12,5 @@
 ## Resume here
 
 - **TikTok, ~24h (30 Nov 2026):** 219 views, average watch 10.04 s of 83 s, 2% watched in full, 0 new followers; 98.4% from For You; TikTok: most viewers stopped at 0:01, then the curve stays nearly flat. Views stopped after ~5 h. Diagnosis: the first second (slow first words, dark static frame 0), not the body. Led to the 'first words = the surprise, frame 0 mid-action' rule.
+
+- **YouTube, ~25 h (30 Nov 2026, 22:14):** 146 views (133 from the Shorts feed), 65.2% stayed to watch / 34.8% swiped away, watch time 1.9 h (≈47 s average per view of ~83 s, ≈56%), 3 likes, 0 subs; retention curve: not enough data yet; views still climbing steadily (not stalled, unlike TikTok).

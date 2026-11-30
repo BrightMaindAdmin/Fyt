@@ -1,0 +1,10 @@
+POSTING ep03 (same time of day as ep01/ep02, ~21:15 UK, about a day after ep01)
+
+Files: whyre-ep03-gpus.mp4 (in ../final/), ep03-cover.png (cover)
+
+1. YouTube Shorts: paste from 1-youtube.txt, then pin the comment.
+2. TikTok: paste from 2-tiktok.txt.
+3. Instagram Reels: paste from 3-instagram.txt.
+4. X: post from 4-x.txt with the video attached; links go in a reply.
+5. Tell Claude the posting time (for the check-ins).
+6. Reply to "GPU" comments over the first day (a quick reply each helps the comment signal).

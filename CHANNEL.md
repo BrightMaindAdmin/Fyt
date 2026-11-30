@@ -25,7 +25,7 @@ The next episodes are about AI, chosen for intrigue and stakes rather than "how 
 | Ep | Topic | Angle under test | Draft hook (fact-check before use) |
 |---|---|---|---|
 | 02 | Nobody fully knows how AI works, not even its makers (interpretability) (**locked 29 Nov 2026**) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
-| 03 | How GPUs work (`episodes/03-gpus/`) | **Hidden origin**: "The AI boom started on two gaming graphics cards." (AlexNet 2012, two GTX 580s) | The AI Boom Started on Two Gaming Graphics Cards |
+| 03 | How GPUs work (`episodes/03-gpus/`) (**locked 30 Nov 2026**) | **Hidden origin, told as a story** (+ first one-word comment ask, first eleven_v3 voice) | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." Title: Two Gaming Cards in a Bedroom Beat the AI Labs |
 | 04 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
 | 05 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
 | 06 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |

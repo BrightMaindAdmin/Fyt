@@ -1,8 +1,11 @@
 # NOTES: ep03 How GPUs work
 
 ## Status
-- Stage: script v3 approved and fact-checked (no edits); voice take 1 generated (77.7s, `voiceover/ep03_vo_take1.mp3`), awaiting the user's approval. Next: shot list, then build.
+- **LOCKED 30 Nov 2026.** Final: `final/whyre-ep03-gpus.mp4` (61.5 s, -14.0 LUFS, -1.4 dBFS peak). Publish notes: `publish.md`; paste-ready post pack: `post-pack/` (cover `ep03-cover.png`). Next: the user posts it ~21:15 UK, about a day after ep01, and reports the time for the check-ins.
+- What changed from the plan (30 Nov 2026): rewritten as a story (script v5, hook 1: "a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth") after the user judged v4 not engaging enough; voice moved to eleven_v3 with audio tags (channel-wide); first episode with a one-word comment ask ("Comment GPU"), as a test from the Matheus Celtic article.
+- Build: `remotion/src/ep03/` (kit.tsx: iso GPU card, CPU, bedroom, labs, core grid, Whip; Block0-3; Pilot). Shot list and fact-check: `shot_list.md`. Sound: 36 Lumina library cues + 4 house whooshes; music `music/bed_1.mp3` (-15.6 LUFS, ducked 0.095 / 0.19).
 
+## Older notes (superseded by script v5)
 ## Decisions
 - Topic: how GPUs work, inserted as ep03 of the AI run (user's choice; GPUs are why modern AI is possible, so it extends ep02's audience).
 - **Angle A, hidden origin (chosen by the user over a split test):** title "The AI Boom Started on Two Gaming Graphics Cards"; cold open "The AI boom started on two gaming graphics cards."; thumbnail text "2 GAMING CARDS". Line 0 must make this promise; the payoff explains why a gaming card was the right tool.

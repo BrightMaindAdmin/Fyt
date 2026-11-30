@@ -1,0 +1,11 @@
+X: ep03 (post with the video attached; links go in the reply)
+
+POST
+In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth.
+
+Every chatbot you use still runs on his trick. 🎮
+
+REPLY TO YOUR OWN POST
+The AlexNet paper: https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+The story (IEEE Spectrum): https://spectrum.ieee.org/alexnet-source-code
+More explainers like this: youtube.com/@whyrehq

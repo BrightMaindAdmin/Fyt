@@ -9,6 +9,8 @@ Read `CHANNEL.md` (what the channel is), `DESIGN.md` (the locked house style) an
 
 **Model routing (CLAUDE.md):** script, fact-check, shot list, new geometry, layout and judging frames are done on Opus. Mechanical renders, moves and applying a specified change go to the `builder` agent.
 
+**Remotion reference:** `.claude/skills/remotion-markup` and `remotion-render` are Remotion's official skills (remotion-dev/skills @a3f4098, MIT), installed 30 Nov 2026. Use them for API questions (transitions, audio, motion blur, text measuring, render flags). Where they conflict with this pipeline, this skill and DESIGN.md win: we draw in SVG from the frame number, keep `useCurrentFrame` at block level, and don't use Studio `Interactive.*` editing components.
+
 **Ground rules:** fact-check before voicing; tie motion to words; check frames yourself after every block; ask the user before locking brand, name or script decisions; never invent facts or sounds you haven't checked.
 
 ## Layout

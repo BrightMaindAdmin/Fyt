@@ -1,6 +1,6 @@
 # Publish: ep03 Two gaming cards beat the AI labs (how GPUs work)
 
-Status: ready to post (video locked 30 Nov 2026: `final/whyre-ep03-gpus.mp4`, 65.4 s, -14.0 LUFS). Rules: CHANNEL.md → Packaging, Thumbnails. Angle under test: **hidden origin, told as a story** (first ep with eleven_v3 voice and a one-word comment ask).
+Status: ready to post (video locked 30 Nov 2026: `final/whyre-ep03-gpus.mp4`, 65.4 s, -14.0 LUFS). Rules: CHANNEL.md → Packaging, Thumbnails. Angle under test: **hidden origin, told as a story** (first ep with the eleven_v4 voice and a one-word comment ask).
 
 | Field | Text |
 |---|---|

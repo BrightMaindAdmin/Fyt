@@ -68,3 +68,5 @@
 
 ## Resume here
 Say: "Use the whyre-episode skill to continue ep03 (GPUs) from episodes/03-gpus/NOTES.md." TubeAlfred is enabled on the account.
+
+- **Posted ~21:15 UK on 30 Nov 2026** to YouTube Shorts, TikTok, Instagram and X. Check-ins scheduled: 48h on 2 Dec, 7-day on 7 Dec (21:31 UTC).

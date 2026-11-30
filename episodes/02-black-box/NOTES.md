@@ -10,3 +10,5 @@
 ## Decisions
 
 ## Resume here
+
+- **TikTok, ~24h (30 Nov 2026):** 219 views, average watch 10.04 s of 83 s, 2% watched in full, 0 new followers; 98.4% from For You; TikTok: most viewers stopped at 0:01, then the curve stays nearly flat. Views stopped after ~5 h. Diagnosis: the first second (slow first words, dark static frame 0), not the body. Led to the 'first words = the surprise, frame 0 mid-action' rule.

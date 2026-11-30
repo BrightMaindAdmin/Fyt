@@ -32,6 +32,9 @@ cream #F8F7EC · olive #7A8C55 · sage #DDE0C9 · CTA yellow #FFF200 (CTA only) 
 - Block 1 "Lives" (`Lives.tsx`, comp `eve-916-b1`, frames 108-358): garden/flower stall (Ruth), tomato bed/produce stall (Walter), push transitions on keywords, keyword chips in fixed slots.
 - Block 2 "Apart" (`Apart.tsx`, comp `eve-916-b2`, frames 358-474): split screen parts to a town map; dotted 5-mile line between the houses' near corners (label offset along the normal); each person's weekly loop on the far side of their home.
 - Logo: traced to vector from the client's PNG -> `ads/eve/brand/eve-logo.svg`, `remotion/src/ads/eve/logo.ts`.
+- Line 4 re-voiced (gen_line.py): "Eve is personalized matchmaking for over fifties." On-screen tagline: "for over-50s". Site says "older adults"; Stefan chose over-50s.
+- Block 3 "Eve" (`EveBlock.tsx`, comp `eve-916-b3`): no matchmaker character (Stefan's call). Olive iris from the 5-mile line -> logo + tagline; swiping phone dismissed; site-style phone icon ringing with listening waveform; Ruth's profile, candidate grid screened to Walter, cards + heart between the avatars.
+- Phone icon path: Material Icons 'call' (Apache 2.0, commercial use OK).
 - Master: `Ad.tsx`, comp `eve-ad-916` (blocks + vo.mp3); WIP render `review/eve-ad-916-wip.mp4`.
 - Logo: received inline only (white 'eve' wordmark, looks like Montserrat Black lowercase). Need the actual file; fallback is to typeset it.
 - Next (was): block 1-2 (Ruth's garden/market, Walter's tomatoes/jokes; keep the split screen), block 3 "Five miles apart" (map), block 4-6 Eve + matchmaker, block 7 coffee for two, block 8-9 end card.

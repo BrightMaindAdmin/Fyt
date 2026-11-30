@@ -28,6 +28,7 @@ import {EveCast, EveFaces} from './ads/eve/CastSheet';
 import {Opening as EveOpening, OPENING_FRAMES as EVE_OPEN_F} from './ads/eve/Opening';
 import {Lives as EveLives, LIVES_FRAMES as EVE_LIVES_F} from './ads/eve/Lives';
 import {Apart as EveApart, APART_FRAMES as EVE_APART_F} from './ads/eve/Apart';
+import {EveBlock, EVE_FRAMES as EVE_B3_F} from './ads/eve/EveBlock';
 import {Ad916 as EveAd916, AD_FRAMES as EVE_AD_F} from './ads/eve/Ad';
 export const Root: React.FC = () => (
   <>
@@ -62,6 +63,7 @@ export const Root: React.FC = () => (
   <Composition id="eve-916-b0" component={EveOpening} durationInFrames={EVE_OPEN_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-916-b1" component={EveLives} durationInFrames={EVE_LIVES_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-916-b2" component={EveApart} durationInFrames={EVE_APART_F} fps={30} width={1080} height={1920} />
+  <Composition id="eve-916-b3" component={EveBlock} durationInFrames={EVE_B3_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-ad-916" component={EveAd916} durationInFrames={EVE_AD_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-faces" component={EveFaces} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>

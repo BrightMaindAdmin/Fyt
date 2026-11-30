@@ -1,0 +1,15 @@
+# Topic inventory (100-video gate), 30 Nov 2026
+Promise test: one invisible mechanism inside something people use, made visible with diagrams. ✓ = already proven by a young channel's video in this run.
+
+## Phone and pocket
+contactless payment · NFC phone pay · fingerprint sensor · Face ID (dot projector) · touchscreen ✓ · OLED screen ✓ · phone camera ✓ · night mode photos · portrait blur · phone charger ✓ · fast charging · USB-C cable ✓ · wireless charging · battery health / why batteries age · SIM / eSIM · 5G vs 4G · how your phone finds a cell tower · GPS · compass / magnetometer · step counter (accelerometer) · auto-brightness · screen rotation (gyroscope) · vibration motor · phone speaker · microphone noise cancelling on calls · voice notes sounding weird ✓ · airplane mode · Bluetooth pairing · AirTag-style trackers · smartwatch heart rate (PPG) · Find My network
+## Home
+Wi-Fi ✓ · mesh Wi-Fi · router · fibre broadband · microwave · induction hob · smart meter ✓ · circuit breaker · fuse ✓ · RCD/GFCI trip · plug and socket earth pin · LED bulb · dimmer switch · smoke alarm · CO alarm · thermostat · heat pump · fridge · dishwasher sensors · washing machine drum balance · tumble dryer moisture sensor · electric kettle switch-off · toaster pop-up · smart speaker wake word · TV remote infrared · TV HDMI handshake · noise-cancelling headphones ✓ · AirPods transparency mode · doorbell camera · electronic door lock ✓ · solar panels in a blackout ✓ · home battery · robot vacuum mapping ✓ · motion-sensor lights · garage door safety sensor
+## Out and about
+self-checkout scale · barcode · QR code · card terminal / chip and PIN · ATM · contactless ticket gate · traffic lights that detect cars · road counter tubes ✓ · speed cameras · number-plate cameras · parking sensors · reversing camera lines · ABS brakes ✓ · airbags · keyless car entry · cruise control radar · lane assist camera · EV charging · regenerative braking · e-bike assist · lift/elevator safety ✓ · escalator · automatic doors · airport body scanner · security tag alarm in shops · lottery/scratch-card security · digital bus-stop arrival times
+## Internet and invisible infrastructure
+how the internet moves a photo ✓ · undersea cables ✓ · how a website loads · DNS · passwords (hashing) · two-factor codes · padlock / HTTPS · spam filters · streaming video buffering · video calls · cloud storage · data centres ✓ · why the internet goes down
+## AI (plain English, physical where possible)
+what happens after you hit send on a chatbot ✓ · why AI needs a building-sized computer ✓ · GPUs ✓ · AI chips ✓ · voice cloning · keyboard-sound typing attacks · prompt injection · face recognition · recommendation algorithms · AI image generators · deepfake detection · spam/scam call detection · translation earbuds · autocorrect · photo search ("show me dogs") · how AI reads handwriting · self-driving car vision ✓ · lidar vs camera ✓
+## Robots and machines with sensors
+robot arm encoders ✓ · servo motors · DC/brushless motors ✓ · warehouse robots ✓ · delivery robots crossing roads ✓ · drone stabilising · robot lawnmower boundary · table-tennis robot ✓ · capacitor ✓

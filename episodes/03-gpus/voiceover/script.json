@@ -1,77 +1,57 @@
 [
  {
   "n": 0,
-  "text": "The AI boom started on two gaming graphics cards. To see why, let's build one from scratch.",
-  "src": "take_take1"
+  "text": "The AI boom started on two gaming graphics cards. Let's build one.",
+  "src": "take_v4"
  },
  {
   "n": 1,
-  "text": "Your computer's main chip, the CPU, has a few brilliant cores. Ask it to run a game, and it chokes.",
-  "src": "take_take1"
+  "text": "Your computer's main chip, the CPU, has a few powerful cores. Give it a game, it chokes.",
+  "src": "take_v4"
  },
  {
   "n": 2,
-  "text": "Every frame is two million pixels, each needing its own little sum, sixty times a second.",
-  "src": "take_take1"
+  "text": "Every frame is two million pixels, each needing its own little sum, sixty times a second. That's far too much for a few cores.",
+  "src": "take_v4"
  },
  {
   "n": 3,
-  "text": "One at a time, your game becomes a slideshow.",
-  "src": "take_take1"
+  "text": "So swap them for thousands of tiny cores, each handling a few pixels, all at once.",
+  "src": "take_v4"
  },
  {
   "n": 4,
-  "text": "So you swap brilliance for numbers: thousands of simple cores, each doing one sum at the same moment. The shader cores.",
-  "src": "take_take1"
+  "text": "But all those cores need data at once, and normal memory can't keep up.",
+  "src": "take_v4"
  },
  {
   "n": 5,
-  "text": "But thousands of cores grabbing data at once jam like a stadium emptying through one door.",
-  "src": "take_take1"
+  "text": "So the card gets its own memory, linked by hundreds of wires, feeding them all together.",
+  "src": "take_v4"
  },
  {
   "n": 6,
-  "text": "So you give them their own memory, on a road hundreds of lanes wide. The video memory.",
-  "src": "take_take1"
+  "text": "Congratulations: you've built a graphics card. And, accidentally, something else.",
+  "src": "take_v4"
  },
  {
   "n": 7,
-  "text": "Congratulations: you've built a graphics card. And you've accidentally built something else.",
-  "src": "take_take1"
+  "text": "In 2012, researchers built a photo-recognising AI. Inside, it's millions of identical little sums. Just like pixels.",
+  "src": "take_v4"
  },
  {
   "n": 8,
-  "text": "In 2012, researchers tried teaching an AI to recognise photos.",
-  "src": "take_take1"
+  "text": "So they ran it on two gaming cards. In a week, it beat every rival by a mile.",
+  "src": "take_v4"
  },
  {
   "n": 9,
-  "text": "Inside, that's just multiplying giant grids of numbers: identical little sums, exactly like pixels.",
-  "src": "take_take1"
+  "text": "That kicked off the AI boom. Today's chatbots still mostly run on a trick built for video games.",
+  "src": "take_v4"
  },
  {
   "n": 10,
-  "text": "So they ran it on two gaming graphics cards.",
-  "src": "take_take1"
- },
- {
-  "n": 11,
-  "text": "In under a week, it beat every rival by a mile.",
-  "src": "take_take1"
- },
- {
-  "n": 12,
-  "text": "That moment kicked off the AI boom.",
-  "src": "take_take1"
- },
- {
-  "n": 13,
-  "text": "Today's biggest AIs train on tens of thousands of them.",
-  "src": "take_take1"
- },
- {
-  "n": 14,
-  "text": "So the chatbot on your phone mostly runs on a trick invented for video games.",
-  "src": "take_take1"
+  "text": "Comment GPU if that just clicked.",
+  "src": "take_v4"
  }
 ]

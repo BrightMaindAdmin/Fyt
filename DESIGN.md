@@ -111,3 +111,6 @@ Locked 29 Nov 2026; files in `brand/`. The wordmark is WH**Y**RE in Anton, bone 
 ## 8. Thumbnails and titles
 
 Rules live in `CHANNEL.md` (Packaging, Thumbnails), agreed with the parallel thumbnails conversation on 29 Nov 2026. In short: angle first; title + thumbnail carry an outcome or an open loop; one subject cut open by the scan band with **one** part circled in amber; 2-3 words of Anton that add tension rather than caption; small circuit-Y mark in a corner; **no numbered callouts** on thumbnails; check at ~160px wide. For Shorts the cold open is the packaging, so the title repeats the cold open's promise.
+
+
+**Social covers (TikTok / Instagram):** 1080x1920, but keep the title and subject inside the centre 3:4 crop (y 240-1680, TikTok grid and cover picker) and the 4:5 crop (y 285-1635, Instagram grid). Build them as a `ep<NN>-cover` composition, not a video frame (ep03's frame-12 cover lost its title on TikTok, 30 Nov 2026).

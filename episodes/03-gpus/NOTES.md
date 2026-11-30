@@ -1,7 +1,7 @@
 # NOTES: ep03 How GPUs work
 
 ## Status
-- **LOCKED 30 Nov 2026.** Final: `final/whyre-ep03-gpus.mp4` (61.5 s, -14.0 LUFS, -1.4 dBFS peak). Publish notes: `publish.md`; paste-ready post pack: `post-pack/` (cover `ep03-cover.png`). Next: the user posts it ~21:15 UK, about a day after ep01, and reports the time for the check-ins.
+- **LOCKED 30 Nov 2026** (re-rendered same day after the C.mid colour fix: chart subtitle/baseline and tile outlines now visible). Final: `final/whyre-ep03-gpus.mp4` (61.5 s, -14.0 LUFS, -1.4 dBFS peak). Publish notes: `publish.md`; paste-ready post pack: `post-pack/` (cover `ep03-cover.png`). Next: the user posts it ~21:15 UK, about a day after ep01, and reports the time for the check-ins.
 - What changed from the plan (30 Nov 2026): rewritten as a story (script v5, hook 1: "a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth") after the user judged v4 not engaging enough; voice moved to eleven_v3 with audio tags (channel-wide); first episode with a one-word comment ask ("Comment GPU"), as a test from the Matheus Celtic article.
 - Build: `remotion/src/ep03/` (kit.tsx: iso GPU card, CPU, bedroom, labs, core grid, Whip; Block0-3; Pilot). Shot list and fact-check: `shot_list.md`. Sound: 36 Lumina library cues + 4 house whooshes; music `music/bed_1.mp3` (-15.6 LUFS, ducked 0.095 / 0.19).
 

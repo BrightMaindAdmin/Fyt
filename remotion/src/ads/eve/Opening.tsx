@@ -22,8 +22,8 @@ const K = 1.3;     // character scale in this shot
 const MUG_K = 2.3; // mug scale
 const POT_K = 1.3; // carafe scale
 
-const ease = Easing.bezier(0.45, 0, 0.25, 1);
-const lerp = (f: number, a: number, b: number, from: number, to: number) =>
+export const ease = Easing.bezier(0.45, 0, 0.25, 1);
+export const lerp = (f: number, a: number, b: number, from: number, to: number) =>
   interpolate(f, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
 
 // ---------- props ----------
@@ -60,7 +60,7 @@ const Stream: React.FC<{from: [number, number]; to: [number, number]; a: number;
   return <path d={d} pathLength={1} fill="none" stroke={COFFEE} strokeWidth={7} strokeLinecap="round" strokeDasharray={`${b - a} 2`} strokeDashoffset={-a} />;
 };
 
-const Clock: React.FC<{x: number; y: number; r: number; sec: number}> = ({x, y, r, sec}) => (
+export const Clock: React.FC<{x: number; y: number; r: number; sec: number}> = ({x, y, r, sec}) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={r + 6} fill={EVE.olive} />
     <circle r={r} fill="#FFFDF5" />
@@ -75,7 +75,7 @@ const Clock: React.FC<{x: number; y: number; r: number; sec: number}> = ({x, y, 
   </g>
 );
 
-const Window: React.FC<{x: number; y: number; w: number; h: number; uid: string; curtain: string; curtainSh: string}> = ({x, y, w, h, uid, curtain, curtainSh}) => (
+export const Window: React.FC<{x: number; y: number; w: number; h: number; uid: string; curtain: string; curtainSh: string}> = ({x, y, w, h, uid, curtain, curtainSh}) => (
   <g>
     <defs>
       <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
@@ -113,7 +113,7 @@ const Window: React.FC<{x: number; y: number; w: number; h: number; uid: string;
   </g>
 );
 
-const Pot: React.FC<{x: number; y: number; s?: number; children?: React.ReactNode}> = ({x, y, s = 1, children}) => (
+export const Pot: React.FC<{x: number; y: number; s?: number; children?: React.ReactNode}> = ({x, y, s = 1, children}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     {children}
     <path d="M -34 0 L 34 0 L 28 50 L -28 50 Z" fill="#C8734A" />
@@ -122,7 +122,7 @@ const Pot: React.FC<{x: number; y: number; s?: number; children?: React.ReactNod
   </g>
 );
 
-const Geranium: React.FC = () => (
+export const Geranium: React.FC = () => (
   <g>
     <path d="M 0 0 Q -4 -40 -20 -60 M 0 0 Q 4 -50 18 -70 M 0 0 Q 0 -30 2 -44" stroke="#6E8B4A" strokeWidth={4} fill="none" />
     {[[-30, -40], [28, -52], [-6, -30], [10, -28], [-18, -18]].map(([x, y], i) => (
@@ -137,7 +137,7 @@ const Geranium: React.FC = () => (
   </g>
 );
 
-const Herb: React.FC = () => (
+export const Herb: React.FC = () => (
   <g>
     {[-22, -12, -2, 8, 18].map((x, i) => (
       <g key={i}>
@@ -150,7 +150,7 @@ const Herb: React.FC = () => (
   </g>
 );
 
-const Tomato: React.FC = () => (
+export const Tomato: React.FC = () => (
   <g>
     <line x1={0} y1={0} x2={0} y2={-150} stroke="#A07A50" strokeWidth={4} />
     <path d="M 0 0 Q -10 -60 -4 -140 M 0 -40 Q 22 -60 30 -90 M 0 -80 Q -26 -96 -34 -120" stroke="#5E7D45" strokeWidth={4} fill="none" />
@@ -175,7 +175,7 @@ const Tiles: React.FC<{y: number}> = ({y}) => (
   </g>
 );
 
-const Counter: React.FC<{y: number; top: string; edge: string; door: string; doorSh: string; tile?: boolean}> = ({y, top, edge, door, doorSh, tile}) => (
+export const Counter: React.FC<{y: number; top: string; edge: string; door: string; doorSh: string; tile?: boolean}> = ({y, top, edge, door, doorSh, tile}) => (
   <g>
     {tile && (
       <g>
@@ -197,13 +197,14 @@ const Counter: React.FC<{y: number; top: string; edge: string; door: string; doo
   </g>
 );
 
-const Caption: React.FC<{text: string; y: number; at: number}> = ({text, y, at}) => {
+export const Caption: React.FC<{text: string; y: number; at: number; out?: number}> = ({text, y, at, out}) => {
   const frame = useCurrentFrame();
+  const gone = out === undefined ? 0 : interpolate(frame, [out, out + 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - at, fps, config: {damping: 14, stiffness: 160, mass: 0.7}});
   if (frame < at) return null;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${0.86 + 0.14 * s})`, opacity: Math.min(1, s * 1.6)}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', transform: `translateY(-50%) scale(${0.86 + 0.14 * s})`, opacity: Math.min(1, s * 1.6) * (1 - gone)}}>
       <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 68, letterSpacing: -0.5, color: EVE.oliveDark, background: '#FFFDF5', padding: '16px 44px 20px', borderRadius: 999, boxShadow: '0 10px 28px rgba(46,52,36,0.18)', whiteSpace: 'nowrap'}}>{text}</div>
     </div>
   );
@@ -241,12 +242,13 @@ const spoutAt = (G: [number, number], tilt: number, dir: 1 | -1): [number, numbe
   return [G[0] + sx * Math.cos(r) - sy * Math.sin(r), G[1] + sx * Math.sin(r) + sy * Math.cos(r)];
 };
 
-const Breath = (f: number, phase: number) => Math.sin(f / 22 + phase) * 0.6;
+export const Breath = (f: number, phase: number) => Math.sin(f / 22 + phase) * 0.6;
 
 // ---------- scene ----------
 
-export const Opening: React.FC = () => {
-  const frame = useCurrentFrame();
+// f0 offsets the clock so later blocks can keep a kitchen running past the cut; captions can be switched off.
+export const Opening: React.FC<{f0?: number; captions?: boolean}> = ({f0 = 0, captions = true}) => {
+  const frame = useCurrentFrame() + f0;
   const {fps} = useVideoConfig();
   const sec = 12 + frame / fps;
 
@@ -259,8 +261,8 @@ export const Opening: React.FC = () => {
   const rSpout = spoutAt(rG, rTilt, 1);
   const [ra, rb] = rPour.stream(frame);
   const rLocal = (p: [number, number]): [number, number] => [(p[0] - R.x) / K, (p[1] - R.feet) / K];
-  const ruthLook = frame < 58 ? 0.7 : lerp(frame, 58, 72, 0.7, 0);
-  const ruthHead = frame < 58 ? 5 : lerp(frame, 58, 74, 5, -2);
+  const ruthLook = frame < 58 ? 0.7 : frame < 100 ? lerp(frame, 58, 72, 0.7, 0) : lerp(frame, 100, 112, 0, 1);
+  const ruthHead = frame < 58 ? 5 : frame < 100 ? lerp(frame, 58, 74, 5, -2) : lerp(frame, 100, 114, -2, 4);
   const ruthBlink = frame >= 80 && frame <= 84 ? 1 : 0;
 
   // Walter (bottom panel): stands right, mug to his right (viewer left), pours with his right hand (viewer left).
@@ -272,9 +274,9 @@ export const Opening: React.FC = () => {
   const wSpout = spoutAt(wG, wTilt, -1);
   const [wa, wb] = wPour.stream(frame);
   const wLocal = (p: [number, number]): [number, number] => [(p[0] - Wt.x) / K, (p[1] - Wt.feet) / K];
-  const walterLook = frame < SO_DOES_HE - 16 ? -0.8 : -0.5;
-  const walterHead = lerp(frame, SO_DOES_HE - 16, SO_DOES_HE - 2, -4, -6);
-  const walterBlink = frame >= 34 && frame <= 38 ? 1 : 0;
+  const walterLook = frame < SO_DOES_HE - 16 ? -0.8 : frame < 150 ? -0.5 : lerp(frame, 150, 162, -0.5, -1);
+  const walterHead = lerp(frame, SO_DOES_HE - 16, SO_DOES_HE - 2, -4, -6) - lerp(frame, 150, 166, 0, 3);
+  const walterBlink = (frame >= 34 && frame <= 38) || (frame >= 178 && frame <= 182) ? 1 : 0;
 
   const push = interpolate(frame, [0, OPENING_FRAMES], [1, 1.035]);
   const mugScreen = (m: [number, number]) => `translate(${m[0] - 15 * MUG_K} ${m[1] - 42 * MUG_K}) scale(${MUG_K})`;
@@ -344,7 +346,7 @@ export const Opening: React.FC = () => {
             <g transform={`translate(${wG[0]} ${wG[1]}) scale(${-POT_K} ${POT_K})`}><Carafe uid="wc" tilt={-wTilt} level={wPour.level(frame)} /></g>
             <g transform={`translate(${Wt.x} ${Wt.feet}) scale(${K})`}>
               <Walter uid="op-w" t={frame / 8} pose={{
-                head: walterHead, lean: Breath(frame, 2), expr: 'smile', look: walterLook, blink: walterBlink,
+                head: walterHead, lean: Breath(frame, 2), expr: frame > 168 ? 'grin' : 'smile', look: walterLook, blink: walterBlink,
                 lTarget: wLocal([wG[0] - 6, wG[1] - 26]), lHand: 'relaxed',
                 rShoulder: 6, rElbow: -10, rHand: 'relaxed',
               }} />
@@ -359,8 +361,8 @@ export const Opening: React.FC = () => {
         <rect x={0} y={PANEL_H} width={W} height={DIV} fill={EVE.cream} />
         <rect x={0} y={PANEL_H + DIV / 2 - 1} width={W} height={2} fill={EVE.sageDeep} />
       </svg>
-      <Caption text="Coffee for one." y={866} at={8} />
-      <Caption text="So does he." y={1050} at={SO_DOES_HE - 3} />
+      {captions && <Caption text="Coffee for one." y={866} at={8} />}
+      {captions && <Caption text="So does he." y={1050} at={SO_DOES_HE - 3} />}
     </AbsoluteFill>
   );
 };

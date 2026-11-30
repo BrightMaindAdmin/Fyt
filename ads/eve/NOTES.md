@@ -29,7 +29,10 @@ cream #F8F7EC · olive #7A8C55 · sage #DDE0C9 · CTA yellow #FFF200 (CTA only) 
 - VO built with the Whyre tools: `cd tools && python3 gen_take.py ../ads/eve <tag> && python3 build_vo.py ../ads/eve`, then fix the import in `remotion/src/ads/eve/vo.ts` to `'../../Parts'` (build_vo writes `'../Parts'`). Track: `remotion/public/ads-eve/vo.mp3`. 38.4s of voice; end card holds to 45s.
 - Length: 45s, with the added line "No apps. No endless swiping. Just a real person who listens." (line 5).
 - Block 0 "Coffee for one" (`Opening.tsx`, comp `eve-916-b0`): timed from `vo.ts`, ends as line 1 starts (frame 108). Preview `review/eve-b0-opening-preview.mp4`.
-- Next: block 1-2 (Ruth's garden/market, Walter's tomatoes/jokes; keep the split screen), block 3 "Five miles apart" (map), block 4-6 Eve + matchmaker, block 7 coffee for two, block 8-9 end card.
+- Block 1 "Lives" (`Lives.tsx`, comp `eve-916-b1`, frames 108-358): garden/flower stall (Ruth), tomato bed/produce stall (Walter), push transitions on keywords, keyword chips in fixed slots.
+- Master: `Ad.tsx`, comp `eve-ad-916` (blocks + vo.mp3); WIP render `review/eve-ad-916-wip.mp4`.
+- Logo: received inline only (white 'eve' wordmark, looks like Montserrat Black lowercase). Need the actual file; fallback is to typeset it.
+- Next (was): block 1-2 (Ruth's garden/market, Walter's tomatoes/jokes; keep the split screen), block 3 "Five miles apart" (map), block 4-6 Eve + matchmaker, block 7 coffee for two, block 8-9 end card.
 
 ## Assets and licences
 - Characters, props: original SVG drawn in code for this project. No third-party art, no licence limits.

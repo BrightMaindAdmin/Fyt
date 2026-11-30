@@ -94,7 +94,7 @@ export const WalterHead: React.FC<{expr: Pose['expr']; blink: number; look: numb
   );
 };
 
-export const Walter: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {} as Pose, uid, t = 0}) => {
+export const Walter: React.FC<{pose?: Pose; uid: string; t?: number; prop?: React.ReactNode}> = ({pose = {} as Pose, uid, t = 0, prop}) => {
   const s = WALTER_SKIN;
   const {head = 0, lean = 0, lShoulder = 6, lElbow = -8, lHand = 'relaxed', rShoulder = 6, rElbow = -8, rHand = 'relaxed', expr = 'smile', blink = 0, look = 0} = pose;
   const plaid = `${uid}-plaid`;
@@ -162,8 +162,8 @@ export const Walter: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose =
         <rect x={-82} y={-494} width={164} height={18} rx={3} fill="#3B2A20" />
         <rect x={-12} y={-497} width={24} height={24} rx={3} fill="none" stroke="#C9B27C" strokeWidth={4} />
         {/* arms */}
-        <Arm spec={arm} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
-        <Arm spec={arm} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
+        <Arm spec={arm} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={prop ?? <Mug t={t} />} part="lower" />
+        <Arm spec={arm} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={prop ?? <Mug t={t} />} part="lower" />
         {/* head, scaled up a touch so faces read on a phone */}
         <g transform={`rotate(${head} 0 -750) translate(0 -750) scale(${HEAD_K}) translate(0 750)`}>
           <WalterHead expr={expr} blink={blink} look={look} uid={uid} />

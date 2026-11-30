@@ -87,7 +87,7 @@ export const RuthHead: React.FC<{expr: Pose['expr']; blink: number; look: number
   );
 };
 
-export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {} as Pose, uid, t = 0}) => {
+export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number; prop?: React.ReactNode}> = ({pose = {} as Pose, uid, t = 0, prop}) => {
   const s = RUTH_SKIN;
   const {head = 0, lean = 0, lShoulder = 5, lElbow = -10, lHand = 'relaxed', rShoulder = 5, rElbow = -10, rHand = 'relaxed', expr = 'smile', blink = 0, look = 0} = pose;
   const L = pose.lTarget ? solveArm(ARM, pose.lTarget, false) : {shoulder: lShoulder, elbow: lElbow};
@@ -146,8 +146,8 @@ export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {
           </g>
         ))}
         {/* forearms and hands */}
-        <Arm spec={ARM} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
-        <Arm spec={ARM} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
+        <Arm spec={ARM} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={prop ?? <Mug t={t} />} part="lower" />
+        <Arm spec={ARM} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={prop ?? <Mug t={t} />} part="lower" />
         {/* head, scaled up a touch so faces read on a phone */}
         <g transform={`rotate(${head} 0 -716) translate(0 -716) scale(${HEAD_K}) translate(0 716)`}>
           <RuthHead expr={expr} blink={blink} look={look} uid={uid} />

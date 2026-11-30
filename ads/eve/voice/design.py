@@ -9,6 +9,7 @@ text = ("She makes coffee for one. So does he. She loves her garden, Sunday mark
         "True love is ageless. Get started today at evematchmaking.com.")
 d = json.loads(post("text-to-voice/design", {"voice_description": desc, "text": text, "model_id": "eleven_ttv_v3", "guidance_scale": 5}))
 out = os.path.join(os.path.dirname(__file__), "design")
+os.makedirs(out, exist_ok=True)
 meta = []
 for i, p in enumerate(d["previews"]):
     f = f"{tag}_{i + 1}.mp3"

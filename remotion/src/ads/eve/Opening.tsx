@@ -10,7 +10,7 @@ import {Mug} from './rig';
 import {VO_LINES} from './vo';
 
 // cut to block 1 as line 1 ("She loves her garden...") starts
-const SO_DOES_HE = Math.round(VO_LINES[0].words[5]);
+export const SO_DOES_HE = Math.round(VO_LINES[0].words[5]);
 
 export const OPENING_FRAMES = Math.round(VO_LINES[1].t0) - 2;
 

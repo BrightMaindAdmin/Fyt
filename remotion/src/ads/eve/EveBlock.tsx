@@ -17,8 +17,8 @@ export const EVE_START = APART_START + APART_FRAMES;
 export const EVE_FRAMES = Math.round(VO_LINES[7].t0) - 2 - EVE_START;
 const w5 = VO_LINES[5].words; // No apps. No endless swiping. Just a real person who listens.
 const w6 = VO_LINES[6].words; // We get to know you, screen thousands of candidates, and make the introduction...
-const B_AT = Math.round(VO_LINES[5].t0) - 5;  // sub-scene B starts
-const C_AT = Math.round(VO_LINES[6].t0) - 6;  // sub-scene C starts
+export const B_AT = Math.round(VO_LINES[5].t0) - 5;  // sub-scene B starts
+export const C_AT = Math.round(VO_LINES[6].t0) - 6;  // sub-scene C starts
 const LINE_MID: [number, number] = [490, 1098]; // midpoint of the five-mile line in Apart
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -56,7 +56,7 @@ const SceneA: React.FC<{g: number}> = ({g}) => {
     <AbsoluteFill style={{background: EVE.olive}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {hearts.map((_, i) => {
-          const x = 90 + ((i * 397) % 900), y0 = 1500 + ((i * 211) % 300);
+          const x = i % 2 ? 60 + ((i * 37) % 80) : 940 + ((i * 53) % 80), y0 = 1500 + ((i * 211) % 300);
           const y = y0 - ((g * (1.2 + (i % 3) * 0.4) + i * 90) % 1500);
           return <path key={i} d="M 0 8 C -18 -10 -30 8 0 30 C 30 8 18 -10 0 8 Z" fill="#FFFDF5" opacity={0.1 + (i % 3) * 0.04} transform={`translate(${x} ${y}) scale(${1.2 + (i % 4) * 0.5})`} />;
         })}

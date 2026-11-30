@@ -22,11 +22,11 @@ export const LIVES_START = OPENING_FRAMES;
 export const LIVES_FRAMES = Math.round(VO_LINES[3].t0) - 2 - LIVES_START;
 
 // scene switch frames (global)
-const R_GARDEN = Math.round(w1[3]) - 6;   // "garden"
-const R_MARKET = Math.round(w1[4]) - 5;   // "Sunday"
+export const R_GARDEN = Math.round(w1[3]) - 6;   // "garden"
+export const R_MARKET = Math.round(w1[4]) - 5;   // "Sunday"
 const R_LAUGH = Math.round(w1[8]);        // "good"
-const W_TOMATO = Math.round(w2[1]) - 8;   // "grows"
-const W_MARKET = Math.round(w2[3]) - 6;   // "never"
+export const W_TOMATO = Math.round(w2[1]) - 8;   // "grows"
+export const W_MARKET = Math.round(w2[3]) - 6;   // "never"
 const W_LAUGH = Math.round(w2[8]);        // "laughs"
 
 // ---------- hand props (drawn in the hand's upright frame; the grip sits around x -8..18, y -4..20) ----------

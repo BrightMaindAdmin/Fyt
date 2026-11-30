@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "engine": "wav",
+  "sounds": {
+    "clean-title-reveal-with-soft-hit": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "e10f573c316c9d11222e00981a5a1a651b010993956f649536ff65927b02ce83",
+      "files": [
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-01.wav",
+          "sha256": "e84e35bee52758021fd3d590de54a193d2ac2d3780e575e86d6d2bc3b4ec5479",
+          "seed": 104729
+        },
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-02.wav",
+          "sha256": "09cb9f5d0e37cfe2ce477ee0ef7651a520c0b4a74a0795850f64ff89f32c2c16",
+          "seed": 112920
+        },
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-03.wav",
+          "sha256": "47a539e016d9443eedb032de9cc871d28e51caf70c252770d40f2f307ba46420",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Keyboard typing",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/447909/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "house-sparrow-contact-call": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "bd97b8a2405b68f3c6fbaa89827de667a57fd8a8d5e9fd5bd32d64bba1698a2f",
+      "files": [
+        {
+          "path": "audio/house-sparrow-contact-call-01.wav",
+          "sha256": "0701eca1c080598e9412ee3652bd0987fed975b88486363dbb427a562031408a",
+          "seed": 104729
+        },
+        {
+          "path": "audio/house-sparrow-contact-call-02.wav",
+          "sha256": "719edd96e3b32bf963074b9fd76f3d4673b22432b285c391ddb426fe8eabd998",
+          "seed": 112920
+        },
+        {
+          "path": "audio/house-sparrow-contact-call-03.wav",
+          "sha256": "3ee45967156a5c0bda73fa00e49df16b370743dcd425f9b2cc8cc5aa760d58c9",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "House sparrow.wav",
+          "author": "straget",
+          "url": "https://freesound.org/people/straget/sounds/404663/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "settings-subtab-porcelain-tip": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "a2bbe477aa071bb936ad1d3b8db8ea89a79d016da02372ff03c9e7e8a140ae05",
+      "files": [
+        {
+          "path": "audio/settings-subtab-porcelain-tip-01.wav",
+          "sha256": "7fab2e52bda71b00c01caa889faf7dfe1af5d21f01d95f6fb5fd608b9ed7f632",
+          "seed": 104729
+        },
+        {
+          "path": "audio/settings-subtab-porcelain-tip-02.wav",
+          "sha256": "7695054b8d05e6801f3cea2c70d2f602426bf24ee2816de6c2c37b5d5e4ce3ac",
+          "seed": 112920
+        },
+        {
+          "path": "audio/settings-subtab-porcelain-tip-03.wav",
+          "sha256": "e7748f81521a0e575ca4c7e6f79b2bc00b698ab42cef86f708122c2fdb679b23",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Normal click",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "soft-air-match-cut": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "11fc8da7346b0a9d68dea298a048a1a9a7791462ed95b9fed6383b1ee1455aac",
+      "files": [
+        {
+          "path": "audio/soft-air-match-cut-01.wav",
+          "sha256": "52e049065da8191911db0bcba053196bfb7b294605cc9e659d99ed0c4ff18913",
+          "seed": 104729
+        },
+        {
+          "path": "audio/soft-air-match-cut-02.wav",
+          "sha256": "4ee7daad3eb579fc77f665bed58baf6d41de6a809b5ff1019e4d29f7f48ad8e0",
+          "seed": 112920
+        },
+        {
+          "path": "audio/soft-air-match-cut-03.wav",
+          "sha256": "f7a4b6b91d9dcf375c5ddeb81e7543a7ed426d1eedd793ef3f688e3b896d12a2",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "soft-air-page-wipe": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "5591617d6df38cac5252285d9e72274f88f83d00a32b24dc479ad262ca1ae55f",
+      "files": [
+        {
+          "path": "audio/soft-air-page-wipe-01.wav",
+          "sha256": "71f0c90d837952c9469e35f0d2b472df0ec1a59c351075fb7a00956689afa610",
+          "seed": 104729
+        },
+        {
+          "path": "audio/soft-air-page-wipe-02.wav",
+          "sha256": "d9eeb9b52f8e8263c747fd75531785ae36669579dc68e029787cf6893626e0e9",
+          "seed": 112920
+        },
+        {
+          "path": "audio/soft-air-page-wipe-03.wav",
+          "sha256": "7c203ca4f022ac922692ca88d822fe0266dada3c7403c3f64c3d1393ace0f486",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "soft-touch-acknowledgement": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "38fdab7604449ea8d16c862919eeb6214b375d1ebc3880fc5c6582e7f6b3b099",
+      "files": [
+        {
+          "path": "audio/soft-touch-acknowledgement-01.wav",
+          "sha256": "e58491601011c5f288ae2ec69fb0e2a3659faaefc97ab9565bedb8ef925fe530",
+          "seed": 104729
+        },
+        {
+          "path": "audio/soft-touch-acknowledgement-02.wav",
+          "sha256": "e58491601011c5f288ae2ec69fb0e2a3659faaefc97ab9565bedb8ef925fe530",
+          "seed": 112920
+        },
+        {
+          "path": "audio/soft-touch-acknowledgement-03.wav",
+          "sha256": "e58491601011c5f288ae2ec69fb0e2a3659faaefc97ab9565bedb8ef925fe530",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    }
+  }
+}

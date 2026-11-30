@@ -1,57 +1,62 @@
 [
  {
   "n": 0,
-  "text": "The AI boom started on two gaming graphics cards, so let's build one.",
-  "src": "lines/L00"
+  "text": "[curious] In 2012, a student with two gaming graphics cards in his bedroom [excited] beat the best AI labs on Earth. [lowers voice] What he found still runs every chatbot you use.",
+  "src": "take_v5b"
  },
  {
   "n": 1,
-  "text": "Your computer's main chip, the CPU, has a few powerful cores. Give it a game, it chokes.",
-  "src": "take_v4"
+  "text": "The contest: teach a computer to recognise a million photos.",
+  "src": "take_v5a"
  },
  {
   "n": 2,
-  "text": "Every frame is two million pixels, each needing its own little sum, sixty times a second. That's far too much for a few cores.",
-  "src": "take_v4"
+  "text": "The big labs hand-wrote the rules: edges, shapes, textures.",
+  "src": "take_v5a"
  },
  {
   "n": 3,
-  "text": "So swap them for thousands of tiny cores, each handling a few pixels, all at once.",
-  "src": "take_v4"
+  "text": "[intrigued] He tried something wilder: a neural network that teaches itself. But that takes hundreds of quadrillions of tiny sums.",
+  "src": "take_v5a"
  },
  {
   "n": 4,
-  "text": "But all those cores need data at once, and normal memory can't keep up.",
-  "src": "take_v4"
+  "text": "A normal processor does those sums a few at a time. That could take months.",
+  "src": "take_v5a"
  },
  {
   "n": 5,
-  "text": "So the card gets its own memory, linked by hundreds of wires, feeding them all together.",
-  "src": "take_v4"
+  "text": "But a gaming card has hundreds of tiny cores, built to colour millions of pixels at once.",
+  "src": "take_v5a"
  },
  {
   "n": 6,
-  "text": "Congratulations: you've built a graphics card. And, accidentally, something else.",
-  "src": "take_v4"
+  "text": "[realising] And a neural network? Same job: millions of identical little sums.",
+  "src": "take_v5a"
  },
  {
   "n": 7,
-  "text": "In 2012, researchers built a photo-recognising AI. Inside, it's millions of identical little sums. Just like pixels.",
-  "src": "take_v4"
+  "text": "So he ran it on two gaming cards. Six days later, it was ready.",
+  "src": "take_v5a"
  },
  {
   "n": 8,
-  "text": "So they ran it on two gaming cards. In a week, it beat every rival by a mile.",
-  "src": "take_v4"
+  "text": "[excited] It made 40 percent fewer mistakes than the runner-up.",
+  "src": "take_v5a"
  },
  {
   "n": 9,
-  "text": "That kicked off the AI boom. Today's chatbots still mostly run on a trick built for video games.",
-  "src": "take_v4"
+  "text": "Google bought their tiny startup. His teammate co-founded OpenAI. And Nvidia became one of the most valuable companies on Earth.",
+  "src": "take_v5a"
  },
  {
   "n": 10,
+  "text": "[lowers voice] Because every chatbot you use still runs on his trick: thousands of tiny cores, doing sums at once.",
+  "src": "take_v5a"
+ },
+ {
+  "n": 11,
   "text": "Comment GPU if that just clicked.",
-  "src": "take_v4"
+  "src": "take_v5a"
  }
 ]

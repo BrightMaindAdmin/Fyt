@@ -114,6 +114,13 @@ for k, e in enumerate(script):
     while k2 > lo and abs(x[k2]) < thr:
         k2 -= 1
     end = min(end, k2 / SR + 0.05)
+    # likewise v3 can mark a line as starting before the voice does: start at the first audible sample
+    we = next((c for c in range(i, j + 1) if txt[c] == " "), j)  # end of the first word
+    k1, top = int(s * SR), min(len(x), int(en[we] * SR))
+    while k1 < top and abs(x[k1]) < thr:
+        k1 += 1
+    if k1 < top:
+        s = max(s, k1 / SR - 0.03)
     a0 = max(0, s - 0.04)
     b = min(len(x) / SR, end + (0.12 if k < len(script) - 1 else 0.6))
     nxt = next((st[c] for c in range(j + 1, len(txt)) if txt[c].strip()), None)  # don't run into the take's next word
@@ -124,7 +131,7 @@ for k, e in enumerate(script):
     words, c = [], i
     for w in said.split(" "):
         c = txt.index(w, c)
-        words.append(round((t + m(st[c] - a0)) * F, 1))
+        words.append(round((t + m(max(st[c], s) - a0)) * F, 1))
         c += len(w)
     lines.append({"n": e["n"], "t0": round((t + m(s - a0)) * F, 1), "t1": round((t + m(end - a0)) * F, 1), "words": words, "text": said})
     out.extend(seg)

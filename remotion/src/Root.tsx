@@ -21,6 +21,7 @@ import {Block1 as E3B1, BLOCK1_FRAMES as E3B1_F} from './ep03/Block1';
 import {Block2 as E3B2, BLOCK2_FRAMES as E3B2_F} from './ep03/Block2';
 import {Block3 as E3B3, BLOCK3_FRAMES as E3B3_F} from './ep03/Block3';
 import {Pilot as E3, PILOT_FRAMES as E3_F} from './ep03/Pilot';
+import {Block0 as E4B0, BLOCK0_FRAMES as E4B0_F} from './ep04/Block0';
 import {Ep01ThumbA, Ep01ThumbB} from './thumbs/Ep01Thumb';
 export const Root: React.FC = () => (
   <>
@@ -49,5 +50,6 @@ export const Root: React.FC = () => (
   <Composition id="ep03-b2" component={E3B2} durationInFrames={E3B2_F} fps={30} width={1080} height={1920} />
   <Composition id="ep03-b3" component={E3B3} durationInFrames={E3B3_F} fps={30} width={1080} height={1920} />
   <Composition id="ep03" component={E3} durationInFrames={E3_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep04-b0" component={E4B0} durationInFrames={E4B0_F} fps={30} width={1080} height={1920} />
   </>
 );

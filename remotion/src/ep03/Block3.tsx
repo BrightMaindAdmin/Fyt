@@ -10,7 +10,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {ChatBubble} from '../ai';
-import {Background, C, Captions, Cap, FONT, lerp, Pt, shakeAt, Wire} from '../Parts';
+import {Background, C, Captions, Cap, Cue, FONT, lerp, Pt, Sfx, shakeAt, Wire} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {CARD_CENTRE, GpuCard, Whip} from './kit';
 
@@ -135,6 +135,17 @@ const CAPS: Cap[] = [
   ...wordCaps(11, ['Comment *GPU*', 'if that just *clicked*.'], SHOTS.base),
 ];
 
+const CUES: Cue[] = [
+  [W9[0] - 4, 'lib/cinematic-chapter-card-thump-01', 0.4], // Google (a series: steps up in pitch)
+  [W9[6] - 4, 'lib/cinematic-chapter-card-thump-01', 0.4, 1.06], // OpenAI
+  [W9[10] - 4, 'lib/cinematic-chapter-card-thump-01', 0.45, 1.12], // Nvidia
+  [s10, 'lib/phone-notification-pop-01', 0.5, 1.08], // the chat bubble returns (callback)
+  [W10[5] - 6, 'lib/loadout-card-slot-confirm-01', 0.55], // the data centre
+  [W10[16] - 1, 'lib/energy-blade-ignite-01', 0.65, 0.9], // at once (callback, lower)
+  [s11 + 4, 'lib/cooling-fan-spinning-down-01', 0.6], // the fans wind down
+  [W11[1] - 3, 'lib/menu-confirm-pluck-01', 0.6], // "GPU"
+];
+
 export const Block3: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -148,6 +159,7 @@ export const Block3: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

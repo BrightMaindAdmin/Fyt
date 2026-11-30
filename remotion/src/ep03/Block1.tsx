@@ -10,7 +10,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {CodePanel, rng} from '../ai';
-import {Background, C, Callout, Captions, Cap, FONT, lerp} from '../Parts';
+import {Background, C, Callout, Captions, Cap, Cue, FONT, lerp, Sfx} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {IsoBox, P, topM} from './kit';
 
@@ -275,6 +275,21 @@ const CAPS: Cap[] = [
   ...wordCaps(4, ['A normal *processor*', 'does those sums', 'a *few at a time*.', 'That could take', '*months*.'], SHOTS.base),
 ];
 
+const CUES: Cue[] = [
+  [2, 'lib/cards-dealt-onto-a-wooden-counter-01', 0.5], // the photo wall floods in
+  [W2[3] - 4, 'lib/laptop-scissor-keyboard-typed-word-01', 0.6], // the rules type
+  [W2[6] - 2, 'lib/map-table-marker-plant-01', 0.5], // edges
+  [W2[7] - 2, 'lib/map-table-marker-plant-01', 0.5, 1.12], // shapes
+  [W2[8] - 2, 'lib/map-table-marker-plant-01', 0.5, 1.25], // textures
+  [W3[5] - 4, 'lib/data-visualization-rising-accent-01', 0.55], // the network grows
+  [W3[9] - 2, 'lib/scanner-focus-acquired-01', 0.5], // CAT ✓: it taught itself
+  [W3[12], 'lib/brushed-metal-title-rise-01', 0.55], // the sums multiply
+  [s4 - 2, 'el/whoosh_c', 0.35],
+  [s4 + 2, 'lib/inventory-slot-soft-snap-01', 0.6], // the CPU lands
+  [W4[3], 'lib/slider-detent-tick-01', 0.7], // four at a time
+  [W4[14] - 4, 'lib/book-page-turn-01', 0.55], // months
+];
+
 export const Block1: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -289,6 +304,7 @@ export const Block1: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

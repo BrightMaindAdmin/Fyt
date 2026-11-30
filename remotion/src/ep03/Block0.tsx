@@ -9,7 +9,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {ChatBubble} from '../ai';
-import {Background, C, Captions, Cap, FONT, lerp, Pt, shakeAt, Wire} from '../Parts';
+import {Background, C, Captions, Cap, Cue, FONT, lerp, Pt, Sfx, shakeAt, Wire} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {CARD_CENTRE, GpuCard, Lab, P, Room, towerPanel} from './kit';
 
@@ -112,6 +112,17 @@ const Scene: React.FC<{g: number}> = ({g}) => {
 
 const CAPS: Cap[] = wordCaps(0, ['In 2012,', 'a *student*', 'with *two gaming*', '*graphics cards*', 'in his *bedroom*', '*beat* the best', '*AI labs* on Earth.', 'What he found', 'still runs', '*every chatbot*', 'you use.'], SHOTS.base);
 
+// sound pass: Lumina library first (lib/), house kit (el/) only where the library had nothing better
+const CUES: Cue[] = [
+  [0, 'lib/power-core-spool-up-01', 0.9], // the card is already running on frame 0
+  [TWO - 4, 'lib/menu-item-snaps-into-a-slot-01', 0.6], // the second card
+  [BED - 6, 'lib/short-zoom-out-whoosh-01', 0.6], // pull back into the bedroom
+  [BEAT - 2, 'lib/wide-product-reveal-swell-01', 0.45], // the labs rise
+  [LABS - 8, 'lib/pulse-laser-burst-01', 0.7], // the beam
+  [LABS + 2, 'lib/survey-drone-bay-loses-power-01', 0.55], // their lights go out
+  [EVERY - 4, 'lib/phone-notification-pop-01', 0.55], // every chatbot
+];
+
 export const Block0: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -120,6 +131,7 @@ export const Block0: React.FC = () => {
       <Scene g={g} />
       <AbsoluteFill><svg width={1080} height={1920}><Title g={g} /></svg></AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

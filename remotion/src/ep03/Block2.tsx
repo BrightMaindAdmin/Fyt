@@ -10,7 +10,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {gridVal} from '../ai';
-import {Background, C, Callout, Captions, Cap, FONT, lerp, shakeAt, Stamp} from '../Parts';
+import {Background, C, Callout, Captions, Cap, Cue, FONT, lerp, Sfx, shakeAt, Stamp} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {CARD_CENTRE, CoreGrid, GpuCard, Room, Whip} from './kit';
 
@@ -169,6 +169,18 @@ const CAPS: Cap[] = [
   ...wordCaps(8, ['It made', '*40 percent fewer*', 'mistakes', 'than the runner-up.'], SHOTS.base),
 ];
 
+const CUES: Cue[] = [
+  [W5[2] - 2, 'lib/brushed-metal-panel-reveal-01', 0.6], // the card opens
+  [W5[5] - 6, 'lib/short-zoom-out-whoosh-01', 0.45, 1.2], // into the die
+  [W5[15] - 1, 'lib/energy-blade-ignite-01', 0.6], // every pixel at once
+  [W6[4] - 1, 'lib/energy-blade-ignite-01', 0.55, 1.12], // same job: the same flash
+  [s7 - 2, 'el/whoosh_b', 0.35],
+  [W7[5] + 4, 'lib/modular-battery-slot-seat-01', 0.7], // the cards light in the PC
+  [W7[8] - 4, 'lib/greenhouse-timer-dial-index-01', 0.5], // the days run
+  [W7[13] - 2, 'lib/journal-objective-stamped-complete-01', 0.55], // READY
+  [W8[2] - 2, 'lib/clean-title-reveal-with-soft-hit-01', 0.45], // 40% fewer
+];
+
 export const Block2: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -182,6 +194,7 @@ export const Block2: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

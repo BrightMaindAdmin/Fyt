@@ -773,6 +773,580 @@
         }
       ],
       "credits": []
+    },
+    "book-page-turn": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "c54a66663e1f471e763265e2ec7d6524894f89fc4ce24299bb8c309f619c971d",
+      "files": [
+        {
+          "path": "audio/book-page-turn-01.wav",
+          "sha256": "b3a61dfbddf19c816b7b36d35941039a831b1bfaa87a23a020cbb768faeccda9",
+          "seed": 104729
+        },
+        {
+          "path": "audio/book-page-turn-02.wav",
+          "sha256": "b3a61dfbddf19c816b7b36d35941039a831b1bfaa87a23a020cbb768faeccda9",
+          "seed": 112920
+        },
+        {
+          "path": "audio/book-page-turn-03.wav",
+          "sha256": "b3a61dfbddf19c816b7b36d35941039a831b1bfaa87a23a020cbb768faeccda9",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "brushed-metal-panel-reveal": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "2a4030d532fc5c0f1330039aef072ef6d26d98baf02ac96a85f078c214fb7270",
+      "files": [
+        {
+          "path": "audio/brushed-metal-panel-reveal-01.wav",
+          "sha256": "27494589d6faf4590579c1891e880d87dd6ed55c9c98aa7db90ab8457bc4c443",
+          "seed": 104729
+        },
+        {
+          "path": "audio/brushed-metal-panel-reveal-02.wav",
+          "sha256": "9d9dc744f84b4c56313b6df2f110990040249b3bfe5f886b5eb51ab412118116",
+          "seed": 112920
+        },
+        {
+          "path": "audio/brushed-metal-panel-reveal-03.wav",
+          "sha256": "7647d34b9c2027b22808c4b44d945ba3aeb3f89b6ea0f1f44c7332a03885e3c2",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "cards-dealt-onto-a-wooden-counter": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "ec30e3069948cfa07b69d87cb5e4e0b29e26bd21ee9a219a32f00934498a3a5e",
+      "files": [
+        {
+          "path": "audio/cards-dealt-onto-a-wooden-counter-01.wav",
+          "sha256": "bb4c82def8133c27a8121231ce846641fedf1e84df952dd6f55bef886a097452",
+          "seed": 104729
+        },
+        {
+          "path": "audio/cards-dealt-onto-a-wooden-counter-02.wav",
+          "sha256": "166cea27967d6cf9184078c3c38f28a87f9a6b0836e2923c7468e9a484b5313d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/cards-dealt-onto-a-wooden-counter-03.wav",
+          "sha256": "ef3f307064bbbf65364c0e687cc907a0ec3dfd91d1d0cdfbba4acad9232e8a8e",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Page Flip",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/442858/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "cinematic-chapter-card-thump": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "1883cd5e43f0331fe6f9f625f8325549ce66c11ac67d8ea92c3c1b5c810c4a05",
+      "files": [
+        {
+          "path": "audio/cinematic-chapter-card-thump-01.wav",
+          "sha256": "5128eee74240a557f19453bfe497856d74f78b9107fde8a011b7ad2c046a5181",
+          "seed": 104729
+        },
+        {
+          "path": "audio/cinematic-chapter-card-thump-02.wav",
+          "sha256": "eaae685a33f9edd7f3183de3f754ffa5b80b36ae65125aabf3f4de7b5c452df0",
+          "seed": 112920
+        },
+        {
+          "path": "audio/cinematic-chapter-card-thump-03.wav",
+          "sha256": "72587ed562338f83073c4ebcb31cad19bd2a9db398e49e4d4c3eaec3b2385be6",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "clean-title-reveal-with-soft-hit": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "e10f573c316c9d11222e00981a5a1a651b010993956f649536ff65927b02ce83",
+      "files": [
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-01.wav",
+          "sha256": "e84e35bee52758021fd3d590de54a193d2ac2d3780e575e86d6d2bc3b4ec5479",
+          "seed": 104729
+        },
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-02.wav",
+          "sha256": "09cb9f5d0e37cfe2ce477ee0ef7651a520c0b4a74a0795850f64ff89f32c2c16",
+          "seed": 112920
+        },
+        {
+          "path": "audio/clean-title-reveal-with-soft-hit-03.wav",
+          "sha256": "47a539e016d9443eedb032de9cc871d28e51caf70c252770d40f2f307ba46420",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Keyboard typing",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/447909/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "coin-counter-count-batch": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "d9f2c3a00326d16100df1039230fc99964d63ebf1f4e302779dbff8ca5d08e8f",
+      "files": [
+        {
+          "path": "audio/coin-counter-count-batch-01.wav",
+          "sha256": "ddecd58b5bf104cb0b191d7f108f7a2e28aabdc2723443d3a0671b6fa7cf5fba",
+          "seed": 104729
+        },
+        {
+          "path": "audio/coin-counter-count-batch-02.wav",
+          "sha256": "c4dc554dd1d4c7b8a1d582033066d60fdac4ea2f72d73efbce9958d7fd0e4d7a",
+          "seed": 112920
+        },
+        {
+          "path": "audio/coin-counter-count-batch-03.wav",
+          "sha256": "7549e04d428e58f0ae1a9891d319828557e7f0cc3573a765c0a3493675a53954",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Keyboard Typing 001.wav",
+          "author": "ristooooo1",
+          "url": "https://freesound.org/people/ristooooo1/sounds/539146/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+          "author": "DBS_Sounds",
+          "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Steel Drawer Open & Close",
+          "author": "The_Isot_is_Back",
+          "url": "https://freesound.org/people/The_Isot_is_Back/sounds/643502/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "cooling-fan-spinning-down": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "b691d7b3bd7cc522d738151c7e70e37b5bf74582eb9216759c461d7973ac538b",
+      "files": [
+        {
+          "path": "audio/cooling-fan-spinning-down-01.wav",
+          "sha256": "5c3c45a60b96894b1e9e13b791c0d3cee18ba2021d6c91fb5022bda6cdfa0b81",
+          "seed": 104729
+        },
+        {
+          "path": "audio/cooling-fan-spinning-down-02.wav",
+          "sha256": "2d9a525f3fe3652892c2ce241ae956a082736d44517494b646684a61bda26f63",
+          "seed": 112920
+        },
+        {
+          "path": "audio/cooling-fan-spinning-down-03.wav",
+          "sha256": "1682ad6780aae826cb811fceaf8f5575abe5bfd87c79cb4763b9d8c8013ca858",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "energy-blade-ignite": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "270c5031ceae4cc87c889f1325b30e989dca1b9a1ad0e594cf884c9b9949b3e8",
+      "files": [
+        {
+          "path": "audio/energy-blade-ignite-01.wav",
+          "sha256": "6f41bf7954cff930d70c882047d8c83c2112bd98cf241567a64322dd5c42a98a",
+          "seed": 104729
+        },
+        {
+          "path": "audio/energy-blade-ignite-02.wav",
+          "sha256": "93eb47702a71e676d7d520cc9089de956f4d6d6ad2c424c26e242683c269b743",
+          "seed": 112920
+        },
+        {
+          "path": "audio/energy-blade-ignite-03.wav",
+          "sha256": "8f94a8363e958df6cb5771904290bbb5f8cf688e3c3e3bf00808f8c5ea394e67",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "inventory-slot-soft-snap": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "4c6ded7d98687f6a5948c372a7790d45dcb3b2b1760dd4efb5931f04e6b3b191",
+      "files": [
+        {
+          "path": "audio/inventory-slot-soft-snap-01.wav",
+          "sha256": "97459c9177e1e2c92e5db9b69f1eef5fe11a74655e767d527961a9406386c065",
+          "seed": 104729
+        },
+        {
+          "path": "audio/inventory-slot-soft-snap-02.wav",
+          "sha256": "87a165c18e5c134293eced6547a6baa2b8e20a9ede60e75939d1cfb75b780e07",
+          "seed": 112920
+        },
+        {
+          "path": "audio/inventory-slot-soft-snap-03.wav",
+          "sha256": "dbdece661e20295030a6408ece437278ad603f9c1ad85468548c2d15455ee3e0",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "loadout-card-slot-confirm": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "f3b633ab2f9d360edc4c166e3a6a17702c9e6a5afa40fda57c966ea0c8661ea6",
+      "files": [
+        {
+          "path": "audio/loadout-card-slot-confirm-01.wav",
+          "sha256": "32397e177304d7986691b0a201657f23b4c4670778cc5c6986c54a2520c200b2",
+          "seed": 104729
+        },
+        {
+          "path": "audio/loadout-card-slot-confirm-02.wav",
+          "sha256": "d2bd8aaf89c3c950798b31ca508f7ad45238c6906388da3dd917e5f3be7918a6",
+          "seed": 112920
+        },
+        {
+          "path": "audio/loadout-card-slot-confirm-03.wav",
+          "sha256": "36777604b2a851a94cb1e288c5927d5a6a79fec6e8aa895d9d49f772f1cde102",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "A paper bag filled with tea 1",
+          "author": "fthgurdy",
+          "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "map-table-marker-plant": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "ca804e40e19d8b85786acee7ca5b175f7e28a5ba5c85e6b8c17715fe9377e025",
+      "files": [
+        {
+          "path": "audio/map-table-marker-plant-01.wav",
+          "sha256": "7ca0e5de576b095ae41cb93e060ae1d3427e8b78dc48db15e3cf0cde0666330f",
+          "seed": 104729
+        },
+        {
+          "path": "audio/map-table-marker-plant-02.wav",
+          "sha256": "f70924fd3ad51f02942c527c2eaccc30764d8cf614ddd85ba67b57ded85a34c7",
+          "seed": 112920
+        },
+        {
+          "path": "audio/map-table-marker-plant-03.wav",
+          "sha256": "050d915380581b388e49f3b3ae409714c02215df439c5251513f121b7313ae88",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Keyboard Typing 001.wav",
+          "author": "ristooooo1",
+          "url": "https://freesound.org/people/ristooooo1/sounds/539146/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Chest Lid Latches Open.wav",
+          "author": "The_Frisbee_of_Peace",
+          "url": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573653/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "menu-item-snaps-into-a-slot": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "e702ca3fef25548fe70ba67a2023e891339d38ad00d1445bf8c1e307c2410b66",
+      "files": [
+        {
+          "path": "audio/menu-item-snaps-into-a-slot-01.wav",
+          "sha256": "e7a8cf1dd805c296552e5f71ddb44551737b3abd1f5d3e82c3979212cd8fe5c3",
+          "seed": 104729
+        },
+        {
+          "path": "audio/menu-item-snaps-into-a-slot-02.wav",
+          "sha256": "58bbc907edf364cc27668897197c7c04059d91293621b90bbeed05540dafcc50",
+          "seed": 112920
+        },
+        {
+          "path": "audio/menu-item-snaps-into-a-slot-03.wav",
+          "sha256": "9d5b819bf47a377c5fd4b0780ba704ea9e7bb31ac63a65524326b2883d9b4603",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "SWITCH BUTTON PRESSING.wav",
+          "author": "EricsSoundschmiede",
+          "url": "https://freesound.org/people/EricsSoundschmiede/sounds/457411/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "modular-battery-slot-seat": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "980efe5eaf47c59e8e6e640461b003ba850039accce94f52e6c4640de039af03",
+      "files": [
+        {
+          "path": "audio/modular-battery-slot-seat-01.wav",
+          "sha256": "6dd6e471b42ffdba7e93d60192aea13920b177b4399d71443beb4d7578d12b2e",
+          "seed": 104729
+        },
+        {
+          "path": "audio/modular-battery-slot-seat-02.wav",
+          "sha256": "47e0b9a1dded7a4312f02df9bbaf931b8ecaec36f87b396b7802a8c76212df27",
+          "seed": 112920
+        },
+        {
+          "path": "audio/modular-battery-slot-seat-03.wav",
+          "sha256": "3aa4c4d9c89b88b199f9a0d46f063160d1a980c3bd71e654a07d516032cb635b",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Tapedeck open and closing",
+          "author": "stecman",
+          "url": "https://freesound.org/people/stecman/sounds/376059/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "modular-prop-insert-and-retention-click": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "220c4a043f6c2aa132c1f669bf7f2c96bfb04eaee786975e6c7991c46a87e08c",
+      "files": [
+        {
+          "path": "audio/modular-prop-insert-and-retention-click-01.wav",
+          "sha256": "c071fcacaa79121287ed77299010c3f318b62e0d411d0b860dc26c575fedc6db",
+          "seed": 104729
+        },
+        {
+          "path": "audio/modular-prop-insert-and-retention-click-02.wav",
+          "sha256": "c080a4972f046f56e927b1bbd4925d7035d3324a3ff5e2fc9ff3bd3c5ce2daa6",
+          "seed": 112920
+        },
+        {
+          "path": "audio/modular-prop-insert-and-retention-click-03.wav",
+          "sha256": "ecf6b21393362d34b45495774c02801c4cea52146a1ac4f8a9928d12e47fb39f",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Wrench Clanking",
+          "author": "magnuswaker",
+          "url": "https://freesound.org/people/magnuswaker/sounds/530074/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "mechanism.mp3",
+          "author": "Rhulk",
+          "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "power-core-spool-up": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "efc2c883c48dda335d972db6dd799aeda8c715dbc3978483a429aae8b548b9d6",
+      "files": [
+        {
+          "path": "audio/power-core-spool-up-01.wav",
+          "sha256": "65eed0e0c868fac193ac7aca130c925f2e9efd95c6d3d7dbc527822a42882fdf",
+          "seed": 104729
+        },
+        {
+          "path": "audio/power-core-spool-up-02.wav",
+          "sha256": "f54aa102c053ec73f65d850772549371232368334240ddd5f25cf72f29402e38",
+          "seed": 112920
+        },
+        {
+          "path": "audio/power-core-spool-up-03.wav",
+          "sha256": "f516216e4f5af826c3b38ae02cf3592e3676f3467361dd75ec5e026b1f47e5b1",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "pulse-laser-burst": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "77357531f2ee48d5bd172f235eb1d6030f456204c85613ad3e9e11af953cd11e",
+      "files": [
+        {
+          "path": "audio/pulse-laser-burst-01.wav",
+          "sha256": "c5bee3995c2780f5cceb004333a4aa80e5f29d9707b679dbdb531e55cae7b120",
+          "seed": 104729
+        },
+        {
+          "path": "audio/pulse-laser-burst-02.wav",
+          "sha256": "78ffd1a5052c0ce654b8b5df962f613ef58a26cb7a77deb6705b35fb673df2b5",
+          "seed": 112920
+        },
+        {
+          "path": "audio/pulse-laser-burst-03.wav",
+          "sha256": "1f43ea7cc236d942a8d63d4415d9717851de71b48e01edb9ed47bbfc02e3e00e",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "short-zoom-out-whoosh": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "648ae6cabb4d35df4940fe810341b46c986ad30f9147ac836fa59842c0619e87",
+      "files": [
+        {
+          "path": "audio/short-zoom-out-whoosh-01.wav",
+          "sha256": "fabb7f7708d137a56f6f05bd0df32e7b051e1506367bee82cd4b8f1113706b3c",
+          "seed": 104729
+        },
+        {
+          "path": "audio/short-zoom-out-whoosh-02.wav",
+          "sha256": "fbc1f06394fbc3d00904a8071cc76b2acbd5b6e2a7391106add58eadee327dd4",
+          "seed": 112920
+        },
+        {
+          "path": "audio/short-zoom-out-whoosh-03.wav",
+          "sha256": "b915b4cfff6dabb94c1f35d55276ddf7d47fdff35f8543a068b3c798b75efae7",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "slider-detent-tick": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "ba99850d85e61a953ebf5cc3dac471faa3d48e07987033e8e1c7e30f1161f9ea",
+      "files": [
+        {
+          "path": "audio/slider-detent-tick-01.wav",
+          "sha256": "3cb695ce1587355d8f2c8d96b5017023e7292c2136a1f2d41d67712c14ae9926",
+          "seed": 104729
+        },
+        {
+          "path": "audio/slider-detent-tick-02.wav",
+          "sha256": "8c6286483ac585c34d275cf1a5694cb44bb240e6a2dd0edd9a1245e2db6efb5a",
+          "seed": 112920
+        },
+        {
+          "path": "audio/slider-detent-tick-03.wav",
+          "sha256": "834867e0ac1f53c55383c5a6db4f01ffc9f192d8bfa86c8b9c4ba58527c7e2f7",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "survey-drone-bay-loses-power": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "3927d6cc90cfe6a347aeaa3a78e2a36e1d483cb8158b345f09c50769d8439b0a",
+      "files": [
+        {
+          "path": "audio/survey-drone-bay-loses-power-01.wav",
+          "sha256": "87a43f1a67c2cf26c93db372ee4125e5378b4efd7160a9dd1a791bf9573af4bc",
+          "seed": 104729
+        },
+        {
+          "path": "audio/survey-drone-bay-loses-power-02.wav",
+          "sha256": "df934ff56df83d5f994ea59f8a4e72e210b14b40c600c9c7b87fc9328c3c87bd",
+          "seed": 112920
+        },
+        {
+          "path": "audio/survey-drone-bay-loses-power-03.wav",
+          "sha256": "412170462dd38b22cd1960c45d7c8a4495aa6b512872bc7ec03996a1a726db1d",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Boat engine.wav",
+          "author": "XiiiSamples",
+          "url": "https://freesound.org/people/XiiiSamples/sounds/382002/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Light Switch ON / OFF",
+          "author": "FillSoko",
+          "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
     }
   }
 }

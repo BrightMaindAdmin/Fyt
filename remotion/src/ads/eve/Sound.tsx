@@ -45,7 +45,7 @@ const CUES: Cue[] = [
   ...swipes.map((f, i) => [f + 1, SWISH, 0.35, 1 + (i % 3) * 0.06] as Cue),
   [w(5, 6), 'el/ring', 0.45], [w(5, 5), POP, 0.4],
   [C_AT, WIPE, 0.55], [w(6, 3) - 4, POP, 0.4], [w(6, 3) + 2, POP2, 0.35], [w(6, 3) + 8, POP, 0.35],
-  [w(6, 5), POP2, 0.4], [w(6, 8) + 14, POP, 0.5], [w(6, 12) + 10, TICK, 0.7],
+  [w(6, 5), POP2, 0.4], [w(6, 8) + 14, POP, 0.5], [w(6, 10) + 10, TICK, 0.7],
   // together: café, clink, end card
   [TOGETHER_START + 1, WIPE2, 0.55], [w(7, 2) - 6, POP, 0.45],
   [w(7, 4), 'el/clink', 0.8], [w(7, 4) + 1, TICK, 0.5],

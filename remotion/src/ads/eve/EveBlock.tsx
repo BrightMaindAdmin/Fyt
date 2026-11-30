@@ -1,6 +1,6 @@
 // Block 3: "Eve is personalized matchmaking for older adults. / No apps. No endless swiping. Just a real person
-// who listens. / We get to know you, screen thousands of candidates, and make the introduction you'd never make
-// on your own."  No matchmaker character (Stefan's call): brand reveal -> swiping phone dismissed -> call icon
+// who listens. / We get to know you, screen thousands of candidates, and introduce you to someone you'd never
+// have met on your own."  No matchmaker character (Stefan's call): brand reveal -> swiping phone dismissed -> call icon
 // that listens -> Ruth's profile, thousands screened down to Walter, the introduction.
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -188,7 +188,7 @@ const SceneC: React.FC<{g: number}> = ({g}) => {
   const know = Math.round(w6[3]);       // "know"
   const screen = Math.round(w6[5]);     // "screen"
   const cands = Math.round(w6[8]);      // "candidates"
-  const intro = Math.round(w6[12]);     // "introduction"
+  const intro = Math.round(w6[10]);     // "introduce"
   const ruthIn = pop(g, C_AT + 2, 13);
   // Ruth's card rises to the top while the candidate grid fills the space below
   const ruthY = interpolate(g, [screen - 4, screen + 10], [900, 640], {...clamp, easing: Easing.bezier(0.45, 0, 0.25, 1)}) + interpolate(g, [intro - 4, intro + 12], [0, 40], {...clamp, easing: Easing.bezier(0.45, 0, 0.25, 1)});
@@ -226,7 +226,7 @@ const SceneC: React.FC<{g: number}> = ({g}) => {
       )}
       <Cap g={g} text="We get to know you." at={C_AT + 4} out={screen - 6} y={330} />
       <Cap g={g} text={"We screen thousands\nof candidates."} at={screen} out={intro - 8} y={340} size={62} />
-      <Cap g={g} text={"And make the introduction\nyou'd never make on your own."} at={intro} y={340} size={50} />
+      <Cap g={g} text={"And introduce you to someone\nyou'd never have met on your own."} at={intro} y={340} size={46} />
     </AbsoluteFill>
   );
 };

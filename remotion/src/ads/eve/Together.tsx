@@ -25,16 +25,18 @@ const inOut = Easing.bezier(0.6, 0, 0.3, 1);
 
 const R = {x: 350, feet: 1600, k: 1.3};
 const Wt = {x: 735, feet: 1620, k: 1.3};
-const toR = (p: [number, number]): [number, number] => [(p[0] - R.x) / R.k, (p[1] - R.feet) / R.k];
-const toW = (p: [number, number]): [number, number] => [(p[0] - Wt.x) / Wt.k, (p[1] - Wt.feet) / Wt.k];
-const mix = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 const Cafe: React.FC<{g: number}> = ({g}) => {
   const two = Math.round(w7[4]);
   // mugs: held at the chest, lean in to clink on "two", settle back a little
-  const reach = lerp(g, two - 12, two, 0, 1) - lerp(g, two + 4, two + 18, 0, 0.45);
-  const rHand = mix([478, 1085], [514, 884], reach);
-  const wHand = mix([604, 1098], [570, 884], reach);
+  // Toast: angles, not IK. Elbows stay under the shoulders and only the forearms rise, so the arms arc naturally.
+  // Clink angles solved offline so the two mugs meet at x 540, y ~820 (wrists 537,766 and 550,764).
+  const reach = lerp(g, two - 14, two, 0, 1) - lerp(g, two + 6, two + 20, 0, 0.12);
+  // Start with mugs held at the chest (the cast-sheet pose) and lift up and over into the clink:
+  // the forearm rotates through vertical, never through straight, so the arm never flails out low.
+  // -207 / -204 are the solved clink angles (153 / 156) expressed the long way round.
+  const rArm = {s: 8 + (2 - 8) * reach, e: -142 + (-207 + 142) * reach};
+  const wArm = {s: 6 + (-13 - 6) * reach, e: -138 + (-204 + 138) * reach};
   const spark = g < two ? 0 : interpolate(g - two, [0, 4, 16], [0, 1, 0], clamp);
   const heartUp = g < two + 2 ? -1 : (g - two - 2) / 40;
   const laughing = g >= two && g < two + 34;
@@ -79,13 +81,13 @@ const Cafe: React.FC<{g: number}> = ({g}) => {
         <Ruth uid="cf-r" t={g / 8} pose={{
           head: laughing ? -3 : 5, lean: Breath(g, 0.3) + 1.5, expr: laughing ? 'laugh' : 'grin', look: 0.9, blink: g % 76 > 72 ? 1 : 0,
           lShoulder: 6, lElbow: -14, lHand: 'relaxed',
-          rTarget: toR(rHand), rHand: 'mug',
+          rShoulder: rArm.s, rElbow: rArm.e, rHand: 'mug',
         }} prop={<g transform="scale(1.35)"><Mug t={g / 8} /></g>} />
       </g>
       <g transform={`translate(${Wt.x} ${Wt.feet}) scale(${Wt.k})`}>
         <Walter uid="cf-w" t={g / 8} pose={{
           head: laughing ? 3 : -5, lean: Breath(g, 1.8) - 1.5, expr: laughing ? 'laugh' : 'grin', look: -0.9, blink: g % 84 > 80 ? 1 : 0,
-          lTarget: toW(wHand), lHand: 'mug',
+          lShoulder: wArm.s, lElbow: wArm.e, lHand: 'mug',
           rShoulder: 6, rElbow: -12, rHand: 'relaxed',
         }} prop={<g transform="scale(1.18)"><Mug t={g / 8 + 3} /></g>} />
       </g>
@@ -105,7 +107,7 @@ const Cafe: React.FC<{g: number}> = ({g}) => {
       {Array.from({length: 9}).map((_, i) => <line key={i} x1={i * 130} y1={1590} x2={i * 130 - 40} y2={H} stroke="#B58F66" strokeWidth={4} />)}
       {/* clink */}
       {spark > 0 && (
-        <g transform="translate(540 850)" opacity={spark}>
+        <g transform="translate(540 800)" opacity={spark}>
           {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
             <line key={a} x1={0} y1={-34} x2={0} y2={-34 - 26 * spark} stroke="#E3B23C" strokeWidth={6} strokeLinecap="round" transform={`rotate(${a})`} />
           ))}

@@ -35,6 +35,10 @@ cream #F8F7EC · olive #7A8C55 · sage #DDE0C9 · CTA yellow #FFF200 (CTA only) 
 - Line 4 re-voiced (gen_line.py): "Eve is personalized matchmaking for over fifties." On-screen tagline: "for over-50s". Site says "older adults"; Stefan chose over-50s.
 - Block 3 "Eve" (`EveBlock.tsx`, comp `eve-916-b3`): no matchmaker character (Stefan's call). Olive iris from the 5-mile line -> logo + tagline; swiping phone dismissed; site-style phone icon ringing with listening waveform; Ruth's profile, candidate grid screened to Walter, cards + heart between the avatars.
 - Phone icon path: Material Icons 'call' (Apache 2.0, commercial use OK).
+- Block 4 "Together" (`Together.tsx`, comp `eve-916-b4`, 926-1350): iris from the intro heart into a cafe, mugs raise from the waist and clink on "two"; olive end card: logo, "True love is ageless.", yellow "Get started today" button, evematchmaking.com. **No phone number** (Stefan: the ad must drive to the online form).
+- Sound (`Sound.tsx`): music bed `ads/eve/music/bed_1.mp3` (ElevenLabs Music, prompt in episode.json) ducked 0.17 under speech / 0.34 in gaps / 0.7 on the end card; ~40 SFX cues derived from the block constants. Lumina: soft-air-page-wipe, soft-air-match-cut, soft-touch-acknowledgement, clean-title-reveal-with-soft-hit, house-sparrow-contact-call, settings-subtab-porcelain-tip (Lumina licence: commercial video use OK, no credit). ElevenLabs SFX via `ads/eve/sfx_gen.py`: pour, clink, ring, market, garden.
+- **Final 9:16 v1**: `ads/eve/final/eve-ad-916-v1.mp4`, 45.0s, -14.1 LUFS, -1.9 dBTP. Rebuild: `ads/eve/finalize.sh eve-ad-916 v1`.
+- Next: 1:1 and 16:9 layouts; optional 15s cutdown (B hook).
 - Master: `Ad.tsx`, comp `eve-ad-916` (blocks + vo.mp3); WIP render `review/eve-ad-916-wip.mp4`.
 - Logo: received inline only (white 'eve' wordmark, looks like Montserrat Black lowercase). Need the actual file; fallback is to typeset it.
 - Next (was): block 1-2 (Ruth's garden/market, Walter's tomatoes/jokes; keep the split screen), block 3 "Five miles apart" (map), block 4-6 Eve + matchmaker, block 7 coffee for two, block 8-9 end card.

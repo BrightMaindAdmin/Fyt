@@ -4,7 +4,7 @@
 #   <paths.remotion_public>/vo.mp3   the voice track
 #   <paths.remotion_src>/vo.ts       per-line and per-word frames (30 fps) that drive every shot cut and caption
 # usage: python3 tools/build_vo.py <episode>
-import json, os, subprocess, sys, wave, array
+import json, os, re, subprocess, sys, wave, array
 from el import ROOT, episode
 
 cfg = episode(sys.argv[1])
@@ -25,8 +25,75 @@ def load(src):
         x = array.array("h", w.readframes(w.getnframes()))
         os.remove(tmp)
         a = json.load(open(os.path.join(VO, src + ".json")))["alignment"]
-        cache[src] = (x, "".join(a["characters"]), a["character_start_times_seconds"], a["character_end_times_seconds"], [0])
+        ch, st, en = untag(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"])
+        cache[src] = (x, "".join(ch), st, en, [0])
     return cache[src]
+
+
+POST = cfg.get("voice", {}).get("post", {})
+TEMPO = POST.get("tempo", 1.0)        # v3 has no speed setting: speed the assembled track up instead
+CAP = POST.get("max_pause")           # longest silence kept inside a line (s); None = leave pauses alone
+THR = 0.01 * 32768                    # about -40 dBFS counts as silence
+
+
+def clean(text):
+    """The line as spoken, without v3 audio tags like [excited]."""
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", text)).strip()
+
+
+def untag(ch, st, en):
+    """Drop the characters of [tags] (and the space after each) from a v3 alignment."""
+    keep, depth, skip_space = [], 0, False
+    for k, c in enumerate(ch):
+        if c == "[":
+            depth += 1
+            continue
+        if c == "]":
+            depth -= 1
+            skip_space = True
+            continue
+        if depth or (skip_space and c == " "):
+            continue
+        skip_space = False
+        if c == " " and keep and ch[keep[-1]] == " ":
+            continue
+        keep.append(k)
+    while keep and ch[keep[0]] == " ":
+        keep.pop(0)
+    return [ch[k] for k in keep], [st[k] for k in keep], [en[k] for k in keep]
+
+
+def squeeze(seg, cap):
+    """Shorten every silence longer than `cap` seconds inside a line. Returns (samples, map) where
+    map(t) converts a time in the original segment to the squeezed one."""
+    if not cap:
+        return seg, (lambda t: t)
+    W = SR // 100  # 10 ms windows
+    n = len(seg) // W
+    quiet = [max(abs(v) for v in seg[i * W:(i + 1) * W]) < THR for i in range(n)]
+    cuts, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if i > 0 and j < n and (j - i) * W > cap * SR:  # interior pauses only
+                keep = int(cap * SR / 2)
+                cuts.append((i * W + keep, j * W - keep))
+            i = j
+        else:
+            i += 1
+    out, prev = array.array("h"), 0
+    for c0, c1 in cuts:
+        out.extend(seg[prev:c0])
+        prev = c1
+    out.extend(seg[prev:])
+
+    def m(t):
+        x = t * SR
+        removed = sum(min(max(x - c0, 0), c1 - c0) for c0, c1 in cuts)
+        return (x - removed) / SR
+    return out, m
 
 
 out = array.array("h")
@@ -34,8 +101,9 @@ t = 0.0
 lines = []
 for k, e in enumerate(script):
     x, txt, st, en, pos = load(e["src"])
-    i = txt.index(e["text"], pos[0])
-    j = i + len(e["text"]) - 1
+    said = clean(e["text"])
+    i = txt.index(said, pos[0])
+    j = i + len(said) - 1
     pos[0] = j
     s, end = st[i], en[j]
     # the alignment can stretch the final punctuation to the end of a single-line file: end at the last audible sample instead
@@ -51,16 +119,18 @@ for k, e in enumerate(script):
     nxt = next((st[c] for c in range(j + 1, len(txt)) if txt[c].strip()), None)  # don't run into the take's next word
     if nxt is not None:
         b = min(b, nxt - 0.04)
+    seg, m = squeeze(x[int(a0 * SR):int(b * SR)], CAP)
+    F = FPS / TEMPO  # frames per second of pre-tempo audio
     words, c = [], i
-    for w in e["text"].split(" "):
+    for w in said.split(" "):
         c = txt.index(w, c)
-        words.append(round((t + st[c] - a0) * FPS, 1))
+        words.append(round((t + m(st[c] - a0)) * F, 1))
         c += len(w)
-    lines.append({"n": e["n"], "t0": round((t + s - a0) * FPS, 1), "t1": round((t + end - a0) * FPS, 1), "words": words, "text": e["text"]})
-    out.extend(x[int(a0 * SR):int(b * SR)])
-    t += b - a0
+    lines.append({"n": e["n"], "t0": round((t + m(s - a0)) * F, 1), "t1": round((t + m(end - a0)) * F, 1), "words": words, "text": said})
+    out.extend(seg)
+    t += len(seg) / SR
     if k < len(script) - 1:
-        g = BREAK.get(e["n"], GAP)
+        g = BREAK.get(e["n"], GAP) * TEMPO  # gaps are given in final seconds
         out.extend(array.array("h", [0] * int(g * SR)))
         t += g
 
@@ -69,7 +139,7 @@ src = os.path.join(ROOT, cfg["paths"]["remotion_src"])
 os.makedirs(pub, exist_ok=True)
 tmp = os.path.join(VO, ".vo.wav")
 o = wave.open(tmp, "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(out.tobytes()); o.close()
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-b:a", "192k", os.path.join(pub, "vo.mp3")], check=True)
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-af", (f"atempo={TEMPO}," if TEMPO != 1.0 else "") + "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-b:a", "192k", os.path.join(pub, "vo.mp3")], check=True)
 os.remove(tmp)
 end_f = round((lines[-1]["t1"] / FPS + 1.2) * FPS)
 open(os.path.join(src, "vo.ts"), "w").write(
@@ -77,4 +147,4 @@ open(os.path.join(src, "vo.ts"), "w").write(
     "import type {VoLine} from '../Parts';\n"
     f"export const VO_LINES: VoLine[] = {json.dumps(lines, ensure_ascii=False)};\n"
     f"export const VO_END = {end_f};\n")
-print(f"{cfg['slug']}: {t:.2f}s of voice, VO_END frame {end_f}")
+print(f"{cfg['slug']}: {t / TEMPO:.2f}s of voice, VO_END frame {end_f}")

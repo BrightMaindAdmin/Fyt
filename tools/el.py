@@ -29,6 +29,8 @@ def tts_with_timestamps(cfg, text, previous_text="", next_text=""):
     """Speech in the episode voice, with per-character timestamps. Returns (mp3 bytes, alignment dict)."""
     v = cfg["voice"]
     body = {"text": text, "model_id": v["model_id"], "voice_settings": v["settings"]}
+    if v["model_id"] == "eleven_v3":  # v3 takes no request stitching context; tags in the text steer delivery
+        previous_text = next_text = ""
     if previous_text:
         body["previous_text"] = previous_text
     if next_text:

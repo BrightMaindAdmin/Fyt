@@ -5,7 +5,7 @@ import {ANTON, PLEX} from './fonts';
 import {CUT, IsoStyle} from './brand';
 
 export const C = {
-  bg: CUT.page, bg2: CUT.teal, grid: '#12474e', gold: CUT.amber, goldD: '#b87a0a', goldL: '#ffd27a', field: CUT.bone, cream: CUT.bone, red: '#ff5a4e', dim: CUT.mid,
+  bg: CUT.page, bg2: CUT.teal, grid: '#12474e', gold: CUT.amber, goldD: '#b87a0a', goldL: '#ffd27a', field: CUT.bone, cream: CUT.bone, red: '#ff5a4e', dim: CUT.mid, mid: CUT.mid, // `mid` was missing until 30 Nov 2026: C.mid rendered as no fill (near-black text, invisible strokes)
 };
 export const FONT = PLEX;
 export const ease = Easing.bezier(0.22, 1, 0.36, 1);

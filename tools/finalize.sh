@@ -9,6 +9,7 @@ CFG="$ROOT/episodes/$SLUG/episode.json"
 ID=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['id'])" "$CFG")
 COMP=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['composition'])" "$CFG")
 cd "$ROOT/remotion"
+npx tsc -p . || { echo "Type errors: fix them before rendering (they can render silently wrong, e.g. a missing colour)"; exit 1; }
 npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" --codec=h264 --crf=17 --browser-executable=/opt/pw-browsers/chromium_headless_shell
 mkdir -p "$ROOT/episodes/$SLUG/final"
 OUT="$ROOT/episodes/$SLUG/final/whyre-$ID-$TAG.mp4"

@@ -37,7 +37,7 @@ const noise = (i: number, f: number) => HEX[Math.abs(Math.floor(Math.sin(i * 12.
 export const CELL = 42, GAP = 6, GG = 26;
 export const CELLS_W = 16 * CELL + 12 * GAP + 3 * GG;
 export const cellX = (i: number) => -CELLS_W / 2 + i * (CELL + GAP) + Math.floor(i / 4) * (GG - GAP);
-export const Cells: React.FC<{y: number; ch: (i: number) => string | null; amber?: (i: number) => boolean; ghost?: boolean}> = ({y, ch, amber = () => false, ghost}) => (
+export const Cells: React.FC<{y: number; ch: (i: number) => string | null; amber?: (i: number) => boolean; ghost?: boolean}> = ({y, ch, amber = (_i: number) => false, ghost}) => (
   <g>
     {Array.from({length: 16}, (_, i) => {
       const c = ch(i), a = amber(i);

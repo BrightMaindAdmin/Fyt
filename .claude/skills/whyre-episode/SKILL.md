@@ -83,6 +83,7 @@ cd remotion && npm run compositions
 npx remotion still src/index.ts ep<NN>-b<k> /abs/out.png --frame=<f> --browser-executable=/opt/pw-browsers/chromium_headless_shell
 montage frames/*.png -tile 8x2 -geometry 400x711+4+4 -background '#111' sheet.jpg
 ```
+- Run `cd remotion && npx tsc -p .` after writing a block: Remotion renders without type-checking, so a typo like `C.mid` (not a palette key until 30 Nov 2026) silently renders near-black. `finalize.sh` refuses to render with type errors.
 - **Gate:** every block's sheet is clean. Send the user the block render if it's a new kind of scene.
 
 ### 6. Sound effects

@@ -38,6 +38,14 @@ for k, e in enumerate(script):
     j = i + len(e["text"]) - 1
     pos[0] = j
     s, end = st[i], en[j]
+    # the alignment can stretch the final punctuation to the end of a single-line file: end at the last audible sample instead
+    jl = max(c for c in range(i, j + 1) if txt[c].isalnum())
+    lo, hi = int(st[jl] * SR), min(len(x), int(en[j] * SR))
+    thr = 0.03 * 32768  # about -30 dBFS: ignores trailing breaths and clicks
+    k2 = hi - 1
+    while k2 > lo and abs(x[k2]) < thr:
+        k2 -= 1
+    end = min(end, k2 / SR + 0.05)
     a0 = max(0, s - 0.04)
     b = min(len(x) / SR, end + (0.12 if k < len(script) - 1 else 0.6))
     nxt = next((st[c] for c in range(j + 1, len(txt)) if txt[c].strip()), None)  # don't run into the take's next word

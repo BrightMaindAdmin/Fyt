@@ -15,6 +15,30 @@ export type Pose = {
   expr?: Expr;
   blink?: number;      // 0 open .. 1 shut
   look?: number;       // pupil offset in px, -1..1
+  lTarget?: [number, number]; // wrist target in the character's local coords; overrides lShoulder/lElbow
+  rTarget?: [number, number];
+};
+
+// Two-bone IK: angles (in the rig convention above) that put the wrist on `target`,
+// elbow bent outwards, away from the body. Targets are in the character's local coords.
+export const solveArm = (spec: ArmSpec, target: [number, number], mirror: boolean): {shoulder: number; elbow: number} => {
+  const [px, py] = spec.pivot;
+  const tx = mirror ? -target[0] : target[0];
+  const ty = target[1];
+  const l1 = spec.upperLen, l2 = spec.foreLen;
+  const dx = tx - px, dy = ty - py;
+  const d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.5);
+  const base = Math.atan2(-dx, dy);
+  const a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  // two solutions; take the one with the elbow lower (elbows hang, they don't hover)
+  const cands = [base + a, base - a].map((s) => {
+    const ex = px - Math.sin(s) * l1, ey = py + Math.cos(s) * l1;
+    const f = Math.atan2(-(tx - ex), ty - ey);
+    return {s, f, ey};
+  });
+  const c = cands[0].ey > cands[1].ey ? cands[0] : cands[1];
+  const deg = 180 / Math.PI;
+  return {shoulder: c.s * deg, elbow: (c.f - c.s) * deg};
 };
 
 export type Skin = {base: string; shade: string; light: string; blush: string; line: string};
@@ -124,10 +148,10 @@ export const Arm: React.FC<{spec: ArmSpec; shoulder: number; elbow: number; hand
   );
 };
 
-export const Mug: React.FC<{steam?: boolean; t?: number}> = ({steam = true, t = 0}) => (
+export const Mug: React.FC<{steam?: boolean; t?: number; fill?: number}> = ({steam = true, t = 0, fill = 1}) => (
   <g>
-    {steam && (
-      <g fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" opacity={0.85}>
+    {steam && fill > 0.6 && (
+      <g fill="none" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" opacity={0.85 * Math.min(1, (fill - 0.6) / 0.4)}>
         <path d={`M 4 -8 Q ${-2 + Math.sin(t) * 3} -20 4 -30 Q ${10 + Math.sin(t) * 3} -40 4 -50`} />
         <path d={`M 16 -10 Q ${10 + Math.cos(t) * 3} -22 16 -32 Q ${22 + Math.cos(t) * 3} -42 16 -52`} opacity={0.7} />
       </g>
@@ -136,7 +160,8 @@ export const Mug: React.FC<{steam?: boolean; t?: number}> = ({steam = true, t = 
     <path d="M -4 0 L 34 0 L 31 38 Q 30 42 26 42 L 4 42 Q 0 42 -1 38 Z" fill="#F4F0E4" />
     <path d="M -3 12 L 33 12 L 32.3 22 L -2.3 22 Z" fill="#7A8C55" />
     <path d="M 24 0 L 34 0 L 31 38 Q 30 42 26 42 L 22 42 Z" fill="#000" opacity={0.08} />
-    <ellipse cx={15} cy={0} rx={19} ry={4} fill="#5B3A26" />
+    <ellipse cx={15} cy={0} rx={19} ry={4} fill="#D9D2BF" />
+    {fill > 0 && <ellipse cx={15} cy={0.5} rx={18 * Math.min(1, 0.55 + fill * 0.45)} ry={3.4 * Math.min(1, 0.55 + fill * 0.45)} fill="#5B3A26" />}
   </g>
 );
 

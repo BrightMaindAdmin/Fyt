@@ -1,7 +1,7 @@
 // Walter, 67: retired, keeps a vegetable garden, laughs at his own jokes.
 // Local coordinates: feet on y = 0, centred on x = 0, about 905 px tall.
 import React from 'react';
-import {Arm, ArmSpec, Eye, Mouth, Mug, Pose, Skin} from './rig';
+import {Arm, ArmSpec, Eye, Mouth, Mug, Pose, Skin, solveArm} from './rig';
 
 export const WALTER_SKIN: Skin = {base: '#8C5B3D', shade: '#6F432A', light: '#A3714F', blush: '#B5523E', line: '#4E2E1C'};
 const HAIR = '#D9D5CD';
@@ -100,6 +100,8 @@ export const Walter: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose =
   const plaid = `${uid}-plaid`;
   const shirtClip = `${uid}-shirt`;
   const arm: ArmSpec = {...ARM, sleeve: `url(#${plaid})`};
+  const L = pose.lTarget ? solveArm(arm, pose.lTarget, false) : {shoulder: lShoulder, elbow: lElbow};
+  const R = pose.rTarget ? solveArm(arm, pose.rTarget, true) : {shoulder: rShoulder, elbow: rElbow};
   return (
     <g>
       <defs>
@@ -131,8 +133,8 @@ export const Walter: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose =
       <path d="M -60 -470 Q -54 -440 -38 -432 M 60 -470 Q 54 -440 38 -432" stroke={KHAKI_SH} strokeWidth={2.4} fill="none" strokeLinecap="round" />
       <g transform={`rotate(${lean} 0 -480)`}>
         {/* upper arms sit behind the torso */}
-        <Arm spec={arm} shoulder={lShoulder} elbow={lElbow} hand={lHand} part="upper" />
-        <Arm spec={arm} shoulder={rShoulder} elbow={rElbow} hand={rHand} mirror part="upper" />
+        <Arm spec={arm} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} part="upper" />
+        <Arm spec={arm} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror part="upper" />
         {/* neck */}
         <rect x={-23} y={-768} width={46} height={52} fill={s.base} />
         <path d="M -23 -760 Q 0 -740 23 -760 L 23 -740 L -23 -740 Z" fill={s.shade} opacity={0.6} />
@@ -160,8 +162,8 @@ export const Walter: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose =
         <rect x={-82} y={-494} width={164} height={18} rx={3} fill="#3B2A20" />
         <rect x={-12} y={-497} width={24} height={24} rx={3} fill="none" stroke="#C9B27C" strokeWidth={4} />
         {/* arms */}
-        <Arm spec={arm} shoulder={lShoulder} elbow={lElbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
-        <Arm spec={arm} shoulder={rShoulder} elbow={rElbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
+        <Arm spec={arm} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
+        <Arm spec={arm} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
         {/* head, scaled up a touch so faces read on a phone */}
         <g transform={`rotate(${head} 0 -750) translate(0 -750) scale(${HEAD_K}) translate(0 750)`}>
           <WalterHead expr={expr} blink={blink} look={look} uid={uid} />

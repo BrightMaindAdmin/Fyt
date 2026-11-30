@@ -1,7 +1,7 @@
 // Ruth, 64: former schoolteacher, loves her garden, Sunday markets and a good laugh.
 // Local coordinates: feet on y = 0, centred on x = 0, about 870 px tall.
 import React from 'react';
-import {Arm, ArmSpec, Eye, Mouth, Mug, Pose, Skin} from './rig';
+import {Arm, ArmSpec, Eye, Mouth, Mug, Pose, Skin, solveArm} from './rig';
 
 export const RUTH_SKIN: Skin = {base: '#F0C6A6', shade: '#D9A281', light: '#FADCC4', blush: '#E8877A', line: '#B5765A'};
 const HAIR = '#E7E4DE';
@@ -90,6 +90,8 @@ export const RuthHead: React.FC<{expr: Pose['expr']; blink: number; look: number
 export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {} as Pose, uid, t = 0}) => {
   const s = RUTH_SKIN;
   const {head = 0, lean = 0, lShoulder = 5, lElbow = -10, lHand = 'relaxed', rShoulder = 5, rElbow = -10, rHand = 'relaxed', expr = 'smile', blink = 0, look = 0} = pose;
+  const L = pose.lTarget ? solveArm(ARM, pose.lTarget, false) : {shoulder: lShoulder, elbow: lElbow};
+  const R = pose.rTarget ? solveArm(ARM, pose.rTarget, true) : {shoulder: rShoulder, elbow: rElbow};
   return (
     <g>
       <ellipse cx={0} cy={2} rx={110} ry={13} fill="#000" opacity={0.1} />
@@ -115,8 +117,8 @@ export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {
         </g>
         <path d="M -114 -170 Q -60 -156 0 -160 Q 60 -156 114 -170" fill="none" stroke={SKIRT_SH} strokeWidth={4} />
         {/* upper arms sit behind the torso */}
-        <Arm spec={ARM} shoulder={lShoulder} elbow={lElbow} hand={lHand} part="upper" />
-        <Arm spec={ARM} shoulder={rShoulder} elbow={rElbow} hand={rHand} mirror part="upper" />
+        <Arm spec={ARM} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} part="upper" />
+        <Arm spec={ARM} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror part="upper" />
         {/* neck */}
         <rect x={-19} y={-734} width={38} height={50} fill={s.base} />
         <path d="M -19 -724 Q 0 -706 19 -724 L 19 -706 L -19 -706 Z" fill={s.shade} opacity={0.55} />
@@ -144,8 +146,8 @@ export const Ruth: React.FC<{pose?: Pose; uid: string; t?: number}> = ({pose = {
           </g>
         ))}
         {/* forearms and hands */}
-        <Arm spec={ARM} shoulder={lShoulder} elbow={lElbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
-        <Arm spec={ARM} shoulder={rShoulder} elbow={rElbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
+        <Arm spec={ARM} shoulder={L.shoulder} elbow={L.elbow} hand={lHand} mug={<Mug t={t} />} part="lower" />
+        <Arm spec={ARM} shoulder={R.shoulder} elbow={R.elbow} hand={rHand} mirror mug={<Mug t={t} />} part="lower" />
         {/* head, scaled up a touch so faces read on a phone */}
         <g transform={`rotate(${head} 0 -716) translate(0 -716) scale(${HEAD_K}) translate(0 716)`}>
           <RuthHead expr={expr} blink={blink} look={look} uid={uid} />

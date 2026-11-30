@@ -23,6 +23,11 @@ cream #F8F7EC · olive #7A8C55 · sage #DDE0C9 · CTA yellow #FFF200 (CTA only) 
 - Rig: head tilt, body lean, 2-joint arms per side, hands (relaxed/open/mug), 5 expressions + blink, eye look.
 - Sheets: compositions `eve-cast`, `eve-faces` (renders in `ads/eve/review/`).
 
+## Build status
+- Cast: approved.
+- Block 0 "Coffee for one" (`Opening.tsx`, comp `eve-916-b0`, 135f/4.5s): built to Matilda audition timing; preview `review/eve-b0-opening-preview.mp4`. Re-time to the final voice.
+- Voice: auditions in `voice/auditions/` (Matilda, Rachel, Brian; eleven_multilingual_v2, speed 1.0). Awaiting pick. Full script reads 31-34s raw, short of 45s.
+
 ## Assets and licences
 - Characters, props: original SVG drawn in code for this project. No third-party art, no licence limits.
 - Montserrat: SIL Open Font License 1.1 (commercial use allowed).

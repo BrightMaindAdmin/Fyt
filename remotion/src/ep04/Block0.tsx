@@ -9,7 +9,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
-import {Background, C, Captions, Cap, FONT, lerp} from '../Parts';
+import {Background, C, Captions, Cap, Cue, FONT, lerp, Sfx} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {ROW_H, SongRow} from './kit';
 
@@ -94,6 +94,14 @@ const Scene: React.FC<{g: number}> = ({g}) => {
 
 const CAPS: Cap[] = wordCaps(0, ['Tidal is about', 'to *delete*', '*27 million* songs.', 'Almost *nobody*', 'has ever played them.', 'So *who* made them,', 'and *why*?'], SHOTS.base);
 
+// sound pass (lean: one sound per moment; Lumina library only)
+const CUES: Cue[] = [
+  [0, 'lib/tracing-paper-swipe-left-01', 0.55], // frame 0: a row is already being deleted
+  [DELETING, 'lib/brushed-metal-title-rise-01', 0.45], // deletions accelerate to 27M
+  [ALMOST - 4, 'lib/scanner-focus-acquired-01', 0.5], // the list freezes on one row
+  [WHY - 3, 'lib/menu-confirm-pluck-01', 0.5], // the "?"
+];
+
 export const Block0: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -101,6 +109,7 @@ export const Block0: React.FC = () => {
       <Background />
       <AbsoluteFill><svg width={1080} height={1920}><Scene g={g} /><Title g={g} /></svg></AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

@@ -11,7 +11,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
-import {Background, C, Captions, Cap, FONT, lerp, Pt, shakeAt, Stamp} from '../Parts';
+import {Background, C, Captions, Cap, Cue, FONT, lerp, Pt, Sfx, shakeAt, Stamp} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {Bot, SongTile, Waveform, Whip} from './kit';
 
@@ -182,17 +182,17 @@ const Shot4: React.FC<{g: number}> = ({g}) => {
 const Shot5: React.FC<{g: number}> = ({g}) => {
   const L = g - s5;
   const stack = lerp(g, s5, W5[7] + 6, 0, 1, Easing.out(Easing.cubic));
-  const n = Math.round(18 * stack);
+  const n = Math.round(13 * stack); // short enough that the CAUGHT stamp sits clear above it
   const cnt = lerp(g, s5, W5[8] + 4, 0, 1, Easing.in(Easing.quad));
   const caught = sp(g - (W5[5] - 1), {damping: 11, stiffness: 260});
   const sh = shakeAt(g, W5[5] + 2, 6, 12);
   return (
     <g transform={`translate(${sh[0]} ${sh[1]})`}>
-      <g transform="translate(540 520)">
+      <g transform="translate(540 480)">
         <text textAnchor="middle" y={30} fontFamily={ANTON} fontSize={130} letterSpacing={2} fill={C.gold}>${(cnt >= 1 ? 10000000 : Math.floor(1e7 * cnt)).toLocaleString('en-US')}</text>
         <text textAnchor="middle" y={92} fontFamily={FONT} fontWeight={600} fontSize={32} fill={C.dim}>in royalties, according to US prosecutors</text>
       </g>
-      <g transform={`translate(540 ${1180 + (1 - Math.min(1, L / 8)) * 60})`}>
+      <g transform={`translate(540 ${1250 + (1 - Math.min(1, L / 8)) * 60})`}>
         <ellipse cx={0} cy={40} rx={230} ry={50} fill="#000" opacity={0.4} style={{filter: 'blur(14px)'}} />
         {Array.from({length: n}, (_, i) => (
           <g key={i} transform={`translate(${Math.sin(i * 2.3) * 6} ${-i * 26})`}>
@@ -202,7 +202,7 @@ const Shot5: React.FC<{g: number}> = ({g}) => {
           </g>
         ))}
       </g>
-      <g transform="translate(540 860)"><Stamp text="CAUGHT" p={caught} size={120} /></g>
+      <g transform="translate(540 790)"><Stamp text="CAUGHT" p={caught} size={110} /></g>
     </g>
   );
 };
@@ -213,6 +213,16 @@ const CAPS: Cap[] = [
   ...wordCaps(3, ['He had thousands', 'of *bot accounts*', 'play them *on repeat*.'], SHOTS.base),
   ...wordCaps(4, ['Every play paid', 'a *tiny royalty*,', 'spread *so thin*', 'that *nobody noticed*.'], SHOTS.base),
   ...wordCaps(5, ['By the time', 'he was *caught*,', "he'd made *millions*."], SHOTS.base),
+];
+
+const CUES: Cue[] = [
+  [W1[1] - 4, 'lib/laptop-scissor-keyboard-typed-word-01', 0.55], // the prompt types
+  [W1[8] - 2, 'lib/menu-item-snaps-into-a-slot-01', 0.5], // GENERATE
+  [W1[14] - 2, 'lib/phone-notification-pop-01', 0.5], // the song is ready
+  [W2[5] - 4, 'lib/cards-dealt-onto-a-wooden-counter-01', 0.5], // the wall pours into one folder
+  [s3 + 2, 'lib/power-core-spool-up-01', 0.6], // the bots switch on
+  [W4[2] - 4, 'lib/coin-counter-count-batch-01', 0.35], // tiny royalties trickle in
+  [W5[5] - 1, 'lib/journal-objective-stamped-complete-01', 0.55], // CAUGHT
 ];
 
 export const Block1: React.FC = () => {
@@ -230,6 +240,7 @@ export const Block1: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

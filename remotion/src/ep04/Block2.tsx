@@ -11,7 +11,7 @@ import React from 'react';
 import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
-import {Background, C, Callout, Captions, Cap, FONT, lerp, shakeAt} from '../Parts';
+import {Background, C, Callout, Captions, Cap, Cue, FONT, lerp, Sfx, shakeAt} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {Spectrum, spikeX, Waveform, Whip} from './kit';
 
@@ -171,6 +171,16 @@ const CAPS: Cap[] = [
   ...wordCaps(9, ['Every stretch leaves', 'faint, *evenly spaced*', '*spikes*.', 'No ear', 'can hear them.', 'A *detector* can.'], SHOTS.base),
 ];
 
+const CUES: Cue[] = [
+  [W6[10] - 3, 'lib/menu-confirm-pluck-01', 0.45, 0.85], // "?" (callback to the cold open, lower)
+  [W7[1] - 2, 'lib/brushed-metal-panel-reveal-01', 0.65], // the scan band rips it open
+  [s8 - 8, 'lib/short-zoom-out-whoosh-01', 0.45, 1.2], // dive into the band
+  [W8[3] - 6, 'lib/data-visualization-rising-accent-01', 0.5], // the steps stretch out
+  [W9[4] - 6, 'lib/glass-edge-title-rise-01', 0.5], // the spikes rise
+  [W9[13] - 6, 'lib/scanner-partial-detection-01', 0.5], // the detector sweeps
+  [W9[14] + 10, 'lib/clean-title-reveal-with-soft-hit-01', 0.45], // AI-MADE: DETECTED
+];
+
 export const Block2: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -184,6 +194,7 @@ export const Block2: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

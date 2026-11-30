@@ -11,7 +11,7 @@ import {AbsoluteFill, Easing, spring, useCurrentFrame} from 'remotion';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {BlackBox} from '../ai';
-import {Background, C, Captions, Cap, FONT, lerp, shakeAt} from '../Parts';
+import {Background, C, Captions, Cap, Cue, FONT, lerp, Sfx, shakeAt} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {Bot, SongTile, Spectrum, Whip} from './kit';
 
@@ -189,6 +189,18 @@ const CAPS: Cap[] = [
   ...wordCaps(12, ['Comment *HUMAN*', "if you'd still pick", 'a *person*', 'over a machine.'], SHOTS.base),
 ];
 
+const CUES: Cue[] = [
+  [W10[1] - 3, 'lib/tracing-paper-match-cut-01', 0.45], // EDITED: the spikes blur
+  [W10[9] + 44, 'lib/inventory-slot-soft-snap-01', 0.5], // the first fully-AI song drops into DELETE
+  [W11[0] - 3, 'lib/cinematic-chapter-card-thump-01', 0.4], // fake songs (a series: steps up)
+  [W11[2] - 3, 'lib/cinematic-chapter-card-thump-01', 0.4, 1.08], // fake listeners
+  [W11[4] - 3, 'lib/coin-counter-count-batch-01', 0.45], // real money
+  [W11[9] - 4, 'lib/loadout-card-slot-confirm-01', 0.5], // the AI box lands
+  [W11[10] - 8, 'lib/pulse-laser-burst-01', 0.35], // it scans the stream
+  [W11[17] - 1, 'lib/energy-blade-ignite-01', 0.55], // "another AI"
+  [W12[1] - 3, 'lib/wide-product-reveal-swell-01', 0.4], // "HUMAN"
+];
+
 export const Block3: React.FC = () => {
   const g = useCurrentFrame();
   return (
@@ -202,6 +214,7 @@ export const Block3: React.FC = () => {
         </svg>
       </AbsoluteFill>
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

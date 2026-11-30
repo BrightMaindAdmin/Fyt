@@ -10,7 +10,7 @@
 
 ## Decisions (30 Nov 2026)
 - Angle 1 (mystery: songs nobody plays), chosen by the user. Title "Tidal Is Deleting 27 Million Songs Nobody Played" (48); thumbnail "27M GONE" (thumbnails session, sent the packaging). Source tag frame 0: "Tidal announcement · 24 Nov 2026". Payoff option 1 approved. Comment ask: "Comment HUMAN".
-- Voice v1: eleven_v3, two takes (B for lines 0, 6, 12; A for the rest), tempo 1.06 (this delivery ran faster than ep03's), 57.1 s. Awaiting the user's approval.
+- Voice v1: eleven_v3, two takes (B for lines 0, 6, 12; A for the rest), tempo 1.0 (was 1.06; changed so the video runs over 60 s for TikTok Creator Rewards eligibility). Awaiting the user's approval.
 
 ## Script v1 fact-check
 | # | Claim | Verdict | Source |

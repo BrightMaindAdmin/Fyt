@@ -18,7 +18,7 @@
       "use_speaker_boost": true
     },
     "post": {
-      "tempo": 1.06,
+      "tempo": 1.0,
       "max_pause": 0.17
     }
   },

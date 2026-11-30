@@ -91,7 +91,8 @@ Callout and label words are sentence case in Plex ("Reader coil"); stage labels 
 1. **Cold open (3-5s):** the most surprising true fact as the first spoken line, with a hook title (Anton, top band) on frame 0. Then 3-4 hard-cut flashes of later beats, landing on the words. No logo sting or channel intro.
 2. **Acts:** the mechanism in order, with each act opened by a whoosh and a new place.
 3. **Payoff:** the last act returns to the hook ("Remember: ...") and the final shot calls back to the first image, then closes down to dark with a short hold.
-4. The script is fact-checked line by line before any voice is generated. Plain English, about 3 words per second as voiced.
+4. **Length: 61-65 s** (decided 30 Nov 2026): TikTok's Creator Rewards only pay for videos over 1 minute, so every episode stays just over it; YouTube Shorts have no minimum.
+5. The script is fact-checked line by line before any voice is generated. Plain English, about 3 words per second as voiced.
 
 **Source tag (from ep03):** in the cold open, a small Plex label under the hook title naming the source of the hook's claim (e.g. "AlexNet · University of Toronto, 2012"), on frame 0. It answers "why trust this?" for a faceless channel.
 

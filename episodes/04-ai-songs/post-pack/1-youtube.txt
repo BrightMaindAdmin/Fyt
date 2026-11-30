@@ -1,0 +1,27 @@
+YOUTUBE SHORTS: ep04
+
+TITLE
+Tidal Is Deleting 27 Million Songs Nobody Played
+
+DESCRIPTION
+From 9 December, the music service Tidal will remove songs made entirely by AI. It says 43% of tracks delivered to it in the last 90 days were fully AI-generated: about 27 million songs, and 96% of them have never been streamed.
+
+One reason they exist is streaming fraud. In the US, one man was charged with collecting more than $10 million in royalties by having bots play hundreds of thousands of AI songs.
+
+How they get caught: AI music tools build sound in steps, and each step leaves faint, evenly spaced spikes in the audio. No ear can hear them, but a detector can.
+
+Sources:
+TechCrunch on Tidal's ban: https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/
+US Department of Justice: https://www.justice.gov/usao-sdny/pr/north-carolina-musician-charged-music-streaming-fraud-aided-artificial-intelligence
+Deezer research on detecting AI music: https://arxiv.org/abs/2501.10111
+
+#howitworks #ai #aimusic #tidal #explained
+
+SETTINGS
+Thumbnail: ep04-cover.png (custom thumbnails work now the channel is verified)
+Made for Kids: No
+Altered content: No (animated diagrams)
+Visibility: Public (or schedule for ~21:15 UK, before 9 Dec)
+
+PIN THIS COMMENT AFTER POSTING
+Comment HUMAN if you'd still pick a person 👇 And what should we explain next: how AI clones a voice, or how it can hear what you type?

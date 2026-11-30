@@ -26,9 +26,10 @@ The next episodes are about AI, chosen for intrigue and stakes rather than "how 
 |---|---|---|---|
 | 02 | Nobody fully knows how AI works, not even its makers (interpretability) (**locked 29 Nov 2026**) | **Mind-bending claim** | "The people who build AI can't fully explain how it works." |
 | 03 | How GPUs work (`episodes/03-gpus/`) (**locked 30 Nov 2026**) | **Hidden origin, told as a story** (+ first one-word comment ask, first eleven_v3 voice) | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." Title: Two Gaming Cards in a Bedroom Beat the AI Labs |
-| 04 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
-| 05 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
-| 06 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
+| 04 | **Tidal deletes 27M AI songs** (news-tied; `episodes/04-ai-songs/`, **locked 30 Nov 2026**, post by 8 Dec) | **News-tied mystery** + first-second rule | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." |
+| 05 | How AI clones your voice from seconds of audio | **Fear / personal stakes** | "A few seconds of your voice is enough for AI to phone your mum as you." |
+| 06 | AI can tell what you typed from the sound of your keyboard | **"That's impossible"** | "AI worked out what people typed just by listening to their keys." |
+| 07 | Invisible text that hijacks AI assistants (prompt injection) | **Hidden threat** | "Hidden text on a webpage can take control of an AI assistant." |
 
 Rules for the AI strand:
 - Evergreen mechanisms only: no model-version news, no benchmark claims, no "AI will…" predictions. Name products in titles only where it helps search ("ChatGPT"); never show logos or UIs.

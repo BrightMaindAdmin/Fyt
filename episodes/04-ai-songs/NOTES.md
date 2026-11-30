@@ -1,6 +1,7 @@
 # NOTES: ep04 AI songs (news-tied: Tidal deletes fully AI-generated tracks from 9 Dec 2026)
 
 ## Status
+- **LOCKED 30 Nov 2026.** Final `final/whyre-ep04-ai-songs.mp4` (61.1 s, -14.5 LUFS, -1.4 dBFS). Publish notes `publish.md`, post pack `post-pack/` (cover = the thumbnails session's ep04-thumb). Post by 8 Dec. Sound: 27 library cues; music bed_1 (-15.8 LUFS, ducked 0.095/0.19).
 - Stage: angle/hook drafting (30 Nov 2026). Topic = brand chat's #1 news pick, chosen by the user. Deadline: post by 8 Dec (before the removals start on 9 Dec).
 
 ## Facts checked (30 Nov 2026)

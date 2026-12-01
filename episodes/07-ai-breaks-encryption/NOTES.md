@@ -1,7 +1,7 @@
 # NOTES: ep07 What if AI broke encryption?
 
 ## Status
-- Stage: **v1 delivered** (`final/whyre-ep07-v1.mp4`, 65.2 s, -14.2 LUFS, -1.4 dBFS) with cover and post pack (YouTube, TikTok, X), 1 Dec 2026.
+- Stage: **v2 delivered** (`final/whyre-ep07-v2.mp4`, 64.7 s, -14.3 LUFS, -1.5 dBFS) with cover and post pack (YouTube, TikTok, X), 1 Dec 2026.
 
 ## Decisions
 - 1 Dec 2026 (user): ep07 premise is "What if AI breaks encryption?" (replaced the first idea, "What if AI proves P = NP?"; that draft is parked in `research/hooks/_parked-ep07-pnp.md` and could become a later episode).
@@ -19,3 +19,4 @@
 - Voice: Arthur, tempo 1.08, `voice.post.fx = radio-light` (user's pick) and natural pauses (max_pause 0.32, gaps 0.32). `tools/build_vo.py` now supports the fx.
 - World: bright daylight toon town (`ep07/world.tsx`), scenes in `ep07/scenes.tsx`, 2D in `ep07/flat.tsx` (PhoneOpen, Maze, TwinPages, 5-pip Rail). Envelope wall (`EnvelopeBurst`) is no longer used in the cut (kept for reuse).
 - Music bed_1 -20.1 LUFS → ducking 0.16 / 0.32. ~35 SFX cues.
+- Voice v2 (user, 1 Dec): v4 with stability 0.25, style 0.45, similarity 0.8 (test "v4-3"); full re-take `take_v4-3`. The user found all v4 setting variants sound nearly identical: the AI feel is in TTS prosody, not the sliders. Next lever if needed: speech-to-speech from the user's own read (needs the Speech to Speech permission on the ElevenLabs key) or the user's own voice.

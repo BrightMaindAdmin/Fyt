@@ -12,9 +12,9 @@
     "voice_id": "8ZBQD0m1R6EIchgSltwB",
     "model_id": "eleven_v4",
     "settings": {
-      "stability": 0.7,
-      "similarity_boost": 0.75,
-      "style": 0.0,
+      "stability": 0.25,
+      "similarity_boost": 0.8,
+      "style": 0.45,
       "use_speaker_boost": true
     },
     "post": {

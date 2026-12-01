@@ -1,6 +1,6 @@
 # Publish: ep07 "What if AI broke encryption?"
 
-Status: **v1 rendered 1 Dec 2026** (65.2 s, -14.2 LUFS, -1.4 dBFS). Paste-ready files in `post-pack/`. Platforms: YouTube Shorts, TikTok, X (no Instagram: account disabled 1 Dec 2026).
+Status: **v2 rendered 1 Dec 2026** (64.7 s, -14.3 LUFS, -1.5 dBFS; v2 = looser v4 voice, stability 0.25 / style 0.45, user pick "v4-3"). Paste-ready files in `post-pack/`. Platforms: YouTube Shorts, TikTok, X (no Instagram: account disabled 1 Dec 2026).
 
 What's being tested (one change set, read TikTok's 0:01 drop against ep05/ep06): a personal object on frame 0 (a chat inbox, every message stamped SEEN), a ping on frame 0, one text block only ("DID AI JUST BREAK ENCRYPTION?", user's wording), the user's spoken hook ("Someone just got access to every message you've ever sent…"), light-radio voice with natural pauses, 65 s.
 

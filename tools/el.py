@@ -1,7 +1,7 @@
 # Shared helpers for the Whyre tools: ElevenLabs calls and episode config.
 # The API key is never in code: the session's network proxy injects it for api.elevenlabs.io
 # (network secret on the cloud environment, header xi-api-key). "proxy-injected" is a placeholder the proxy overwrites.
-# On a local machine (e.g. the laptop), set the key yourself in the ELEVENLABS_API_KEY environment variable instead.
+# On a local machine (e.g. the laptop), put the key in ~/.elevenlabs_key (or ELEVENLABS_API_KEY) yourself instead.
 import json, os, urllib.request, urllib.error, base64
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +17,16 @@ def episode(path):
     return cfg
 
 
-KEY = os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
+def _key():
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return os.environ["ELEVENLABS_API_KEY"].strip()
+    f = os.path.expanduser("~/.elevenlabs_key")  # local machines: a one-line file outside the repo
+    if os.path.exists(f):
+        return open(f, encoding="utf-8-sig").read().strip()
+    return "proxy-injected"
+
+
+KEY = _key()
 
 
 def get(endpoint, timeout=60):

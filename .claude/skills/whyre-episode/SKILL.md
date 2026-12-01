@@ -73,7 +73,7 @@ python3 tools/gen_take.py <slug>          # full take, consistent delivery
 python3 tools/build_vo.py <slug>          # trims pauses, -16 LUFS, writes ep<NN>/vo.ts + public/ep<NN>/vo.mp3
 ```
 - `script.json` is the script as voiced: one entry per shot line, `n` = shot number, line 0 = cold open.
-- The key is a network secret on the cloud environment (host `api.elevenlabs.io`, header `xi-api-key`) with TTS, Music and Sound Effects permissions. The tools send the placeholder `proxy-injected`. HTTP 401 `missing_permissions` means the key lacks that scope: the user edits it in ElevenLabs. The key can list voices (`el.get('voices')`, user, 1 Dec 2026). On a local machine there is no proxy: the user sets `ELEVENLABS_API_KEY` themselves and the tools pick it up; never ask for the key in chat.
+- The key is a network secret on the cloud environment (host `api.elevenlabs.io`, header `xi-api-key`) with TTS, Music and Sound Effects permissions. The tools send the placeholder `proxy-injected`. HTTP 401 `missing_permissions` means the key lacks that scope: the user edits it in ElevenLabs. The key can list voices (`el.get('voices')`, user, 1 Dec 2026). On a local machine there is no proxy: the user puts the key in `~/.elevenlabs_key` (or `ELEVENLABS_API_KEY`) themselves and the tools pick it up; never ask for the key in chat.
 - Send the user the take and ask about pace and any mis-stressed words. Fix single lines with `python3 tools/gen_line.py <slug> <n> ["new text"]` (it uses the neighbouring lines as context), then `build_vo.py` again.
 - **Gate:** the user approves the voice. Shot lengths now come from `vo.ts`, so build to them.
 

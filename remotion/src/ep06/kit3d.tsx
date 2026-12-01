@@ -206,7 +206,7 @@ const paint = (kind: PlanetKind, ice = 0) => {
   const hex = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
   const pal = {
-    sea: hex('#2E7F8C'), land: hex('#D8C7A0'), green: hex('#8FB38A'), cloud: hex('#E8F3EE'), ice: hex('#DDEFF2'), iceSea: hex('#A9CFD6'),
+    sea: hex('#2E7F8C'), land: hex('#D8C7A0'), green: hex('#8FB38A'), cloud: hex('#E8F3EE'), ice: hex('#DDEFF2'), iceSea: hex('#9CC6CE'),
     merc: hex('#A39E94'), mercD: hex('#7E7A72'), moon: hex('#C9C7BE'), moonD: hex('#9B988F'),
   };
   const craters: [number, number, number, number][] = [];
@@ -222,7 +222,9 @@ const paint = (kind: PlanetKind, ice = 0) => {
         const isLand = h > 0.53;
         const polar = Math.abs(py) > 0.86 - 0.5 * ice;
         col = isLand ? (h > 0.6 ? pal.green : pal.land) : pal.sea;
-        if (ice > 0) col = mix(col, isLand ? pal.ice : pal.iceSea, Math.min(1, ice * 1.2) * (0.6 + 0.4 * fbm(px * 5, py * 5, pz * 5)));
+        // frost creeps from the poles in hard-edged patches (cel look): a pixel freezes once ice passes its threshold
+        const thr = 0.25 + 0.75 * (1 - Math.abs(py)) * (0.55 + 0.45 * fbm(px * 4 + 7, py * 4, pz * 4));
+        if (ice > 0 && ice * 1.05 > thr) col = isLand ? pal.ice : pal.iceSea;
         if (polar) col = pal.ice;
         const cl = fbm(px * 3 + 9, py * 3 * 1.6, pz * 3);
         if (cl > 0.62) col = mix(col, pal.cloud, 0.9);
@@ -341,5 +343,32 @@ export const Dots: React.FC<{n: number; at: (i: number) => THREE.Vector3 | null;
     <points geometry={geo} frustumCulled={false}>
       <pointsMaterial color={color} size={size} sizeAttenuation={atten} transparent opacity={opacity} depthWrite={false} />
     </points>
+  );
+};
+
+// ---------- solar panels (the swarm around the Sun): flat teal tiles with a bone frame and ink edge, instanced
+export const PANEL_GEO = (() => {
+  const g = new THREE.BoxGeometry(1, 0.06, 0.7);
+  return {geo: g, frame: new THREE.BoxGeometry(1.12, 0.05, 0.82), hull: new THREE.BoxGeometry(1.2, 0.09, 0.9)};
+})();
+export const Panels: React.FC<{n: number; pose: (i: number) => Pose}> = ({n, pose}) => {
+  const mats = useMemo(() => ({panel: toon(PANEL), frame: toon(CUT.bone), ink: inkMat()}), []);
+  const a = React.useRef<THREE.InstancedMesh>(null), b = React.useRef<THREE.InstancedMesh>(null), c = React.useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      const P = pose(i);
+      if (!P || P.s <= 0) m.copy(HIDE);
+      else m.compose(P.p, P.q, new THREE.Vector3(P.s, P.s, P.s));
+      for (const r of [a, b, c]) r.current?.setMatrixAt(i, m);
+    }
+    for (const r of [a, b, c]) if (r.current) r.current.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <group>
+      <instancedMesh ref={c} args={[PANEL_GEO.hull, mats.ink, n]} frustumCulled={false} />
+      <instancedMesh ref={b} args={[PANEL_GEO.frame, mats.frame, n]} frustumCulled={false} />
+      <instancedMesh ref={a} args={[PANEL_GEO.geo, mats.panel, n]} frustumCulled={false} />
+    </group>
   );
 };

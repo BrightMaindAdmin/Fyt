@@ -78,3 +78,81 @@ export const Scope: React.FC<{mode: 'millions' | 'today'; t: number; births: num
     </svg>
   </AbsoluteFill>
 );
+
+// ---------- 2D robot icon (front view of the 3D robot): bone body, teal panels, amber eye (eye 0 = off)
+const INK2 = '#04191C';
+export const RobotIcon: React.FC<{x: number; y: number; s?: number; rot?: number; eye?: number; o?: number; col?: string; missing?: boolean}> = ({
+  x, y, s = 1, rot = 0, eye = 1, o = 1, col = CUT.bone, missing = false,
+}) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+    <rect x={-92} y={-10} width={58} height={22} rx={3} fill="#3A9AA6" stroke={INK2} strokeWidth={5} />
+    <rect x={34} y={-10} width={58} height={22} rx={3} fill="#3A9AA6" stroke={INK2} strokeWidth={5} />
+    <rect x={-36} y={-32} width={72} height={62} rx={16} fill={col} stroke={INK2} strokeWidth={6} />
+    {missing ? null : <rect x={-14} y={-46} width={28} height={16} rx={4} fill={CUT.sand} stroke={INK2} strokeWidth={5} />}
+    <circle cx={0} cy={-2} r={11} fill={eye > 0.5 ? CUT.amber : '#1D3438'} stroke={INK2} strokeWidth={4} />
+  </g>
+);
+
+// ---------- balance: the whole asteroid belt (a rock pile) against the Moon
+const rockPoly = (i: number, cx: number, cy: number, r: number) => {
+  const n = 6 + Math.floor(rnd(i, 301) * 3);
+  return [...Array(n)].map((_, k) => {
+    const a = (k / n) * Math.PI * 2 + rnd(i, 302);
+    const rr = r * (0.7 + 0.35 * rnd(i * 13 + k, 303));
+    return `${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr * 0.8).toFixed(1)}`;
+  }).join(' ');
+};
+const PILE_N = 42;
+const pileSpot = (i: number): [number, number, number] => {
+  // stacked roughly in a mound: lower rows wider
+  const row = i < 14 ? 0 : i < 25 ? 1 : i < 33 ? 2 : i < 39 ? 3 : 4;
+  const inRow = [14, 11, 8, 6, 3][row], start = [0, 14, 25, 33, 39][row];
+  const k = i - start;
+  const w = 300 - row * 52;
+  return [-w / 2 + (w * (k + 0.5)) / inRow + (rnd(i, 311) - 0.5) * 10, -18 - row * 30 - 5 * rnd(i, 312), 18 + 8 * rnd(i, 313)];
+};
+export const Balance: React.FC<{tilt: number; pile: number; moonO?: number; robots?: {x: number; y: number; s: number; eye: number}[]; children?: React.ReactNode}> = ({
+  tilt, pile, moonO = 1, robots = [], children,
+}) => {
+  const P = [540, 640], L = 330, HANG = 230;
+  const th = (tilt * Math.PI) / 180;
+  const le = [P[0] - L * Math.cos(th), P[1] - L * Math.sin(th)], re = [P[0] + L * Math.cos(th), P[1] + L * Math.sin(th)];
+  const lp = [le[0], le[1] + HANG], rp = [re[0], re[1] + HANG];
+  const pan = (c: number[]) => (
+    <g>
+      <line x1={c[0]} y1={c[1] - HANG} x2={c[0] - 140} y2={c[1]} stroke={CUT.mid} strokeWidth={4} />
+      <line x1={c[0]} y1={c[1] - HANG} x2={c[0] + 140} y2={c[1]} stroke={CUT.mid} strokeWidth={4} />
+      <path d={`M ${c[0] - 170} ${c[1]} Q ${c[0]} ${c[1] + 80} ${c[0] + 170} ${c[1]} Z`} fill={CUT.teal} stroke={CUT.bone} strokeWidth={6} strokeLinejoin="round" />
+    </g>
+  );
+  return (
+    <svg width={1080} height={1920}>
+      {/* stand */}
+      <path d={`M ${P[0]} ${P[1]} L ${P[0] - 90} 1280 L ${P[0] + 90} 1280 Z`} fill={CUT.teal} stroke={CUT.bone} strokeWidth={6} strokeLinejoin="round" />
+      <rect x={P[0] - 200} y={1280} width={400} height={26} rx={8} fill={CUT.teal} stroke={CUT.bone} strokeWidth={6} />
+      {/* beam */}
+      <line x1={le[0]} y1={le[1]} x2={re[0]} y2={re[1]} stroke={CUT.bone} strokeWidth={14} strokeLinecap="round" />
+      <circle cx={P[0]} cy={P[1]} r={16} fill={CUT.amber} stroke={INK2} strokeWidth={5} />
+      {pan(lp)}{pan(rp)}
+      {/* the belt: a pile of rocks */}
+      {[...Array(PILE_N)].map((_, i) => {
+        if (i >= pile) return null;
+        const [dx, dy, r] = pileSpot(i);
+        return <polygon key={i} points={rockPoly(i, lp[0] + dx, lp[1] + dy, r)} fill={i % 3 ? CUT.sand : '#B9A887'} stroke={INK2} strokeWidth={4} strokeLinejoin="round" />;
+      })}
+      {robots.map((r, i) => <RobotIcon key={i} x={lp[0] + r.x} y={lp[1] + r.y} s={r.s} eye={r.eye} />)}
+      {/* the Moon */}
+      <g opacity={moonO}>
+        <circle cx={rp[0]} cy={rp[1] - 150} r={150} fill="#C9C7BE" stroke={INK2} strokeWidth={7} />
+        {[[-40, -40, 26], [38, 10, 18], [-10, 45, 30], [52, -58, 14], [-62, 24, 12]].map(([x, y, r], k) => (
+          <circle key={k} cx={rp[0] + x * 1.17} cy={rp[1] - 150 + y * 1.17} r={r * 1.17} fill="#9B988F" />
+        ))}
+      </g>
+      {children}
+    </svg>
+  );
+};
+export const panOf = (tilt: number, side: 'l' | 'r') => {
+  const th = (tilt * Math.PI) / 180, s = side === 'l' ? -1 : 1;
+  return [540 + s * 330 * Math.cos(th), 640 + s * 330 * Math.sin(th) + 230];
+};

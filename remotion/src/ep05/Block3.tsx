@@ -62,7 +62,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
   const l910 = between(g, s9 - 2, s11 + 2, 6, 10);
   const small = sp(g - (SMALLEST - 4));
   const pow = sp(g - (TWO - 4), {damping: 11, stiffness: 240});
-  const wall = lerp(g, NUMBER - 6, DIGITS + 10, 0, 302, (t) => t * t);
+  const wall = lerp(g, NUMBER - 10, DIGITS + 8, 0, 302, (t) => t * (0.6 + 0.4 * t));
   const atoms = lerp(g, ATOMS - 4, EIGHTY + 6, 0, 81);
   // ---- lines 11-12
   const l1112 = lerp(g, s11 - 4, s11 + 10, 0, 1, inOut);
@@ -110,14 +110,15 @@ const Scene: React.FC<{g: number}> = ({g}) => {
             </g>
             {wall > 0 ? (
               <g>
-                <DigitBlock x={80} y={760} n={302} shown={wall} per={34} size={44} col={BR.ink} />
+                <DigitBlock x={80} y={760} n={302} shown={wall} per={34} size={44} col={BR.ink} hotN={12} />
+                <text x={1000} y={1240} textAnchor="end" fontFamily={ANTON} fontSize={56} fill={BR.amber} opacity={wall > 0 && wall < 302 ? 1 : 0} style={{fontVariantNumeric: 'tabular-nums'}}>{Math.round(wall)} digits</text>
                 <text x={80} y={1235} fontFamily={FONT} fontWeight={700} fontSize={34} fill={BR.sub} opacity={wall > 290 ? 1 : 0}>about 300 digits long</text>
               </g>
             ) : null}
             {atoms > 0 ? (
               <g>
                 <text x={80} y={1290} fontFamily={ANTON} fontSize={46} letterSpacing={2} fill={BR.amberD}>ALL THE ATOMS IN THE UNIVERSE</text>
-                <DigitBlock x={80} y={1342} n={81} shown={atoms} per={34} size={44} col={BR.amber} />
+                <DigitBlock x={80} y={1342} n={81} shown={atoms} per={34} size={44} col={BR.amber} hot={BR.amberD} hotN={8} />
               </g>
             ) : null}
           </g>

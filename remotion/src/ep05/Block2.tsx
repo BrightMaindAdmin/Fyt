@@ -22,16 +22,21 @@ const D = 130, N = 7;
 const KEY_AT: [number, number] = [C0[0] + 0.62 * D, C0[1] - 0.38 * D]; // off the lattice, nearest dot = (C0.x + D, C0.y)
 const NEAREST: [number, number] = [C0[0] + D, C0[1]];
 
-// fanned copies of the grid, each tilted into another "direction"
+// fanned copies of the grid: each one a flat sheet of dots tilted into another direction, like a fanned deck
+const SHEETS = 14;
 const Fan: React.FC<{k: number; n: number; o: number}> = ({k, n, o}) => {
   const items: React.ReactNode[] = [];
-  for (let i = 0; i < n; i++) {
+  const W = 560, H = 560;
+  for (let i = n - 1; i >= 0; i--) {
     const p = Math.min(1, Math.max(0, k - i));
     if (p <= 0) continue;
-    const ang = (i * 137.5) % 360;
+    const ang = -78 + (i * 156) / (n - 1); // spread over a half-turn
+    const flat = 0.32 + 0.18 * ((i * 7) % 3) / 2; // seen at slightly different tilts
+    const pop = 0.85 + 0.15 * p;
     items.push(
-      <g key={i} transform={`translate(${C0[0]} ${C0[1]}) rotate(${ang * p}) scale(${1 - 0.04 * i}, ${0.45 + 0.55 * Math.abs(Math.cos((i * 0.7)))}) translate(${-C0[0]} ${-C0[1]})`} opacity={0.26 * p}>
-        <DotGrid cx={C0[0]} cy={C0[1]} n={N} d={D} ink={BR.ink} r={6} />
+      <g key={i} transform={`translate(${C0[0]} ${C0[1]}) rotate(${ang * p}) scale(${pop}, ${flat * pop})`} opacity={0.55 * p + 0.15}>
+        <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={30} fill={BR.panel} fillOpacity={0.55} stroke={i % 3 === 0 ? BR.amber : BR.sub} strokeWidth={i % 3 === 0 ? 6 : 4} />
+        <DotGrid cx={0} cy={0} n={5} d={110} ink={BR.ink} r={9} />
       </g>,
     );
   }
@@ -63,7 +68,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
   const tick = lerp(g, EASY - 4, EASY + 6, 0, 1);
   const l4out = 1 - lerp(g, s5 - 2, s5 + 10, 0, 1);
   // line 5
-  const fanK = lerp(g, s5, DIMS + 10, 0, 22, (t) => t);
+  const fanK = lerp(g, s5, DIMS + 6, 0, SHEETS, (t) => t);
   const dims = Math.round(lerp(g, SEVEN - 4, DIMS + 4, 2, 768, (t) => t * t));
   const rays = lerp(g, EVERY - 2, HUNDREDS + 10, 0, 1);
   const fanOut = 1 - lerp(g, BROWSER - 8, BROWSER + 6, 0, 1);
@@ -94,7 +99,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
           <Tick x={860} y={560} p={tick} label="EASY" />
         </g>
         <g opacity={fanOut}>
-          {g >= s5 - 2 ? <Fan k={fanK} n={22} o={1} /> : null}
+          {g >= s5 - 2 ? <Fan k={fanK} n={SHEETS} o={1} /> : null}
           {rays > 0 ? Array.from({length: 28}).map((_, i) => {
             const p = Math.min(1, Math.max(0, rays * 28 - i));
             if (p <= 0) return null;

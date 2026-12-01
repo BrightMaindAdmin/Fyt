@@ -202,15 +202,28 @@ export const digitsOf = (n: number) => {
   for (let i = 1; i < n; i++) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; s += String(Math.floor((x - Math.floor(x)) * 10)); }
   return s;
 };
-export const DigitBlock: React.FC<{x: number; y: number; n: number; shown: number; per: number; size: number; col?: string; o?: number}> = ({x, y, n, shown, per, size, col = BR.ink, o = 1}) => {
-  const s = digitsOf(n).slice(0, Math.max(0, Math.round(shown)));
+export const DigitBlock: React.FC<{x: number; y: number; n: number; shown: number; per: number; size: number; col?: string; o?: number; hot?: string; hotN?: number}> = ({
+  x, y, n, shown, per, size, col = BR.ink, o = 1, hot = BR.amber, hotN = 0,
+}) => {
+  // hotN > 0: the newest hotN digits are drawn in `hot` (the "writing head"), the newest one a touch bigger
+  const k = Math.max(0, Math.round(shown));
+  const s = digitsOf(n).slice(0, k);
   const rows: string[] = [];
   for (let i = 0; i < s.length; i += per) rows.push(s.slice(i, i + per));
+  const live = hotN > 0 && k < n;
   return (
     <g opacity={o}>
-      {rows.map((r, i) => (
-        <text key={i} x={x} y={y + i * size * 1.12} fontFamily={FONT} fontWeight={700} fontSize={size} fill={col} style={{fontVariantNumeric: 'tabular-nums'}} letterSpacing={1}>{r}</text>
-      ))}
+      {rows.map((r, i) => {
+        const start = i * per;
+        const hotFrom = live ? Math.max(start, k - hotN) - start : r.length;
+        const cold = r.slice(0, Math.max(0, hotFrom)), warm = r.slice(Math.max(0, hotFrom));
+        return (
+          <text key={i} x={x} y={y + i * size * 1.12} fontFamily={FONT} fontWeight={700} fontSize={size} fill={col} style={{fontVariantNumeric: 'tabular-nums'}} letterSpacing={1}>
+            {cold}
+            {warm ? <tspan fill={hot}>{warm.slice(0, -1)}<tspan fontSize={size * 1.25} dy={size * 0.05}>{warm.slice(-1)}</tspan></tspan> : null}
+          </text>
+        );
+      })}
     </g>
   );
 };

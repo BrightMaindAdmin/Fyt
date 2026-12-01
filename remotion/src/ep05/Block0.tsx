@@ -49,7 +49,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
         {wallIn > 0 ? (
           <g opacity={wallIn}>
             <text x={455} y={520} fontFamily={ANTON} fontSize={60} letterSpacing={2} fill={BR.ink}>STEPS NEEDED</text>
-            <DigitBlock x={455} y={580} n={302} shown={wall} per={20} size={31} col={BR.ink} />
+            <DigitBlock x={455} y={580} n={302} shown={wall} per={20} size={31} col={BR.ink} hotN={10} />
             <text x={455} y={1150} fontFamily={FONT} fontWeight={700} fontSize={32} fill={BR.sub} opacity={wall > 290 ? 1 : 0}>a number about 300 digits long</text>
           </g>
         ) : null}

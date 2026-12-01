@@ -1,0 +1,38 @@
+---
+name: hook-lab
+description: Write and stress-test hooks, cold opens, titles, thumbnail text and script beats for a Whyre video, using real first lines from breakout videos (research/hooks/bank.md) instead of generic advice. Generates 10+ hooks across proven types, scores them on a rubric, returns the top 3 with matched title + thumbnail text pairs, then checks the full script's pacing and re-hooks. Use at step 1 of whyre-episode, when a hook feels weak, or when packaging a finished video.
+---
+
+# Hook lab
+
+Read first: `CHANNEL.md` (Packaging), `research/hooks/bank.md` (proven first lines), the latest `research/outliers/*.md` and `research/weekly/*.md` if they exist. Formats are **not** locked. Use what the latest scan says is working, and say which evidence you used.
+
+## A. Hooks (before any script)
+1. **State the one promise:** what will the viewer know or see at the end that they don't now? One sentence. If you can't write it, the topic isn't ready (Celtic step 4).
+2. **Write 12 hooks, at least 2 from each type in the bank** (slowed-down clock, price or comparison gap, impossible claim, belief reversal, naive start, "what happens in between", stakes for you). Each hook = the first spoken line (≤ 2 s, ≤ 12 words) + the first image.
+3. **Score each one 0-2 on six tests** (max 12). Show the table.
+   - **Stop:** a question or tension is opened inside the first 2 s.
+   - **Concrete:** it holds a number, a named object or an image ("130 milliseconds", "both cables fit your phone").
+   - **You:** the viewer or their stuff is in it.
+   - **Visual:** the first frame can show it without words (Whyre: iso object, scan band, the wire).
+   - **True:** it survives the fact-check as worded. Hedge now, not later. A 0 here disqualifies the hook.
+   - **Payable:** the video pays it off, and late (the answer is held until the last third).
+4. **Return the top 3**, each as a set: hook line + first image + Shorts title (same promise as the hook) + long-form title (angle + search term) + 2-3 word thumbnail text. Give the 3 thumbnail texts for YouTube's Test & Compare.
+5. **Gate:** the user picks one.
+
+## B. Script beats (after the hook is picked)
+Patterns measured from breakout transcripts (Broch Builds, Things Opened, The World Decoded, shirusekaii; 30 Nov 2026). Re-measure when the bank grows.
+- **Pace:** 2.6-2.8 words/s. A 75 s Short ≈ 200 words. New beat every 5-10 s.
+- **Turns:** a "But there's a problem" (or equivalent) every 2-4 beats. Each problem is felt in the viewer's own life ("your coffee goes cold"), not in the abstract.
+- **Plant and pay:** one detail planted early ("remember those numbers") and paid off in the last third.
+- **One vivid comparison per idea** (garden hose, a mirror the size of Germany), never two in a row.
+- **Name the part at the payoff of each beat** ("That's the inverter"). Whyre shows it as a numbered callout.
+- **Re-hook at 40-60 %** ("here's the part most people miss"), so the middle doesn't sag.
+- **Ending:** call back to the hook's number or image, plus one reframe line. No share prompts and no "follow for more" (user's rule).
+- **Check:** read the script aloud at 2.7 words/s against the beat map. Flag any 10 s stretch with no new image, turn or number.
+
+## C. Voice pass
+Run the `humanizer` skill's checks on the script (AI tells: "delve", triplets, "it's not X, it's Y" overuse, hedging stacks), then read it as spoken British English. Short words, active verbs, one idea per sentence. Captions show 2-4 words at a time, so avoid long words.
+
+## D. Grow the bank
+After each `outlier-finder` or weekly scan, add each new ≥5× transcript's first line, type and ratio to `research/hooks/bank.md`. After each Whyre video's 48 h check, log the hook's "stayed to watch" % in the Whyre table there. That table becomes the evidence for which types to favour, and it replaces gut feel over time.

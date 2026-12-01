@@ -42,6 +42,7 @@ remotion/public/
 2. Create `remotion/src/ep<NN>/` with a `timing.ts` like ep01's, and register compositions in `remotion/src/Root.tsx` with ids `ep<NN>`, `ep<NN>-b<k>`.
 
 ### 1. Packaging angle, then script (Opus)
+- **Use the `hook-lab` skill** for hooks, titles, thumbnail text and the beat check (it draws on `research/hooks/bank.md` and the latest scans).
 - **Angle first** (CHANNEL.md, Packaging): pick the title + thumbnail-text pair (outcome or open loop; trigger: belief reversal, hidden knowledge, blind mechanism, open loop with stakes) before writing. Line 0 must make the same promise as the title.
 - Shorts are 60-90s; about 3 words per second as voiced (ElevenLabs at speed 1.1 ran 250 words to 84s).
 - Line 0 is the **cold open**: the most surprising true fact plus "here's what actually happens". The last act pays it off ("Remember: ...") and the last line calls back to the first image.

@@ -1,0 +1,25 @@
+# Hook bank
+
+Real first lines from ≥5× outliers on small channels (from transcripts), and Whyre's own hook results. Maintained by `hook-lab` and `outlier-finder`. Quote only the hook line, not the script.
+
+## From breakout videos
+
+| Type | First line (verbatim) | Ratio (views) | Channel | Video | Logged |
+|---|---|---|---|---|---|
+| Slowed-down clock | "Take a photo your friend in London sends the group chat… just 130 milliseconds go by. So, let's slow that down a thousand times" | 3,975× (4.8M) | Broch Builds | https://youtu.be/TrwST7qDyPA | 2026-11-30 |
+| Price / comparison gap | "Both of these cables fit your phone, but one costs a few dollars and the other costs 70. Why?" | 365× (8.4M) | Things Opened | https://youtu.be/1Ug_sjO1zrA | 2026-11-30 |
+| Naive start (+ belief reversal in title) | "If you put a solar panel on your roof and hook up a light bulb, you've got solar power." (Title: "Why Solar Panels Shut Off in a Blackout (Even in Full Sun)") | 111× (1.2M) | The World Decoded | https://youtu.be/nQ3ura35cIo | 2026-11-30 |
+| Impossible claim + comparison | "Why can't anyone copy a graphics card just by taking it apart and studying it? People say building one is harder than building a plane or a tank." | 23× on a 150K median (3.5M) | shirusekaii | https://youtu.be/27R5Ndf1dkQ | 2026-11-30 |
+| What happens in between | "You type a question into ChatGPT and seconds later you get an answer, but what actually happens in between?" | 120× (225K, small baseline) | Kernel Cast | https://youtu.be/XPfmajHFW1Y | 2026-11-30 |
+| Belief reversal (title only, no transcript) | "Your Fingers Never Actually Touch" | 1,395× (11M) | How It Works 3D | https://youtu.be/yFVO4W0hyOg | 2026-11-30 |
+| Hidden detail (title only) | "Only one ghost in Pac-Man is really chasing you" | 1,082× (16.5M) | Kagenami | https://youtu.be/TD3_Na5fmIw | 2026-11-30 |
+| Stakes for you (title only) | "Your Voice Can Be Used to SCAM Your Own Family" | n/a (search hit) | Stellix Ankit | — | 2026-11-30 |
+
+## Whyre results (fill in at each 48 h check)
+
+| Ep | Hook line | Type | Stayed to watch % | Avg % viewed | Views 48 h | Notes |
+|---|---|---|---|---|---|---|
+| 02 | "The people who build AI can't fully explain how it works." | Impossible / mind-bending claim | | | | published 29 Nov |
+| 03 | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." | Hidden origin story | | | | |
+| 04 | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." | News-tied mystery | | | | |
+| 01 | (see episodes/01-contactless/publish.md) | Twist fact | | | | |

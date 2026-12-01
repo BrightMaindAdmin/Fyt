@@ -1,5 +1,5 @@
 # Whyre project
-- Research: `niche-validate` (is the niche watched now?) then `outlier-finder` (≥5× formats on small channels). Maths in `tools/research/yt.py`; outputs in `research/`. TubeAlfred credits are scarce: prefer the YouTube Data API.
+- Research: `niche-validate` (is the niche watched now?) then `outlier-finder` (≥5× formats on small channels). Maths in `tools/research/yt.py`; outputs in `research/`. Hooks, titles and script beats: `hook-lab` (bank in `research/hooks/bank.md`). TubeAlfred credits are scarce: prefer the YouTube Data API.
 - Making a video: use the `whyre-episode` skill (`.claude/skills/whyre-episode/SKILL.md`). House style: `DESIGN.md`. Channel: `CHANNEL.md`. Each episode: `episodes/<NN-slug>/` (`NOTES.md` = resume point).
 
 # Model routing for build work

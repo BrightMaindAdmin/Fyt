@@ -17,11 +17,13 @@ Read first: `CHANNEL.md` (Packaging), `research/hooks/bank.md` (proven first lin
    - **Visual:** the first frame can show it without words (Whyre: iso object, scan band, the wire).
    - **True:** it survives the fact-check as worded. Hedge now, not later. A 0 here disqualifies the hook.
    - **Payable:** the video pays it off, and late (the answer is held until the last third).
+   - **Weakest link:** any 0 caps the hook at "weak", whatever its total. A hook with five strong properties and one dead one still leaks.
+   - **Three layers:** the first frame, the spoken line and the on-screen title text all point at the same idea, and the frame reads with the sound off (many Shorts are watched muted). Whyre's title band from frame 0 is the text layer.
 4. **Return the top 3**, each as a set: hook line + first image + Shorts title (same promise as the hook) + long-form title (angle + search term) + 2-3 word thumbnail text. Give the 3 thumbnail texts for YouTube's Test & Compare.
 5. **Gate:** the user picks one.
 
 ## B. Script beats (after the hook is picked)
-Patterns measured from breakout transcripts (Broch Builds, Things Opened, The World Decoded, shirusekaii; 30 Nov 2026). Re-measure when the bank grows.
+Patterns measured from breakout transcripts (Broch Builds, Things Opened, The World Decoded, shirusekaii; 30 Nov 2026). Re-measure when the bank grows. Generic advice ("keep Shorts under 60 s", "30-45 s is the sweet spot") conflicts with our measured outliers, which mostly ran 70-150 s: trust the scan data over the advice.
 - **Pace:** 2.6-2.8 words/s. A 75 s Short ≈ 200 words. New beat every 5-10 s.
 - **Turns:** a "But there's a problem" (or equivalent) every 2-4 beats. Each problem is felt in the viewer's own life ("your coffee goes cold"), not in the abstract.
 - **Plant and pay:** one detail planted early ("remember those numbers") and paid off in the last third.
@@ -29,10 +31,22 @@ Patterns measured from breakout transcripts (Broch Builds, Things Opened, The Wo
 - **Name the part at the payoff of each beat** ("That's the inverter"). Whyre shows it as a numbered callout.
 - **Re-hook at 40-60 %** ("here's the part most people miss"), so the middle doesn't sag.
 - **Ending:** call back to the hook's number or image, plus one reframe line. No share prompts and no "follow for more" (user's rule).
+- **Loop (Shorts, to test):** make the last line and frame hand straight back into the first, so an auto-replay feels intentional (re-watches lift % viewed above 100). Mark loop-tested episodes in the bank so the 48 h numbers can show whether it helps.
+- **Long-form first 30 s:** 0-3 s the cold line (no greeting); by 0:10 restate the title's promise in plain words; by 0:18 open a loop (obstacle or surprise); by 0:28 a watch-contract ("by the end you'll see…"); then hard cut into the body. Re-hook at every section break.
 - **Check:** read the script aloud at 2.7 words/s against the beat map. Flag any 10 s stretch with no new image, turn or number.
 
 ## C. Voice pass
 Run the `humanizer` skill's checks on the script (AI tells: "delve", triplets, "it's not X, it's Y" overuse, hedging stacks), then read it as spoken British English. Short words, active verbs, one idea per sentence. Captions show 2-4 words at a time, so avoid long words.
 
-## D. Grow the bank
+## D. Diagnose after posting
+At the 48 h check, read the Shorts retention graph against YouTube's grey "typical" band:
+- **Cliff in the first 3 s** → the hook failed: rewrite the hook and the first frame next time (change only that).
+- **Slow bleed through the middle** → no turns: add problems or re-hooks every 5-10 s.
+- **Late drop before the payoff** → the payoff is buried: move it earlier or cut the setup.
+Log the shape in the bank's Whyre table with the "stayed to watch" %.
+
+## E. Grow the bank
 After each `outlier-finder` or weekly scan, add each new ≥5× transcript's first line, type and ratio to `research/hooks/bank.md`. After each Whyre video's 48 h check, log the hook's "stayed to watch" % in the Whyre table there. That table becomes the evidence for which types to favour, and it replaces gut feel over time.
+
+## Sources
+Our own scan data (research/outliers, research/hooks/bank.md) comes first. Ideas adapted, not copied, from three MIT-licensed skill repos reviewed 1 Dec 2026: weakest-link scoring and per-type "fails when" notes (Jakeschincariol/youtube-agent-skill); the long-form first-30-seconds beat map and the Shorts loop line (sergebulaev/youtube-skills); the three-layer hook and the retention-graph shapes (vyralcontent/content-skills). None of them is installed: they target talking-head creators and their numbers are unsourced.

@@ -17,9 +17,18 @@ Real first lines from ≥5× outliers on small channels (from transcripts), and 
 
 ## Whyre results (fill in at each 48 h check)
 
-| Ep | Hook line | Type | Stayed to watch % | Avg % viewed | Views 48 h | Notes |
-|---|---|---|---|---|---|---|
-| 02 | "The people who build AI can't fully explain how it works." | Impossible / mind-bending claim | | | | published 29 Nov |
-| 03 | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." | Hidden origin story | | | | |
-| 04 | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." | News-tied mystery | | | | |
-| 01 | (see episodes/01-contactless/publish.md) | Twist fact | | | | |
+| Ep | Hook line | Type | Stayed to watch % | Avg % viewed | Graph shape | Loop? | Views 48 h | Notes |
+|---|---|---|---|---|---|---|---|---|
+| 02 | "The people who build AI can't fully explain how it works." | Impossible / mind-bending claim | | | | | | published 29 Nov |
+| 03 | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." | Hidden origin story | | | | | | |
+| 04 | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." | News-tied mystery | | | | | | |
+| 01 | (see episodes/01-contactless/publish.md) | Twist fact | | | | | | |
+
+## When each type fails (check before picking)
+- Slowed-down clock: the action isn't universal, or the time figure can't be sourced.
+- Price / comparison gap: the viewer hasn't noticed the gap themselves; the price claim varies by country (use £ and hedge).
+- Naive start: the first step is so obvious it reads as patronising; needs the title's open loop to hold.
+- Impossible claim: the proof doesn't arrive, or the claim needs hedging that kills it.
+- What happens in between: no clock or physical journey, so it becomes a concept list.
+- Belief reversal: the "myth" isn't actually widely believed.
+- Stakes for you: the cost is small or unlikely (reads as scaremongering, which Whyre avoids).

@@ -16,4 +16,4 @@
 - **YouTube, ~25 h (30 Nov 2026, 22:14):** 146 views (133 from the Shorts feed), 65.2% stayed to watch / 34.8% swiped away, watch time 1.9 h (≈47 s average per view of ~83 s, ≈56%), 3 likes, 0 subs; retention curve: not enough data yet; views still climbing steadily (not stalled, unlike TikTok).
 
 - **YouTube public, 48 h (1 Dec 2026, 21:17 UTC, YouTube Data API):** 145 views, 3 likes, 0 comments (no topic requests or confusion to read). Views roughly flat since the 25 h check (146 then; counts settle/dedupe). Studio numbers at 48 h (stayed %, avg % viewed, subs) and TikTok 48 h: requested from the user. Instagram: account disabled by Meta on 1 Dec 2026 (final, automated), so no Instagram numbers.
-
+- **TikTok, 48 h (1 Dec 2026):** unchanged since 24 h: 219 views, 10.04 s average, 2% full, 0 followers; cliff at 0:01; 98.4% For You; search 1.2% ("golden gate"). Views stopped after day 1.

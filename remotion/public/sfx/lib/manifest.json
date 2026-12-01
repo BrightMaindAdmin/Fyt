@@ -1347,6 +1347,478 @@
           "verifiedOn": "2026-11-21"
         }
       ]
+    },
+    "arcade-cracker-pop": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "01eab9263a7d74be7c0e0b1bc4ef3d6e28c8d90f3d103247a8039d7f60ef0bef",
+      "files": [
+        {
+          "path": "audio/arcade-cracker-pop-01.wav",
+          "sha256": "776518ac00b07af50d4e0611cd20aa0dcfd245924f1fbf24324d3db1a809fead",
+          "seed": 104729
+        },
+        {
+          "path": "audio/arcade-cracker-pop-02.wav",
+          "sha256": "4937327aa9e1c4d2baa8537267b5ae03b02639580459438c99fad1c2191ebc38",
+          "seed": 112920
+        },
+        {
+          "path": "audio/arcade-cracker-pop-03.wav",
+          "sha256": "a7967d6c279ecb597f5f9d50400813a2eaac3b6d4d6a8ad3e5de634af9104413",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "arcade-rocket-camera-pass-and-tail": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "61cf22e34580378f531ba034c81775408ba7518169d2c9e7524cead286586da2",
+      "files": [
+        {
+          "path": "audio/arcade-rocket-camera-pass-and-tail-01.wav",
+          "sha256": "e8abfe0fb44ea927d5e935b57e9276a28d9f6a1964bd0b2b6c0a92125d4ec3b7",
+          "seed": 104729
+        },
+        {
+          "path": "audio/arcade-rocket-camera-pass-and-tail-02.wav",
+          "sha256": "f2a2bff1fcefabebae03926874abb131911533838a2487d7a941f710a8697f47",
+          "seed": 112920
+        },
+        {
+          "path": "audio/arcade-rocket-camera-pass-and-tail-03.wav",
+          "sha256": "45a1a11b4d8b7291083730bc05ffd79e062dafd91944b8ad03a4d01f5d6f094a",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "F16 takeoff 1.WAV",
+          "author": "Sandermotions",
+          "url": "https://freesound.org/people/Sandermotions/sounds/275990/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Whistling wind at marina",
+          "author": "richwise",
+          "url": "https://freesound.org/people/richwise/sounds/796396/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "blink-teleport": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "9437c75c30a99cb91598e09716cbafd605e1ce205c2db2dc877ae07826ec71df",
+      "files": [
+        {
+          "path": "audio/blink-teleport-01.wav",
+          "sha256": "de6c6f5abced6aa8b619191ec3d5b1cb77f938f74ef39e984b1bcf541b31ea09",
+          "seed": 104729
+        },
+        {
+          "path": "audio/blink-teleport-02.wav",
+          "sha256": "d02eb0b21f85af2343d336b16e138ba38d523725bf7574a6ee0b9c877a22de91",
+          "seed": 112920
+        },
+        {
+          "path": "audio/blink-teleport-03.wav",
+          "sha256": "0de1d335c84473eb3b769a137724e70cb62e1513b22e9328963dc000800541eb",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "capacitor-charge-up": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "9e256c40af952d0c07eef8256a06361a021752e78d5f20c128ec14162bde6e42",
+      "files": [
+        {
+          "path": "audio/capacitor-charge-up-01.wav",
+          "sha256": "154cf9376644282167aa95c223ed3586637823d820a2c85b9762d3c281056af5",
+          "seed": 104729
+        },
+        {
+          "path": "audio/capacitor-charge-up-02.wav",
+          "sha256": "d389102277520bf048d4194d35e1e2dcc5e49af0f244510554f2022772b8f7a3",
+          "seed": 112920
+        },
+        {
+          "path": "audio/capacitor-charge-up-03.wav",
+          "sha256": "38dfcc2f9e82108d57de287849cef493c181ba4c427c924d07206296ee4faaed",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "debris-falling-after-a-distant-blast": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "371b18a6efccec2962433215a817ba51d299e1167a9982a56976dcb5625e1222",
+      "files": [
+        {
+          "path": "audio/debris-falling-after-a-distant-blast-01.wav",
+          "sha256": "2133647216888be2c98e95ea19aa65fcc721a5d83767e6627bd9acd6c8880ea1",
+          "seed": 104729
+        },
+        {
+          "path": "audio/debris-falling-after-a-distant-blast-02.wav",
+          "sha256": "c7d9063e165212aa7bca3a33599a28dc52da3e899781b25644e47f08c5b186c7",
+          "seed": 112920
+        },
+        {
+          "path": "audio/debris-falling-after-a-distant-blast-03.wav",
+          "sha256": "eb10bd503987c001605e6033ace4f6e318df524bbb44811ac220c595389fb177",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Foley_Rocks_Stones_Impacts_Mono.wav",
+          "author": "Nox_Sound",
+          "url": "https://freesound.org/people/Nox_Sound/sounds/567701/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "distant-blast-roll": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "3850ebdb8895d5e3cbe69325414ff260bd11bd8b0c2aaf15a2f9774cde026bac",
+      "files": [
+        {
+          "path": "audio/distant-blast-roll-01.wav",
+          "sha256": "10326721cd3c91ba329b9b8ade7afc9848344b9b8b687d46b4d4535334912536",
+          "seed": 104729
+        },
+        {
+          "path": "audio/distant-blast-roll-02.wav",
+          "sha256": "ae26c6577fe77f4e54ddcaa5731c17d8540acdf0cdc804101577c93143070154",
+          "seed": 112920
+        },
+        {
+          "path": "audio/distant-blast-roll-03.wav",
+          "sha256": "8b88c8e2d1e22f9a784ce830999945ba807b07bfa3ea631f28da8b2e3a76ad73",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Distant Gunfire",
+          "author": "iainmccurdy",
+          "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "drone-landing-gear-deploy": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "084bf743e1d7e0a622b5776c02375c4456e6370707a43ad717ee1624b04e8d36",
+      "files": [
+        {
+          "path": "audio/drone-landing-gear-deploy-01.wav",
+          "sha256": "c887ca23876d5298ecf8ad8a8e6c4bd6021cba018552c2bf572c5451f02a52fb",
+          "seed": 104729
+        },
+        {
+          "path": "audio/drone-landing-gear-deploy-02.wav",
+          "sha256": "8a765048472c5baa99155402db6e7ac1885789b1af341567ff2847d9566619b4",
+          "seed": 112920
+        },
+        {
+          "path": "audio/drone-landing-gear-deploy-03.wav",
+          "sha256": "11f33ef959018d58513b9188276334d49a80785196f09932c6cd3573a2db26aa",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Metal_Hatch_Small_Fumble_Close_01",
+          "author": "Rudmer_Rotteveel",
+          "url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/718442/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "equipment-wheel-tool-equip": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "0ed58ae405c8cdc8055dc480ed65ca2b13c940187e72b6b81faef8f17c031239",
+      "files": [
+        {
+          "path": "audio/equipment-wheel-tool-equip-01.wav",
+          "sha256": "86a3cde8cc8610311d334f920114a3b9923cdc647d6f75dd0d799fc613693bae",
+          "seed": 104729
+        },
+        {
+          "path": "audio/equipment-wheel-tool-equip-02.wav",
+          "sha256": "fc2888152a3f5d230d6555cde47888a5eb00fddda4c52e050ee8f4d49c560e8d",
+          "seed": 112920
+        },
+        {
+          "path": "audio/equipment-wheel-tool-equip-03.wav",
+          "sha256": "49ffc50c73fbb7e9cf43e83055957db853c593ddd9e11a74d24449297a3dbd76",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Normal click",
+          "author": "Breviceps",
+          "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "2 SEAT BELT CLICKS.wav",
+          "author": "metrostock99",
+          "url": "https://freesound.org/people/metrostock99/sounds/345064/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "frost-spell-cast": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "25f7e5f22e010caa147e8dcc8e53f04f4243d204c389bacfe09266b21d9c9d46",
+      "files": [
+        {
+          "path": "audio/frost-spell-cast-01.wav",
+          "sha256": "4d8330f2681fbcbc514a78ec61b1af535e1cb2708ea09e79fb897ef2f5f1bc9a",
+          "seed": 104729
+        },
+        {
+          "path": "audio/frost-spell-cast-02.wav",
+          "sha256": "cbebc2ad35c9f584b8a78429715c93bfa9e0ac5e3e3a1818dcb298b9954d484b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/frost-spell-cast-03.wav",
+          "sha256": "81cd37c8643222c1a9c2c78a60da15bde77710d5844e2ced8e6d13616dfd50f6",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "gravity-implosion-pop": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "9b40925a4e53b2a060e51da72a93e2aa83282e37d52037c1ca8cc3bf6429fbd4",
+      "files": [
+        {
+          "path": "audio/gravity-implosion-pop-01.wav",
+          "sha256": "67d6be4cfaeeb8db1a192fda3db061dca9a54f3e6edb1626153a8e9a249c9e37",
+          "seed": 104729
+        },
+        {
+          "path": "audio/gravity-implosion-pop-02.wav",
+          "sha256": "c7b53347dab294c46019c5006a55d48d2580df903805c3a01f0d3742bb67e48b",
+          "seed": 112920
+        },
+        {
+          "path": "audio/gravity-implosion-pop-03.wav",
+          "sha256": "7f762efec1e859acb5c8126cb512503cac43d8e1ea5220fb6be86e20693698ad",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "heavy-crunch-under-falling-weight": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "ab752879f81130f6beed7d91d022377670fa51b067de1ea770463239f7b3ba87",
+      "files": [
+        {
+          "path": "audio/heavy-crunch-under-falling-weight-01.wav",
+          "sha256": "9ba01ddae4e8ae160d77bec15f17b36f2916d056cf2d0b6966645e7ba81eda7d",
+          "seed": 104729
+        },
+        {
+          "path": "audio/heavy-crunch-under-falling-weight-02.wav",
+          "sha256": "8a27148fa24e3e10a68ffe07207368b80f91aee87942c00cc450fd0e96269088",
+          "seed": 112920
+        },
+        {
+          "path": "audio/heavy-crunch-under-falling-weight-03.wav",
+          "sha256": "20c6bd3fcd2e377383da1237278d38c17b948f64c2a4c5c7705a221bdee297bb",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Feet Landing On Ground",
+          "author": "elynch0901",
+          "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Cabbage being chopped 2.wav",
+          "author": "MessyAcousticApocalypse666",
+          "url": "https://freesound.org/people/MessyAcousticApocalypse666/sounds/594781/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Wooden Object Snapping",
+          "author": "CheatinSloth",
+          "url": "https://freesound.org/people/CheatinSloth/sounds/738787/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Long Wet Pepper Crunch with Rip.wav",
+          "author": "minituffy",
+          "url": "https://freesound.org/people/minituffy/sounds/385965/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "hologram-scan-ping": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "a6294c3199fb0310763a28405d7b5f199a5e4a0f47ee249cf5bb8daa5ad1c8aa",
+      "files": [
+        {
+          "path": "audio/hologram-scan-ping-01.wav",
+          "sha256": "b5a74c134940a81b87308891a27cb6449c875374149c3207aca4fcf8c24d2548",
+          "seed": 104729
+        },
+        {
+          "path": "audio/hologram-scan-ping-02.wav",
+          "sha256": "8a6d6f78b5ae672ad91d4bb07f2e5f6e9282e0d0f4dc3f2bee6972928e379575",
+          "seed": 112920
+        },
+        {
+          "path": "audio/hologram-scan-ping-03.wav",
+          "sha256": "9cc8eb804d5348e871c42aac81498d01701ce2dce5c63f5c69e8668a8564bf5e",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "jet-interior-takeoff-rumble": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "4f883539153d671d78f94b68caf9fd18a4e4f140ce970f08982acdc6d44613dc",
+      "files": [
+        {
+          "path": "audio/jet-interior-takeoff-rumble-01.wav",
+          "sha256": "bbfcc7538b6208a2d1563b8a19f572e284bbc2a75b2719ac1d42cb497ef0ceca",
+          "seed": 104729
+        },
+        {
+          "path": "audio/jet-interior-takeoff-rumble-02.wav",
+          "sha256": "d6fdb92d944246e853fe25db892f30a972a19c75b6082f6ae84e2c898f6d69c1",
+          "seed": 112920
+        },
+        {
+          "path": "audio/jet-interior-takeoff-rumble-03.wav",
+          "sha256": "18cd2c1a29af83d5844e23d8833cc1b4448f6c1d8163bf38ad2a3e9fde78dbed",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Takeoff 1 (Distant)",
+          "author": "clif_creates",
+          "url": "https://freesound.org/people/clif_creates/sounds/251973/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    "rune-puzzle-solved": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "4804bffef71811bd2f334908aa1d8ae816ca1cbaf58fda67423dcc90a7c73983",
+      "files": [
+        {
+          "path": "audio/rune-puzzle-solved-01.wav",
+          "sha256": "25e3af5c73da96b45eb8122e996b132fdb67862df558cc366b7cf190244e82fe",
+          "seed": 104729
+        },
+        {
+          "path": "audio/rune-puzzle-solved-02.wav",
+          "sha256": "72d05ef1e5c319e2843b4013cb3c650ac158fb6d151aeef38e25e78eff0bdc8a",
+          "seed": 112920
+        },
+        {
+          "path": "audio/rune-puzzle-solved-03.wav",
+          "sha256": "d6c76e0f13bc225d8a28f610a02edba25b90d5d03414fa487082faf4c0ba9db4",
+          "seed": 121111
+        }
+      ],
+      "credits": []
+    },
+    "truck-metal-collision": {
+      "loopable": false,
+      "level": "balanced",
+      "masterSha256": "b76fea7c30a2e5d95c6e4bec2c5fc4f4d86f44e24e02b64cb616d61ffd0b6028",
+      "files": [
+        {
+          "path": "audio/truck-metal-collision-01.wav",
+          "sha256": "bb3288b7e348a5e1bbdda384ab77e378b50f5a1a9274471cc3c9832d1d613411",
+          "seed": 104729
+        },
+        {
+          "path": "audio/truck-metal-collision-02.wav",
+          "sha256": "2ca37727b3711f8235114a74a0483117dd7a3d43cd1af5934f60f5d1603daf3e",
+          "seed": 112920
+        },
+        {
+          "path": "audio/truck-metal-collision-03.wav",
+          "sha256": "6d9e6d205df3f2befa24b8eba33eceb8c803f0b9563ffc3f18814ef3099302e4",
+          "seed": 121111
+        }
+      ],
+      "credits": [
+        {
+          "title": "Explosion in a can",
+          "author": "SamsterBirdies",
+          "url": "https://freesound.org/people/SamsterBirdies/sounds/587887/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Car Crash (with Glass)",
+          "author": "magnuswaker",
+          "url": "https://freesound.org/people/magnuswaker/sounds/592388/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Big Metal Chain",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/199282/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "ep06",
   "slug": "06-robots-solar-system",
-  "title": "Could robots populate the solar system?",
+  "title": "What if robots colonised the solar system?",
   "status": "draft",
   "format": {
     "width": 1080,
@@ -32,5 +32,5 @@
     "remotion_public": "remotion/public/ep06"
   },
   "composition": "ep06",
-  "music_prompt": "Instrumental background underscore for a curious science explainer short. Modern minimal electronic: soft plucked synth arpeggio, warm pads, gentle sub bass, light percussion, steady 100 BPM, inquisitive, a small lift in the middle, resolves softly at the end. No vocals, no big drops, sits under a voiceover."
+  "music_prompt": "Instrumental cinematic underscore for a short space documentary told by an older narrator. Warm analogue synth pads and a soft pulsing arpeggio, gentle sub bass, sparse felt piano notes, a sense of wonder and vast scale. Steady 90 BPM. Builds slowly in intensity through the middle, a quiet uneasy tension in the final third, then thins out to a soft unresolved pad at the end. No vocals, no drums drops, sits under a voiceover."
 }

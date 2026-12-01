@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: **all 3 blocks built** (shots 0-18), full silent-bed preview (voice only) sent 1 Dec 2026. Blocks 1-2 accepted. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
+- Stage: **v1 delivered** (`final/whyre-ep06-v1.mp4`, 88.3 s, -14.3 LUFS, -1.4 dBFS peak), 1 Dec 2026. Picture locked by the user. Next: user's notes on sound/music, then cover + post pack. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -35,4 +35,6 @@ Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) 
 - Portrait rule learned: put the two subjects of a 3D shot one above the other (camera up axis), never side by side.
 - Block 3: 2D `TreeShot` in Block3.tsx (gen 0-3 + mutant row; mutant = gen-3 node 5, amber, missing its safety part; clones jump onto originals), `GalaxyScene` (26k spiral points + 9k-point neighbourhood around our Sun, faded out beyond d≈1000 so it never reads as a second galaxy), `EarthLaunch`; last shot reuses `SwarmScene` and ends on frame 0's exact pose with eyes off → loop.
 - Lesson: a 3D pull-out between scales needs a dense intermediate layer, or mid-distance frames are empty.
-- Resume: user's notes on the full preview → SFX (Lumina first, ~30 cues) → music bed → finalize.sh → cover + post pack.
+- Sound: ~55 cues across the blocks, Lumina library first (15 new installs: rocket pass, landing gear, metal collision, debris, distant blast, frost, capacitor charge, pops, implosion pop, scan ping, blink, crunch, rumble, rune solved) plus the el/ kit. Music: bed_1 from a new cosmic prompt in episode.json (-18.3 LUFS), default ducking.
+- finalize.sh now takes `GL=swangle CONCURRENCY=4` (three.js needs a GL backend here). Full render ~9.5 min. Delivery re-encoded at CRF 26 (47 MB; CRF 22 was 83 MB, the 3D swarms are bit-hungry).
+- Resume: user's notes on v1 (sound, music level, any shot) → re-finalize as v2 → cover (`ep06-cover`, 4:5 safe) + publish.md + post pack.

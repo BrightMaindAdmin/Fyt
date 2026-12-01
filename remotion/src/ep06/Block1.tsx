@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {Captions, Cap} from '../Parts';
+import {Captions, Cap, Cue, Sfx} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {BG} from './kit3d';
 import {SwarmScene} from './swarm';
@@ -53,6 +53,27 @@ const Scene3D: React.FC<{g: number}> = ({g}) => {
   return <Cascade t={g - s5} beats={{crash: b(W5[1]), more: b(W5[8]), rocket: b(W5[12]), through: b(W5[15])}} />;
 };
 
+// sound: Lumina library first (lib/), the channel's generated kit (el/) for gaps
+const CUES: Cue[] = [
+  [0, 'lib/arcade-rocket-camera-pass-and-tail-01', 0.7], // the swarm is already flowing on frame 0
+  [SIX - 2, 'lib/clean-title-reveal-with-soft-hit-01', 0.7], // No.6 badge
+  [NOBODY - 2, 'el/whoosh_a', 0.6], [PLANNED - 2, 'lib/truck-metal-collision-01', 0.3], [FOR - 2, 'el/whoosh_b', 0.6], // flashes
+  [s1 + 2, 'lib/drone-landing-gear-deploy-01', 0.6], // thrusters, touchdown
+  [W1[6] - 6, 'lib/power-core-spool-up-01', 0.45], // drill
+  [W1[7], 'lib/modular-prop-insert-and-retention-click-01', 0.6], // build
+  [W1[9], 'lib/capacitor-charge-up-01', 0.5], // the copy's eye switches on
+  [W1[10] - 2, 'lib/arcade-cracker-pop-01', 0.5], [W1[10] + 6, 'lib/arcade-cracker-pop-02', 0.5, 1.15], [W1[10] + 14, 'lib/arcade-cracker-pop-03', 0.5, 1.3], // 2-4-8-16
+  [ONE - 1, 'lib/cinematic-chapter-card-thump-01', 0.8],
+  [s2 + 20, 'lib/healing-spell-bloom-01', 0.35], // lights fill the sky
+  [MILLIONS, 'lib/coin-counter-count-batch-01', 0.4], // streaks pile up
+  [TWO - 1, 'lib/cinematic-chapter-card-thump-02', 0.8],
+  [W4[6], 'lib/distant-blast-roll-01', 0.5], // "Forever."
+  [W5[1] - 1, 'lib/truck-metal-collision-02', 0.6], // the first crash
+  [W5[8], 'lib/debris-falling-after-a-distant-blast-01', 0.6], // more crashes
+  [W5[12] - 4, 'lib/arcade-rocket-camera-pass-and-tail-02', 0.5], // rocket rises
+  [W5[15], 'lib/distant-blast-roll-02', 0.7], // ...and is destroyed
+];
+
 export const Block1: React.FC = () => {
   const g = useCurrentFrame();
   const flat = g >= s3 && g < s4;
@@ -76,6 +97,7 @@ export const Block1: React.FC = () => {
       <NumberStamp f={g} at={ONE - 1} k={1} />
       <NumberStamp f={g} at={TWO - 1} k={2} />
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

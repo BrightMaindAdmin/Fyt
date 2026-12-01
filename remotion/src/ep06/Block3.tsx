@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {Captions, Cap} from '../Parts';
+import {Captions, Cap, Cue, Sfx} from '../Parts';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
@@ -172,6 +172,26 @@ const Scene3D: React.FC<{g: number}> = ({g}) => {
   return <SwarmScene f={30 - left} camF={-left * 0.5} eye={(i) => (rnd(i, 9) < off ? 0 : 1)} />;
 };
 
+const CUES: Cue[] = [
+  [FIVE - 1, 'lib/cinematic-chapter-card-thump-02', 0.8],
+  [24, 'lib/menu-confirm-pluck-01', 0.4], // the tree splits
+  [ERRORS, 'lib/console-error-buzz-01', 0.3],
+  [SKIPS, 'lib/arcade-cracker-pop-01', 0.5], [SAFETY + 4, 'el/zip', 0.5], // safety part off, struck through
+  [COPIES - 2, 'lib/menu-item-snaps-into-a-slot-01', 0.45], [COPIES + 6, 'lib/menu-item-snaps-into-a-slot-02', 0.45, 1.2],
+  [EATING - 4, 'lib/heavy-crunch-under-falling-weight-02', 0.45], [EATING + 14, 'lib/heavy-crunch-under-falling-weight-03', 0.45, 1.1],
+  [SIX + 2, 'lib/short-zoom-out-whoosh-02', 0.6], [SIX + 8, 'lib/cinematic-chapter-card-thump-03', 0.9], // pull out to the galaxy
+  [SPREAD, 'lib/power-core-spool-up-02', 0.5], [SPREAD + 30, 'lib/data-visualization-rising-accent-01', 0.5], // the wave
+  [YEARS + 8, 'lib/rune-puzzle-solved-01', 0.5], // counter lands
+  [BLINK - 3, 'lib/blink-teleport-01', 0.7],
+  [ANYONE, 'lib/hologram-scan-ping-01', 0.5], [ANYWHERE, 'lib/hologram-scan-ping-02', 0.5],
+  [BUILT, 'lib/wide-product-reveal-swell-02', 0.5], // their waves
+  [THEIR, 'lib/short-zoom-out-whoosh-03', 0.6, 0.8], // dive home
+  [ARENT, 'lib/gravity-implosion-pop-01', 0.7], // ghosts gone
+  [s18, 'lib/arcade-rocket-camera-pass-and-tail-03', 0.5], // our swarm launches
+  [OR - 2, 'el/whoosh_b', 0.4],
+  [STOPS, 'lib/survey-drone-bay-loses-power-02', 0.5], [OURS - 6, 'lib/cooling-fan-spinning-down-01', 0.5], [OURS + 8, 'el/power_down', 0.6], // eyes go out
+];
+
 export const Block3: React.FC = () => {
   const g = useCurrentFrame();
   const flat = g < s14;
@@ -221,6 +241,7 @@ export const Block3: React.FC = () => {
       <NumberStamp f={g} at={FIVE - 1} k={5} />
       <NumberStamp f={g} at={SIX + 8} k={6} />
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
-import {Captions, Cap} from '../Parts';
+import {Captions, Cap, Cue, Sfx} from '../Parts';
 import {CUT} from '../brand';
 import {ANTON} from '../fonts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
@@ -77,6 +77,24 @@ const Scene3D: React.FC<{g: number}> = ({g}) => {
   return <EarthFreeze t={g - s10} beats={{enough: b(W10[1]), earth: b(W10[4]), cold: b(W10[6]), dark: b(W10[8])}} />;
 };
 
+const CUES: Cue[] = [
+  [THREE_ - 1, 'lib/cinematic-chapter-card-thump-03', 0.8],
+  [s6 + 4, 'lib/jet-interior-takeoff-rumble-01', 0.35], // the swarm grinds through the belt
+  [WEIGHS, 'lib/rotary-dial-reaches-its-end-stop-01', 0.6], // the balance tips
+  [FOUR - 2, 'lib/clean-title-reveal-with-soft-hit-02', 0.6], // 4%
+  [ROBOTS, 'lib/arcade-cracker-pop-02', 0.45, 1.1], [ROBOTS + 14, 'lib/arcade-cracker-pop-03', 0.45, 1.3],
+  [FAST, 'el/whoosh_c', 0.6],
+  [FOUR_ - 1, 'lib/cinematic-chapter-card-thump-01', 0.8],
+  [s8 + 4, 'lib/heavy-crunch-under-falling-weight-01', 0.5], // peeling Mercury
+  [W9[4] - 2, 'lib/scanner-focus-acquired-01', 0.6], // target lock
+  [W9[5] - 6, 'lib/short-zoom-out-whoosh-01', 0.5], // pull back to the Sun
+  [W9[10] - 2, 'lib/paper-cutaway-split-view-slide-01', 0.6], // cutaway
+  [W9[13] + 8, 'el/whoosh_a', 0.4], // the stream leaves Mercury
+  [W9[20] - 10, 'lib/wide-product-reveal-swell-01', 0.5], // the ring completes
+  [W10[1], 'lib/survey-drone-bay-loses-power-01', 0.5], // the Sun dims
+  [W10[4], 'lib/frost-spell-cast-01', 0.6], // frost
+];
+
 export const Block2: React.FC = () => {
   const g = useCurrentFrame();
   const flat = g >= s7 && g < s8;
@@ -98,6 +116,7 @@ export const Block2: React.FC = () => {
       <NumberStamp f={g} at={THREE_ - 1} k={3} />
       <NumberStamp f={g} at={FOUR_ - 1} k={4} />
       <Captions caps={CAPS} />
+      <Sfx cues={CUES} />
     </AbsoluteFill>
   );
 };

@@ -21,7 +21,7 @@ SETTINGS
 Thumbnail: ep04-cover.png (custom thumbnails work now the channel is verified)
 Made for Kids: No
 Altered content: No (animated diagrams)
-Visibility: Public (or schedule for ~21:15 UK, before 9 Dec)
+Visibility: Public, now
 
 PIN THIS COMMENT AFTER POSTING
 Comment HUMAN if you'd still pick a person 👇 And what should we explain next: how AI clones a voice, or how it can hear what you type?

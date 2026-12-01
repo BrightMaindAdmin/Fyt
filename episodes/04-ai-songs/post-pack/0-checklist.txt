@@ -1,6 +1,6 @@
-POSTING ep04 (by 8 Dec, ~21:15 UK; Tidal starts deleting on 9 Dec)
+POSTING ep04 (NOW, 1 Dec; Tidal starts deleting on 9 Dec)
 
-Files: whyre-ep04-ai-songs.mp4 (in ../final/), ep04-cover.png (cover for all platforms)
+Files: whyre-ep04-ai-songs.mp4 (in ../final/), ep04-cover.png (cover for all platforms; rebuilt 1 Dec to sit inside Instagram's 4:5 crop)
 
 1. YouTube Shorts: paste from 1-youtube.txt, upload ep04-cover.png as the thumbnail, pin the comment.
 2. TikTok: paste from 2-tiktok.txt; cover: Upload > ep04-cover.png.

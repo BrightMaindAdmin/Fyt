@@ -19,7 +19,7 @@ Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") +
 | 11 | So your messages are safe. But for the first time, an AI found new maths in the lock itself. | reframe | "safe from this" fair; "for the first time" ⚑ risky: earlier AI maths results exist; change to "an AI found new maths in the lock itself" without "first time" unless sourced |
 | 12 | A crack nobody can use. Found by a machine. | last line → loops to line 0 | — |
 
-Visual sketch (to detail after approval): bright kitchen phone ↔ bank building, the key as an amber token; padlock opens to reveal a 2D dot grid with the key near one dot; the grid explodes into depth (stacked translucent grids, a "768" counter); a tiny quantum chip wanders and gets lost; the Claude paper stack lands (283 pages); a crack draws across the lock; "2^1000" number unrolls into a 300-digit ribbon that dwarfs an 80-digit "atoms" ribbon.
+Visual sketch (superseded by the shot list below): bright kitchen phone ↔ bank building, the key as an amber token; padlock opens to reveal a 2D dot grid with the key near one dot; the grid explodes into depth (stacked translucent grids, a "768" counter); a tiny quantum chip wanders and gets lost; the Claude paper stack lands (283 pages); a crack draws across the lock; "2^1000" number unrolls into a 300-digit ribbon that dwarfs an 80-digit "atoms" ribbon.
 
 ## Fact-check (script v2, 1 Dec 2026)
 Primary sources unreachable from the container (cirg.org blocked by the proxy; Anthropic's 30 Nov post not found at guessable URLs). Verdicts rest on multiple consistent secondary reports quoting the primary texts. Recheck against cirg.org/statements/1 and Anthropic's papers if the user can open them.
@@ -43,3 +43,20 @@ Primary sources unreachable from the container (cirg.org blocked by the proxy; A
 
 - 1 Dec (user): recency shown without slowing the hook: on-screen source tag from frame 0 "Anthropic research · 30 Nov 2026"; line 7 says the date instead of "This week" (stays true for search viewers). Line 7 re-voiced (lines/L07).
 - 1 Dec: line 0 re-voiced as "AI has just found…" (the user heard "A.. I just"; measured a 0.26 s gap inside "AI"; five wordings tested, this one had no dip).
+
+## Shots (bright 2D, built 1 Dec 2026; times from vo.ts)
+| # | Time | Visual | Motion | Caption key |
+|---|---|---|---|---|
+| 0 | 0.0–7.4 | **Frame 0, mid-action:** kitchen wall, phone centre, a big padlock on its screen, an amber crack already spreading across it (crack sound on frame 0). Title band "AI FOUND A CRACK / IN THE LOCK" + source tag "Anthropic research · 30 Nov 2026". "steps… atoms": cold-open flash of line 9-10: a wall of digits floods in ("STEPS: 300 DIGITS") beside a small "ATOMS: 80 DIGITS" block. | crack draws on; digits scroll | *crack* · *atoms* |
+| 1 | 7.8–12.1 | Phone (left) and a bank (right) on a table line, a wire between; an amber key token travels both ways; both end up holding a key. | key rides the wire | *secret key* |
+| 2 | 12.5–16.9 | The key drops into an old padlock stamped with huge numbers; a laptop bumps it and bounces off. | drop, bounce | *maths* |
+| 3 | 17.3–21.8 | A quantum chip (gold chandelier) lowers; the old lock shatters. "New lock": a padlock with a grid face slides in. | descend, shatter, slide | *quantum computer* · *new lock* |
+| 4 | 22.2–27.1 | Push into the lock face: a 2D dot grid; the key glows near (not on) one dot; a magnifier ring snaps to the nearest dot, tick. | push-in, snap | *near a point* · *easy* |
+| 5 | 27.4–33.1 | The grid multiplies into fanned layers; counter DIMENSIONS 2 → 768; arrows burst in every direction. | fan out, count | *768 dimensions* |
+| 6 | 33.4–37.8 | The quantum chip wanders a looping path, question marks pop. Browser window with padlock + "ML-KEM" chip, tag "default in Chrome since Nov 2024". | wander; window pops | *lost* · *browser* |
+| 7 | 38.1–44.4 | Date chip "30 NOV 2026"; a paper stack slams down "283 PAGES · research version of Claude"; an amber shortcut cuts straight through the layered grid. | slam, draw | *30 November* · *shortcut* |
+| 8 | 44.8–50.4 | Three reviewer badges tick CHECKED; stamp GALACTIC. | ticks, stamp | *checked* · *galactic* |
+| 9 | 50.8–59.3 | Small lock "smallest version"; big "2^1000"; the digit ribbon unspools to fill the stage (302 digits) with a counter "DIGITS: 302". | unspool | *2^1000* · *300 digits* |
+| 10 | 59.7–63.2 | An "ATOMS IN THE UNIVERSE" block of 81 digits slides in: a tiny strip next to the wall. | slide, compare | *80 digits* |
+| 11 | 63.6–68.4 | Back to the phone: the padlock closes, messages flow in; then a hairline amber crack glows inside the lock face. | close, glow | *safe* · *new maths* |
+| 12 | 68.8–71.7 | Camera on the hairline crack; tiny tag "found by Claude"; the last frame matches frame 0 (loop). | slow push | *nobody can use* |

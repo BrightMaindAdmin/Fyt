@@ -30,9 +30,19 @@ import {Pilot as E4, PILOT_FRAMES as E4_F} from './ep04/Pilot';
 import {Ep01ThumbA, Ep01ThumbB} from './thumbs/Ep01Thumb';
 import {StyleDark, StyleBright, STYLE_FRAMES} from './stylelab/Flat';
 import {StyleDiorama} from './stylelab/Diorama';
+import {Block0 as E5B0, BLOCK0_FRAMES as E5B0_F} from './ep05/Block0';
+import {Block1 as E5B1, BLOCK1_FRAMES as E5B1_F} from './ep05/Block1';
+import {Block2 as E5B2, BLOCK2_FRAMES as E5B2_F} from './ep05/Block2';
+import {Block3 as E5B3, BLOCK3_FRAMES as E5B3_F} from './ep05/Block3';
+import {Pilot as E5, PILOT_FRAMES as E5_F} from './ep05/Pilot';
 export const Root: React.FC = () => (
   <>
   <Composition id="style-dark" component={StyleDark} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ep05" component={E5} durationInFrames={E5_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep05-b3" component={E5B3} durationInFrames={E5B3_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep05-b2" component={E5B2} durationInFrames={E5B2_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep05-b1" component={E5B1} durationInFrames={E5B1_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep05-b0" component={E5B0} durationInFrames={E5B0_F} fps={30} width={1080} height={1920} />
   <Composition id="style-3d" component={StyleDiorama} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="style-bright" component={StyleBright} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />

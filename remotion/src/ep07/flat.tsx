@@ -8,7 +8,8 @@ import {FONT} from '../Parts';
 import {rnd} from '../ep06/kit3d';
 
 export const INK = '#04191C';
-export const PAPER_BG = 'radial-gradient(ellipse at 50% 40%, #FFF8EC 0%, #F6E7CF 55%, #EFD3AE 100%)';
+// night palette (user, 1 Dec 2026): light UI cards and the maze card sit on the deep teal night
+export const PAPER_BG = 'radial-gradient(ellipse at 50% 40%, #134E55 0%, #0B3A40 45%, #021012 100%)';
 export const sp = (f: number, cfg = {damping: 12, stiffness: 220}) => (f < 0 ? 0 : spring({frame: f, fps: 30, config: cfg}));
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 const smooth = (t: number) => { const u = clamp01(t); return u * u * (3 - 2 * u); };
@@ -149,6 +150,7 @@ export const Maze: React.FC<{t: number; shortcut: number; label: number}> = ({t,
           {head ? <circle cx={cx(head[1])} cy={cy(head[0])} r={16} fill="#2E7F8C" stroke={INK} strokeWidth={5} /> : null}
           {beam > 0 ? (
             <g>
+              <line x1={sx} y1={sy} x2={bx} y2={by} stroke={CUT.amber} strokeWidth={70} strokeLinecap="round" opacity={0.25} />
               <line x1={sx} y1={sy} x2={bx} y2={by} stroke={CUT.amber} strokeWidth={26} strokeLinecap="round" />
               <line x1={sx} y1={sy} x2={bx} y2={by} stroke="#FFF1C8" strokeWidth={8} strokeLinecap="round" />
             </g>
@@ -156,7 +158,7 @@ export const Maze: React.FC<{t: number; shortcut: number; label: number}> = ({t,
           <circle cx={ex} cy={ey} r={62} fill="#FFFDF7" />
           <LockIcon x={ex} y={ey + 6} s={0.9} open={lockOpen} />
         </g>
-        <text x={540} y={420} textAnchor="middle" fontFamily={ANTON} fontSize={62} letterSpacing={3} fill={INK} opacity={clamp01((t - label + 4) / 8)}>THE MATHS INSIDE THE LOCK</text>
+        <text x={540} y={420} textAnchor="middle" fontFamily={ANTON} fontSize={62} letterSpacing={3} fill="#E8F3EE" opacity={clamp01((t - label + 4) / 8)}>THE MATHS INSIDE THE LOCK</text>
         {beam > 0.2 ? <text x={540} y={1380} textAnchor="middle" fontFamily={ANTON} fontSize={84} letterSpacing={3} fill={CUT.amber} stroke={INK} strokeWidth={8} style={{paintOrder: 'stroke'}}>SHORTCUT</text> : null}
       </svg>
     </AbsoluteFill>

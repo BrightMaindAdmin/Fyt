@@ -19,11 +19,17 @@ const BLOCKS = [
 // grows as blocks are added; the finished ad is 45s (1350 frames)
 export const AD_FRAMES = BLOCKS[BLOCKS.length - 1].from + BLOCKS[BLOCKS.length - 1].frames;
 
-export const Ad916: React.FC = () => (
+// 30s cut: opens on "Eve is personalized matchmaking for over fifties." (line 4) and runs to the end card.
+export const CUT30_FROM = EVE_START;
+
+// from: start the ad part-way through (a cut-down). Blocks that end before it are skipped; the Eve block starts cold.
+export const Ad916: React.FC<{from?: number}> = ({from = 0}) => (
   <AbsoluteFill>
-    {BLOCKS.map(({from, frames, C}, i) => (
-      <Sequence key={i} from={from} durationInFrames={frames}><C /></Sequence>
-    ))}
-    <EveSound />
+    <Sequence from={-from} layout="none">
+      {BLOCKS.filter((b) => b.from + b.frames > from).map(({from: at, frames, C}, i) => (
+        <Sequence key={i} from={at} durationInFrames={frames}>{C === EveBlock && from >= EVE_START ? <EveBlock cold /> : <C />}</Sequence>
+      ))}
+      <EveSound from={from} />
+    </Sequence>
   </AbsoluteFill>
 );

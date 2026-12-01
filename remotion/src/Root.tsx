@@ -30,7 +30,7 @@ import {Lives as EveLives, LIVES_FRAMES as EVE_LIVES_F} from './ads/eve/Lives';
 import {Apart as EveApart, APART_FRAMES as EVE_APART_F} from './ads/eve/Apart';
 import {EveBlock, EVE_FRAMES as EVE_B3_F} from './ads/eve/EveBlock';
 import {Together as EveTogether, TOGETHER_FRAMES as EVE_TOG_F} from './ads/eve/Together';
-import {Ad916 as EveAd916, AD_FRAMES as EVE_AD_F} from './ads/eve/Ad';
+import {Ad916 as EveAd916, AD_FRAMES as EVE_AD_F, CUT30_FROM as EVE_CUT30} from './ads/eve/Ad';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />
@@ -67,6 +67,7 @@ export const Root: React.FC = () => (
   <Composition id="eve-916-b3" component={EveBlock} durationInFrames={EVE_B3_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-916-b4" component={EveTogether} durationInFrames={EVE_TOG_F} fps={30} width={1080} height={1920} />
   <Composition id="eve-ad-916" component={EveAd916} durationInFrames={EVE_AD_F} fps={30} width={1080} height={1920} />
+  <Composition id="eve-ad-916-30" component={EveAd916} durationInFrames={EVE_AD_F - EVE_CUT30} fps={30} width={1080} height={1920} defaultProps={{from: EVE_CUT30}} />
   <Composition id="eve-faces" component={EveFaces} durationInFrames={1} fps={30} width={1920} height={1080} />
   </>
 );

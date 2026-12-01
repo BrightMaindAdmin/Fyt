@@ -47,9 +47,10 @@ const Logo: React.FC<{w: number; color: string}> = ({w, color}) => (
 );
 
 // ---------- A: brand ----------
-const SceneA: React.FC<{g: number}> = ({g}) => {
+const SceneA: React.FC<{g: number; cold?: boolean}> = ({g, cold = false}) => {
   const pop = usePop();
-  const ls = pop(g, Math.round(VO_LINES[4].t0) - 2, 11);
+  // cold start: the logo is already mid-pop on frame 0, so the cut's first frame (often the cover image) shows the brand
+  const ls = pop(g, cold ? EVE_START - 7 : Math.round(VO_LINES[4].t0) - 2, 11);
   const ts = pop(g, Math.round(VO_LINES[4].words[2]) - 2, 15);
   const hearts = Array.from({length: 9});
   return (
@@ -231,11 +232,12 @@ const SceneC: React.FC<{g: number}> = ({g}) => {
   );
 };
 
-export const EveBlock: React.FC = () => {
+// cold: start straight on the olive brand screen (used by the 30s cut, which opens here) instead of irising in from the map
+export const EveBlock: React.FC<{cold?: boolean}> = ({cold = false}) => {
   const local = useCurrentFrame();
   const g = local + EVE_START;
   // olive iris opens from the middle of the five-mile line
-  const iris = interpolate(local, [0, 16], [0, 1], {...clamp, easing: Easing.bezier(0.6, 0, 0.3, 1)});
+  const iris = cold ? 1 : interpolate(local, [0, 16], [0, 1], {...clamp, easing: Easing.bezier(0.6, 0, 0.3, 1)});
   const r = iris * Math.hypot(W, H);
   // A -> B: olive slides up; B -> C: push left
   const ab = interpolate(g, [B_AT, B_AT + 14], [0, 1], {...clamp, easing: Easing.bezier(0.6, 0, 0.3, 1)});
@@ -249,7 +251,7 @@ export const EveBlock: React.FC = () => {
       {g >= B_AT && bc < 1 && <AbsoluteFill style={{transform: `translateX(${-bc * W}px)`}}><SceneB g={g} /></AbsoluteFill>}
       {ab < 1 && (
         <AbsoluteFill style={{clipPath: `circle(${r}px at ${LINE_MID[0]}px ${LINE_MID[1]}px)`, transform: `translateY(${-ab * H}px)`}}>
-          <SceneA g={g} />
+          <SceneA g={g} cold={cold} />
         </AbsoluteFill>
       )}
     </AbsoluteFill>

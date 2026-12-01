@@ -65,11 +65,12 @@ const musicVol = (f: number) => {
   return v * Math.min(1, f / 6, Math.max(0, (AD_TOTAL - f) / 36));
 };
 
-export const EveSound: React.FC = () => (
+// from: the frame a cut-down starts at. Earlier cues are dropped and the music fades in over 0.4s.
+export const EveSound: React.FC<{from?: number}> = ({from = 0}) => (
   <>
     <Audio src={staticFile('ads-eve/vo.mp3')} />
-    <Audio src={staticFile('ads-eve/music.mp3')} volume={musicVol} />
-    {CUES.map(([f, id, v, rate = 1], i) => (
+    <Audio src={staticFile('ads-eve/music.mp3')} volume={(f) => musicVol(f) * (from ? Math.min(1, Math.max(0, f - from) / 12) : 1)} />
+    {CUES.filter(([f]) => f >= from).map(([f, id, v, rate = 1], i) => (
       <Sequence key={i} from={Math.max(0, r(f))} durationInFrames={160}><Audio src={src(id)} volume={v * SFX_GAIN} playbackRate={rate} /></Sequence>
     ))}
   </>

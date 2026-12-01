@@ -104,6 +104,7 @@ Rule: every title + thumbnail pair must carry an **outcome** or an **open loop**
 - One subject, one highlighted part. No numbered callouts on thumbnails (too fine at phone size; they belong in the video).
 - The text adds tension to the image, it doesn't caption it. Test: does text + image make the viewer need the title or the click?
 - Check every thumbnail at phone size (about 160px wide) before publishing.
+- **Covers are built, not grabbed:** one 1080x1920 cover per episode with title, tag and object inside the centre 4:5 crop (y 285-1635), so Instagram's feed (4:5) and profile grid (3:4) and TikTok's grid (3:4) never cut the text. Instagram covers can only be set in the phone app during upload.
 
 ## Production pipeline (per video)
 Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (steps, commands, gates, lessons). Short version: topic → **packaging angle first** (title + thumbnail text, see Packaging) → script with cold open that pays it off → fact-check → shot list → voice first (ElevenLabs, timestamps) → build in blocks timed to the voice → sound (Lumina library first) → music bed → finalize at -14 LUFS → user lock → package and publish (`publish.md` per episode). Each episode lives in `episodes/<NN-slug>/`; `episodes/_template/` starts a new one.

@@ -35,9 +35,11 @@ import {Block1 as E5B1, BLOCK1_FRAMES as E5B1_F} from './ep05/Block1';
 import {Block2 as E5B2, BLOCK2_FRAMES as E5B2_F} from './ep05/Block2';
 import {Block3 as E5B3, BLOCK3_FRAMES as E5B3_F} from './ep05/Block3';
 import {Pilot as E5, PILOT_FRAMES as E5_F} from './ep05/Pilot';
+import {Ep05Cover} from './ep05/Cover';
 export const Root: React.FC = () => (
   <>
   <Composition id="style-dark" component={StyleDark} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ep05-cover" component={Ep05Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep05" component={E5} durationInFrames={E5_F} fps={30} width={1080} height={1920} />
   <Composition id="ep05-b3" component={E5B3} durationInFrames={E5B3_F} fps={30} width={1080} height={1920} />
   <Composition id="ep05-b2" component={E5B2} durationInFrames={E5B2_F} fps={30} width={1080} height={1920} />

@@ -6,7 +6,7 @@ Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packa
 |---|---|
 | Shorts title (≤60 chars, repeats the cold open's promise) | |
 | Alternative title (for a later test) | |
-| Thumbnail text (2-3 words, Anton) + source frame | |
+| Thumbnail / cover (2-3 words, Anton): `Cover.tsx`, everything inside the 4:5 crop y 285-1635 (Instagram) | |
 | Hashtags (3-5) | |
 | TikTok caption (end on the comment question: TikTok often won't let new accounts pin their own comment) | |
 | Pinned comment | |

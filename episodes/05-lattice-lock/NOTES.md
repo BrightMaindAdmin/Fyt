@@ -12,5 +12,8 @@
 
 - Frame 0 source tag: "Anthropic research · 30 Nov 2026"; line 7 states the date (user, 1 Dec).
 
+- Cover rebuilt 1 Dec as `remotion/src/ep05/Cover.tsx` (composition ep05-cover): the first cover (a video frame) lost its title in Instagram's crop.
+- Posting 1 Dec (user), together with ep04.
+
 ## Resume here
 User posts → record time + links → 48 h and 7 d check-ins → log the hook result in research/hooks/bank.md.

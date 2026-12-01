@@ -1,6 +1,6 @@
 POSTING ep05 (NOW: news from 30 Nov 2026; sooner is better)
 
-Files: ../final/whyre-ep05-lattice-lock.mp4, ep05-cover.png (cover for all platforms)
+Files: ../final/whyre-ep05-lattice-lock.mp4, ep05-cover.png (cover for all platforms; built inside the Instagram 4:5 / TikTok 3:4 crops)
 
 1. YouTube Shorts: paste from 1-youtube.txt, upload ep05-cover.png as the thumbnail, publish, pin the comment.
 2. TikTok: paste from 2-tiktok.txt; cover: Upload > ep05-cover.png; AI label on.

@@ -16,7 +16,7 @@ What if we sent out robots that mine asteroids and build copies of themselves? S
 Sources: see 1-youtube.txt (every claim is in shot_list.md's fact-check table, incl. the Dramatised rows).
 
 ## Posting
-- Slot: **Wed 2 Dec 2026, ~12:00 UK** (same time of day as ep04/ep05, about a day after them).
+- Slot: **Tue 1 Dec 2026, 19:00-21:00 UK** (user wanted it out tonight; posting time matters little for Shorts, and ep06 is a new format so the like-for-like comparison is already broken).
 - YouTube Shorts + TikTok + Instagram Reels + X, same day, manual upload.
 - AI disclosure: YouTube "altered content" = No (stylised animation, nothing realistic); TikTok AI-generated label = On (AI voiceover); AI voice named in the description (monetisation safeguard, CHANNEL.md).
 

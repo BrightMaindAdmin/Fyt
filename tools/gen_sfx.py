@@ -37,7 +37,7 @@ for n in names:
     d,p=SFX[n]
     body={"text":p,"duration_seconds":max(0.5,d),"prompt_influence":0.6}
     req=urllib.request.Request("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128",data=json.dumps(body).encode(),
-        headers={"xi-api-key":"proxy-injected","Content-Type":"application/json"})
+        headers={"xi-api-key":os.environ.get("ELEVENLABS_API_KEY","proxy-injected"),"Content-Type":"application/json"})
     try:
         open(os.path.join(OUT,n+'.mp3'),'wb').write(urllib.request.urlopen(req,timeout=120).read()); print('ok',n)
     except urllib.error.HTTPError as e:

@@ -55,7 +55,7 @@ const Scene: React.FC<{g: number}> = ({g}) => {
   const qDown = lerp(g, QUANTUM - 8, QUANTUM + 12, -500, 420, inOut);
   const shatter = lerp(g, COULD - 2, COULD + 16, 0, 1);
   const qOut = lerp(g, SWITCHING - 8, SWITCHING + 4, 1, 0);
-  const newIn = lerp(g, NEW - 10, NEW + 8, 0, 1, inOut);
+  const newIn = lerp(g, SWITCHING - 6, NEW + 4, 0, 1, inOut);
   const show1 = 1 - l2;
   return (
     <AbsoluteFill>

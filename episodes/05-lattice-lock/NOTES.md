@@ -1,7 +1,7 @@
 # NOTES: ep05 "AI found a crack in the lock that protects your messages"
 
 ## Status
-- Stage: script v1 drafted 1 Dec 2026, **awaiting the user's approval**. News-tied (Anthropic lattice papers, 30 Nov 2026): aim to post by 4 Dec. Posts before the ChatGPT episode, which became ep06 (renumbered 1 Dec at the user's request).
+- Stage: **v2 rendered 1 Dec 2026** (`final/whyre-ep05-v2.mp4`, 72.9 s, -14.3 LUFS, -1.5 dBFS), awaiting the user's lock. Voice approved; script v2 fact-checked. News-tied (Anthropic lattice papers, 30 Nov 2026): aim to post by 4 Dec. Posts before the ChatGPT episode, which became ep06 (renumbered 1 Dec at the user's request).
 - Style: bright 2D (provisional, 1 Dec).
 
 ## Decisions
@@ -12,4 +12,4 @@
 - Frame 0 source tag: "Anthropic research · 30 Nov 2026"; line 7 states the date (user, 1 Dec).
 
 ## Resume here
-Approval → fact-check every ⚑ in shot_list.md (primary: Anthropic papers + CIRG statement) → shot list visuals → voice.
+User reviews v2 → fixes → lock → publish.md + post pack (title idea: "AI Found a Crack in the Lock on Your Messages"; description must carry the date, CIRG quote and sources).

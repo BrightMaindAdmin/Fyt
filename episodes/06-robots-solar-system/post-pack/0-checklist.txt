@@ -1,0 +1,10 @@
+POSTING ep06 (Wed 2 Dec 2026, ~12:00 UK: same time of day as ep04/ep05)
+
+Files: ../final/whyre-ep06-v1.mp4, ep06-cover.png (cover for every platform; built inside the Instagram 4:5 / TikTok 3:4 crops)
+
+1. YouTube Shorts: paste from 1-youtube.txt, upload ep06-cover.png as the thumbnail, Altered content = No, publish, pin the comment.
+2. TikTok: paste from 2-tiktok.txt; cover: Upload > ep06-cover.png; AI-generated content label ON.
+3. Instagram Reels: in the PHONE APP, paste from 3-instagram.txt, set the cover from the camera roll.
+4. X: post from 4-x.txt with the video attached; sources in a reply.
+5. Tell Claude the posting time (for the 48 h / 7 d check-ins).
+6. Reply to the first "where are they?" guesses quickly: they're the topic list for the next what-ifs.

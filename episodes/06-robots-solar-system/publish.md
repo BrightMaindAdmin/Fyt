@@ -1,27 +1,25 @@
-# Publish: <epNN> <title>
+# Publish: ep06 "What if robots colonised the solar system?"
 
-Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packaging, Thumbnails. Every claim here must be in the fact-check table.
+Status: **v1 locked 1 Dec 2026**. Paste-ready files in `post-pack/`. First episode of the "What if" format (CHANNEL.md pivot).
 
 | Field | Text |
 |---|---|
-| Shorts title (≤60 chars, repeats the cold open's promise) | |
-| Alternative title (for a later test) | |
-| Thumbnail / cover (2-3 words, Anton): `Cover.tsx`, everything inside the 4:5 crop y 285-1635 (Instagram) | |
-| Hashtags (3-5) | |
-| TikTok caption (end on the comment question: TikTok often won't let new accounts pin their own comment) | |
-| Pinned comment | |
-| Instagram Reels caption (hook in the first ~125 chars; sources → "YouTube description, link in bio"; end on a question; 4-5 hashtags) | |
+| Shorts title | What If Robots Colonised the Solar System? (42) |
+| Alternative title (later test) | Self-Copying Robots Would Fill the Galaxy. So Where Are They? (58) |
+| Thumbnail / cover | "WHAT IF / ROBOTS COLONISED THE SOLAR SYSTEM?" + "No.6 = 🤯" over the cold-open swarm → `post-pack/ep06-cover.png` (`ep06-cover`, checked inside the 4:5 and 3:4 crops and at 160 px) |
+| Hashtags | #space #robots #whatif #fermiparadox #science |
+| Comment ask | "Where are everyone else's robots? Best guess 👇" + next topic: "AI proves P = NP, or something else?" |
 
-## Description
-<2-3 plain sentences: what the viewer will understand.>
+## Description (also in 1-youtube.txt)
+What if we sent out robots that mine asteroids and build copies of themselves? Six things nobody planned for, from streaks across the night sky to the biggest silent clue in astronomy. Speculation on purpose: the outcomes are pushed to the extreme, the science underneath is real.
 
-Sources: <links for the surprising claims>
+Sources: see 1-youtube.txt (every claim is in shot_list.md's fact-check table, incl. the Dramatised rows).
 
 ## Posting
-- Slot: <day, time>; same time of day as the previous video, about a day after it.
-- YouTube Shorts + TikTok + Instagram Reels, same day. Upload manually.
-- AI disclosure: YouTube "altered content" = No (animated diagrams, not realistic); TikTok "AI-generated content" label = On (AI voiceover counts as realistic audio there); answer honestly if asked.
+- Slot: **Wed 2 Dec 2026, ~12:00 UK** (same time of day as ep04/ep05, about a day after them).
+- YouTube Shorts + TikTok + Instagram Reels + X, same day, manual upload.
+- AI disclosure: YouTube "altered content" = No (stylised animation, nothing realistic); TikTok AI-generated label = On (AI voiceover); AI voice named in the description (monetisation safeguard, CHANNEL.md).
 
 ## After posting
 - Links: YouTube <url>, TikTok <url>
-- 48h / 7d: % stayed (vs swiped), average % viewed, shares and subs per 1,000 views
+- 48h / 7d: stayed-to-watch %, average % viewed, graph shape (does No.6 hold people to the end?), loop replays, shares and subs per 1,000 views → research/hooks/bank.md.

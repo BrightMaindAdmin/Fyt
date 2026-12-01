@@ -1,0 +1,28 @@
+YOUTUBE SHORTS: ep06
+
+TITLE
+What If Robots Colonised the Solar System?
+
+DESCRIPTION
+Say we send out robots that mine asteroids, build, and copy themselves. Here are six things nobody planned for, in rising order of surprise. Number six is the biggest silent clue in astronomy.
+
+This is speculation on purpose: the outcomes are pushed to their extreme (a debris cascade that traps us forever, a dark frozen Earth). The science underneath is real:
+1. Satellite streaks: Starlink trails rose from 0.5% to nearly 20% of a survey telescope's twilight images, 2019-21. https://www.ztf.caltech.edu/new/ztf-analyzes-impact-of-starlink-satellites.html
+2. Debris cascades (Kessler, 1978): https://space.com/kessler-syndrome-space-debris
+3. The whole asteroid belt is about 4% of the Moon's mass (NASA). https://lucy.swri.edu/MainBeltDensity.html
+4. Taking Mercury apart for a swarm of solar panels: Armstrong & Sandberg, "Eternity in six hours" (2013). https://www.fhi.ox.ac.uk/wp-content/uploads/intergalactic-spreading.pdf
+5. Mutant probes driving the originals extinct: Chen, Ni & Ong, EPJ Plus (2022). https://arxiv.org/abs/2209.14244
+6. Self-copying probes could cross the galaxy in about 2 million years (Hart, 1975, an upper estimate; later estimates run to hundreds of millions). That's the Fermi paradox: so where is everyone? https://arxiv.org/pdf/1111.6131
+
+Narrated with an AI voice (ElevenLabs). Animation made in code, frame by frame.
+
+#space #robots #whatif #fermiparadox #science
+
+SETTINGS
+Thumbnail: ep06-cover.png
+Made for Kids: No
+Altered content: No (stylised animation)
+Visibility: Public, Wed 2 Dec ~12:00 UK
+
+PIN THIS COMMENT AFTER POSTING
+So where are everyone else's robots? Best guess wins 👇 And what should we "what if" next: AI proves P = NP, or something wilder?

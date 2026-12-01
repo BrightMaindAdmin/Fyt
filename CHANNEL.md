@@ -8,6 +8,14 @@ Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file
 - **Drama and shock over absolute accuracy.** Outcomes can be pushed to their speculative extreme ("we get trapped on Earth forever"). What stays real is the science underneath: the mechanism, the numbers we quote, and the named studies. Record in each fact-check table which lines are dramatised on purpose, so nobody "fixes" them later.
 - **Default format:** the hook "What if…?" + a numbered list of 5-6 consequences in rising order of surprise, each causing the next; the first frame and thumbnail show the premise mid-action with "WHAT IF" and "No.6 = 🤯" (ep06).
 - **Look:** Remotion, with three.js for depth-heavy shots (swarms, planets, galaxies) drawn to read as the 2D house style (toon shading, ink outlines, house palette); SVG for information. See `episodes/06-robots-solar-system/NOTES.md`.
+- **Monetisation safeguards (user, 1 Dec 2026).** YouTube's "inauthentic content" rule (renamed July 2025, clarified July 2026; https://support.google.com/youtube/answer/1311392) demonetises channels whose uploads look templated or mass-produced, judged across the whole channel, not per video. A recurring format is fine; sameness of substance is not. So, for every episode:
+  1. **New hero visuals per topic.** Recurring parts (countdown rail, stamps, title band, source tags) are branding only; the main scenes of each episode are built for that topic. Never reskin a previous episode's scenes.
+  2. **Causal scripts, not lists.** Each consequence causes the next ("therefore", "so"); no six loosely related facts read in the same cadence.
+  3. **Rotate the structure** every 3-4 episodes: six-step countdown, three-step countdown, one deep chain ("and then…"), or a "which is worse?" pair. Same channel identity, visibly different videos.
+  4. **Show the original work.** Fact-check table per episode, source tags on screen, sources in every description; Dramatised lines flagged as speculation in the description.
+  5. **Quality over cadence.** Never thin the research or the build to post faster.
+  6. **Disclose.** Name the AI voice in every description; TikTok AI label on; YouTube "altered content" = Yes only for realistic synthetic footage (our stylised animation = No).
+  7. **Audit before applying to YPP** (and every ~10 uploads): the last 10 covers and first frames side by side must look like different videos.
 - First episode in the new format: ep06, "What if robots colonised the solar system?". Candidate topics: `research/hooks/what-if-shortlist.md`.
 
 ## What the channel is

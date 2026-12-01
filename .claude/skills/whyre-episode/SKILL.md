@@ -41,6 +41,8 @@ remotion/public/
 1. Copy `episodes/_template/` to `episodes/<NN-slug>/` and fill in `episode.json`. Keep the channel voice unless the user says otherwise. Set `id` (`ep02`), `composition` (`ep02`) and `paths`.
 2. Create `remotion/src/ep<NN>/` with a `timing.ts` like ep01's, and register compositions in `remotion/src/Root.tsx` with ids `ep<NN>`, `ep<NN>-b<k>`.
 
+**Monetisation safeguards (CHANNEL.md, 1 Dec 2026):** check them at script (causal chain; structure not identical to the last 3 episodes), at shot list (hero scenes new for this topic) and at packaging (sources + AI-voice line in the description; cover distinct from the last 10).
+
 ### 1. Packaging angle, then script (Opus)
 - **Use the `hook-lab` skill** for hooks, titles, thumbnail text and the beat check (it draws on `research/hooks/bank.md` and the latest scans).
 - **Angle first** (CHANNEL.md, Packaging): pick the title + thumbnail-text pair (outcome or open loop; trigger: belief reversal, hidden knowledge, blind mechanism, open loop with stakes) before writing. Line 0 must make the same promise as the title.

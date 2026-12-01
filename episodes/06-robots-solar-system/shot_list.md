@@ -1,7 +1,7 @@
 # Shot list: What if robots colonised the solar system? (ep06)
 
 9:16, 1080x1920, 30 fps. Real cut points come from `remotion/src/ep06/vo.ts` once voiced.
-**Script v2.1 (1 Dec 2026), awaiting the user's approval.** Channel rule from 1 Dec: drama over absolute accuracy, so outcomes may be pushed to their speculative extreme; the numbers and the science underneath stay real. Format set by the user: "what if" hook, then six unintended consequences in rising order of surprise; first frame and thumbnail are a robot swarm in space with "WHAT IF" and "No.6 = 🤯".
+**Script v2.2 (1 Dec 2026), awaiting the user's approval.** Channel rule from 1 Dec: drama over absolute accuracy, so outcomes may be pushed to their speculative extreme; the numbers and the science underneath stay real. Format set by the user: "what if" hook, then six unintended consequences in rising order of surprise; first frame and thumbnail are a robot swarm in space with "WHAT IF" and "No.6 = 🤯".
 Look column: **3D** = three.js inside Remotion (swarms, planets, depth), flat-shaded in the house palette; **2D** = Whyre SVG diagram. Both carry the 2D text layer.
 
 ## Script
@@ -9,7 +9,7 @@ Look column: **3D** = three.js inside Remotion (swarms, planets, depth), flat-sh
 | # | Line | Look | Visual intent | ⚑ |
 |---|---|---|---|---|
 | **Cold open** | | | | |
-| 0 | What if robots colonised the solar system? Here are six things nobody planned for. And number six is about aliens. | 3D | swarm of robots streaming past camera from frame 0; "WHAT IF" + "No.6 = 🤯" | |
+| 0 | What if robots colonised the solar system? Here are six things nobody planned for. | 3D | swarm of robots streaming past camera from frame 0; "WHAT IF" + "No.6 = 🤯" | |
 | 1 | Say we send out robots that mine, build, and copy themselves. | 3D | one robot lands on a rock, a second unfolds beside it, then four | |
 | **1. Lights** | | | | |
 | 2 | One. The night sky fills with moving lights. | 3D | night sky from a rooftop, dots sliding across the stars | |
@@ -39,9 +39,9 @@ Look column: **3D** = three.js inside Remotion (swarms, planets, depth), flat-sh
 About 230 words, roughly 80 s voiced.
 
 ## Script checks
-- **Stop/Stay:** "what if" + a number (six) + a named payoff ("about aliens") in the first 4 s; the payoff is held to the last 20 s.
+- **Stop/Stay:** "what if" + a number (six) in the first 3 s; "No.6 = 🤯" on screen keeps number six a mystery (user, 1 Dec) until the last 20 s.
 - **Feel:** every line is picturable; "your" night sky (line 2) and launches from Earth (line 4) bring it home.
-- **Finish:** each consequence causes the next: robots everywhere → crowded sky → crowded orbits; they keep copying → run out of asteroids → *so* take a planet; copying → errors → evolution; copying fast → whole galaxy → *so* where are everyone else's? Line 0's "aliens" pays off in lines 15-17.
+- **Finish:** each consequence causes the next: robots everywhere → crowded sky → crowded orbits; they keep copying → run out of asteroids → *so* take a planet; copying → errors → evolution; copying fast → whole galaxy → *so* where are everyone else's? The 🤯 badge on frame 0 pays off in lines 15-17.
 - **Send:** retell: "self-copying robots would fill the galaxy in a few million years, so the fact that alien ones aren't here is a clue." Wry line: line 13.
 - **Loop:** line 18's swarm hands straight back to frame 0 (to test).
 

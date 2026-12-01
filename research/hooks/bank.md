@@ -25,6 +25,15 @@ Real first lines from ≥5× outliers on small channels (from transcripts), and 
 | 05 | "AI has just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe." | Belief reversal + astonishing number (news-tied) | | | | | | locked 1 Dec |
 | 01 | (see episodes/01-contactless/publish.md) | Twist fact | | | | | | |
 
+## Whyre TikTok results (1 Dec 2026, from TikTok analytics; all ~95-100% For You)
+
+| Ep | Length | Views (at) | Avg watch | Watched full | Retention shape | Likes | Notes |
+|---|---|---|---|---|---|---|---|
+| 05 | 73 s | 655 (9 h; flat after ~5 h) | 13.4 s (18%) | 4.9% | cliff at 0:01, then near-flat | 12 | best so far; bright warm frame 0 (cream/orange), news-tied spoken claim; 5% search traffic |
+| 06 | 88 s | 211 (2 h) | 10.3 s (12%) | 2.6% | cliff at 0:01 (~70% gone), then near-flat | 2 | dark teal frame 0, big title block + badge, slow push; first what-if |
+
+Reading (n = 2, so tentative): every video loses most viewers in the first second; the format and the body hold the ~30% who stay. The brighter, news-tied, shorter ep05 did better on every number. Next test (ep07): motion + high contrast on frame 0, ≤5 words of text, open on the most dramatic moment, ~60-70 s.
+
 ## When each type fails (check before picking)
 - Slowed-down clock: the action isn't universal, or the time figure can't be sourced.
 - Price / comparison gap: the viewer hasn't noticed the gap themselves; the price claim varies by country (use £ and hedge).

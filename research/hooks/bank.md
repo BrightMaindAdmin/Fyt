@@ -19,7 +19,7 @@ Real first lines from ≥5× outliers on small channels (from transcripts), and 
 
 | Ep | Hook line | Type | Stayed to watch % | Avg % viewed | Graph shape | Loop? | Views 48 h | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 02 | "The people who build AI can't fully explain how it works." | Impossible / mind-bending claim | | | | | | published 29 Nov |
+| 02 | "The people who build AI can't fully explain how it works." | Impossible / mind-bending claim | 65.2% (YT) | 92% (YT, 1:17 of 1:23) | YT: gentle slope, >100% at 0:30 (rewatches); TikTok: cliff at 0:01 | no | 146 (YT) / 219 (TT) | YT story holds; TikTok first second fails |
 | 03 | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." | Hidden origin story | | | | | | |
 | 04 | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." | News-tied mystery | | | | | | |
 | 05 | "AI has just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe." | Belief reversal + astonishing number (news-tied) | | | | | | locked 1 Dec |

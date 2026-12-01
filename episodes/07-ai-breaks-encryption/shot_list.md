@@ -1,50 +1,53 @@
 # Shot list: What if AI broke encryption? (ep07)
 
 9:16, 1080x1920, 30 fps. Real cut points come from `remotion/src/ep07/vo.ts` once voiced.
-**Script v2 (1 Dec 2026), draft for the user's approval.** v2: five consequences, not six (user: the count comes from the topic; cards and crypto merged into one money beat). Premise changed by the user from P = NP to "What if AI breaks encryption?" (P = NP draft parked in `research/hooks/_parked-ep07-pnp.md`). Hook research: `research/hooks/ep07-encryption.md` (recommended hook A).
-Format: what-if + five consequences, each causing the next; "WHAT IF" and "No.5 = 🤯" on frame 0. Visual world (new, not ep05's phone padlock): a 3D toon city where every door, till and vault has a lock; 2D for the information beats.
+**Script v3 (1 Dec 2026), approved to produce (user: "produce episode 7 with what you think will make a difference… we really need to improve that first second retention").**
+Changes from v2, all aimed at the first second (TikTok: every video so far lost ~70% of viewers at 0:01; ep05, the best, had the brightest frame 0 and a concrete first claim):
+- **Start at the end:** the first words are the concrete payoff ("Every message you've ever sent, opened in a second"); the video then shows how we'd get there. That open loop replaces the "No.N = 🤯" badge (dropped: too repeatable).
+- **Frame 0:** bright warm daylight (not the house dark teal), motion in the first 0.3 s (sealed envelopes bursting open at the camera), a hit on frame 0, and ≤5 words of title ("WHAT IF AI BROKE ENCRYPTION?").
+- **Length ~62 s** (was ~77 s): just over a minute, so it stays eligible for TikTok's over-a-minute payouts later.
+- Five consequences (count set by the topic). Hook research: `research/hooks/ep07-encryption.md`.
 
 ## Script
 
 | # | Line | Look | Visual intent | ⚑ |
 |---|---|---|---|---|
 | **Cold open** | | | | |
-| 0 | What if AI broke encryption? The lock on your bank, your messages, your phone. Here are five things that happen next. | 3D | night city of glowing locked doors; on "broke" every lock springs open in a wave; "WHAT IF" + "No.5 = 🤯" from frame 0 | 1 |
-| 1 | Say an AI finds a shortcut through the maths those locks are built on. | 2D | a key made of equations; a robot hand bends it into a skeleton key | 1 |
+| 0 | Every message you've ever sent, opened in a second. That's what happens if AI breaks encryption. | 3D | frame 0: bright warm sky, a wall of sealed envelopes bursting open toward camera, paper flying; title "WHAT IF AI BROKE ENCRYPTION?" (5 words); on "AI breaks encryption" cut to a sunny toon city where every door's padlock pops open in a wave | 7, 1 |
+| 1 | Say an AI finds a shortcut through the maths our locks are built on. | 2D | a key made of maths symbols bends into a skeleton key | 1 |
 | **1. The padlock** | | | | |
-| 2 | One. The padlock in your browser lies. A fake bank can prove it's the real one. | 2D | two identical bank pages, both with padlocks; the fake gets the tick | 2 |
+| 2 | One. The padlock in your browser lies. A fake bank can prove it's the real one. | 2D | two identical bank pages, both with padlocks; the fake one gets the tick | 2 |
 | **2. Updates** | | | | |
-| 3 | Two. So your phone installs poison. Updates are trusted because of a signature, and now anyone can forge one. | 3D | a sealed parcel with a wax-seal signature arrives at a million doors; inside, a red virus | 3 |
-| 4 | It's happened before. In 2019, hackers used a real one to reach about a million computers. | 2D | tag "ASUS · 2019"; counter to ~1,000,000 | 3 |
+| 3 | Two. Your phone installs poison. Updates are trusted because of a signature. Now anyone can forge one. It's happened before, with a real one. | 3D | a sealed parcel with a wax-seal signature lands on every doorstep in the city; lids pop, a red virus blob inside; tag "IT HAPPENED: ASUS, 2019" | 3 |
 | **3. Money** | | | | |
-| 5 | Three. Money stops. Your bank card and every Bitcoin wallet prove they're real with the same kind of maths. Banks switch cards off. Crypto empties. | 3D | a high street of tills flipping to "CASH ONLY", then a vault of wallets swinging open, coins streaming out | 4, 5 |
+| 4 | Three. Money stops. Bank cards and Bitcoin wallets rely on the same maths. Banks switch cards off. Crypto empties. | 3D | high-street tills flip to "CASH ONLY"; a vault of wallets swings open, coins pour out | 4, 5 |
 | **4. Paper** | | | | |
-| 7 | Four. Secrets go back to paper. The only unbreakable lock is a key used once and carried by hand. The Moscow hotline ran on one. | 3D | a courier with a case handcuffed to the wrist; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
+| 5 | Four. Secrets go back to paper. Keys delivered by hand, like the old Moscow hotline. | 3D | a courier with a case cuffed to the wrist walks the empty street; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
 | **5. The past** | | | | |
-| 8 | Five. And this is the big one. | 3D | pull back from the courier into a dark warehouse | |
-| 9 | New locks only protect the future. Attackers are already saving locked messages, waiting for this day. | 3D | endless shelves of sealed envelopes, labelled by year | 7 |
-| 10 | Every message you've ever sent opens at once. | 3D | every envelope bursts open; paper storms the warehouse | 7 |
+| 6 | Five. The one nobody can fix. | 3D | the camera follows the courier into a vast warehouse | |
+| 7 | Attackers are already saving locked messages, waiting for this day. New locks can't protect the past. | 3D | endless shelves of sealed envelopes, labelled by year (2019, 2020…) | 7 |
+| 8 | So every message you've ever sent opens. At once. | 3D | the whole warehouse bursts open (the frame-0 image, now explained) | 7 |
 | **Payoff** | | | | |
-| 11 | That's why the world is already changing its locks. The UK wants it done by 2035. | 2D | a timeline to 2035; locks swapped one by one | 8 |
-| 12 | And an AI has already found a crack in the new one. Far too slow to use. For now. | 3D | one new lock in the city, a hairline crack glinting (loops to frame 0) | 9 |
+| 9 | That's why the world is changing its locks. And an AI has already found a crack in the new ones. Far too slow to use. For now. | 3D | the city's padlocks swapped for new ones; one has a hairline crack that glints; hard cut back to frame 0 (loop) | 8, 9 |
 
 ## Script checks
-- **Stop/Stay:** "What if AI broke encryption" + "your bank, your messages, your phone" in the first 3 s; No.5 (the recorded past) stays hidden until shot 8.
-- **Feel:** every line has an object you own or use: browser padlock, phone update, bank card, wallet, old messages.
-- **Finish:** therefore-chain: maths broken → signatures forgeable → so the padlock lies, updates poison, money stops → therefore secrets go back to paper → *but* paper only protects the future: the past was recorded. Payoff: the world is changing its locks, and an AI has already cracked the new one (callback to ep05). Loops to the city of locks.
-- **Send:** retell: "if encryption broke, it wouldn't just be your future messages: attackers are already saving today's to read later." Wry line: 7 (the hotline).
-- **Safeguards:** causal chain ✓; five-count (ep06 was six; count set by the topic); new visual world (city of locks, warehouse of envelopes), no reuse of ep05's phone padlock or ep06's swarm.
+- **First second:** concrete, personal claim as the first four words; bright moving frame 0; 5-word title; sound on frame 0.
+- **Open loop:** "how could my OLD messages open?" is answered only in shots 7-8.
+- **Finish:** therefore-chain: maths broken → signatures forgeable → padlock lies, updates poison, money stops → therefore paper keys → *but* paper can't protect what was already recorded → everything opens. Payoff: new locks, already cracked (ep05 callback).
+- **Safeguards:** causal chain ✓; count 5 (ep06 was 6); first frame unlike ep05/ep06 (bright, no badge); new visual world (sunny city, parcels, tills, courier, warehouse).
 
-## Fact-check (pre-check; full table after approval)
+## Fact-check (1 Dec 2026)
+
+Verdicts: ✓ True · **Dramatised** (pushed to the extreme on purpose; real science noted) · Wrong (none).
 
 | # | Claim | Shots | Verdict | Source |
 |---|---|---|---|---|
-| 1 | Today's encryption rests on maths problems (factoring, elliptic curves) not proven hard; an AI shortcut would break the locks | 0-1 | ✓ mechanism · **Dramatised**: the premise (no such AI result exists for RSA/ECC) | standard; Schneier |
-| 2 | Browser padlock = a certificate signature check; forgeable signatures let a fake site pass | 2 | ✓ (TLS/PKI) | |
-| 3 | Updates trusted via signatures; ASUS 2019: attackers used ASUS's own signing certificates to push malware to ~1M computers | 3-4 | ✓ "about a million" = Kaspersky's estimate ⚑ cite | MITRE T1553.002; Schneier 2019 |
-| 4 | The till checks a signature from the card (EMV offline data authentication) | 5 | ✓ · "Banks switch it off. Cash only." **Dramatised** | EMV ODA (Kent TR1386) |
-| 5 | Bitcoin wallets use elliptic-curve keys; break the maths and keys can be derived | 6 | ✓ mechanism · "anyone's coins" **Dramatised** | secp256k1 |
-| 6 | One-time pad is the only provably unbreakable cipher; the Moscow–Washington hotline (1963) used one-time tape | 7 | ✓ Shannon 1949 · hotline ⚑ verify | |
-| 7 | "Harvest now, decrypt later": attackers store encrypted data to decrypt later | 9-10 | ✓ widely reported threat · "every message you've ever sent" **Dramatised** | Infosecurity Magazine; CMS |
-| 8 | UK NCSC: complete migration to post-quantum crypto by 2035 | 11 | ✓ | NCSC, Mar 2025 |
-| 9 | An AI found a crack in the maths behind the new standard (ML-KEM); far too slow to use | 12 | ✓ ep05 fact-check (Anthropic research + CIRG assessment, 30 Nov 2026) | CIRG statement 1 |
+| 1 | Today's encryption (RSA, elliptic curves) rests on maths problems that aren't proven hard; a shortcut would break the locks | 0-1 | ✓ mechanism · **Dramatised**: the premise (no AI has done this for RSA/ECC) | Schneier 2010; NCSC |
+| 2 | The browser padlock means a certificate signature checked out; forgeable signatures let a fake site pass | 2 | ✓ (TLS / web PKI) | |
+| 3 | Updates are trusted because of a signature; ASUS 2019 (ShadowHammer): malware signed with ASUS's own valid certificates, pushed via its update tool | 3 | ✓ · spoken line carries no number: Kaspersky's "over a million" was an estimate (57,000 confirmed in its telemetry) | [Kaspersky](https://www.kaspersky.com/about/press-releases/2019_operation-shadowhammer-new-supply-chain-attack), [MITRE T1553.002](https://attack.mitre.org/techniques/T1553/002/) |
+| 4 | Card terminals check a signature from the chip (EMV offline data authentication) | 4 | ✓ · "Banks switch cards off" **Dramatised** | EMV ODA ([Kent TR1386](https://www.cs.kent.ac.uk/people/staff/ba284/Papers/TR1386.pdf)) |
+| 5 | Bitcoin wallets use elliptic-curve keys; break the maths and keys can be derived | 4 | ✓ mechanism · "Crypto empties" **Dramatised** | secp256k1 / ECDSA |
+| 6 | One-time key tapes for the 1963 Washington–Moscow hotline were delivered through each embassy | 5 | ✓ (1963 agreement annex; one-time tape) | [Yale Avalon: 1963 agreement](https://avalon.law.yale.edu/20th_century/sov003.asp), [Crypto Museum](https://cryptomuseum.com/crypto/hotline/index.htm) |
+| 7 | "Harvest now, decrypt later": attackers store encrypted data to read later | 0, 7-8 | ✓ widely reported threat · "every message you've ever sent, in a second" **Dramatised** | [Infosecurity Magazine](https://www.infosecurity-magazine.com/news/ncsc-post-quantum-cryptography/), [CMS](https://cms.law/en/aut/legal-updates/preparing-for-post-quantum-encryption-what-organisations-should-do-now) |
+| 8 | The world is changing its locks (UK NCSC: migrate to post-quantum encryption by 2035) | 9 | ✓ | [NCSC](https://ncsc.gov.uk/guidance/pqc-migration-timelines) |
+| 9 | An AI found a crack in the maths behind the new standard (ML-KEM); far too slow to use | 9 | ✓ ep05 fact-check (Anthropic research; CIRG assessment, 30 Nov 2026) | [CIRG](https://cirg.org/statements/1/) |

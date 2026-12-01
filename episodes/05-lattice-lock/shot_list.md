@@ -1,6 +1,6 @@
 # Shot list: Ep05, "AI found a crack in the lock that protects your messages"
 
-9:16, 30 fps, bright 2D Whyre (provisional style, 1 Dec). Script v1 drafted 1 Dec 2026, 211 words ≈ 75 s. News peg: Anthropic's lattice papers (30 Nov 2026). Evergreen mechanism: how post-quantum (lattice) encryption hides your key.
+9:16, 30 fps, bright 2D Whyre (provisional style, 1 Dec). Script v2 approved and fact-checked 1 Dec 2026 (frozen for voicing), 217 words ≈ 75 s. News peg: Anthropic's lattice papers (30 Nov 2026). Evergreen mechanism: how post-quantum (lattice) encryption hides your key.
 Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") + astonishing number (more steps than atoms in the universe). Plant: "the lock your phone uses" (line 1) → paid off as "against the lock your phone uses" (line 9).
 
 | # | Line | Beat | ⚑ Fact-check (verdict, source) |
@@ -20,3 +20,23 @@ Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") +
 | 12 | A crack nobody can use. Found by a machine. | last line → loops to line 0 | — |
 
 Visual sketch (to detail after approval): bright kitchen phone ↔ bank building, the key as an amber token; padlock opens to reveal a 2D dot grid with the key near one dot; the grid explodes into depth (stacked translucent grids, a "768" counter); a tiny quantum chip wanders and gets lost; the Claude paper stack lands (283 pages); a crack draws across the lock; "2^1000" number unrolls into a 300-digit ribbon that dwarfs an 80-digit "atoms" ribbon.
+
+## Fact-check (script v2, 1 Dec 2026)
+Primary sources unreachable from the container (cirg.org blocked by the proxy; Anthropic's 30 Nov post not found at guessable URLs). Verdicts rest on multiple consistent secondary reports quoting the primary texts. Recheck against cirg.org/statements/1 and Anthropic's papers if the user can open them.
+
+| Claim | Lines | Verdict | Edit | Source |
+|---|---|---|---|---|
+| Anthropic released four lattice-cryptography papers (30 Nov 2026), incl. a quantum quasi-polynomial algorithm against module-lattice problems behind ML-KEM / ML-DSA | 0, 7 | OK | — | NPR 30 Nov; Technology.org 1 Dec; CIRG statement via Crypto Briefing, PANews |
+| Found by "an internal research Claude model" (README wording); not a public model | 7 | OK after edit | "an unreleased Claude model" → "a research version of Claude" | Explainx / Cyber Kendra quoting the repo README |
+| Outside cryptographers (CIRG) reviewed and confirmed the maths | 8 | OK | — | CIRG "Initial Assessment…" 30 Nov (via Crypto Briefing, PANews) |
+| "Galactic" | 8 | OK after edit | "they call it" → "even its authors call it" (it's in the lead paper's title: "Galactic quasi-polynomial quantum algorithms for integral and module lattices") | AI Weekly; i10x; CIRG coverage |
+| "even (say) 2^1000 quantum operations would be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44), even under assumptions favorable to the attacker" | 0, 9 | OK, scoped | line 9 now "Even against the smallest version of this lock" (the 768 set is larger, so the hook's claim still holds) | CIRG quote via officechai, zerohour, mlq.ai |
+| 2^1000 ≈ 1.07 × 10^301 → 302 digits | 9 | OK | "about three hundred digits" | arithmetic |
+| ~10^80 atoms in the observable universe (81 digits) | 0, 10 | OK | "about eighty digits" | standard estimate |
+| No classical improvement; no threat to current standards; keep migrating | 11 | OK | — | CIRG via Crypto Briefing, CoinInsider |
+| "For the first time, an AI found new maths…" | 11 | **Wrong** (AI maths results predate this, e.g. the Riemann proof, 20 Nov 2026) | removed: "But an AI just found new maths inside the lock itself." | Wikipedia list of AI maths discoveries |
+| Old key exchange (RSA / elliptic curves) breakable by a large quantum computer (Shor) | 2–3 | OK | — | standard |
+| ML-KEM standardised by NIST (FIPS 203, Aug 2024) | 3 | OK | — | NIST PQC standardisation |
+| ML-KEM-768 lattice dimension 768 (module rank 3 × degree 256) | 5 | OK | — | FIPS 203 parameters; module structure noted in CIRG coverage ("fixes n=256, scales by rank k") |
+| Browsers already use it: Chrome default X25519MLKEM768 since Chrome 131 (Nov 2024); Firefox default hybrid; >60% of human TLS traffic to Cloudflare uses hybrid ML-KEM (Feb 2026) | 6 | OK | — | BleepingComputer / Google Security Blog; Cloudflare blog |
+| "Even quantum computers get lost": no efficient quantum attack known on these lattices before this | 6 | OK as plain-English framing | — | NIST rationale |

@@ -2,66 +2,66 @@
  {
   "n": 0,
   "text": "AI just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 1,
   "text": "Here's the lock. When your phone talks to your bank, the two agree a secret key.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 2,
   "text": "For years, that key hid inside maths that ordinary computers can't undo.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 3,
   "text": "But a big enough quantum computer could. So the internet is switching to a new lock.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 4,
   "text": "It hides your key near a point on a grid. In two dimensions, finding that point is easy.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 5,
   "text": "But this grid has seven hundred and sixty-eight dimensions. Every way you turn, there are hundreds more.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 6,
   "text": "Even quantum computers get lost in there. That's why your browser already uses it.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 7,
-  "text": "This week, an unreleased Claude model found a quantum shortcut through grids like this.",
-  "src": "script v1"
+  "text": "This week, a research version of Claude found a quantum shortcut through grids like this.",
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 8,
-  "text": "Outside cryptographers checked it. The shortcut is real. But they call it galactic.",
-  "src": "script v1"
+  "text": "Outside cryptographers checked it. The shortcut is real. But even its authors call it galactic.",
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 9,
-  "text": "Against the lock your phone uses, it needs more than two to the power of a thousand steps. That's a number three hundred digits long.",
-  "src": "script v1"
+  "text": "Even against the smallest version of this lock, it needs far more than two to the power of a thousand steps. That's a number about three hundred digits long.",
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 10,
   "text": "All the atoms in the universe make a number about eighty digits long.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 11,
-  "text": "So your messages are safe. But for the first time, an AI found new maths in the lock itself.",
-  "src": "script v1"
+  "text": "So your messages are safe. But an AI just found new maths inside the lock itself.",
+  "src": "script v2 (fact-checked 1 Dec)"
  },
  {
   "n": 12,
   "text": "A crack nobody can use. Found by a machine.",
-  "src": "script v1"
+  "src": "script v2 (fact-checked 1 Dec)"
  }
 ]

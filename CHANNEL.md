@@ -124,3 +124,7 @@ Formalised as the project skill **`.claude/skills/whyre-episode/SKILL.md`** (ste
 - Be direct and critical; flag weak output honestly instead of overselling it.
 - Keep usage low: scoped tasks, few screenshot checks, Sonnet for routine build work, Opus for planning and judging quality.
 - Don't lock brand decisions without the user.
+
+## Parked ideas (revisit after the ep04/ep05 check-ins, 3 and 8 Dec 2026)
+- **News scan, 4x a day on Sonnet** (~07:40, 11:40, 15:40, 19:40 UK), push alert only for stories that score on freshness, YouTube demand, a mechanism to explain and an image we can legally use. Hourly rejected: ~24 sessions/day of usage and over the YouTube API's 10,000 units/day.
+- **Real image as the cover and first frame** for news episodes. Only licensable sources: press kits / newsrooms (editorial use, credited), public domain (US government), Creative Commons with attribution, brief credited screenshots of the announcement; never agency/news photos (UK fair dealing for current events excludes photographs). Would need the "no logos / no real people" rules revisited. Test it while changing only the first second.

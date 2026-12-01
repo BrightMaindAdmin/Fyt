@@ -1,7 +1,7 @@
 {
   "id": "ep07",
-  "slug": "07-p-equals-np",
-  "title": "What if AI proves P = NP?",
+  "slug": "07-ai-breaks-encryption",
+  "title": "What if AI broke encryption?",
   "status": "draft",
   "format": {
     "width": 1080,
@@ -32,5 +32,5 @@
     "remotion_public": "remotion/public/ep07"
   },
   "composition": "ep07",
-  "music_prompt": "Instrumental underscore for a short speculative science film told by an older narrator. Ticking clockwork percussion, warm analogue synth, a soft pulsing bass, sparse piano; curious and tense, like a locked room slowly opening. Steady 95 BPM, builds through the middle, an unsettled lift in the final third, ends on a soft unresolved chord. No vocals, no big drops, sits under a voiceover."
+  "music_prompt": "Instrumental underscore for a short speculative tech thriller told by an older narrator. Low pulsing synth bass, ticking clockwork percussion, cold glassy pads, sparse piano; tense and curious, like a vault door slowly opening. Steady 95 BPM, builds through the middle, darker and quieter in the final third, ends on a soft unresolved chord. No vocals, no big drops, sits under a voiceover."
 }

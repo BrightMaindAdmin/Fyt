@@ -21,42 +21,100 @@ const Glow: React.FC<{x: number; y: number; r: number; color: string; o?: number
   <circle cx={x} cy={y} r={r} fill={`url(#glow-${color.slice(1)})`} opacity={o} />
 );
 
-// ---------- Wren: hooded cloak, swinging legs, lantern on a raised arm
+// ---------- Wren: an articulated figure (profile face under the hood, jointed arms and legs, boots, cloak in the
+// wind), drawn twice: a thin moonlit rim copy offset toward the moon, then the ink figure on top.
+const deg = (r: number) => (r * 180) / Math.PI;
+const Leg: React.FC<{hip: number; knee: number; fill: string}> = ({hip, knee, fill}) => (
+  <g transform={`rotate(${deg(hip)})`}>
+    {/* thigh */}
+    <path d="M -11 -4 C -12 20 -9 46 -7 66 L 7 66 C 9 46 12 20 11 -4 Z" fill={fill} />
+    <g transform={`translate(0 64) rotate(${deg(knee)})`}>
+      {/* shin with a calf curve */}
+      <path d="M -7 0 C -10 16 -8 34 -6 54 L 6 54 C 6 36 9 18 7 0 Z" fill={fill} />
+      {/* boot: heel, sole, toe */}
+      <path d="M -8 48 L -8 60 L 24 62 C 28 62 29 57 24 54 L 8 50 L 6 46 Z" fill={fill} />
+    </g>
+  </g>
+);
+const Arm: React.FC<{sh: number; el: number; fill: string; children?: React.ReactNode}> = ({sh, el, fill, children}) => (
+  <g transform={`rotate(${deg(sh)})`}>
+    <path d="M -7 -2 C -8 16 -6 34 -5 48 L 6 48 C 7 34 8 16 7 -2 Z" fill={fill} />
+    <g transform={`translate(0 46) rotate(${deg(el)})`}>
+      <path d="M -5 0 C -6 14 -5 28 -4 40 L 5 40 C 5 28 6 14 5 0 Z" fill={fill} />
+      {/* hand: palm + thumb + curled fingers */}
+      <g transform="translate(0 40)">
+        <path d="M -5 0 C -7 6 -6 13 -2 16 C 2 18 6 15 7 10 L 6 2 Z" fill={fill} />
+        <path d="M 4 2 C 9 4 10 8 8 11 L 5 8 Z" fill={fill} />
+        {children}
+      </g>
+    </g>
+  </g>
+);
+const WrenFigure: React.FC<{f: number; fill: string; pose: {phase: number; walking: boolean; reach: number; hello: number}}> = ({f, fill, pose}) => {
+  const {phase, walking, reach, hello} = pose;
+  const amp = walking ? 1 : 0;
+  // legs: hip swing with a knee that bends on the forward pass
+  const hipA = 0.38 * Math.sin(phase) * amp, hipB = -hipA;
+  const kneeA = (0.15 + 0.55 * Math.max(0, Math.sin(phase + 1.3))) * amp + 0.05;
+  const kneeB = (0.15 + 0.55 * Math.max(0, Math.sin(phase + 1.3 + Math.PI))) * amp + 0.05;
+  // back arm swings opposite the front leg; front arm carries the lantern (raised to the lamp, then forward on "Hello?")
+  const backSh = 0.3 * Math.sin(phase) * amp + 0.1;
+  const frontSh = -0.55 - 1.5 * reach - 1.1 * hello - 0.12 * Math.sin(phase) * amp;
+  const frontEl = -0.5 + 0.35 * reach + 0.35 * hello;
+  const wind = Math.sin(f / 7), wind2 = Math.sin(f / 5 + 1);
+  return (
+    <g>
+      {/* far leg + back arm (behind the cloak) */}
+      <g transform="translate(-2 -130)"><Leg hip={hipB} knee={kneeB} fill={fill} /></g>
+      <g transform="translate(-6 -214)"><Arm sh={backSh} el={-0.25} fill={fill} /></g>
+      {/* near leg */}
+      <g transform="translate(3 -130)"><Leg hip={hipA} knee={kneeA} fill={fill} /></g>
+      {/* cloak: shoulders to knee, folds, hem and tail blown back by the wind */}
+      <path d={`M -14 -218 C -26 -200 -30 -170 -34 -140 C -38 -118 -${50 + 8 * wind} -98 -${66 + 14 * wind} -${84 + 6 * wind2}
+        L -${48 + 6 * wind} -92 L -${40 + 4 * wind2} -82 L -26 -90 L -16 -80 L -6 -92 L 6 -84 L 16 -96
+        C 20 -128 20 -170 18 -200 C 16 -212 8 -220 0 -222 Z`} fill={fill} />
+      {/* neck */}
+      <path d="M -6 -226 L 6 -226 L 7 -212 L -7 -212 Z" fill={fill} />
+      {/* head in profile: forehead, brow, nose, lips, chin, jaw */}
+      <path d="M -14 -250 C -14 -264 -4 -270 6 -268 C 13 -266 16 -260 16 -254 L 18 -250 L 22 -244 L 18 -242 L 19 -238 L 17 -236 L 18 -233 C 16 -229 12 -228 8 -229 L 4 -226 C -4 -224 -12 -230 -14 -240 Z" fill={fill} />
+      {/* hood: a soft cowl framing the face, falling to the shoulders, its loose fabric lifting in the wind */}
+      <path d={`M 12 -264 C 8 -276 -6 -282 -18 -276 C -28 -270 -32 -258 -${34 + 4 * wind} -${246 + 2 * wind2}
+        C -${40 + 6 * wind} -${238 + 3 * wind2} -${44 + 8 * wind} -${228 + 4 * wind} -${40 + 6 * wind2} -216
+        C -32 -212 -22 -210 -12 -212 L -4 -216 C -10 -228 -12 -248 -4 -262 C 2 -266 8 -266 12 -264 Z`} fill={fill} />
+      {/* loose strands of hair in the wind */}
+      {[0, 1, 2].map((k) => (
+        <path key={k} d={`M 8 -${258 - k * 4} C ${18 + 4 * k} -${262 - k * 3 + 4 * wind2} ${26 + 6 * k} -${256 - k * 5 + 6 * wind} ${32 + 8 * k} -${258 - k * 6 + 8 * wind2}`} stroke={fill} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+      ))}
+      {/* front arm + lantern */}
+      <g transform="translate(6 -214)">
+        <Arm sh={frontSh} el={frontEl} fill={fill}>
+          <g transform={`rotate(${-deg(frontSh + frontEl) + 5 * Math.sin(f / 6)})`}>
+            <line x1={2} y1={12} x2={2} y2={30} stroke={fill} strokeWidth={3} />
+            {fill === INK ? <Glow x={2} y={50} r={150} color={AMBER} o={0.55} /> : null}
+            <rect x={-10} y={30} width={24} height={34} rx={5} fill={fill === INK ? AMBER : fill} stroke={fill} strokeWidth={4} />
+            {fill === INK ? <>{[0, 1].map((k) => <line key={k} x1={-4 + k * 12} y1={32} x2={-4 + k * 12} y2={62} stroke={INK} strokeWidth={3} />)}</> : null}
+            <path d="M -13 30 L 2 20 L 17 30 Z" fill={fill} />
+            <rect x={-12} y={62} width={28} height={6} rx={2} fill={fill} />
+          </g>
+        </Arm>
+      </g>
+    </g>
+  );
+};
 const Wren: React.FC<{f: number}> = ({f}) => {
   const walking = f < 240 && !(f > 84 && f < 112);
   const x = f < 84 ? lerp(f, 0, 84, 150, 285) : f < 112 ? 285 : lerp(f, 112, 240, 285, 455);
-  const phase = f / 4.2;
-  const leg = walking ? 0.42 * Math.sin(phase) : 0;
-  const bob = walking ? 4 * Math.abs(Math.sin(phase)) : 0;
-  // arm: down while walking; up to the lamp (84-112); forward and high on "Hello?"
+  const phase = f / 4.6;
+  const bob = walking ? 3 * Math.abs(Math.cos(phase)) : 0;
   const reach = f > 84 && f < 112 ? ease((f - 84) / 8) * (1 - ease((f - 104) / 8)) : 0;
   const hello = ease((f - (W1 - 14)) / 14);
-  const armA = -0.35 - 1.6 * reach - 1.05 * hello + 0.06 * Math.sin(f / 9);
-  const sway = 0.08 * Math.sin(f / 14) + (walking ? 0.05 * Math.sin(phase) : 0);
   const recoil = f > RISE ? -6 * ease((f - RISE) / 20) : 0;
+  const pose = {phase, walking, reach, hello};
   return (
-    <g transform={`translate(${x + recoil} ${1332 - bob})`}>
-      {/* legs */}
-      {[-1, 1].map((s) => (
-        <g key={s} transform={`translate(${s * 7} -60) rotate(${(s * leg * 180) / Math.PI})`}>
-          <rect x={-6} y={0} width={12} height={62} rx={5} fill={INK} />
-          <rect x={-6} y={52} width={22} height={10} rx={4} fill={INK} />
-        </g>
-      ))}
-      {/* cloak, swaying hem */}
-      <path d={`M -10 -205 C -42 -170 -58 -110 -${62 + 10 * Math.sin(f / 7)} -52 L ${54 + 8 * Math.sin(f / 6 + 1)} -56 C 50 -110 34 -170 12 -205 Z`} fill={INK} />
-      {/* hood with a pointed tip */}
-      <path d={`M -30 -190 C -34 -238 -4 -262 22 -250 C 46 -246 ${62 + 6 * Math.sin(f / 11)} -${262 + 6 * Math.sin(f / 9)} ${74 + 8 * Math.sin(f / 11)} -${268 + 4 * Math.sin(f / 8)} C 52 -238 40 -200 22 -186 Z`} fill={INK} />
-      {/* arm + lantern */}
-      <g transform={`translate(14 -170) rotate(${((armA + sway) * 180) / Math.PI})`}>
-        <rect x={-6} y={-6} width={92} height={13} rx={6} fill={INK} />
-        <g transform={`translate(88 0) rotate(${(-(armA + sway) * 180) / Math.PI + 4 * Math.sin(f / 6)})`}>
-          <line x1={0} y1={0} x2={0} y2={22} stroke={INK} strokeWidth={4} />
-          <Glow x={0} y={42} r={150} color={AMBER} o={0.55} />
-          <rect x={-12} y={22} width={24} height={34} rx={5} fill={AMBER} stroke={INK} strokeWidth={5} />
-          <rect x={-15} y={18} width={30} height={7} rx={3} fill={INK} />
-        </g>
-      </g>
+    <g transform={`translate(${x + recoil} ${1334 - bob}) scale(1.4)`}>
+      {/* moonlit rim: a pale copy nudged toward the moon, under the ink figure */}
+      <g transform="translate(2.2 -1.6)" opacity={0.85}><WrenFigure f={f} fill="#CFE7E2" pose={pose} /></g>
+      <WrenFigure f={f} fill={INK} pose={pose} />
     </g>
   );
 };

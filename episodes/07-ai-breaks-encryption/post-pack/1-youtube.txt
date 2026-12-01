@@ -1,0 +1,28 @@
+YOUTUBE SHORTS: ep07
+
+TITLE
+Did AI Just Break Encryption?
+
+DESCRIPTION
+Not yet. But if it did, someone could read every message you've ever sent. Here are the five things that would happen next, from the padlock in your browser lying to the one problem nobody can fix.
+
+This is speculation on purpose: the outcomes are pushed to the extreme. The science underneath is real:
+- Your browser padlock, your phone's updates and your bank card all trust digital signatures built on maths nobody has proved unbreakable.
+- Forged-signature updates have happened: in 2019 attackers pushed malware through ASUS's own update tool, signed with ASUS's real certificates. https://www.kaspersky.com/about/press-releases/2019_operation-shadowhammer-new-supply-chain-attack
+- "Harvest now, decrypt later": attackers can store encrypted data today to read later. https://www.infosecurity-magazine.com/news/ncsc-post-quantum-cryptography/
+- The 1963 Washington-Moscow hotline ran on one-time key tapes delivered through each embassy. https://avalon.law.yale.edu/20th_century/sov003.asp
+- The UK's NCSC wants everything moved to new, post-quantum encryption by 2035. https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+- In November 2026 an AI found a crack in the maths behind the new standard: real, but far too slow to use. https://cirg.org/statements/1/
+
+Narrated with an AI voice (ElevenLabs). Animation made in code, frame by frame.
+
+#encryption #ai #cybersecurity #privacy #whatif
+
+SETTINGS
+Thumbnail: ep07-cover.png (or the frame at ~0:00.7)
+Made for Kids: No
+Altered content: No (stylised animation)
+Visibility: Public, evening 19:00-21:00 UK
+
+PIN THIS COMMENT AFTER POSTING
+Which would hit you hardest: your messages, your bank or your crypto? 👇 And what should we "what if" next?

@@ -1,27 +1,23 @@
-# Publish: <epNN> <title>
+# Publish: ep07 "What if AI broke encryption?"
 
-Status: draft (fill after the user locks the video). Rules: CHANNEL.md → Packaging, Thumbnails. Every claim here must be in the fact-check table.
+Status: **v1 rendered 1 Dec 2026** (65.2 s, -14.2 LUFS, -1.4 dBFS). Paste-ready files in `post-pack/`. Platforms: YouTube Shorts, TikTok, X (no Instagram: account disabled 1 Dec 2026).
+
+What's being tested (one change set, read TikTok's 0:01 drop against ep05/ep06): a personal object on frame 0 (a chat inbox, every message stamped SEEN), a ping on frame 0, one text block only ("DID AI JUST BREAK ENCRYPTION?", user's wording), the user's spoken hook ("Someone just got access to every message you've ever sent…"), light-radio voice with natural pauses, 65 s.
 
 | Field | Text |
 |---|---|
-| Shorts title (≤60 chars, repeats the cold open's promise) | |
-| Alternative title (for a later test) | |
-| Thumbnail / cover (2-3 words, Anton): `Cover.tsx`, everything inside the 4:5 crop y 285-1635 (Instagram) | |
-| Hashtags (3-5) | |
-| TikTok caption (end on the comment question: TikTok often won't let new accounts pin their own comment) | |
-| Pinned comment | |
-| Instagram Reels caption (hook in the first ~125 chars; sources → "YouTube description, link in bio"; end on a question; 4-5 hashtags) | |
+| Shorts title | Did AI Just Break Encryption? (29) |
+| Alternative title (later test) | Someone Just Read Every Message You've Ever Sent (47) |
+| Cover | the inbox stamped SEEN + "DID AI JUST BREAK ENCRYPTION?" → `post-pack/ep07-cover.png` (checked inside the 4:5 and 3:4 crops and at 160 px). If YouTube only offers frame-picking: choose ~0:00.7 (title, inbox, SEEN stamps all on screen). |
+| Hashtags | #encryption #ai #cybersecurity #privacy #whatif |
+| Comment ask | "Which would hit you hardest: your messages, your bank or your crypto?" + next topic |
 
-## Description
-<2-3 plain sentences: what the viewer will understand.>
-
-Sources: <links for the surprising claims>
+The title is a question and the video answers it honestly (no; an AI has found a crack in the new standard, far too slow to use). Keep the question mark everywhere.
 
 ## Posting
-- Slot: <day, time>; same time of day as the previous video, about a day after it.
-- YouTube Shorts + TikTok + Instagram Reels, same day. Upload manually.
-- AI disclosure: YouTube "altered content" = No (animated diagrams, not realistic); TikTok "AI-generated content" label = On (AI voiceover counts as realistic audio there); answer honestly if asked.
+- Slot: evening, 19:00-21:00 UK (same as ep06), about a day after ep06.
+- AI disclosure: YouTube "altered content" = No (stylised animation); TikTok AI-generated label = On (AI voice); AI voice named in the description.
 
 ## After posting
 - Links: YouTube <url>, TikTok <url>
-- 48h / 7d: % stayed (vs swiped), average % viewed, shares and subs per 1,000 views
+- 48 h: TikTok "most viewers stopped at…", average watch time, watched-full %; YouTube stayed-to-watch %, average % viewed. Compare with ep05/ep06 in research/hooks/bank.md.

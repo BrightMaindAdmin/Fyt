@@ -1,0 +1,8 @@
+POSTING ep07 (evening, 19:00-21:00 UK, about a day after ep06)
+
+Files: ../final/whyre-ep07-v1.mp4, ep07-cover.png
+
+1. YouTube Shorts: paste from 1-youtube.txt; thumbnail: upload ep07-cover.png if Studio (on a computer) offers it, otherwise pick the frame at ~0:00.7; Altered content = No; publish; pin the comment.
+2. TikTok: paste from 2-tiktok.txt; cover: Upload > ep07-cover.png; AI-generated content label ON.
+3. X: post from 3-x.txt with the video attached; sources in a reply.
+4. Tell Claude the posting time (48 h check-in), and send TikTok's retention screenshot after ~24 h: this is the first-second test.

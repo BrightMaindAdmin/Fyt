@@ -7,7 +7,8 @@ import {ThreeCanvas} from '@remotion/three';
 import {Captions, Cap, Cue, Sfx} from '../Parts';
 import {shotsFrom, wordCaps, wordsOf} from './timing';
 import {SKY} from './world';
-import {Courier, EnvelopeBurst, NewLocks, Warehouse} from './scenes';
+import {Courier, NewLocks, Warehouse} from './scenes';
+import {PhoneOpen} from './flat';
 import {NumberStamp, Rail, Tag} from './flat';
 import {N_STEPS} from './Block1';
 
@@ -26,14 +27,23 @@ const CAPS: Cap[] = [
   ...wordCaps(9, ["That's why the world", 'is changing', 'its locks.', 'And an AI', 'has already found', 'a *crack*', 'in the new ones.', 'Far too slow', 'to use.', '*For now.*'], SHOTS.base),
 ];
 
-const CUES: Cue[] = [];
+const CUES: Cue[] = [
+  [FOUR - 1, 'lib/cinematic-chapter-card-thump-01', 0.8],
+  [W5[13] - 2, 'lib/menu-confirm-pluck-03', 0.4], // hotline tag
+  [FIVE - 1, 'lib/cinematic-chapter-card-thump-02', 0.8],
+  [s6 + 2, 'lib/heavy-cabinet-closes-on-a-latch-03', 0.5, 0.7], [s6 + 6, 'lib/jet-interior-takeoff-rumble-01', 0.25], // warehouse doors
+  [W8[6] - 2, 'el/whoosh_c', 0.6], [W8[6], 'lib/book-page-turn-02', 0.6], [W8[6] + 6, 'lib/book-page-turn-03', 0.5, 1.2], [W8[6] + 10, 'lib/debris-falling-after-a-distant-blast-01', 0.3],
+  [W9[5], 'lib/modular-prop-insert-and-retention-click-02', 0.5], // new locks go on
+  [W9[15], 'lib/armor-break-dry-crack-and-scrape-01', 0.6], [W9[15] + 6, 'lib/healing-spell-bloom-03', 0.3], // the crack glints
+  [end - LOOP, 'lib/phone-notification-pop-01', 0.6], // loop: the ping again
+];
 
 const Scene3D: React.FC<{g: number}> = ({g}) => {
   if (g < s6) return <Courier t={g - s5} />;
   if (g < s7) return <Warehouse t={g - s6} burst={0} enter />;
   if (g < s9) return <Warehouse t={g - s7} burst={g >= s8 ? W8[6] - s7 : 0} />;
   if (g < end - LOOP) return <NewLocks t={g - s9} change={W9[5] - s9} crack={W9[15] - s9} />;
-  return <EnvelopeBurst t={g - end} />;
+  return null; // 2D phone on top for the loop
 };
 
 export const Block2: React.FC = () => {
@@ -48,6 +58,7 @@ export const Block2: React.FC = () => {
       </ThreeCanvas>
       {g >= W5[13] - 2 && g < s6 ? <Tag text="WASHINGTON–MOSCOW HOTLINE, 1963" o={Math.min(1, (g - W5[13] + 2) / 8)} /> : null}
       {g >= W9[8] - 2 && g < end - LOOP ? <Tag text="AI-FOUND CRACK · NOV 2026 · TOO SLOW TO USE" o={Math.min(1, (g - W9[8] + 2) / 8)} /> : null}
+      {g >= end - LOOP ? <PhoneOpen t={g - end} flyAt={999} /> : null}
       {railO > 0 ? <div style={{opacity: railO}}><Rail f={g} n={N_STEPS} cur={cur} curAt={curAt} /></div> : null}
       <NumberStamp f={g} at={FOUR - 1} k={4} n={N_STEPS} />
       <NumberStamp f={g} at={FIVE - 1} k={5} n={N_STEPS} />

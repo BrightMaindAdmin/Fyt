@@ -207,3 +207,66 @@ export const TwinPages: React.FC<{t: number; fakeAt: number; proveAt: number}> =
     </AbsoluteFill>
   );
 };
+
+// ---------- cold open (user's design, 1 Dec 2026): a bright, generic chat inbox fills the frame. "SEEN" pops on every
+// message (someone is reading them) with a ping, the padlock in the header snaps open, then the messages fly at the
+// camera. Screen text "DID AI JUST BREAK ENCRYPTION?" is the only text for the first ~2 s (sound-off viewers).
+const CHATS: [string, string, string][] = [
+  ['Mum', 'home by 6, love you x', '#E8B04B'],
+  ['Bank', 'Your security code is 482193', '#2E7F8C'],
+  ['Dr Patel', 'Your test results are ready', '#5BB3AE'],
+  ['Sam', "don't tell anyone, but...", '#C98B5E'],
+  ['Work', 'Can we talk tomorrow? Privately.', '#0F4A52'],
+  ['Alex', 'deleted that photo yet?', '#8FB3AD'],
+];
+export const PhoneOpen: React.FC<{t: number; flyAt: number; bg?: string}> = ({t, flyAt, bg = 'linear-gradient(180deg, #F7E6C8 0%, #F2C9A0 100%)'}) => {
+  const PX = 70, PY = 470, PW = 940, PH = 1600;
+  const lockOpen = smooth((t - 16) / 6);
+  const zoom = 1 + 0.002 * t;
+  const titleIn = sp(t + 8, {damping: 12, stiffness: 300});
+  return (
+    <AbsoluteFill style={{background: bg}}>
+      <svg width={1080} height={1920}>
+        <g transform={`translate(540 1100) scale(${zoom}) translate(-540 -1100)`}>
+          {/* phone */}
+          <rect x={PX - 26} y={PY - 26} width={PW + 52} height={PH + 52} rx={90} fill={INK} />
+          <rect x={PX} y={PY} width={PW} height={PH} rx={68} fill="#FFFDF8" />
+          <rect x={PX + PW / 2 - 90} y={PY + 18} width={180} height={34} rx={17} fill={INK} />
+          {/* header: title + padlock */}
+          <text x={PX + 60} y={PY + 150} fontFamily={FONT} fontWeight={700} fontSize={64} fill={INK}>Messages</text>
+          <LockIcon x={PX + PW - 110} y={PY + 120} s={0.85} open={lockOpen} col={lockOpen > 0.5 ? CUT.amber : '#5BB3AE'} />
+          <line x1={PX + 40} y1={PY + 200} x2={PX + PW - 40} y2={PY + 200} stroke="#E3D3B5" strokeWidth={4} />
+          {CHATS.map(([name, msg, col], i) => {
+            const y = PY + 260 + i * 200;
+            const seenAt = -4 + i * 4;
+            const seen = sp(t - seenAt, {damping: 9, stiffness: 320});
+            const f = t - (flyAt + i * 3);
+            const fly = f > 0 ? f : 0;
+            const dx = (i % 2 ? 1 : -1) * fly * 9, dy = -fly * 6 + fly * fly * 0.9, sc = 1 + fly * 0.06, rot = (i % 2 ? 1 : -1) * fly * 2.2;
+            const o = fly > 0 ? Math.max(0, 1 - fly / 34) : 1;
+            return (
+              <g key={i} transform={`translate(${dx} ${dy}) translate(540 ${y + 60}) scale(${sc}) rotate(${rot}) translate(-540 ${-(y + 60)})`} opacity={o}>
+                <rect x={PX + 30} y={y} width={PW - 60} height={170} rx={30} fill="#FFFFFF" stroke="#E3D3B5" strokeWidth={4} />
+                <circle cx={PX + 110} cy={y + 85} r={52} fill={col} />
+                <text x={PX + 110} y={y + 104} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={50} fill="#FFFDF8">{name[0]}</text>
+                <text x={PX + 190} y={y + 70} fontFamily={FONT} fontWeight={700} fontSize={44} fill={INK}>{name}</text>
+                <text x={PX + 190} y={y + 124} fontFamily={FONT} fontWeight={500} fontSize={36} fill="#4F7A76">{msg}</text>
+                {seen > 0.01 ? (
+                  <g transform={`translate(${PX + PW - 160} ${y + 44}) scale(${1.35 * seen}) rotate(-6)`}>
+                    <rect x={-70} y={-28} width={150} height={56} rx={14} fill={CUT.amber} stroke={INK} strokeWidth={5} />
+                    <text x={5} y={12} textAnchor="middle" fontFamily={ANTON} fontSize={36} letterSpacing={2} fill={INK}>SEEN ✓✓</text>
+                  </g>
+                ) : null}
+              </g>
+            );
+          })}
+        </g>
+        {/* the only text for the first ~2 s */}
+        <g transform={`translate(540 0) scale(${0.92 + 0.08 * titleIn}) translate(-540 0)`} opacity={Math.min(1, titleIn * 1.4)}>
+          <text x={540} y={250} textAnchor="middle" fontFamily={ANTON} fontSize={150} letterSpacing={3} fill={INK} stroke="#FFF8EC" strokeWidth={16} style={{paintOrder: 'stroke'}}>DID AI JUST</text>
+          <text x={540} y={392} textAnchor="middle" fontFamily={ANTON} fontSize={116} letterSpacing={2} fill={CUT.amber} stroke={INK} strokeWidth={14} style={{paintOrder: 'stroke'}}>BREAK ENCRYPTION?</text>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};

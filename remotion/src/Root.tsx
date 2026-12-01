@@ -47,8 +47,11 @@ import {Ep06Cover} from './ep06/Cover';
 import {Block1 as E7B1, BLOCK1_FRAMES as E7B1_F} from './ep07/Block1';
 import {Block2 as E7B2, BLOCK2_FRAMES as E7B2_F} from './ep07/Block2';
 import {Pilot as E7, PILOT_FRAMES as E7_F} from './ep07/Pilot';
+import {Ep07Cover} from './ep07/Cover';
 export const Root: React.FC = () => (
   <>
+  <Composition id="ep07-cover" component={Ep07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="ep07-cover-guides" component={Ep07Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep07" component={E7} durationInFrames={E7_F} fps={30} width={1080} height={1920} />
   <Composition id="ep07-b1" component={E7B1} durationInFrames={E7B1_F} fps={30} width={1080} height={1920} />
   <Composition id="ep07-b2" component={E7B2} durationInFrames={E7B2_F} fps={30} width={1080} height={1920} />

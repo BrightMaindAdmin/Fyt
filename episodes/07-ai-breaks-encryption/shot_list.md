@@ -13,7 +13,7 @@ Changes from v2, all aimed at the first second (TikTok: every video so far lost 
 | # | Line | Look | Visual intent | ⚑ |
 |---|---|---|---|---|
 | **Cold open** | | | | |
-| 0 | Every message you've ever sent, opened in a second. That's what happens if AI breaks encryption. | 3D | frame 0: bright warm sky, a wall of sealed envelopes bursting open toward camera, paper flying; title "WHAT IF AI BROKE ENCRYPTION?" (5 words); on "AI breaks encryption" cut to a sunny toon city where every door's padlock pops open in a wave | 7, 1 |
+| 0 | Someone just got access to every message you've ever sent. That's what would happen if AI breaks encryption. | 2D→3D | frame 0: a bright phone chat screen (generic, unbranded) fills the frame; "Seen ✓✓" pops under each message with a ping; the chat's padlock snaps open and the messages fly at the camera; screen text "DID AI JUST BREAK ENCRYPTION?" alone for the first ~2 s (captions start at "That's what would happen"); then pull back into the town of locks | 7, 1, 10 |
 | 1 | Say an AI finds a shortcut through the maths our locks are built on. | 2D | a key made of maths symbols bends into a skeleton key | 1 |
 | **1. The padlock** | | | | |
 | 2 | One. The padlock in your browser lies. A fake bank can prove it's the real one. | 2D | two identical bank pages, both with padlocks; the fake one gets the tick | 2 |
@@ -50,4 +50,5 @@ Verdicts: ✓ True · **Dramatised** (pushed to the extreme on purpose; real sci
 | 6 | One-time key tapes for the 1963 Washington–Moscow hotline were delivered through each embassy | 5 | ✓ (1963 agreement annex; one-time tape) | [Yale Avalon: 1963 agreement](https://avalon.law.yale.edu/20th_century/sov003.asp), [Crypto Museum](https://cryptomuseum.com/crypto/hotline/index.htm) |
 | 7 | "Harvest now, decrypt later": attackers store encrypted data to read later | 0, 7-8 | ✓ widely reported threat · "every message you've ever sent, in a second" **Dramatised** | [Infosecurity Magazine](https://www.infosecurity-magazine.com/news/ncsc-post-quantum-cryptography/), [CMS](https://cms.law/en/aut/legal-updates/preparing-for-post-quantum-encryption-what-organisations-should-do-now) |
 | 8 | The world is changing its locks (UK NCSC: migrate to post-quantum encryption by 2035) | 9 | ✓ | [NCSC](https://ncsc.gov.uk/guidance/pqc-migration-timelines) |
+| 10 | Screen text "Did AI just break encryption?" (user, 1 Dec) | 0 | ✓ as a question: answered in shot 9 (an AI found a crack in the new standard, far too slow to use). Keep the question mark; never state it as fact | ep05 / CIRG |
 | 9 | An AI found a crack in the maths behind the new standard (ML-KEM); far too slow to use | 9 | ✓ ep05 fact-check (Anthropic research; CIRG assessment, 30 Nov 2026) | [CIRG](https://cirg.org/statements/1/) |

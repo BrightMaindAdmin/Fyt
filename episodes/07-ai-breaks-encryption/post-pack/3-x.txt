@@ -1,0 +1,11 @@
+X: ep07 (attach the video; sources in a reply)
+
+POST (≤280)
+Did AI just break encryption?
+
+Not yet. But if it did, someone could read every message you've ever sent, including the ones from years ago.
+
+Five things that would happen next 🔓 #encryption #AI
+
+REPLY (sources)
+Sources: harvest now, decrypt later https://www.infosecurity-magazine.com/news/ncsc-post-quantum-cryptography/ · NCSC 2035 deadline https://www.ncsc.gov.uk/guidance/pqc-migration-timelines · the AI-found crack (too slow to use) https://cirg.org/statements/1/

@@ -1,4 +1,22 @@
-# Hook lab v2: ep05, ChatGPT after you hit send (1 Dec 2026)
+# Hook lab v3: ep05, the second after you hit send on ChatGPT (1 Dec 2026)
+
+**Agreed concept (30 Nov):** a slowed-down journey of the second after you hit send: your message → network → data centre → chips → the answer streams back. v2 drifted to "ChatGPT doesn't remember you", which is a different episode (kept as a backlog idea). v1 had the right concept but no astonishing payload.
+
+**What the winning hook had that ours lacked:** Broch's hook is awe plus an astonishing, concrete number about an everyday act ("a photo… London to New York… 130 milliseconds"). The equivalent here: the amount of work done in that second. Silicon Up Close's 43× long-form shows the same device on screen ("about 13,000 years for one piece of a word", visible in the frames).
+
+**Core fact (⚑ verify):** generating each word-piece takes roughly 2 × (active parameters) calculations. For models of ChatGPT's class that's ≥ ~10¹⁰-10¹¹ per word-piece. A person doing one sum a second for 80 years manages ≈ 2.5 × 10⁹. So **each word takes more sums than a human lifetime**, and that holds for any model above ~1-2 billion active parameters (frontier sizes aren't published, so hedge to "more than you could do in your whole life").
+
+| # | Hook | A → B | Notes |
+|---|---|---|---|
+| 1 | "Every word ChatGPT types takes more maths than you could do in your whole life." | "it's just typing" → a lifetime of sums per word | strongest; robust to unknown model size |
+| 2 | "You hit send. In the next second, ChatGPT does more maths than you could do in a hundred lifetimes. Let's slow that second down." | instant reply → enormous hidden work | clock format + awe; ⚑ "hundred" depends on tokens/s × size, so may need "dozens" |
+| 3 | "ChatGPT answers in a second. Doing it by hand would take you longer than humans have existed." | instant → longer than history | ⚑ needs the full-answer figure (≈10¹³ sums for a short answer vs ~10¹³ seconds since H. sapiens ≈ 300k yrs ≈ 10¹³ s): plausible but on the edge, so check |
+
+Recommended: **1** as the line, with **2's** "let's slow that second down" as the turn into the journey. Each stop then shows where that work happens (the packet, the building, the chips, one word at a time), and the ending returns to the number.
+
+---
+## Archived v2 (rejected: drifted off concept)
+
 
 v1 (archived at the bottom) was rejected by the user: the hooks were clear and concrete but had **no A-vs-B contrast** (`viral-hooks` killer 4, Disinterest). v2 mines facts first.
 

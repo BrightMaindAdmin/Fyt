@@ -1,0 +1,11 @@
+X: ep05 (attach the video; put links in a reply)
+
+POST (≤280)
+AI just found a crack in the lock that protects your messages.
+
+Using it would take more steps than there are atoms in the universe.
+
+Anthropic's new lattice-crypto result, explained in 70 seconds 🔐 #encryption #AI
+
+REPLY (sources)
+Sources: CIRG review https://cirg.org/statements/1/ · NPR https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption

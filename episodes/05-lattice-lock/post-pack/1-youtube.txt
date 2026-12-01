@@ -1,0 +1,27 @@
+YOUTUBE SHORTS: ep05
+
+TITLE
+AI Found a Crack in the Lock on Your Messages
+
+DESCRIPTION
+On 30 November 2026, Anthropic published research in which a research version of Claude found a new quantum shortcut against the maths behind ML-KEM, the "post-quantum" lock that browsers like Chrome already use to protect your connections.
+
+It's real maths, and outside cryptographers checked it. But it's "galactic": in the reviewers' words, even 2^1000 quantum operations "would be far below its cost for the smallest parameter sets". That's a number about 300 digits long. The atoms in the universe make a number about 80 digits long. Your messages are safe; the experts' advice is to keep moving to post-quantum encryption.
+
+How the lock works: your key is hidden near a point on a grid with 768 dimensions. Easy to find in two dimensions; even quantum computers get lost in 768.
+
+Sources:
+Cryptography Incident Review Group, initial assessment (30 Nov 2026): https://cirg.org/statements/1/
+NPR: https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption
+Chrome switching to ML-KEM: https://www.bleepingcomputer.com/news/security/chrome-switching-to-nist-approved-ml-kem-quantum-encryption/
+
+#encryption #ai #quantumcomputing #cybersecurity #explained
+
+SETTINGS
+Thumbnail: ep05-cover.png
+Made for Kids: No
+Altered content: No (animated diagrams)
+Visibility: Public, now (news: post as soon as it's ready)
+
+PIN THIS COMMENT AFTER POSTING
+Would you trust an AI to test the locks on your bank? Comment YES or NO 👇 And what should we explain next: how a quantum computer actually works, or how AI clones a voice?

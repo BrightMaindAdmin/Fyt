@@ -1,3 +1,5 @@
+> **1 Dec 2026:** Whyre is now a "What if" channel (CHANNEL.md, pivot section). #3 became **ep06, "What if robots colonised the solar system?"**, in the new format: six consequences in rising order of surprise, "No.6 = 🤯" on the first frame. Rewrite the other topics' hooks in that format when they come up.
+
 # "What if" shortlist (1 Dec 2026)
 
 Experiment: the next 3 videos change only the hook type to a "what if" question (same style, voice, length), then compare stayed-to-watch % with ep02-05. Every video answers with real mechanisms. ⚑ = fact to check before scripting.

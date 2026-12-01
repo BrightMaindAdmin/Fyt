@@ -1,3 +1,5 @@
+> **Outcome (1 Dec 2026):** done on the laptop. Blender 5.3 proof + Whyre 2D overlay in `blender/robots-proof/` (clean plate and overlay MP4s, scene script, track export, `remotion/src/robots/`). The user then changed direction: ep06 became "What if robots colonised the solar system?" (six consequences), and the look moved to **three.js inside Remotion** drawn as the 2D house style, so Blender is not used for ep06. See `episodes/06-robots-solar-system/NOTES.md`.
+
 # Blender proof: brief for a Claude Code session on the user's laptop (1 Dec 2026)
 
 Why local: the cloud session couldn't reach the laptop's folders through Remote Control (every folder "not available", even on the latest Claude app). This session runs on the laptop (BM-THINKPAD-01, AMD Ryzen Pro with Radeon graphics, Blender installed) and drives Blender directly.

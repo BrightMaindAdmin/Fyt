@@ -13,5 +13,9 @@
 
 - **Voice (user, 1 Dec):** change from the channel voice to an older British voice that sounds like a well-aged scientist. Brief: male or female, 60s-70s, British RP, warm and unhurried, quietly amazed rather than theatrical, a lecturer telling you something astonishing. Must not imitate any real person (no impressions of famous presenters). Options: ElevenLabs Voice Library (filters: English, British accent, Old, "Narrative & Story" or "Informative & Educational") or Voice Design from a text prompt. The user supplies the voice ID; the ElevenLabs key only exists in the cloud session's proxy, so voicing runs there (or a key is added on the laptop).
 
-## Resume here
-User sends the new voice ID → set it in episode.json → shot list visuals (3D/2D per shot) → voice take (cloud session) → build.
+## Resume here (handoff from the laptop session, 1 Dec 2026)
+Everything is on branch `ccr-5bc9c789-n1ix3s`. The next session is the cloud one (it has the ElevenLabs key via the proxy).
+1. **Pick the voice.** List voices with `python3 -c "import sys; sys.path.insert(0,'tools'); import el, json; print(json.dumps([(v['voice_id'], v['name'], v.get('labels')) for v in el.get('voices')['voices']], indent=1))"`. Shortlist older British "well-aged scientist" voices against the brief above (or Voice Design), render a short test read of line 15 for each (`tools/gen_line.py` pattern), send them to the user, and put the chosen ID in `episode.json`.
+2. **Shot list** (whyre-episode step 3): one shot per line in `shot_list.md`, marking 3D (three.js) vs 2D (SVG); plan the cold open with the swarm from `remotion/src/ep06/SwarmTest.tsx` and the "WHAT IF" / "No.6 = 🤯" title from frame 0.
+3. **Voice take** → build blocks → sound → music → finalize, as the skill says.
+Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) in `remotion/public/fonts/` and point the 🤯 at it (the test used Windows' Segoe UI Emoji), and render three.js compositions with `--gl=angle` (check it works with the cloud's headless Chromium; try `--gl=swangle` if not).

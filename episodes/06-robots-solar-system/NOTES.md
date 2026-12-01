@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: **Blocks 1-2 built** (shots 0-10); Block 1 approved (shot 1 rebuilt on request), Block 2 preview sent 1 Dec 2026. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
+- Stage: **all 3 blocks built** (shots 0-18), full silent-bed preview (voice only) sent 1 Dec 2026. Blocks 1-2 accepted. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -33,4 +33,6 @@ Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) 
 - Contact sheets: `cd remotion && node scripts/sheet.mjs ep06-b1 <out.jpg> 0,60,120 [--cols=6]` (one bundle, ~1-1.5 s per frame with swangle). Full Block 1 (887 frames) renders in ~2.7 min at concurrency 4.
 - Block 2: `BeltEaten`, `MercurySwarm` (orbit plane is XY so the Sun-Mercury line runs up the portrait frame; cutaway via a clipping plane + cap discs; ring face-on at the end), `EarthFreeze` (Earth low, Sun + ring above; frost in hard-edged patches, capped at 0.78), 2D `Balance` + `RobotIcon` in `flat.tsx`, `Panels` in kit3d. "IRON CORE" tag on the cutaway (Mercury's metal-rich core: standard NASA fact, not in the fact-check table yet; add a row before publish).
 - Portrait rule learned: put the two subjects of a 3D shot one above the other (camera up axis), never side by side.
-- Resume: user's notes on Block 2 → Block 3 (shots 11-18: 2D family tree/mutants, galaxy pull-out, amber wave, empty system, payoff loop) → SFX → music → finalize.
+- Block 3: 2D `TreeShot` in Block3.tsx (gen 0-3 + mutant row; mutant = gen-3 node 5, amber, missing its safety part; clones jump onto originals), `GalaxyScene` (26k spiral points + 9k-point neighbourhood around our Sun, faded out beyond d≈1000 so it never reads as a second galaxy), `EarthLaunch`; last shot reuses `SwarmScene` and ends on frame 0's exact pose with eyes off → loop.
+- Lesson: a 3D pull-out between scales needs a dense intermediate layer, or mid-distance frames are empty.
+- Resume: user's notes on the full preview → SFX (Lumina first, ~30 cues) → music bed → finalize.sh → cover + post pack.

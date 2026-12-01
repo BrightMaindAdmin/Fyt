@@ -3,7 +3,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {CUT} from '../brand';
-import {CameraRig, clamp01, Dots, inkMat, Lights, orient, Pose, RockPose, Rocks, Robots, rnd, smooth, Stars, toon, ToonPlanet, V} from './kit3d';
+import {CameraRig, clamp01, Dots, inkMat, Lights, orient, Pose, RockPose, Rocks, ROBOT, Robots, rnd, smooth, Stars, toon, ToonPlanet, V} from './kit3d';
 
 const lerpV = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
 const unitRnd = (i: number, k: number) => {
@@ -11,71 +11,141 @@ const unitRnd = (i: number, k: number) => {
   return V(s * Math.cos(th), z, s * Math.sin(th));
 };
 
-// ======================================================================= shot 1: a robot lands on a rock, mines, builds, copies
-export const LANDING = {land: 24, mine: 53, build: 76, copy: [95, 104, 110]};
+// ======================================================================= shot 1: land, mine, build a copy, then 2 → 4 → 8 → 16
+// land: thrusters + dust ring. mine: a drill spins into the rock and ore arcs into a pile beside the robot.
+// build: the pile shrinks while a new robot assembles from it (body, panels unfold, dish). copy: its eye lights amber.
+// themselves: every robot copies itself in generations and they fan out while the camera pulls back.
+export const LANDING = {land: 22, mine: 53, build: 76, copy: 95, themselves: 104};
 const HERO_ROCK = new THREE.Euler(0.3, 0.6, 0.1);
-// camera sits at azimuth ~0.6 (the +x +z side), above the rock, so the panels and eyes face it
-const SPOTS = [V(0, 2.95, 0.2), V(2.3, 2.35, 1.2), V(-1.7, 2.3, 1.7), V(0.7, 2.1, 2.5)];
-const STRUTS = [[-0.55, -0.55], [0.55, -0.55], [-0.55, 0.55], [0.55, 0.55]];
+const HERO = V(0, 2.95, 0.2); // resting spot on the rock's top
+// camera azimuth is ~0.55 rad, so screen-right on the rock is roughly +x, -z
+const PILE = V(2.1, 2.3, -0.75); // where ore lands and the copy is built (screen right of the hero)
+const DRILL = V(0.35, 2.5, 0.0); // drill tip on the rock surface, under the hero
+const RIGHT = V(Math.cos(0.55), 0, -Math.sin(0.55));
+const GEN_GAP = 8;
+
+// one robot drawn from separate parts so it can be assembled: body, wings (unfold), dish, eye (0 = off, 1 = amber)
+const RobotParts: React.FC<{p: THREE.Vector3; q: THREE.Quaternion; s: number; body?: number; wings?: number; dish?: number; eye?: number; drill?: number; drillSpin?: number; flame?: number}> = ({
+  p, q, s, body = 1, wings = 1, dish = 1, eye = 1, drill = 0, drillSpin = 0, flame = 0,
+}) => {
+  const m = useMemo(() => ({body: toon(CUT.bone), wing: toon('#3A9AA6'), dish: toon(CUT.sand), metal: toon('#8FB3AD'), ink: inkMat(),
+    eye: new THREE.MeshBasicMaterial({color: CUT.amber}), flame: new THREE.MeshBasicMaterial({color: '#FFE2B0'})}), []);
+  m.eye.color.set('#1D3438').lerp(new THREE.Color(CUT.amber), eye);
+  const b = Math.max(0.001, body), w = Math.max(0.001, wings), d = Math.max(0.001, dish);
+  return (
+    <group position={p} quaternion={q} scale={s}>
+      <group scale={[b, b, b]} position={[0, -0.26 * (1 - b), 0]}>
+        <mesh geometry={ROBOT.bodyHull} material={m.ink} />
+        <mesh geometry={ROBOT.body} material={m.body} />
+        <mesh geometry={ROBOT.eye} material={m.eye} />
+      </group>
+      {wings > 0.01 ? (
+        <group scale={[w, 1, 0.4 + 0.6 * w]}>
+          <mesh geometry={ROBOT.wingHull} material={m.ink} />
+          <mesh geometry={ROBOT.wing} material={m.wing} />
+        </group>
+      ) : null}
+      {dish > 0.01 ? <group scale={[d, d, d]}><mesh geometry={ROBOT.dish} material={m.dish} /></group> : null}
+      {drill > 0.01 ? (
+        <group position={[0, -0.3 - 0.25 * drill, -0.15]} rotation={[0, drillSpin, 0]} scale={[1, drill, 1]}>
+          <mesh material={m.ink} rotation={[Math.PI, 0, 0]} scale={1.15}><coneGeometry args={[0.17, 0.6, 6]} /></mesh>
+          <mesh material={m.metal} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.17, 0.6, 6]} /></mesh>
+        </group>
+      ) : null}
+      {flame > 0.01 ? [-0.22, 0.22].map((x) => (
+        <mesh key={x} material={m.flame} position={[x, -0.42 - 0.2 * flame, 0.1]} rotation={[Math.PI, 0, 0]} scale={[1, flame, 1]}>
+          <coneGeometry args={[0.09, 0.45, 8]} />
+        </mesh>
+      )) : null}
+    </group>
+  );
+};
+
 export const RockLanding: React.FC<{t: number; beats?: typeof LANDING}> = ({t, beats = LANDING}) => {
-  const ang = 0.5 + t * 0.0035;
-  const cam = V(11.5 * Math.sin(ang), 7.2 - 0.006 * t, 11.5 * Math.cos(ang));
-  const land = smooth(t / beats.land);
-  const bounce = t > beats.land ? 0.08 * Math.exp(-(t - beats.land) / 5) * Math.sin((t - beats.land) / 2) : 0;
-  const face = (p: THREE.Vector3, turn: number) => {
-    const d = V(cam.x - p.x, 0, cam.z - p.z).normalize();
-    return d.applyAxisAngle(V(0, 1, 0), turn);
+  const {land, mine, build, copy, themselves} = beats;
+  // camera: close 3/4 view from above, pulling back once the copying starts
+  const pull = smooth((t - copy + 6) / 34);
+  const ang = 0.55 + t * 0.003;
+  // high 3/4 view looking down on the rock: panels face the camera, copies bloom around the rock
+  const dist = 12.5 + 14 * pull;
+  const cam = V(dist * Math.sin(ang), 12 + 14 * pull, dist * Math.cos(ang));
+  const look = lerpV(V(0.6, 2.9, -0.1), V(0.3, 2.2, 0.0), pull);
+  const toCam = (p: THREE.Vector3, turn: number) => V(cam.x - p.x, 0, cam.z - p.z).normalize().applyAxisAngle(V(0, 1, 0), turn);
+
+  // the two founders lift off when the copying starts
+  const lift = V(0, 1.6 * smooth((t - themselves + 2) / 18), 0);
+  const landK = smooth(t / land);
+  const bounce = t > land ? 0.08 * Math.exp(-(t - land) / 5) * Math.sin((t - land) / 2) : 0;
+  const mining = t >= mine - 6 && t < build + 4;
+  const heroP = HERO.clone().add(V(0, 6.5 * (1 - landK) + bounce + (mining ? 0.03 * Math.sin(t * 1.9) : 0), 0)).add(lift);
+  const heroQ = orient(toCam(HERO, 0.9), V(0, 1, 0), 0.25 * (1 - landK));
+  const copyP = PILE.clone().add(V(0, 0.25, 0)).add(lift.clone().multiplyScalar(1.2));
+  const copyQ = orient(toCam(PILE, -0.7), V(0, 1, 0));
+
+  // ore: chunks arc from the drill tip to the pile, sit there, and are used up as the copy is built
+  const ORE = 34;
+  const ore = (i: number): RockPose => {
+    const born = mine + i * ((build - mine) / ORE);
+    const u = clamp01((t - born) / 11);
+    if (t < born) return null;
+    const rest = PILE.clone().add(V((rnd(i, 61) - 0.5) * 0.9, 0.12 * rnd(i, 62) - 0.2, (rnd(i, 63) - 0.5) * 0.9));
+    const p = lerpV(DRILL, rest, u).add(V(0, 0.9 * Math.sin(Math.PI * u), 0)).add(RIGHT.clone().multiplyScalar(0.5 * Math.sin(Math.PI * u)));
+    const used = smooth((t - build - (i / ORE) * 12) / 6);
+    return {p, r: new THREE.Euler(i + t * 0.15 * (1 - u), i * 2, 0), s: (0.19 + 0.1 * rnd(i, 64)) * (1 - used)};
   };
-  const pose = (i: number): Pose => {
-    if (i === 0) {
-      const p = SPOTS[0].clone().add(V(0, 7 * (1 - land) + bounce, 0));
-      return {p, q: orient(face(p, 0.75), V(0, 1, 0), 0.25 * (1 - land)), s: 1.3};
-    }
-    const at = beats.copy[i - 1];
-    if (t < at) return null;
-    const k = clamp01((t - at) / 10);
-    const pop = 1 + 0.3 * Math.sin(Math.PI * k) * (1 - k);
-    const p = lerpV(SPOTS[1], SPOTS[i], i === 1 ? 0 : smooth((t - at) / 10)).add(V(0, 0.15 * Math.sin((t - at) / 9), 0));
-    return {p, q: orient(face(p, -0.5 + 0.45 * i), V(0, 1, 0)), s: 1.15 * smooth(k * 1.4) * pop};
+  // dust ring on touchdown
+  const dust = (i: number) => {
+    const age = t - land;
+    if (age < 0 || age > 16) return null;
+    const a = (i / 48) * Math.PI * 2;
+    return HERO.clone().add(V(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.4 + age * 0.09)).add(V(0, -0.45 + 0.01 * age, 0));
   };
-  // mining sparks spray out from under the hero robot's nose
-  const sparks = (i: number) => {
-    const born = beats.mine + i * 0.35;
+  // generations: robot k (2..15) is born from parent k - 2^floor(log2 k) at themselves + gen*GEN_GAP
+  const genOf = (k: number) => Math.floor(Math.log2(k));
+  const posCache = new Map<number, THREE.Vector3>();
+  const posOf = (k: number): THREE.Vector3 => {
+    if (k === 0) return heroP;
+    if (k === 1) return copyP;
+    if (posCache.has(k)) return posCache.get(k)!;
+    const g = genOf(k), parent = k - 2 ** g, born = themselves + (g - 1) * GEN_GAP;
+    const pp = posOf(parent);
+    // bloom: each child launches from its parent and settles on its generation's ring around the rock
+    // (gen 1 close, gen 3 widest), spaced by the golden angle so the flower stays even
+    const a = k * 2.39996 + 0.4;
+    const R = 2.4 + 1.35 * g + 0.03 * Math.max(0, t - born - 10);
+    const ring = V(Math.cos(a) * R, 3.2 + 0.45 * g + 0.5 * rnd(k, 72), Math.sin(a) * R);
+    const p = lerpV(pp, ring, smooth((t - born) / 11));
+    posCache.set(k, p);
+    return p;
+  };
+  const kids = (i: number): Pose => {
+    const k = i + 2;
+    const g = genOf(k), born = themselves + (g - 1) * GEN_GAP;
+    if (t < born) return null;
     const age = t - born;
-    if (age < 0 || age > 12 || born > beats.build + 6) return null;
-    const d = V(rnd(i, 41) - 0.5, 0.6 + 0.8 * rnd(i, 42), rnd(i, 43) - 0.5).normalize();
-    const nose = SPOTS[0].clone().add(face(SPOTS[0], 0.75).multiplyScalar(0.55)).add(V(0, -0.3, 0));
-    return nose.add(d.multiplyScalar(age * 0.13)).add(V(0, -0.004 * age * age, 0));
+    const pop = 1 + 0.35 * Math.sin(Math.PI * clamp01(age / 8)) * (1 - clamp01(age / 8));
+    const p = posOf(k);
+    const parent = posOf(k - 2 ** g);
+    return {p, q: orient(p.clone().setY(0).add(V(0.01, 0, 0)).add(p.clone().sub(parent).setY(0).multiplyScalar(0.3)), V(0, 1, 0)), s: 0.95 * smooth(age / 6) * pop, eye: clamp01((age - 4) / 4)};
   };
-  // build: four struts and a top frame rise where the first copy will appear, then drop away
-  const grow = smooth((t - beats.build) / 12), gone = smooth((t - beats.copy[0] - 2) / 8);
-  const mats = useMemo(() => ({frame: toon(CUT.sand), ink: inkMat()}), []);
-  const h = 1.3 * grow;
+  // copy #1: assembled from the pile between build and copy, eye lights at copy
+  const bk = (a: number, b: number) => smooth((t - build - a) / b);
+  const copyPop = t >= copy ? 1 + 0.18 * Math.sin(Math.PI * clamp01((t - copy) / 8)) * (1 - clamp01((t - copy) / 8)) : 1;
   return (
     <>
-      <CameraRig pos={cam} at={V(0.4, 2.2, 0.8)} fov={42} />
+      <CameraRig pos={cam} at={look} fov={42} />
       <Lights keyPos={[-20, 40, 30]} />
       <Stars />
       <Rocks n={1} pose={() => ({p: V(0, 0, 0), r: HERO_ROCK, s: 3.1})} color="#B9A887" />
-      <Rocks n={9} pose={(i) => ({p: V(-16 + 30 * rnd(i, 51), -8 + 6 * rnd(i, 52), -30 + 12 * rnd(i, 53)), r: new THREE.Euler(i, t * 0.004 * (i % 3), i * 2), s: 0.5 + 1.4 * rnd(i, 54)})} color="#A39478" />
-      <Robots n={4} pose={pose} />
-      <Dots n={70} at={sparks} color="#FFE2B0" size={9} />
-      {grow > 0.01 && gone < 0.99 ? (
-        <group position={[SPOTS[1].x, SPOTS[1].y - 0.55, SPOTS[1].z]} scale={[1 - 0.3 * gone, 1 - gone, 1 - 0.3 * gone]}>
-          {STRUTS.map(([x, z], k) => (
-            <group key={k} position={[x, h / 2, z]}>
-              <mesh material={mats.ink} scale={[1.6, 1.04, 1.6]}><boxGeometry args={[0.09, Math.max(0.01, h), 0.09]} /></mesh>
-              <mesh material={mats.frame}><boxGeometry args={[0.09, Math.max(0.01, h), 0.09]} /></mesh>
-            </group>
-          ))}
-          {grow > 0.9 ? (
-            <group position={[0, h, 0]}>
-              <mesh material={mats.ink} scale={[1.06, 1.8, 1.06]}><boxGeometry args={[1.2, 0.08, 1.2]} /></mesh>
-              <mesh material={mats.frame}><boxGeometry args={[1.2, 0.08, 1.2]} /></mesh>
-            </group>
-          ) : null}
-        </group>
+      <Rocks n={12} pose={(i) => ({p: V(-18 + 34 * rnd(i, 51), -9 + 8 * rnd(i, 52), -34 + 16 * rnd(i, 53)), r: new THREE.Euler(i, t * 0.004 * (i % 3), i * 2), s: 0.5 + 1.4 * rnd(i, 54)})} color="#A39478" />
+      <Rocks n={ORE} pose={ore} color="#D9B25E" />
+      <Dots n={48} at={dust} color={CUT.sand} size={7} opacity={0.8} />
+      <RobotParts p={heroP} q={heroQ} s={1.3} eye={1} flame={t < land ? 1 - 0.5 * landK : 0}
+        drill={mining ? smooth((t - mine + 6) / 6) * (1 - smooth((t - build) / 4)) : 0} drillSpin={t * 0.9} />
+      {t >= build ? (
+        <RobotParts p={copyP} q={copyQ} s={1.2 * copyPop} body={bk(0, 7)} wings={bk(6, 9)} dish={bk(11, 5)} eye={clamp01((t - copy) / 3)} />
       ) : null}
+      <Robots n={14} pose={kids} />
     </>
   );
 };

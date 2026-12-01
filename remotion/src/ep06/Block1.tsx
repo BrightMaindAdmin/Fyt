@@ -44,7 +44,7 @@ const Scene3D: React.FC<{g: number}> = ({g}) => {
   if (g < s2) {
     const t = g - s1;
     const b = (x: number) => x - s1;
-    return <RockLanding t={t} beats={{land: 22, mine: b(W1[6]), build: b(W1[7]), copy: [b(W1[9]), b(W1[10]), b(W1[10]) + 8]}} />;
+    return <RockLanding t={t} beats={{land: 22, mine: b(W1[6]), build: b(W1[7]), copy: b(W1[9]), themselves: b(W1[10])}} />;
   }
   if (g < s3) return <NightSky t={g - s2} />;
   if (g < s4) return null;

@@ -38,8 +38,10 @@ import {Pilot as E5, PILOT_FRAMES as E5_F} from './ep05/Pilot';
 import {Ep05Cover} from './ep05/Cover';
 import {Ep04Cover} from './ep04/Cover';
 import {RobotsProof, PROOF_FRAMES} from "./robots/Proof";
+import {SwarmTest, SWARM_TEST_FRAMES} from "./ep06/SwarmTest";
 export const Root: React.FC = () => (
   <>
+  <Composition id="ep06-swarm-test" component={SwarmTest} durationInFrames={SWARM_TEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="robots-proof" component={RobotsProof} durationInFrames={PROOF_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="style-dark" component={StyleDark} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ep04-cover" component={Ep04Cover} durationInFrames={1} fps={30} width={1080} height={1920} />

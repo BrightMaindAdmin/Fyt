@@ -12,7 +12,7 @@ Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") +
 | 4 | It hides your key near a point on a grid. In two dimensions, finding that point is easy. | mechanism | simplification of module-LWE / closest-vector problem ⚑ wording: "near a point on a grid" is a fair plain-English picture |
 | 5 | But this grid has seven hundred and sixty-eight dimensions. Every way you turn, there are hundreds more. | the twist | ML-KEM-768: module rank 3 × degree 256 = lattice dimension 768 ⚑ confirm; browsers use X25519MLKEM768 |
 | 6 | Even quantum computers get lost in there. That's why your browser already uses it. | payoff 1 | no known efficient quantum attack before this; Chrome and Firefox default hybrid ML-KEM; >60% of human TLS traffic to Cloudflare (Cloudflare, Feb 2026) ⚑ |
-| 7 | This week, an unreleased Claude model found a quantum shortcut through grids like this. | news | four papers, lead 283 pp "Galactic quasi-polynomial quantum algorithms for integral and module lattices"; unreleased Claude model(s) ⚑ title + model wording; "this week" true if posted by 6 Dec |
+| 7 | On the thirtieth of November, a research version of Claude found a quantum shortcut through grids like this. | news | four papers, lead 283 pp "Galactic quasi-polynomial quantum algorithms for integral and module lattices"; unreleased Claude model(s) ⚑ title + model wording; "this week" true if posted by 6 Dec |
 | 8 | Outside cryptographers checked it. The shortcut is real. But they call it galactic. | turn | CIRG review; "galactic" is the paper's own word ⚑ who used it |
 | 9 | Against the lock your phone uses, it needs more than two to the power of a thousand steps. That's a number three hundred digits long. | the number | 2^1000 ≈ 1.07 × 10^301 = 302 digits ⚑ say "about three hundred digits" |
 | 10 | All the atoms in the universe make a number about eighty digits long. | comparison | ~10^80 atoms in the observable universe: OK ("observable") |
@@ -40,3 +40,5 @@ Primary sources unreachable from the container (cirg.org blocked by the proxy; A
 | ML-KEM-768 lattice dimension 768 (module rank 3 × degree 256) | 5 | OK | — | FIPS 203 parameters; module structure noted in CIRG coverage ("fixes n=256, scales by rank k") |
 | Browsers already use it: Chrome default X25519MLKEM768 since Chrome 131 (Nov 2024); Firefox default hybrid; >60% of human TLS traffic to Cloudflare uses hybrid ML-KEM (Feb 2026) | 6 | OK | — | BleepingComputer / Google Security Blog; Cloudflare blog |
 | "Even quantum computers get lost": no efficient quantum attack known on these lattices before this | 6 | OK as plain-English framing | — | NIST rationale |
+
+- 1 Dec (user): recency shown without slowing the hook: on-screen source tag from frame 0 "Anthropic research · 30 Nov 2026"; line 7 says the date instead of "This week" (stays true for search viewers). Line 7 re-voiced (lines/L07).

@@ -21,12 +21,12 @@ export const PIECES = ['How', ' do', ' planes', ' stay', ' up', '?'];
 
 // screen state shared by all styles
 export const screenState = (f: number) => {
-  const typed = f < T.B ? Math.max(0, Math.min(AI_WORDS.length, Math.floor((f - 18) / 15) + 1)) : Math.max(0, AI_WORDS.length - Math.floor((f - T.B) * 0.28));
-  const rewind = lerp(f, T.B + 14, T.B + 38, 0, 1); // the sent bubble flies back into the input
+  const typed = f < T.B ? Math.max(0, Math.min(AI_WORDS.length, Math.floor((f - 18) / 15) + 1)) : Math.max(0, AI_WORDS.length - Math.floor((f - T.B) * 0.45));
+  const rewind = lerp(f, T.B + 16, T.B + 40, 0, 1); // the sent bubble flies back into the input
   const sentBack = f >= T.B ? rewind : 0;
   const inputText = sentBack >= 1 && f < T.TAP + 6 ? MSG : '';
   const tap = f >= T.TAP ? Math.max(0, 1 - (f - T.TAP) / 14) : 0;
-  return {typed: f < T.B + 30 ? typed : 0, showUser: f < T.B + 14, sentBack, inputText, tap};
+  return {typed: f < T.B + 16 ? typed : 0, showUser: f < T.B + 16, sentBack, inputText, tap};
 };
 // stopwatch: 0.000 until the tap, then slowed-down time
 export const clock = (f: number) => (f < T.TAP ? 0 : f < T.D ? lerp(f, T.TAP, T.D, 0, 0.004) : lerp(f, T.D, T.END, 0.004, 0.05));

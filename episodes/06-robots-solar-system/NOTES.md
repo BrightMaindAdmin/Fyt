@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: **Block 1 built** (shots 0-5), preview sent 1 Dec 2026. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
+- Stage: **Blocks 1-2 built** (shots 0-10); Block 1 approved (shot 1 rebuilt on request), Block 2 preview sent 1 Dec 2026. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -31,4 +31,6 @@ Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) 
 - Voice: user picked **Arthur** (`8ZBQD0m1R6EIchgSltwB`) and approved the take at **tempo 1.08** (87.2 s; 1.00x was 93.9 s).
 - Code: `ep06/kit3d.tsx` (toon ramp, ink hulls, instanced `Robots`/`Rocks`/`Dots`, `ToonPlanet`, `Stars`, `SunGlow`, `CameraRig`), `swarm.tsx` (cold-open swarm), `scenes.tsx` (RockLanding, NightSky, OrbitShell, Cascade, Rocket, MercuryPeel), `flat.tsx` (Rooftop, Scope), `overlay.tsx` (HookTitle, Badge, Rail, NumberStamp, SourceTag), `Block1.tsx`, `Pilot.tsx` (composition `ep06`).
 - Contact sheets: `cd remotion && node scripts/sheet.mjs ep06-b1 <out.jpg> 0,60,120 [--cols=6]` (one bundle, ~1-1.5 s per frame with swangle). Full Block 1 (887 frames) renders in ~2.7 min at concurrency 4.
-- Resume: user's notes on the Block 1 preview → Block 2 (shots 6-10: belt eaten, Balance 2D, Mercury peel, panel ring, Earth freezing) → Block 3 → SFX → music → finalize.
+- Block 2: `BeltEaten`, `MercurySwarm` (orbit plane is XY so the Sun-Mercury line runs up the portrait frame; cutaway via a clipping plane + cap discs; ring face-on at the end), `EarthFreeze` (Earth low, Sun + ring above; frost in hard-edged patches, capped at 0.78), 2D `Balance` + `RobotIcon` in `flat.tsx`, `Panels` in kit3d. "IRON CORE" tag on the cutaway (Mercury's metal-rich core: standard NASA fact, not in the fact-check table yet; add a row before publish).
+- Portrait rule learned: put the two subjects of a 3D shot one above the other (camera up axis), never side by side.
+- Resume: user's notes on Block 2 → Block 3 (shots 11-18: 2D family tree/mutants, galaxy pull-out, amber wave, empty system, payoff loop) → SFX → music → finalize.

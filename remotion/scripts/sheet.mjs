@@ -20,7 +20,7 @@ const files = [];
 for (const f of frames) {
   const file = path.join(dir, `f${String(f).padStart(5, '0')}.png`);
   const t = Date.now();
-  await renderStill({serveUrl, composition: comp, frame: f, output: file, chromiumOptions, browserExecutable, scale: 0.5});
+  await renderStill({serveUrl, composition: comp, frame: f, output: file, chromiumOptions, browserExecutable, scale: Number(opt.scale ?? 0.5)});
   console.log(`frame ${f}: ${Date.now() - t} ms`);
   files.push(file);
 }

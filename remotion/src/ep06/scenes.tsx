@@ -551,10 +551,12 @@ export const EarthFreeze: React.FC<{t: number; beats?: typeof FREEZE}> = ({t, be
 
 // ======================================================================= the galaxy (shots 14-17)
 // 2-arm spiral of instanced points, radius ~1000. Our Sun sits at SUN_G. Amber stars = reached by robots (their eyes).
-const GAL_N = 26000;
+const GAL_MAIN = 26000, GAL_LOCAL = 9000;
+const GAL_N = GAL_MAIN + GAL_LOCAL;
+export const SUN_G = V(560, 0, 260);
 const GAL = (() => {
   const pts: THREE.Vector3[] = [];
-  for (let i = 0; i < GAL_N; i++) {
+  for (let i = 0; i < GAL_MAIN; i++) {
     if (i < 4000) {
       // bulge
       const u = unitRnd(i, 501), r = 170 * Math.pow(rnd(i, 503), 1.6);
@@ -567,9 +569,13 @@ const GAL = (() => {
     const y = (rnd(i, 506) - 0.5) * 30 * (1 - r / 1200);
     pts.push(V(r * Math.cos(th), y, r * Math.sin(th)));
   }
+  // our neighbourhood: dense near the Sun, so the pull-out and the dive fly through stars instead of empty space
+  for (let i = 0; i < GAL_LOCAL; i++) {
+    const r = 6 + 380 * Math.pow(rnd(i, 511), 1.8), a = rnd(i, 512) * Math.PI * 2;
+    pts.push(V(SUN_G.x + r * Math.cos(a), (rnd(i, 513) - 0.5) * (4 + r * 0.12), SUN_G.z + r * Math.sin(a)));
+  }
   return pts;
 })();
-export const SUN_G = V(560, 0, 260);
 export type GalaxyProps = {
   t: number; d: number; lookK: number; az?: number; el?: number;
   wave?: number; // amber radius around our Sun
@@ -591,12 +597,20 @@ export const GalaxyScene: React.FC<GalaxyProps> = ({t, d, lookK, az = 0.5, el = 
     return null;
   };
   const near = clamp01(1 - (d - 25) / 300);
+  // the dense neighbourhood only shows close up; from afar it would read as a second galaxy
+  const local = clamp01(1 - (d - 350) / 700);
   return (
     <>
       <CameraRig pos={pos} at={at} fov={50} />
       <ambientLight intensity={0.6} />
-      <Dots n={GAL_N} at={(i) => GAL[i]} color={CUT.bone} size={1.9} opacity={0.75 * bright} />
-      <Dots n={GAL_N} at={reached} color={CUT.amber} size={2.8} opacity={1} />
+      <Dots n={GAL_MAIN} at={(i) => GAL[i]} color={CUT.bone} size={1.9} opacity={0.75 * bright} />
+      <Dots n={GAL_MAIN} at={reached} color={CUT.amber} size={2.8} opacity={1} />
+      {local > 0.01 ? (
+        <>
+          <Dots n={GAL_LOCAL} at={(i) => GAL[GAL_MAIN + i]} color={CUT.bone} size={2.1} opacity={0.8 * local} />
+          <Dots n={GAL_LOCAL} at={(i) => reached(GAL_MAIN + i)} color={CUT.amber} size={2.8} opacity={local} />
+        </>
+      ) : null}
       <SunGlow pos={[0, 0, 0]} size={900} o={0.45 * bright} />
       {near > 0.01 ? (
         <group position={SUN_G}>
@@ -624,13 +638,13 @@ export const GalaxyScene: React.FC<GalaxyProps> = ({t, d, lookK, az = 0.5, el = 
 // ======================================================================= shot 18a: our swarm launches from Earth
 export const EarthLaunch: React.FC<{t: number}> = ({t}) => {
   const L = V(0.5, 0.62, 0.6).normalize().multiplyScalar(5);
-  const D = V(0.55, 0.8, 0.25).normalize();
+  const D = V(0.45, 0.85, 0.3).normalize();
   const bot = (i: number): Pose => {
-    const age = t - i * 0.55;
+    const age = t - i * 0.32;
     if (age < 0) return null;
-    const spread = unitRnd(i, 601).multiplyScalar(0.03 * age);
-    const p = L.clone().add(D.clone().multiplyScalar(0.16 * age)).add(spread);
-    return {p, q: orient(D, V(0, 0, 1)), s: 0.34 * Math.min(1, age / 4)};
+    const spread = unitRnd(i, 601).multiplyScalar(0.09 * age);
+    const p = L.clone().add(D.clone().multiplyScalar(0.2 * age)).add(spread);
+    return {p, q: orient(D.clone().add(spread.clone().multiplyScalar(0.05)), V(0, 0, 1), i), s: 0.36 * Math.min(1, age / 4)};
   };
   return (
     <>

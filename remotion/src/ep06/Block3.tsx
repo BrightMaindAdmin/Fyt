@@ -54,10 +54,10 @@ const VICTIMS = [
 const TreeShot: React.FC<{g: number}> = ({g}) => {
   // camera: whole tree → push into the mutant's row → pull back for the takeover
   const push = smooth((g - EVERY) / 30) * (1 - smooth((g - STUDY + 4) / 26));
-  const sc = 1 + 0.7 * push + 0.12 * smooth((g - STUDY) / 26) + 0.0004 * g;
-  const fx = 540 + (treeX(3, MUT) - 80 - 540) * push, fy = 860 + (1150 - 860) * push + 160 * smooth((g - STUDY) / 26) * (1 - push);
+  const sc = 1.05 + 0.7 * push + 0.2 * smooth((g - STUDY) / 26) + 0.0004 * g;
+  const fx = 540 + (treeX(3, MUT) - 80 - 540) * push, fy = 900 + (1230 - 900) * push + 240 * smooth((g - STUDY) / 26) * (1 - push);
   const cam = `translate(540 900) scale(${sc}) translate(${-fx} ${-fy})`;
-  const genS = (gen: number) => [0.9, 0.78, 0.66, 0.56, 0.5][gen];
+  const genS = (gen: number) => [1.0, 0.85, 0.72, 0.62, 0.55][gen];
   const appear = (at: number) => sp(g - at, {damping: 10, stiffness: 240});
   const isMut = g >= SKIPS;
   const lines: React.ReactNode[] = [];
@@ -132,6 +132,8 @@ const TreeShot: React.FC<{g: number}> = ({g}) => {
           ) : null}
         </g>
       </svg>
+      {/* soft fade under the countdown rail so zoomed rows don't collide with it */}
+      <AbsoluteFill style={{background: `linear-gradient(${CUT.page} 0px, ${CUT.page} 250px, rgba(7,42,47,0) 380px)`}} />
     </AbsoluteFill>
   );
 };
@@ -141,23 +143,23 @@ const Scene3D: React.FC<{g: number}> = ({g}) => {
   if (g < s14) return null;
   if (g < s15) {
     const t = g - s14;
-    const k = smooth((t - 4) / 60);
-    return <GalaxyScene t={t} d={22 * Math.pow(3300 / 22, k)} lookK={smooth((t - 14) / 52)} system={1 - smooth((t - 6) / 22)} />;
+    const k = smooth((t - 2) / 48);
+    return <GalaxyScene t={t} d={22 * Math.pow(3900 / 22, k)} lookK={smooth((t - 10) / 44)} system={1 - smooth((t - 8) / 18)} />;
   }
   if (g < s16) {
     const t = g - s15;
     const wave = 2300 * Math.pow(smooth((g - SPREAD + 4) / (YEARS + 8 - SPREAD)), 1.2);
-    return <GalaxyScene t={t + 72} d={3300 - 1.2 * t} lookK={1} wave={wave} />;
+    return <GalaxyScene t={t + 72} d={3900 - 1.4 * t} lookK={1} wave={wave} />;
   }
   if (g < s17) {
     const t = g - s16;
     const others = GALAXY_ORIGINS.map((o, i) => {
       const lit = i < 3 ? ANYONE : ANYWHERE;
-      const r = g < lit + i * 2 ? 0 : 28 + 1000 * Math.pow(smooth((g - BUILT + 2 - i * 3) / 70), 1.1);
+      const r = g < lit + i * 3 ? 0 : 80 * sp(g - lit - i * 3) + 1000 * Math.pow(smooth((g - BUILT + 2 - i * 3) / 40), 1.1);
       return {o, r};
     });
     const dive = smooth((g - THEIR) / 40);
-    return <GalaxyScene t={t + 290} d={3000 * Math.pow(22 / 3000, dive)} lookK={1 - smooth((g - THEIR + 6) / 34)} others={others} system={smooth((g - THEIR - 26) / 12)} />;
+    return <GalaxyScene t={t + 290} d={3600 * Math.pow(22 / 3600, dive)} lookK={1 - smooth((g - THEIR + 6) / 34)} others={others} system={smooth((g - THEIR - 26) / 12)} />;
   }
   if (g < s18) {
     const t = g - s17;

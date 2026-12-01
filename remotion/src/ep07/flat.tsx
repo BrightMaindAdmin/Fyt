@@ -40,9 +40,9 @@ export const Rail: React.FC<{f: number; cur: number; curAt: number; n: number; a
         return (
           <div key={k} style={{position: 'absolute', left: pipX(k, n) - size / 2, top: RAIL_Y - size / 2, width: size, height: size, borderRadius: size / 2,
             transform: `scale(${(now ? 1 + 0.3 * pop : 1) * (0.6 + 0.4 * appear)})`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: now ? CUT.amber : done ? INK : 'rgba(255,248,236,0.9)', border: `5px solid ${now || done ? INK : 'rgba(4,25,28,0.35)'}`,
+            background: now ? CUT.amber : done ? '#E8F3EE' : 'rgba(4,25,28,0.75)', border: `5px solid ${now || done ? INK : 'rgba(232,243,238,0.4)'}`,
             boxShadow: '0 6px 16px rgba(4,25,28,0.25)'}}>
-            <span style={{fontFamily: ANTON, fontSize: 60, lineHeight: 1, marginTop: 4, color: now ? INK : done ? '#FFF8EC' : 'rgba(4,25,28,0.45)'}}>{k}</span>
+            <span style={{fontFamily: ANTON, fontSize: 60, lineHeight: 1, marginTop: 4, color: now || done ? INK : 'rgba(232,243,238,0.55)'}}>{k}</span>
           </div>
         );
       })}

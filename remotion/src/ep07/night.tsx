@@ -141,7 +141,7 @@ const cobbleTex = (() => {
 
 // lock state per house: glow (0..1 amber), flash (0..1 white pop), open (0..1 shackle), next (0..1 swapped for a new cool lock), crack
 export type LockState = {glow: number; flash: number; open: number; next?: number};
-export const Town: React.FC<{lock: (h: HouseN, i: number) => LockState; detailNear?: THREE.Vector3; t?: number; windows?: number}> = ({lock, t = 0, windows = 1}) => {
+export const Town: React.FC<{lock: (h: HouseN, i: number) => LockState; detailNear?: THREE.Vector3; t?: number; windows?: number; winOf?: (h: HouseN, i: number) => number}> = ({lock, t = 0, windows = 1, winOf}) => {
   const mats = useMemo(() => ({
     house: new THREE.MeshToonMaterial({color: '#FFFFFF', gradientMap: toonRamp()}),
     roof: toon('#3A2A22'), ink: inkMat(), door: toon('#04191C'),
@@ -169,7 +169,7 @@ export const Town: React.FC<{lock: (h: HouseN, i: number) => LockState; detailNe
       {/* windows: most lit warm, a few dark; they flicker off as the locks go */}
       <Boxes n={WIN} mat={mats.win} colors at={(j) => {
         const h = TOWN[j >> 1], d = j % 2 ? 1 : -1;
-        const lit = rnd(j, 821) > 0.25 ? windows : 0.15;
+        const lit = rnd(j, 821) > 0.25 ? (winOf ? winOf(h, j >> 1) : windows) : 0.15;
         return {p: V(h.x + h.face * 1.006, h.h - 0.75, h.z + d * h.w * 0.26), s: V(0.02, 0.55, 0.5), c: new THREE.Color('#FFD27A').multiplyScalar(0.25 + 0.75 * lit)};
       }} />
       {/* padlocks: body + glow */}

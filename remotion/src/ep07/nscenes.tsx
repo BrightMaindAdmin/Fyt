@@ -34,7 +34,7 @@ export const TownAerial: React.FC<{t: number; at: number; mode?: 'break' | 'swap
       <NightLights />
       <Stars n={1500} r={200} size={1.3} opacity={0.6} />
       <Moon p={[-14, 34, -95]} s={5} />
-      <Town lock={lock} t={t} windows={1 - 0.75 * prog} />
+      <Town lock={lock} t={t} winOf={mode === 'break' ? (h) => { const L = lock(h); return L.open > 0.5 ? 0.08 : 1; } : undefined} windows={1 - 0.75 * prog} />
     </>
   );
 };
@@ -93,7 +93,7 @@ export const Terminal: React.FC<{t: number; decline: number; cash: number}> = ({
   const red = declined ? Math.exp(-(t - decline) / 10) : 0;
   return (
     <>
-      <CameraRig pos={V(0.25 + 0.003 * t, 2.15, 2.5 - 0.005 * t)} at={V(0.05, 1.4, -0.5)} fov={54} />
+      <CameraRig pos={V(0.1 + 0.002 * t, 3.1 - 0.003 * t, 1.25)} at={V(0, 0.75, -0.15)} fov={52} />
       <NightLights amb={0.6} />
       <pointLight position={[1.5, 3, 2.5]} intensity={22} distance={9} color={LAMP} />
       {red > 0.01 ? <pointLight position={[0, 1.2, 0.8]} intensity={18 * red} distance={4} color="#FF3B30" /> : null}
@@ -112,7 +112,7 @@ export const Terminal: React.FC<{t: number; decline: number; cash: number}> = ({
         </group>
       </group>
       {slap > 0 ? (
-        <group position={[0, 2.05 + slapY, -1.15]} scale={0.75} rotation={[0, 0, -0.12 + 0.06 * Math.sin(t / 4) * (1 - slap)]}>
+        <group position={[0.05, 0.62 + 0.02 + slapY, -0.85]} scale={0.62} rotation={[-Math.PI / 2 + 0.25 * (1 - slap), 0, 0.14 - 0.1 * (1 - slap)]}>
           <mesh material={m.ink} scale={[1.05, 1.08, 1]} position={[0, 0, -0.01]}><planeGeometry args={[1.8, 0.9]} /></mesh>
           <mesh material={m.sign}><planeGeometry args={[1.8, 0.9]} /></mesh>
         </group>
@@ -122,24 +122,24 @@ export const Terminal: React.FC<{t: number; decline: number; cash: number}> = ({
 };
 export const NightVault: React.FC<{t: number}> = ({t}) => {
   const m = useMemo(() => ({steel: toon('#5B8A8F'), dark: toon('#04191C'), ink: inkMat(), wallet: toon('#7A5236'), coin: new THREE.MeshToonMaterial({color: '#F2B544'}), wall: toon('#0B3A40')}), []);
-  const swing = 1.8 * smooth((t - 6) / 14);
-  const coins = [...Array(90)].map((_, i) => {
-    const age = t - 12 - i * 0.25;
+  const swing = 1.2 * smooth((t - 6) / 14);
+  const coins = [...Array(110)].map((_, i) => {
+    const age = t - 12 - i * 0.42;
     if (age < 0) return null;
-    const d = V((rnd(i, 911) - 0.5) * 1.4, 0.4 + rnd(i, 912) * 0.9, 1).normalize();
-    const p = V(0, 0, 0.3).add(d.multiplyScalar(age * 0.2)).add(V(0, -0.005 * age * age, 0));
-    return <mesh key={i} material={m.coin} position={p} rotation={[age * 0.3 + i, i, 0]}><cylinderGeometry args={[0.11, 0.11, 0.03, 16]} /></mesh>;
+    const d = V(-0.25 + (rnd(i, 911) - 0.5) * 0.9, 0.45 + rnd(i, 912) * 0.6, 1).normalize();
+    const p = V(0.2, -0.1, 0.3).add(d.multiplyScalar(age * 0.09)).add(V(0, -0.0022 * age * age, 0));
+    return <mesh key={i} material={m.coin} position={p} rotation={[age * 0.3 + i, i, 0]}><cylinderGeometry args={[0.1, 0.1, 0.03, 16]} /></mesh>;
   });
   return (
     <>
-      <CameraRig pos={V(0.3, 0.3, 5 - 0.012 * t)} at={V(0, 0.05, 0)} fov={50} />
+      <CameraRig pos={V(-2.2 + 0.006 * t, 0.9, 6.6 - 0.012 * t)} at={V(0.4, -0.1, 0)} fov={50} />
       <NightLights amb={0.45} />
       <pointLight position={[0, 0.2, 1.5]} intensity={16 * smooth((t - 8) / 10)} distance={6} color="#F2B544" />
       <mesh material={m.wall} position={[0, 0, -0.3]}><planeGeometry args={[20, 20]} /></mesh>
       <mesh material={m.dark} position={[0, 0, -0.25]}><circleGeometry args={[1.55, 48]} /></mesh>
       {[...Array(12)].map((_, i) => <mesh key={i} material={m.wallet} position={[-0.8 + (i % 4) * 0.55, 0.55 - Math.floor(i / 4) * 0.55, -0.1]}><boxGeometry args={[0.4, 0.28, 0.1]} /></mesh>)}
-      <group position={[-1.55, 0, 0]} rotation={[0, -swing, 0]}>
-        <group position={[1.55, 0, 0.12]}>
+      <group position={[1.55, 0, 0]} rotation={[0, swing, 0]}>
+        <group position={[-1.55, 0, 0.12]}>
           <mesh material={m.ink} rotation={[Math.PI / 2, 0, 0]} scale={[1.04, 1, 1.04]}><cylinderGeometry args={[1.55, 1.55, 0.26, 48]} /></mesh>
           <mesh material={m.steel} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[1.5, 1.5, 0.28, 48]} /></mesh>
           {[0, 1, 2, 3, 4, 5].map((k) => <mesh key={k} material={m.dark} position={[Math.cos(k) * 1.1, Math.sin(k) * 1.1, 0.15]}><circleGeometry args={[0.09, 16]} /></mesh>)}

@@ -19,12 +19,13 @@
     },
     "post": {
       "tempo": 1.08,
-      "max_pause": 0.17
+      "max_pause": 0.32,
+      "fx": "radio-light"
     },
     "name": "Arthur - Classic, British and Steady (Voice Library)"
   },
   "gaps": {
-    "default": 0.18,
+    "default": 0.32,
     "after": {}
   },
   "paths": {

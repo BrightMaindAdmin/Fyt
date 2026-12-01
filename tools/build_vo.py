@@ -146,7 +146,18 @@ src = os.path.join(ROOT, cfg["paths"]["remotion_src"])
 os.makedirs(pub, exist_ok=True)
 tmp = os.path.join(VO, ".vo.wav")
 o = wave.open(tmp, "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes(out.tobytes()); o.close()
-subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-af", (f"atempo={TEMPO}," if TEMPO != 1.0 else "") + "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-b:a", "192k", os.path.join(pub, "vo.mp3")], check=True)
+# Optional voice treatment (episode.json voice.post.fx). "radio-light" (user's pick, 1 Dec 2026): a gently narrowed
+# band, warm saturation, a slight wow and a faint hiss, like a well-kept old broadcast. Timing is unaffected.
+FX = POST.get("fx")
+tempo = f"atempo={TEMPO}," if TEMPO != 1.0 else ""
+if FX == "radio-light":
+    fc = (f"[0:a]{tempo}highpass=f=280,lowpass=f=3600,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,"
+          "asoftclip=type=tanh:threshold=0.6,vibrato=f=0.5:d=0.03,volume=1.6[v];"
+          "anoisesrc=color=pink:amplitude=0.012,highpass=f=400,lowpass=f=5000[n];"
+          "[v][n]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5[o]")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-b:a", "192k", os.path.join(pub, "vo.mp3")], check=True)
+else:
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp, "-af", tempo + "loudnorm=I=-16:TP=-1.5", "-ar", "44100", "-b:a", "192k", os.path.join(pub, "vo.mp3")], check=True)
 os.remove(tmp)
 end_f = round((lines[-1]["t1"] / FPS + 1.2) * FPS)
 open(os.path.join(src, "vo.ts"), "w").write(

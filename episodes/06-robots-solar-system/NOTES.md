@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: **shot list written** (1 Dec 2026, cloud session). Waiting on the user's voice pick, then voice take → Block 1.
+- Stage: **Block 1 built** (shots 0-5), preview sent 1 Dec 2026. Voice: Arthur (Voice Library) at tempo 1.08, take approved (87.2 s).
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -28,4 +28,7 @@ Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) 
 - **Emoji:** `remotion/public/fonts/NotoColorEmoji-whyre.ttf` (26 KB subset of Noto Color Emoji, OFL 1.1), family `EMOJI` in `fonts.ts`; SwarmTest uses it. Subset command is in `fonts.ts`.
 - **Container setup each fresh session:** `cd remotion && npm install`, then `ln -s ../remotion/node_modules thumbnails/node_modules` (thumbnails/ has no package.json, and `tsc` in finalize.sh fails without it).
 - **Shot list:** in `shot_list.md` (Shots). New devices: countdown rail with 🤯 as pip 6 until shot 14, number stamps, source tags; a shared 3D kit to be promoted from `SwarmTest.tsx` into `remotion/src/ep06/kit3d.tsx`.
-- Resume: user picks a voice → set `voice.voice_id` in `episode.json` → `voiceover/script.json` from the Script table → `gen_take.py` → `build_vo.py` → user approves the take → Block 1.
+- Voice: user picked **Arthur** (`8ZBQD0m1R6EIchgSltwB`) and approved the take at **tempo 1.08** (87.2 s; 1.00x was 93.9 s).
+- Code: `ep06/kit3d.tsx` (toon ramp, ink hulls, instanced `Robots`/`Rocks`/`Dots`, `ToonPlanet`, `Stars`, `SunGlow`, `CameraRig`), `swarm.tsx` (cold-open swarm), `scenes.tsx` (RockLanding, NightSky, OrbitShell, Cascade, Rocket, MercuryPeel), `flat.tsx` (Rooftop, Scope), `overlay.tsx` (HookTitle, Badge, Rail, NumberStamp, SourceTag), `Block1.tsx`, `Pilot.tsx` (composition `ep06`).
+- Contact sheets: `cd remotion && node scripts/sheet.mjs ep06-b1 <out.jpg> 0,60,120 [--cols=6]` (one bundle, ~1-1.5 s per frame with swangle). Full Block 1 (887 frames) renders in ~2.7 min at concurrency 4.
+- Resume: user's notes on the Block 1 preview → Block 2 (shots 6-10: belt eaten, Balance 2D, Mercury peel, panel ring, Earth freezing) → Block 3 → SFX → music → finalize.

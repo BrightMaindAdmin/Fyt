@@ -1,7 +1,7 @@
-# NOTES: ep06 "AI found a crack in the lock that protects your messages"
+# NOTES: ep05 "AI found a crack in the lock that protects your messages"
 
 ## Status
-- Stage: script v1 drafted 1 Dec 2026, **awaiting the user's approval**. News-tied (Anthropic lattice papers, 30 Nov 2026): aim to post by 4 Dec. Builds before ep05 (ChatGPT), which waits.
+- Stage: script v1 drafted 1 Dec 2026, **awaiting the user's approval**. News-tied (Anthropic lattice papers, 30 Nov 2026): aim to post by 4 Dec. Posts before the ChatGPT episode, which became ep06 (renumbered 1 Dec at the user's request).
 - Style: bright 2D (provisional, 1 Dec).
 
 ## Decisions

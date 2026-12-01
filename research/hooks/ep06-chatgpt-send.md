@@ -1,4 +1,4 @@
-# Hook lab v3: ep05, the second after you hit send on ChatGPT (1 Dec 2026)
+# Hook lab v3: ep06, the second after you hit send on ChatGPT (1 Dec 2026)
 
 **Agreed concept (30 Nov):** a slowed-down journey of the second after you hit send: your message → network → data centre → chips → the answer streams back. v2 drifted to "ChatGPT doesn't remember you", which is a different episode (kept as a backlog idea). v1 had the right concept but no astonishing payload.
 

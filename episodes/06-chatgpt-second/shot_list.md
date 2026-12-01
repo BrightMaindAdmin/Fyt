@@ -1,4 +1,4 @@
-# Shot list: Ep05, "Every word ChatGPT types takes a lifetime of maths"
+# Shot list: Ep06, "Every word ChatGPT types takes a lifetime of maths"
 
 9:16, 1080x1920, 30 fps. Script v1 (draft, awaiting the user's approval), 1 Dec 2026. 227 words ≈ 76 s.
 Concept (agreed 30 Nov): slowed-down journey of the ~2 s after you hit send. Hook: hook-lab v3 #1 + "let's slow it down" (chosen by the user 1 Dec). Structure: Broch Builds' clock journey (research/outliers/2026-11-30-whyre.md, F1). Plant: the first word (line 8) → paid off as "every single word" (line 9) and the closing line. Loop: the last line hands back into line 0.

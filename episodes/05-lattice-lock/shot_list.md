@@ -1,4 +1,4 @@
-# Shot list: Ep06, "AI found a crack in the lock that protects your messages"
+# Shot list: Ep05, "AI found a crack in the lock that protects your messages"
 
 9:16, 30 fps, bright 2D Whyre (provisional style, 1 Dec). Script v1 drafted 1 Dec 2026, 211 words ≈ 75 s. News peg: Anthropic's lattice papers (30 Nov 2026). Evergreen mechanism: how post-quantum (lattice) encryption hides your key.
 Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") + astonishing number (more steps than atoms in the universe). Plant: "the lock your phone uses" (line 1) → paid off as "against the lock your phone uses" (line 9).

@@ -1,6 +1,6 @@
 {
-  "id": "ep05",
-  "slug": "05-chatgpt-second",
+  "id": "ep06",
+  "slug": "06-chatgpt-second",
   "title": "Every word ChatGPT types takes a lifetime of maths",
   "status": "draft",
   "format": {
@@ -27,9 +27,9 @@
     "after": {}
   },
   "paths": {
-    "remotion_src": "remotion/src/ep05",
-    "remotion_public": "remotion/public/ep05"
+    "remotion_src": "remotion/src/ep06",
+    "remotion_public": "remotion/public/ep06"
   },
-  "composition": "ep05",
+  "composition": "ep06",
   "music_prompt": "Instrumental background underscore for a curious science explainer short. Modern minimal electronic: soft plucked synth arpeggio, warm pads, gentle sub bass, light percussion, steady 100 BPM, inquisitive, a small lift in the middle, resolves softly at the end. No vocals, no big drops, sits under a voiceover."
 }

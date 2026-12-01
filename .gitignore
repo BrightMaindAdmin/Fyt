@@ -6,3 +6,4 @@ __pycache__/
 # large third-party style demo renders (regenerate with the motion-styles engine)
 research/style/motion-demos/*.mp4
 !research/style/motion-demos/shortlist-grid.mp4
+research/style/motion-ep05/*.raw.mp4

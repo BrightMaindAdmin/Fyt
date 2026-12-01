@@ -1,0 +1,35 @@
+{
+  "id": "ep05",
+  "slug": "05-chatgpt-second",
+  "title": "Every word ChatGPT types takes a lifetime of maths",
+  "status": "draft",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.7,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "use_speaker_boost": true
+    },
+    "post": {
+      "tempo": 1.0,
+      "max_pause": 0.17
+    }
+  },
+  "gaps": {
+    "default": 0.18,
+    "after": {}
+  },
+  "paths": {
+    "remotion_src": "remotion/src/ep05",
+    "remotion_public": "remotion/public/ep05"
+  },
+  "composition": "ep05",
+  "music_prompt": "Instrumental background underscore for a curious science explainer short. Modern minimal electronic: soft plucked synth arpeggio, warm pads, gentle sub bass, light percussion, steady 100 BPM, inquisitive, a small lift in the middle, resolves softly at the end. No vocals, no big drops, sits under a voiceover."
+}

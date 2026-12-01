@@ -21,7 +21,7 @@ Hook craft comes from the vendored **`viral-hooks`** skill (the four hook killer
 5. **Return the top 3** with *different* lever stacks, each as a set: hook + first image + Shorts title (same promise) + long-form title (angle + search term) + 3 thumbnail texts for Test & Compare. Name the levers and the A-vs-B for each.
 6. **Gate:** the user picks one.
 
-Whyre overrides on the vendored skills: no "follow"/"comment"/"send this" CTAs; no I-framed creator stories (faceless channel: the viewer and the object are the characters); British spelling; claims hedged to stay true.
+Whyre overrides on the vendored skills: no "send this to…" share prompts or "follow" asks (a one-word comment ask was tested in ep03 and is allowed); no I-framed creator stories (faceless channel: the viewer and the object are the characters); British spelling; claims hedged to stay true.
 
 ## B. Script beats (after the hook is picked)
 Patterns measured from breakout transcripts (Broch Builds, Things Opened, The World Decoded, shirusekaii; 30 Nov 2026). Re-measure when the bank grows. Generic advice ("keep Shorts under 60 s", "30-45 s is the sweet spot") conflicts with our measured outliers, which mostly ran 70-150 s: trust the scan data over the advice.
@@ -31,7 +31,7 @@ Patterns measured from breakout transcripts (Broch Builds, Things Opened, The Wo
 - **One vivid comparison per idea** (garden hose, a mirror the size of Germany), never two in a row.
 - **Name the part at the payoff of each beat** ("That's the inverter"). Whyre shows it as a numbered callout.
 - **Re-hook at 40-60 %** ("here's the part most people miss"), so the middle doesn't sag.
-- **Ending:** call back to the hook's number or image, plus one reframe line. No share prompts and no "follow for more" (user's rule).
+- **Ending:** call back to the hook's number or image, plus one reframe line. No share prompts and no "follow for more" (user's rule); a one-word comment ask is allowed (ep03 test).
 - **Loop (Shorts, to test):** make the last line and frame hand straight back into the first, so an auto-replay feels intentional (re-watches lift % viewed above 100). Mark loop-tested episodes in the bank so the 48 h numbers can show whether it helps.
 - **Long-form first 30 s:** 0-3 s the cold line (no greeting); by 0:10 restate the title's promise in plain words; by 0:18 open a loop (obstacle or surprise); by 0:28 a watch-contract ("by the end you'll see…"); then hard cut into the body. Re-hook at every section break.
 - **Check:** read the script aloud at 2.7 words/s against the beat map. Flag any 10 s stretch with no new image, turn or number.

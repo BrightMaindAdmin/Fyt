@@ -48,11 +48,13 @@ import {Block1 as E7B1, BLOCK1_FRAMES as E7B1_F} from './ep07/Block1';
 import {Block2 as E7B2, BLOCK2_FRAMES as E7B2_F} from './ep07/Block2';
 import {Pilot as E7, PILOT_FRAMES as E7_F} from './ep07/Pilot';
 import {Ep07Cover} from './ep07/Cover';
+import {Silhouette, SIL_FRAMES} from './lab/Silhouette';
 import {StyleFrames as E7SF, STYLE_FRAMES as E7SF_F} from './ep07/StyleFrames';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep07-cover" component={Ep07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep07-cover-guides" component={Ep07Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="lab-silhouette" component={Silhouette} durationInFrames={SIL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ep07-style" component={E7SF} durationInFrames={E7SF_F} fps={30} width={1080} height={1920} />
   <Composition id="ep07" component={E7} durationInFrames={E7_F} fps={30} width={1080} height={1920} />
   <Composition id="ep07-b1" component={E7B1} durationInFrames={E7B1_F} fps={30} width={1080} height={1920} />

@@ -1,0 +1,36 @@
+{
+  "id": "ep07",
+  "slug": "07-p-equals-np",
+  "title": "What if AI proves P = NP?",
+  "status": "draft",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "voice_id": "8ZBQD0m1R6EIchgSltwB",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.7,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "use_speaker_boost": true
+    },
+    "post": {
+      "tempo": 1.08,
+      "max_pause": 0.17
+    },
+    "name": "Arthur - Classic, British and Steady (Voice Library)"
+  },
+  "gaps": {
+    "default": 0.18,
+    "after": {}
+  },
+  "paths": {
+    "remotion_src": "remotion/src/ep07",
+    "remotion_public": "remotion/public/ep07"
+  },
+  "composition": "ep07",
+  "music_prompt": "Instrumental underscore for a short speculative science film told by an older narrator. Ticking clockwork percussion, warm analogue synth, a soft pulsing bass, sparse piano; curious and tense, like a locked room slowly opening. Steady 95 BPM, builds through the middle, an unsettled lift in the final third, ends on a soft unresolved chord. No vocals, no big drops, sits under a voiceover."
+}

@@ -37,8 +37,10 @@ import {Block3 as E5B3, BLOCK3_FRAMES as E5B3_F} from './ep05/Block3';
 import {Pilot as E5, PILOT_FRAMES as E5_F} from './ep05/Pilot';
 import {Ep05Cover} from './ep05/Cover';
 import {Ep04Cover} from './ep04/Cover';
+import {RobotsProof, PROOF_FRAMES} from "./robots/Proof";
 export const Root: React.FC = () => (
   <>
+  <Composition id="robots-proof" component={RobotsProof} durationInFrames={PROOF_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="style-dark" component={StyleDark} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ep04-cover" component={Ep04Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep05-cover" component={Ep05Cover} durationInFrames={1} fps={30} width={1080} height={1920} />

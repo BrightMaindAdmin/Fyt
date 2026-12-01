@@ -2,51 +2,51 @@
  {
   "n": 0,
   "text": "Someone just got access to every message you've ever sent. That's what would happen if AI breaks encryption.",
-  "src": "take_v4-3"
+  "src": "take_v4-script"
  },
  {
   "n": 1,
-  "text": "Say an AI finds a shortcut through the maths our locks are built on.",
-  "src": "take_v4-3"
+  "text": "Say an AI cracks the maths that keeps your messages private.",
+  "src": "take_v4-script"
  },
  {
   "n": 2,
-  "text": "One. The padlock in your browser lies. A fake bank can prove it's the real one.",
-  "src": "take_v4-3"
+  "text": "One. That little padlock in your browser means nothing. A fake bank can convince you it's real.",
+  "src": "take_v4-script"
  },
  {
   "n": 3,
-  "text": "Two. Your phone installs poison. Updates are trusted because of a signature. Now anyone can forge one. It's happened before, with a real one.",
-  "src": "take_v4-3"
+  "text": "Two. Your phone installs a hacker's update. Phones trust any update with the right signature, and now anyone can forge one. It happened to Asus computers in 2019.",
+  "src": "take_v4-script"
  },
  {
   "n": 4,
-  "text": "Three. Money stops. Bank cards and Bitcoin wallets rely on the same maths. Banks switch cards off. Crypto empties.",
-  "src": "take_v4-3"
+  "text": "Three. Your bank card stops working. The till checks it with the same maths, so it's cash only. And anyone could empty any Bitcoin wallet.",
+  "src": "take_v4-script"
  },
  {
   "n": 5,
-  "text": "Four. Secrets go back to paper. Keys delivered by hand, like the old Moscow hotline.",
-  "src": "take_v4-3"
+  "text": "Four. Real secrets go back to paper, with keys carried by hand. That's how the Cold War hotline to Moscow worked.",
+  "src": "take_v4-script"
  },
  {
   "n": 6,
-  "text": "Five. The one nobody can fix.",
-  "src": "take_v4-3"
+  "text": "Five. This is the one nobody can fix.",
+  "src": "take_v4-script"
  },
  {
   "n": 7,
-  "text": "Attackers are already saving locked messages, waiting for this day. New locks can't protect the past.",
-  "src": "take_v4-3"
+  "text": "Attackers are already saving locked messages, waiting for a key. A new lock can't protect something stolen years ago.",
+  "src": "take_v4-script"
  },
  {
   "n": 8,
-  "text": "So every message you've ever sent opens. At once.",
-  "src": "take_v4-3"
+  "text": "So every message you've ever sent opens. All of them, at once.",
+  "src": "take_v4-script"
  },
  {
   "n": 9,
-  "text": "That's why the world is changing its locks. And an AI has already found a crack in the new ones. Far too slow to use. For now.",
-  "src": "take_v4-3"
+  "text": "That's why Britain's cyber agency wants every lock swapped by 2035. And an AI has already found a crack in the new ones. Far too slow to use. For now.",
+  "src": "take_v4-script"
  }
 ]

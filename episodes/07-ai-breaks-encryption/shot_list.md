@@ -1,7 +1,7 @@
 # Shot list: What if AI broke encryption? (ep07)
 
 9:16, 1080x1920, 30 fps. Real cut points come from `remotion/src/ep07/vo.ts` once voiced.
-**Script v3 (1 Dec 2026), approved to produce (user: "produce episode 7 with what you think will make a difference… we really need to improve that first second retention").**
+**Script v4 (1 Dec 2026): anti-ai-writing spoken pass (varied rhythm, concrete consequences), line 2 by the user. v3 was approved to produce (user: "produce episode 7 with what you think will make a difference… we really need to improve that first second retention").**
 Changes from v2, all aimed at the first second (TikTok: every video so far lost ~70% of viewers at 0:01; ep05, the best, had the brightest frame 0 and a concrete first claim):
 - **Start at the end:** the first words are the concrete payoff ("Every message you've ever sent, opened in a second"); the video then shows how we'd get there. That open loop replaces the "No.N = 🤯" badge (dropped: too repeatable).
 - **Frame 0:** bright warm daylight (not the house dark teal), motion in the first 0.3 s (sealed envelopes bursting open at the camera), a hit on frame 0, and ≤5 words of title ("WHAT IF AI BROKE ENCRYPTION?").
@@ -14,21 +14,21 @@ Changes from v2, all aimed at the first second (TikTok: every video so far lost 
 |---|---|---|---|---|
 | **Cold open** | | | | |
 | 0 | Someone just got access to every message you've ever sent. That's what would happen if AI breaks encryption. | 2D→3D | frame 0: a bright phone chat screen (generic, unbranded) fills the frame; "Seen ✓✓" pops under each message with a ping; the chat's padlock snaps open and the messages fly at the camera; screen text "DID AI JUST BREAK ENCRYPTION?" alone for the first ~2 s (captions start at "That's what would happen"); then pull back into the town of locks | 7, 1, 10 |
-| 1 | Say an AI finds a shortcut through the maths our locks are built on. | 2D | a key made of maths symbols bends into a skeleton key | 1 |
+| 1 | Say an AI cracks the maths that keeps your messages private. | 2D | a key made of maths symbols bends into a skeleton key | 1 |
 | **1. The padlock** | | | | |
-| 2 | One. The padlock in your browser lies. A fake bank can prove it's the real one. | 2D | two identical bank pages, both with padlocks; the fake one gets the tick | 2 |
+| 2 | One. That little padlock in your browser means nothing. A fake bank can convince you it's real. | 2D | two identical bank pages, both with padlocks; the fake one gets the tick | 2 |
 | **2. Updates** | | | | |
-| 3 | Two. Your phone installs poison. Updates are trusted because of a signature. Now anyone can forge one. It's happened before, with a real one. | 3D | a sealed parcel with a wax-seal signature lands on every doorstep in the city; lids pop, a red virus blob inside; tag "IT HAPPENED: ASUS, 2019" | 3 |
+| 3 | Two. Your phone installs a hacker's update. Phones trust any update with the right signature, and now anyone can forge one. It happened to Asus computers in 2019. | 3D | a sealed parcel with a wax-seal signature lands on every doorstep in the city; lids pop, a red virus blob inside; tag "IT HAPPENED: ASUS, 2019" | 3 |
 | **3. Money** | | | | |
-| 4 | Three. Money stops. Bank cards and Bitcoin wallets rely on the same maths. Banks switch cards off. Crypto empties. | 3D | high-street tills flip to "CASH ONLY"; a vault of wallets swings open, coins pour out | 4, 5 |
+| 4 | Three. Your bank card stops working. The till checks it with the same maths, so it's cash only. And anyone could empty any Bitcoin wallet. | 3D | high-street tills flip to "CASH ONLY"; a vault of wallets swings open, coins pour out | 4, 5 |
 | **4. Paper** | | | | |
-| 5 | Four. Secrets go back to paper. Keys delivered by hand, like the old Moscow hotline. | 3D | a courier with a case cuffed to the wrist walks the empty street; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
+| 5 | Four. Real secrets go back to paper, with keys carried by hand. That's how the Cold War hotline to Moscow worked. | 3D | a courier with a case cuffed to the wrist walks the empty street; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
 | **5. The past** | | | | |
-| 6 | Five. The one nobody can fix. | 3D | the camera follows the courier into a vast warehouse | |
-| 7 | Attackers are already saving locked messages, waiting for this day. New locks can't protect the past. | 3D | endless shelves of sealed envelopes, labelled by year (2019, 2020…) | 7 |
-| 8 | So every message you've ever sent opens. At once. | 3D | the whole warehouse bursts open (the frame-0 image, now explained) | 7 |
+| 6 | Five. This is the one nobody can fix. | 3D | the camera follows the courier into a vast warehouse | |
+| 7 | Attackers are already saving locked messages, waiting for a key. A new lock can't protect something stolen years ago. | 3D | endless shelves of sealed envelopes, labelled by year (2019, 2020…) | 7 |
+| 8 | So every message you've ever sent opens. All of them, at once. | 3D | the whole warehouse bursts open (the frame-0 image, now explained) | 7 |
 | **Payoff** | | | | |
-| 9 | That's why the world is changing its locks. And an AI has already found a crack in the new ones. Far too slow to use. For now. | 3D | the city's padlocks swapped for new ones; one has a hairline crack that glints; hard cut back to frame 0 (loop) | 8, 9 |
+| 9 | That's why Britain's cyber agency wants every lock swapped by 2035. And an AI has already found a crack in the new ones. Far too slow to use. For now. | 3D | the city's padlocks swapped for new ones; one has a hairline crack that glints; hard cut back to frame 0 (loop) | 8, 9 |
 
 ## Script checks
 - **First second:** concrete, personal claim as the first four words; bright moving frame 0; 5-word title; sound on frame 0.

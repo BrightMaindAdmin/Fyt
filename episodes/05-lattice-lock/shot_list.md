@@ -5,7 +5,7 @@ Hook type: belief reversal (headlines say "AI cracked unbreakable encryption") +
 
 | # | Line | Beat | ⚑ Fact-check (verdict, source) |
 |---|---|---|---|
-| 0 | AI just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe. | hook | "crack" = a theoretical quantum algorithm against the maths behind ML-KEM/ML-DSA (Anthropic, 30 Nov 2026). "More steps than atoms": reviewers say even 2^1000 quantum operations falls far short against the smallest parameter sets; atoms ≈ 10^80. OK if the cost is > 2^1000 for ML-KEM-768 too (smallest set is 512, so larger sets cost more) ⚑ confirm wording in the CIRG statement |
+| 0 | AI has just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe. | hook | "crack" = a theoretical quantum algorithm against the maths behind ML-KEM/ML-DSA (Anthropic, 30 Nov 2026). "More steps than atoms": reviewers say even 2^1000 quantum operations falls far short against the smallest parameter sets; atoms ≈ 10^80. OK if the cost is > 2^1000 for ML-KEM-768 too (smallest set is 512, so larger sets cost more) ⚑ confirm wording in the CIRG statement |
 | 1 | Here's the lock. When your phone talks to your bank, the two agree a secret key. | setup | key exchange in TLS: OK |
 | 2 | For years, that key hid inside maths that ordinary computers can't undo. | context | RSA / elliptic-curve key exchange: OK |
 | 3 | But a big enough quantum computer could. So the internet is switching to a new lock. | problem → fix | Shor's algorithm breaks RSA/ECC; NIST standardised ML-KEM (FIPS 203, Aug 2024): OK |
@@ -42,3 +42,4 @@ Primary sources unreachable from the container (cirg.org blocked by the proxy; A
 | "Even quantum computers get lost": no efficient quantum attack known on these lattices before this | 6 | OK as plain-English framing | — | NIST rationale |
 
 - 1 Dec (user): recency shown without slowing the hook: on-screen source tag from frame 0 "Anthropic research · 30 Nov 2026"; line 7 says the date instead of "This week" (stays true for search viewers). Line 7 re-voiced (lines/L07).
+- 1 Dec: line 0 re-voiced as "AI has just found…" (the user heard "A.. I just"; measured a 0.26 s gap inside "AI"; five wordings tested, this one had no dip).

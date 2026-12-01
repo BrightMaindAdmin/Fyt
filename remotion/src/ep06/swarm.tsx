@@ -21,7 +21,7 @@ const CROSS_FRAMES = 210;
 
 // eye(i) lets the payoff shot switch robots off one by one
 export const swarmPose = (f: number, camF: number, eye?: (i: number) => number) => (i: number): Pose => {
-  const u = (rnd(i, 1) + f / CROSS_FRAMES) % 1;
+  const u = (((rnd(i, 1) + f / CROSS_FRAMES) % 1) + 1) % 1; // f may be negative (the loop at the end)
   const p = A.clone().lerp(B, u);
   const spread = 2.5 + 11 * u;
   const ang = rnd(i, 2) * Math.PI * 2 + u * 2.2;

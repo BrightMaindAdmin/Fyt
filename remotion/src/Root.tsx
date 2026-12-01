@@ -42,9 +42,11 @@ import {SwarmTest, SWARM_TEST_FRAMES} from "./ep06/SwarmTest";
 import {Block1 as E6B1, BLOCK1_FRAMES as E6B1_F} from './ep06/Block1';
 import {Pilot as E6, PILOT_FRAMES as E6_F} from './ep06/Pilot';
 import {Block2 as E6B2, BLOCK2_FRAMES as E6B2_F} from './ep06/Block2';
+import {Block3 as E6B3, BLOCK3_FRAMES as E6B3_F} from './ep06/Block3';
 export const Root: React.FC = () => (
   <>
   <Composition id="ep06" component={E6} durationInFrames={E6_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-b3" component={E6B3} durationInFrames={E6B3_F} fps={30} width={1080} height={1920} />
   <Composition id="ep06-b2" component={E6B2} durationInFrames={E6B2_F} fps={30} width={1080} height={1920} />
   <Composition id="ep06-b1" component={E6B1} durationInFrames={E6B1_F} fps={30} width={1080} height={1920} />
   <Composition id="ep06-swarm-test" component={SwarmTest} durationInFrames={SWARM_TEST_FRAMES} fps={30} width={1080} height={1920} />

@@ -548,3 +548,97 @@ export const EarthFreeze: React.FC<{t: number; beats?: typeof FREEZE}> = ({t, be
     </>
   );
 };
+
+// ======================================================================= the galaxy (shots 14-17)
+// 2-arm spiral of instanced points, radius ~1000. Our Sun sits at SUN_G. Amber stars = reached by robots (their eyes).
+const GAL_N = 26000;
+const GAL = (() => {
+  const pts: THREE.Vector3[] = [];
+  for (let i = 0; i < GAL_N; i++) {
+    if (i < 4000) {
+      // bulge
+      const u = unitRnd(i, 501), r = 170 * Math.pow(rnd(i, 503), 1.6);
+      pts.push(V(u.x * r, u.y * r * 0.35, u.z * r));
+      continue;
+    }
+    const arm = i % 2;
+    const r = 80 + 950 * Math.pow(rnd(i, 504), 0.75);
+    const th = arm * Math.PI + 2.4 * Math.log(r / 80) + (rnd(i, 505) - 0.5) * (0.9 - 0.45 * (r / 1030)) + (rnd(i, 509) - 0.5) * 0.25;
+    const y = (rnd(i, 506) - 0.5) * 30 * (1 - r / 1200);
+    pts.push(V(r * Math.cos(th), y, r * Math.sin(th)));
+  }
+  return pts;
+})();
+export const SUN_G = V(560, 0, 260);
+export type GalaxyProps = {
+  t: number; d: number; lookK: number; az?: number; el?: number;
+  wave?: number; // amber radius around our Sun
+  others?: {o: THREE.Vector3; r: number}[]; // other civilisations' waves
+  system?: number; // opacity of our solar system close-up (Sun, orbits, Earth)
+  ghosts?: number;
+  bright?: number;
+};
+export const GALAXY_ORIGINS = [V(-420, 0, 380), V(-150, 0, -640), V(330, 0, -470), V(-760, 0, -90), V(120, 0, 720), V(780, 0, -260)];
+export const GalaxyScene: React.FC<GalaxyProps> = ({t, d, lookK, az = 0.5, el = 1.05, wave = 0, others = [], system = 0, bright = 1}) => {
+  const at = lerpV(SUN_G, V(0, 0, 0), lookK);
+  const a = az + t * 0.0012;
+  const dir = V(Math.cos(el) * Math.sin(a), Math.sin(el), Math.cos(el) * Math.cos(a));
+  const pos = at.clone().add(dir.multiplyScalar(d));
+  const reached = (i: number) => {
+    const p = GAL[i];
+    if (wave > 0 && p.distanceTo(SUN_G) < wave) return p;
+    for (const o of others) if (o.r > 0 && p.distanceTo(o.o) < o.r) return p;
+    return null;
+  };
+  const near = clamp01(1 - (d - 25) / 300);
+  return (
+    <>
+      <CameraRig pos={pos} at={at} fov={50} />
+      <ambientLight intensity={0.6} />
+      <Dots n={GAL_N} at={(i) => GAL[i]} color={CUT.bone} size={1.9} opacity={0.75 * bright} />
+      <Dots n={GAL_N} at={reached} color={CUT.amber} size={2.8} opacity={1} />
+      <SunGlow pos={[0, 0, 0]} size={900} o={0.45 * bright} />
+      {near > 0.01 ? (
+        <group position={SUN_G}>
+          <Stars n={1800} r={220} size={1.4} opacity={0.7 * near} />
+          {system > 0.01 ? (
+            <>
+              <mesh><sphereGeometry args={[0.7, 24, 16]} /><meshBasicMaterial color="#FFE6A8" transparent opacity={system} /></mesh>
+              <SunGlow pos={[0, 0, 0]} size={7} o={system} />
+              {[2.0, 3.1, 4.6, 7.5].map((r, k) => (
+                <mesh key={k} rotation={[-Math.PI / 2, 0, 0]}>
+                  <ringGeometry args={[r - 0.025, r + 0.025, 128]} /><meshBasicMaterial color={CUT.mid} transparent opacity={0.6 * system} side={THREE.DoubleSide} />
+                </mesh>
+              ))}
+              <mesh position={[3.1 * Math.cos(t * 0.01 + 1), 0, 3.1 * Math.sin(t * 0.01 + 1)]}>
+                <sphereGeometry args={[0.22, 16, 12]} /><meshBasicMaterial color="#2E7F8C" transparent opacity={system} />
+              </mesh>
+            </>
+          ) : null}
+        </group>
+      ) : null}
+    </>
+  );
+};
+
+// ======================================================================= shot 18a: our swarm launches from Earth
+export const EarthLaunch: React.FC<{t: number}> = ({t}) => {
+  const L = V(0.5, 0.62, 0.6).normalize().multiplyScalar(5);
+  const D = V(0.55, 0.8, 0.25).normalize();
+  const bot = (i: number): Pose => {
+    const age = t - i * 0.55;
+    if (age < 0) return null;
+    const spread = unitRnd(i, 601).multiplyScalar(0.03 * age);
+    const p = L.clone().add(D.clone().multiplyScalar(0.16 * age)).add(spread);
+    return {p, q: orient(D, V(0, 0, 1)), s: 0.34 * Math.min(1, age / 4)};
+  };
+  return (
+    <>
+      <CameraRig pos={V(7.5 - 0.02 * t, 2.5, 19 - 0.03 * t)} at={V(2.5, 3.5, 0)} fov={46} />
+      <Lights keyPos={[-40, 25, 30]} />
+      <Stars />
+      <ToonPlanet kind="earth" r={5} spin={0.4 + t * 0.002} />
+      <Robots n={160} pose={bot} />
+    </>
+  );
+};

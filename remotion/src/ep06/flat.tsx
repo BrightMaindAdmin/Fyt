@@ -156,3 +156,14 @@ export const panOf = (tilt: number, side: 'l' | 'r') => {
   const th = (tilt * Math.PI) / 180, s = side === 'l' ? -1 : 1;
   return [540 + s * 330 * Math.cos(th), 640 + s * 330 * Math.sin(th) + 230];
 };
+
+// ---------- evolution tree (shots 11-13): generations of robot icons; one mutant branch (amber, no safety part)
+export const TREE_ROWS = [520, 720, 920, 1120, 1320];
+export const treeX = (gen: number, k: number) => 540 + (k - ((2 ** gen) - 1) / 2) * (gen === 0 ? 0 : 920 / 2 ** gen);
+export const GhostIcon: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o} fill="none" stroke={CUT.bone} strokeWidth={5} strokeDasharray="12 9">
+    <rect x={-92} y={-10} width={58} height={22} rx={3} />
+    <rect x={34} y={-10} width={58} height={22} rx={3} />
+    <rect x={-36} y={-32} width={72} height={62} rx={16} />
+  </g>
+);

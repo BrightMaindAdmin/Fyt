@@ -60,6 +60,7 @@ remotion/public/
 ### 2. Fact-check (Opus)
 - Check every claim on the web; record a verdict, the source and any line edit in `shot_list.md` (see ep01's table). Flag, don't assert. Mark checked shots with ⚑.
 - Fact-check the title and thumbnail claim too.
+- **What if channel (1 Dec 2026, CHANNEL.md):** outcomes pushed to a speculative extreme on purpose get the verdict **Dramatised** (with the real science noted), not Wrong. Invented numbers or studies are still Wrong.
 - **Gate:** no unresolved "Wrong" verdicts. The script is frozen for voicing.
 
 ### 3. Shot list (Opus)

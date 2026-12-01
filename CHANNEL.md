@@ -2,6 +2,14 @@
 
 Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file covers the channel it belongs to.
 
+## Pivot: the "What if" channel (decided by the user, 1 Dec 2026)
+**This section overrides anything below that conflicts with it.**
+- Whyre is now a **"What if" channel: speculation grounded in science.** Every video asks one "What if…?" and follows it to dramatic, surprising consequences. The everyday-tech explainers (ep01-05) and the AI run are the back catalogue, not the plan.
+- **Drama and shock over absolute accuracy.** Outcomes can be pushed to their speculative extreme ("we get trapped on Earth forever"). What stays real is the science underneath: the mechanism, the numbers we quote, and the named studies. Record in each fact-check table which lines are dramatised on purpose, so nobody "fixes" them later.
+- **Default format:** the hook "What if…?" + a numbered list of 5-6 consequences in rising order of surprise, each causing the next; the first frame and thumbnail show the premise mid-action with "WHAT IF" and "No.6 = 🤯" (ep06).
+- **Look:** Remotion, with three.js for depth-heavy shots (swarms, planets, galaxies) drawn to read as the 2D house style (toon shading, ink outlines, house palette); SVG for information. See `episodes/06-robots-solar-system/NOTES.md`.
+- First episode in the new format: ep06, "What if robots colonised the solar system?". Candidate topics: `research/hooks/what-if-shortlist.md`.
+
 ## What the channel is
 - A faceless YouTube channel (TikTok and Shorts for reach) that explains how everyday technology works, using animated explainers made with Claude.
 - Angle: **everyday tech you use daily but don't understand.** Mostly digital and electrical things (payments, wireless, sensors, audio), explained with clean diagrams of signals, flows and layers.
@@ -81,7 +89,7 @@ More AI candidates: how voice assistants hear their wake word, how AI recommends
 Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
 - **Pick the angle before designing anything.** A strong angle with plain execution beats a polished thumbnail with no angle.
 - **Our triggers, in order of fit:** belief reversal (a common myth corrected), hidden knowledge (the surprising thing inside), blind mechanism (point at a part without naming what it does), open loop with stakes.
-- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Our credibility is accuracy; every packaging claim must survive the fact-check.
+- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Every packaging claim must be grounded in real science (since the 1 Dec 2026 pivot, dramatised outcomes are fine; invented facts are not).
 - **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
 - **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? The title should say the same thing as the cold open, not a different hook.
 

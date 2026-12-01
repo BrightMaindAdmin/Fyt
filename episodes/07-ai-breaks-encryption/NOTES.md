@@ -5,7 +5,7 @@
 
 ## Decisions
 - 1 Dec 2026 (user): ep07 premise is "What if AI breaks encryption?" (replaced the first idea, "What if AI proves P = NP?"; that draft is parked in `research/hooks/_parked-ep07-pnp.md` and could become a later episode).
-- Format: what-if + six consequences (same structure as ep06; rotate by ep09-10 per CHANNEL.md safeguards). Voice: Arthur, tempo 1.08.
+- Format: what-if + **five** consequences (user, 1 Dec: the count comes from the topic, never forced to six; cards and crypto merged into one money beat). Badge: "No.5 = 🤯". Build note: ep06's `Rail` is hard-wired to six pips; make the pip count a prop when building. Voice: Arthur, tempo 1.08.
 - Visual world must differ from ep05 (phone padlock): 3D toon city of locked doors, sealed-parcel updates, high-street tills, a vault, a courier, a warehouse of sealed envelopes.
 - Payoff calls back to ep05 (an AI already found a crack in the new lock, too slow to use).
 

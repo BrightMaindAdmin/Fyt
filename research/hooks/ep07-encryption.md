@@ -1,6 +1,6 @@
 # Hook lab: ep07 "What if AI broke encryption?" (1 Dec 2026)
 
-**Agreed premise (user, 1 Dec):** an AI finds a fast shortcut through the maths today's encryption is built on (RSA, elliptic curves). Follow the consequences, rising in surprise, each causing the next. What-if format, 6 consequences, Arthur's voice. Replaces the P = NP draft (parked: `_parked-ep07-pnp.md`; its Gödel/Mozart material suits a later episode).
+**Agreed premise (user, 1 Dec):** an AI finds a fast shortcut through the maths today's encryption is built on (RSA, elliptic curves). Follow the consequences, rising in surprise, each causing the next. What-if format, 5 consequences (count set by the topic, user 1 Dec), Arthur's voice. Replaces the P = NP draft (parked: `_parked-ep07-pnp.md`; its Gödel/Mozart material suits a later episode).
 
 Overlap check (safeguards): ep05 was a padlock on a phone. ep07's visual world must differ: a 3D city of locked doors, a signed parcel (updates), a shop till, a vault, a courier with a handcuffed case, and a warehouse of sealed envelopes. No phone-padlock shot.
 
@@ -17,21 +17,21 @@ Overlap check (safeguards): ep05 was a padlock on a phone. ep07's visual world m
 | F7 | Encryption is settled. | The UK's NCSC wants migration to new (post-quantum) encryption completed by 2035. | NCSC, Mar 2025 |
 | F8 | The new locks are safe. | An AI has already found a crack in the maths behind the new standard, far too slow to use (ep05). | Anthropic research / CIRG, 30 Nov 2026 |
 
-**Lens:** the obvious lens is "hackers steal your bank details". Second-order: breaking encryption breaks *trust* (sites, updates, cards), and the worst part isn't the future, it's the past that was recorded while we felt safe (F6). Hold that for No.6.
+**Lens:** the obvious lens is "hackers steal your bank details". Second-order: breaking encryption breaks *trust* (sites, updates, cards), and the worst part isn't the future, it's the past that was recorded while we felt safe (F6). Hold that for No.5.
 
 ## Hooks (≤12 spoken words + first image), audited
 
 | # | Hook | Levers | Delay | Confusion | Irrelevance | Disinterest | True | 3 layers | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
 | H1 | "What if AI broke encryption? The lock on your bank, your messages, your phone." | premise + stakes for you (triple) | pass | pass | pass ("your") | pass (A: those are safe) | pass (premise) | pass: a city of locked doors springing open + title | **top** |
-| H2 | "What if AI could read every message you've ever sent?" | stakes + extreme | pass | pass | pass | pass | Dramatised | pass | FLAG: spends No.6 in the hook → drop |
+| H2 | "What if AI could read every message you've ever sent?" | stakes + extreme | pass | pass | pass | pass | Dramatised | pass | FLAG: spends No.5 in the hook → drop |
 | H3 | "What if the padlock in your browser started lying?" | belief reversal + object | pass | soft (why would it?) | pass | pass | pass | browser bar padlock | **top 3** |
 | H4 | "What if AI could open every lock on the internet?" | extreme + object | pass | pass | FLAG no "you" | pass | Dramatised | pass | runner-up |
 | H5 | "What if your phone's next update came from a hacker?" | stakes + belief reversal | pass | pass | pass | pass | pass (ASUS 2019 precedent) | pass | **top 3** (but it's consequence 2, narrower than the premise) |
 
 ## Top 3
-**A. H1 (recommended):** "What if AI broke encryption? The lock on your bank, your messages, your phone." · Shorts title: **What If AI Broke Encryption?** · Thumbs: "WHAT IF AI BROKE ENCRYPTION?" + "No.6 = 🤯" / "EVERY LOCK OPENS" / "YOUR PAST TOO"
-**B. H3:** "What if the padlock in your browser started lying?" · Title: **What If the Padlock Lied?** · Thumbs: "THE PADLOCK LIES" / "No.6 = 🤯"
-**C. H5:** "What if your phone's next update came from a hacker?" · Title: **What If Your Next Update Was Poison?** · Thumbs: "POISON UPDATE" / "No.6 = 🤯"
+**A. H1 (recommended):** "What if AI broke encryption? The lock on your bank, your messages, your phone." · Shorts title: **What If AI Broke Encryption?** · Thumbs: "WHAT IF AI BROKE ENCRYPTION?" + "No.5 = 🤯" / "EVERY LOCK OPENS" / "YOUR PAST TOO"
+**B. H3:** "What if the padlock in your browser started lying?" · Title: **What If the Padlock Lied?** · Thumbs: "THE PADLOCK LIES" / "No.5 = 🤯"
+**C. H5:** "What if your phone's next update came from a hacker?" · Title: **What If Your Next Update Was Poison?** · Thumbs: "POISON UPDATE" / "No.5 = 🤯"
 
 **Gate:** the user picks one (and approves the script in `episodes/07-ai-breaks-encryption/shot_list.md`).

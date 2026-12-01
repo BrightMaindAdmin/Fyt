@@ -21,7 +21,7 @@ Format: what-if + six consequences, each causing the next; "WHAT IF" and "No.6 =
 | **4. Crypto** | | | | |
 | 6 | Four. Crypto empties. Every Bitcoin wallet is locked with the same kind of maths. Anyone could spend anyone's coins. | 3D | a vault of coin wallets, all swinging open, coins streaming out | 5 |
 | **5. Paper** | | | | |
-| 7 | Five. Secrets go back to paper. The only unbreakable lock is a key used once and carried by hand. The Moscow hotline ran on one. | 3D | a courier with a case handcuffed to his wrist; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
+| 7 | Five. Secrets go back to paper. The only unbreakable lock is a key used once and carried by hand. The Moscow hotline ran on one. | 3D | a courier with a case handcuffed to the wrist; tag "WASHINGTON–MOSCOW HOTLINE, 1963" | 6 |
 | **6. The past** | | | | |
 | 8 | Six. And this is the big one. | 3D | pull back from the courier into a dark warehouse | |
 | 9 | New locks only protect the future. Attackers are already saving locked messages, waiting for this day. | 3D | endless shelves of sealed envelopes, labelled by year | 7 |

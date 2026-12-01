@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: script v2 + swarm look test, 1 Dec 2026. **Awaiting the user's script approval** (whyre-episode step 1 gate). Then fact-check (step 2).
+- Stage: **script v2.2 approved and fact-checked** (1 Dec 2026). Waiting on the new voice ID, then shot list → voice.
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -11,5 +11,7 @@
 - Blender is dropped for this episode (no Cycles render, no asset downloads). `blender/robots-proof/` stays as the record of the 3D test.
 - Emoji: the test uses the system's Segoe UI Emoji (Windows). For renders on the cloud box, self-host Noto Color Emoji (OFL) in `remotion/public/fonts/` first.
 
+- **Voice (user, 1 Dec):** change from the channel voice to an older British voice that sounds like a well-aged scientist. Brief: male or female, 60s-70s, British RP, warm and unhurried, quietly amazed rather than theatrical, a lecturer telling you something astonishing. Must not imitate any real person (no impressions of famous presenters). Options: ElevenLabs Voice Library (filters: English, British accent, Old, "Narrative & Story" or "Informative & Educational") or Voice Design from a text prompt. The user supplies the voice ID; the ElevenLabs key only exists in the cloud session's proxy, so voicing runs there (or a key is added on the laptop).
+
 ## Resume here
-User approves script v2 (or edits) → fact-check every ⚑ in shot_list.md → shot list visuals (3D/2D per shot) → voice.
+User sends the new voice ID → set it in episode.json → shot list visuals (3D/2D per shot) → voice take (cloud session) → build.

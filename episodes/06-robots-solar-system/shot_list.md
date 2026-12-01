@@ -47,13 +47,17 @@ About 230 words, roughly 80 s voiced.
 
 ## Fact-check
 
-Full checks after approval; first-pass sources gathered 1 Dec 2026.
+Checked 1 Dec 2026 against script v2.2. Verdicts: ✓ True · **Dramatised** (speculative extreme on purpose, real science noted; CHANNEL.md pivot) · Wrong (none).
 
-| # | Claim | Shots | First-pass source | Status |
-|---|---|---|---|---|
-| 1 | Satellites (thousands) already trouble astronomers | 3 | Starlink trail studies | ⚑ |
-| 2 | Collision cascade: debris begets debris (Kessler 1978); a slow, ongoing process | 5 | [Space.com](https://space.com/kessler-syndrome-space-debris), [EarthSky](https://earthsky.org/human-world/kessler-syndrome-colliding-satellites/) | dramatised by choice: Kessler describes a slow cascade; "trapped forever" is the speculative extreme (user, 1 Dec) |
-| 3 | Asteroid belt ≈ 3-4% of the Moon's mass | 7 | NASA Space Place (4%), [Lucy/SwRI](https://lucy.swri.edu/MainBeltDensity.html) (3-4%) | ✓ |
-| 4 | Disassembling Mercury into a solar swarm with self-replicating robots | 9-10 | Armstrong & Sandberg 2013, [Eternity in six hours](https://www.fhi.ox.ac.uk/wp-content/uploads/intergalactic-spreading.pdf) | dramatised: holds only if the swarm catches most of the sunlight |
-| 5 | Replication errors → mutant probes could consume their progenitors | 12-13 | Chen, Ni & Ong (Lotka-Volterra model); [Kowald](https://arxiv.org/abs/1605.02169) (error catastrophe) | ⚑ cite the right paper |
-| 6 | Self-replicating probes could cross the galaxy in ~1-2 million years (estimates range to ~300M) | 15-17 | Hart 1975, Tipler 1980, [Barlow](https://arxiv.org/pdf/1111.6131) | ⚑ "a few million" |
+| # | Claim | Shots | Verdict | Source | Line edit |
+|---|---|---|---|---|---|
+| 1 | Thousands of satellites already trouble astronomers | 3 | ✓ Starlink streaks rose from 0.5% to nearly 20% of a survey telescope's twilight images (2019-21); ~4% of Hubble images (2018-21) | [Caltech ZTF](https://www.ztf.caltech.edu/new/ztf-analyzes-impact-of-starlink-satellites.html), [NPR 2025](https://www.npr.org/2025/12/07/nx-s1-5636130/satellite-reflected-light-telescope-images-hubble-starlink) | none |
+| 1b | "Millions of shiny machines" | 3 | **Dramatised** (premise of the what-if) | | none |
+| 2 | Collision cascade: debris makes more debris (Kessler 1978) | 5 | ✓ mechanism | [Space.com](https://space.com/kessler-syndrome-space-debris), [EarthSky](https://earthsky.org/human-world/kessler-syndrome-colliding-satellites/) | none |
+| 2b | "Trapped on Earth. Forever." / "no rocket can get through" | 4-5 | **Dramatised** (user, 1 Dec): Kessler describes a slow cascade in low orbit; rockets pass through it in minutes | | keep |
+| 3 | Asteroid belt ≈ 3-4% of the Moon's mass | 7 | ✓ NASA says about 4% | NASA Space Place, [Lucy/SwRI](https://lucy.swri.edu/MainBeltDensity.html) | none |
+| 4 | Self-replicating robots disassembling Mercury into a solar swarm | 9 | ✓ proposed in a published study | Armstrong & Sandberg 2013, [Eternity in six hours](https://www.fhi.ox.ac.uk/wp-content/uploads/intergalactic-spreading.pdf) | none |
+| 4b | "Earth goes cold and dark" | 10 | **Dramatised**: true only if the swarm intercepts most of the sunlight Earth would get | | none |
+| 5 | Copy errors; mutant probes could wipe out the originals | 12-13 | ✓ Chen, Ni & Ong, "Lotka-Volterra models for extraterrestrial self-replicating probes", EPJ Plus 2022: mutated probes can drive their progenitors to extinction | [arXiv 2209.14244](https://arxiv.org/abs/2209.14244v2), [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC9540038) | "eating" = consuming them as resources (the model's predator-prey framing) |
+| 6 | Self-replicating probes could spread across the galaxy in a few million years | 15 | ✓ Hart (1975) put the upper limit at about 2 million years; later estimates run ~10 million to ~300 million | Hart 1975 (QJRAS 16:128), [Barlow 2012](https://arxiv.org/pdf/1111.6131), [Hart-Tipler](https://EN.wikipedia.com/wiki/Hart%E2%80%93Tipler_conjecture) | on-screen tag: "HART, 1975" |
+| 6b | "Their robots should already be here. They aren't. Nobody knows why." | 16-17 | ✓ the Fermi paradox as usually stated (Hart's own conclusion was that nobody else exists) | as above | none |

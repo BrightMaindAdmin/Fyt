@@ -69,7 +69,8 @@ const musicVol = (f: number) => {
 export const EveSound: React.FC<{from?: number}> = ({from = 0}) => (
   <>
     <Audio src={staticFile('ads-eve/vo.mp3')} />
-    <Audio src={staticFile('ads-eve/music.mp3')} volume={(f) => musicVol(f) * (from ? Math.min(1, Math.max(0, f - from) / 12) : 1)} />
+    {/* Remotion passes the frame counted from where this cut starts: add `from` to get the full ad's frame */}
+    <Audio src={staticFile('ads-eve/music.mp3')} volume={(f) => musicVol(f + from) * (from ? Math.min(1, f / 12) : 1)} />
     {CUES.filter(([f]) => f >= from).map(([f, id, v, rate = 1], i) => (
       <Sequence key={i} from={Math.max(0, r(f))} durationInFrames={160}><Audio src={src(id)} volume={v * SFX_GAIN} playbackRate={rate} /></Sequence>
     ))}

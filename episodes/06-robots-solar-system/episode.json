@@ -9,7 +9,7 @@
     "fps": 30
   },
   "voice": {
-    "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
+    "voice_id": "8ZBQD0m1R6EIchgSltwB",
     "model_id": "eleven_v4",
     "settings": {
       "stability": 0.7,
@@ -20,7 +20,8 @@
     "post": {
       "tempo": 1.0,
       "max_pause": 0.17
-    }
+    },
+    "name": "Arthur - Classic, British and Steady (Voice Library)"
   },
   "gaps": {
     "default": 0.18,

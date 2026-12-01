@@ -9,7 +9,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {CUT} from '../brand';
-import {ANTON} from '../fonts';
+import {ANTON, EMOJI} from '../fonts';
 import {FONT} from '../Parts';
 
 export const SWARM_TEST_FRAMES = 90;
@@ -286,7 +286,7 @@ const Overlay: React.FC<{f: number}> = ({f}) => {
             }}
           >
             <span style={{fontFamily: ANTON, fontSize: 132, color: CUT.amber, letterSpacing: 4}}>No.6 =</span>
-            <span style={{fontSize: 120, lineHeight: 1.2, fontFamily: '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'}}>🤯</span>
+            <span style={{fontSize: 120, lineHeight: 1.2, fontFamily: `"${EMOJI}"`}}>🤯</span>
           </div>
         </div>
       ) : null}

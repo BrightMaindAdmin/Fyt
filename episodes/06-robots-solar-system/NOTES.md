@@ -1,7 +1,7 @@
 # NOTES: ep06 What if robots colonised the solar system?
 
 ## Status
-- Stage: **script v2.2 approved and fact-checked** (1 Dec 2026). Waiting on the new voice ID, then shot list → voice.
+- Stage: **shot list written** (1 Dec 2026, cloud session). Waiting on the user's voice pick, then voice take → Block 1.
 
 ## Decisions
 - 1 Dec 2026: this is episode 06. The ChatGPT episode is scrapped for now and parked in `episodes/_parked/chatgpt-second/`.
@@ -19,3 +19,13 @@ Everything is on branch `ccr-5bc9c789-n1ix3s`. The next session is the cloud one
 2. **Shot list** (whyre-episode step 3): one shot per line in `shot_list.md`, marking 3D (three.js) vs 2D (SVG); plan the cold open with the swarm from `remotion/src/ep06/SwarmTest.tsx` and the "WHAT IF" / "No.6 = 🤯" title from frame 0.
 3. **Voice take** → build blocks → sound → music → finalize, as the skill says.
 Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) in `remotion/public/fonts/` and point the 🤯 at it (the test used Windows' Segoe UI Emoji), and render three.js compositions with `--gl=angle` (check it works with the cloud's headless Chromium; try `--gl=swangle` if not).
+
+## Cloud session, 1 Dec 2026
+- **Voice shortlist** (none on the account fit: George/Nathaniel/Daniel are middle-aged). From the Voice Library (British, old); library voices work for TTS without adding them to the account. Test reads of line 15 in `voiceover/tests/`:
+  - Oliver `L1aJrPa7pLJEyYlh3Ilq` (warm, kind, slightly whimsical) · Arthur `8ZBQD0m1R6EIchgSltwB` (humble, velvety) · Grant Gravitas `VC6vCXhVaI8BZefRtXZV` (unhurried 1960s-broadcast authority) · Beatrice `kkPJzQOWz2Oz9cUaEaQd` (female, calm, wise).
+  - Excluded on purpose: the "David" documentary voices and "Grandfather Joe", whose listings pitch them as a famous nature presenter (no impressions).
+- **Rendering on the cloud box:** `--gl=angle` and `--gl=swangle` both render the swarm test correctly and identically (headless shell at /opt/pw-browsers/chromium_headless_shell). swangle was faster on a single still.
+- **Emoji:** `remotion/public/fonts/NotoColorEmoji-whyre.ttf` (26 KB subset of Noto Color Emoji, OFL 1.1), family `EMOJI` in `fonts.ts`; SwarmTest uses it. Subset command is in `fonts.ts`.
+- **Container setup each fresh session:** `cd remotion && npm install`, then `ln -s ../remotion/node_modules thumbnails/node_modules` (thumbnails/ has no package.json, and `tsc` in finalize.sh fails without it).
+- **Shot list:** in `shot_list.md` (Shots). New devices: countdown rail with 🤯 as pip 6 until shot 14, number stamps, source tags; a shared 3D kit to be promoted from `SwarmTest.tsx` into `remotion/src/ep06/kit3d.tsx`.
+- Resume: user picks a voice → set `voice.voice_id` in `episode.json` → `voiceover/script.json` from the Script table → `gen_take.py` → `build_vo.py` → user approves the take → Block 1.

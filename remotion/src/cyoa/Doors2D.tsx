@@ -228,9 +228,9 @@ const Ground: React.FC<{camX: number}> = ({camX}) => {
 };
 
 // ---------- no-voice mode: the same performance, slowed between the first and last line so bubbles can be read
-const K = 1.7;
+const K = 1.15; // reading slow-down (1 = voice pace)
 const MID_END = VO_AT + (T.choice - VO_AT) * K;
-const HOLD = 36; // let the last bubble be read before the vote appears
+const HOLD = 30; // let the last bubble be read before the vote appears
 const warp = (f: number) => (f < VO_AT ? f : f < MID_END ? VO_AT + (f - VO_AT) / K : f < MID_END + HOLD ? T.choice - 0.01 : T.choice + (f - MID_END - HOLD));
 const unwarp = (x: number) => (x < VO_AT ? x : VO_AT + (x - VO_AT) * K);
 export const MUTE_FRAMES = Math.round(FRAMES + (T.choice - VO_AT) * (K - 1)) + HOLD;
@@ -283,7 +283,13 @@ const MuteSound: React.FC = () => {
     [Math.round(CH) + 12, 'toytown/sfx/sparkle', 0.45],
     ...BABBLE.map(([fr, id, v]) => [fr, `cyoa/sfx/${id}`, v] as [number, string, number]),
   ];
-  return <>{sfx.map(([fr, id, v], i) => <Sequence key={i} from={fr}><Audio src={staticFile(`${id}.wav`)} volume={v} /></Sequence>)}</>;
+  return (
+    <>
+      {/* series theme, ducked under the sounds; fades in and out */}
+      <Audio src={staticFile('cyoa/theme.wav')} volume={(fr) => 0.2 * Math.min(1, fr / 12) * Math.min(1, (MUTE_FRAMES - fr) / 20)} />
+      {sfx.map(([fr, id, v], i) => <Sequence key={i} from={fr}><Audio src={staticFile(`${id}.wav`)} volume={v} /></Sequence>)}
+    </>
+  );
 };
 
 const World: React.FC<{f: number; fw: number; mute: boolean}> = ({f, fw, mute}) => {

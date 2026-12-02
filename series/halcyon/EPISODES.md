@@ -1,227 +1,162 @@
-# THE WEIGHING — episode plan (draft 1)
+# THE WEIGHING — episode outline (draft 2)
 
-There are 24 arc episodes in 4 parts, plus standalone lore shorts in between.
-- Each episode is 45–75 s and has its own question and payoff.
-- **Hook** is the first spoken line. It is written to work for someone who has never seen the show.
-- **End** is the final line or image that makes people want the next one.
-- Where an episode needs context, the on-screen caption gives it in one sentence; the dialogue doesn't recap.
+**Dialogue is written by Stefan.** This file is structure only: what each episode has to do, not the words. Claude doesn't write or rewrite dialogue. Notes on a script cover timing, clarity, continuity and whether the hook lands, never replacement lines (unless Stefan asks).
+
+Each episode is 45–75 s, which is roughly **110–180 spoken words**.
+- **Opens:** what the first line has to do. It must hook someone who has never seen the show.
+- **Must happen:** the beats.
+- **Ends on:** the hook into the next episode.
 
 ---
 
 ## PART ONE: THE WEIGHING (childhood)
 
-**1. Blessed Rain**
-- **Hook:** TOBIN (10): "The Ascended can make it rain. I watched one do it. Then I saw the wires."
-- **Beats:**
-  - Drought in the Tillage. An Ascended in white arrives and "calls" rain while the crowd kneels.
-  - Tobin sneaks to the hill and finds a humming tower with blinking lights.
-  - ASH (10) pulls him back: "Don't. If they see you looking, they'll take you."
-- **End:** Ash: "Tomorrow's the Weighing. Just… keep your head down. For once."
-- **Cast:** Tobin, Ash, Ascended (non-speaking). **Locations:** fields, weather tower.
+**1. Blessed Rain** (Tobin 10, Ash 10; fields, weather tower)
+- **Opens:** Tobin reveals he has seen through a "miracle". The audience learns the magic is fake in the first line.
+- **Must happen:**
+  - Drought. An Ascended "calls" rain while the crowd kneels.
+  - Tobin finds the humming tower with lights.
+  - Ash pulls him away, afraid of being noticed.
+- **Ends on:** the Weighing is tomorrow, and Ash asks Tobin to keep his head down.
 
-**2. The Weighing**
-- **Hook:** EXAMINER: "Every child is weighed. The heavy ones rise."
-- **Beats:**
-  - In the test hall, Ash answers calmly and a light turns gold.
-  - Tobin refuses: "I'm not going anywhere without him." Then: "Then I'll make you."
-  - He grabs the Examiner's glowing rod and it burns his hand.
-- **End:** Ash is led toward the light, looking back. Tobin, held down, screams "ASH!"
-- **Cast:** Tobin, Ash, Examiner. **Location:** Weighing hall.
+**2. The Weighing** (Tobin, Ash, Examiner; Weighing hall)
+- **Opens:** the stakes of the test, so a cold viewer understands what is about to happen.
+- **Must happen:**
+  - Ash passes calmly.
+  - Tobin refuses because he won't be separated from Ash, attacks the Examiner, and is burned by the rod.
+- **Ends on:** Ash taken toward the light; Tobin held down, calling his name.
 
-**3. A New Name**
-- **Hook:** ARCHIVIST: "The boy you were had a fever. You've recovered. Your name is Aster."
-- **Beats:**
-  - Ash arrives in Halcyon and sees electric light for the first time.
-  - Cut to Tobin, branded "unfit" and sent to the mines.
-- **End:** Ash, alone in a white room, whispers "Tobin" once, then never again.
-- **Cast:** Ash, Archivist, Tobin. **Locations:** Halcyon interior, mines.
+**3. A New Name** (Ash, an Archivist, Tobin; Halcyon interior, mines)
+- **Opens:** Ash is told his old life was a sickness and given the name Aster.
+- **Must happen:**
+  - His first sight of electric light.
+  - Intercut with Tobin marked "unfit" and sent to the mines.
+- **Ends on:** Ash says his brother's name once, alone. Then never again.
 
----
+## PART TWO: THE EMBER (15 years later)
 
-## PART TWO: THE EMBER (Tobin, 15 years later)
+**4. Fifteen Years** (Tobin 25, Pell; mines)
+- **Opens:** the brother who became a god, from the angle of the one left behind.
+- **Must happen:** a Watcher drone crashes and Tobin repairs it, which is forbidden. A stranger sees.
+- **Ends on:** Pell points out that no one in the Tillage should be able to do that.
 
-**4. Fifteen Years**
-- **Hook:** TOBIN (25): "They say my brother became a god. I haven't prayed since."
-- **Beats:**
-  - In the mines, a Watcher drone crashes.
-  - Tobin opens it and puts it back together, which is forbidden.
-  - A stranger in a grey coat sees him.
-- **End:** PELL: "You fixed it. Do you know how many people in the Tillage could do that? None."
-- **Cast:** Tobin, Pell. **Location:** mines.
+**5. Not Magic** (Tobin, Pell; Ember hideout)
+- **Opens:** Pell offers to show Tobin a miracle.
+- **Must happen:** a switch and a battery. The magic is machinery, and Tobin's whole life has been a lie.
+- **Ends on:** his brother keeps the lies running, and there are people trying to stop him.
 
-**5. Not Magic**
-- **Hook:** PELL: "Want to see a miracle? Flip that switch."
-- **Beats:**
-  - Pell shows Tobin a light switch and a battery: the "magic" is a machine.
-  - Tobin's rage: "My whole life. All of it. Lies."
-- **End:** Pell: "Your brother keeps those lies running. Want to meet the people trying to stop him?"
-- **Cast:** Tobin, Pell. **Location:** Ember hideout.
+**6. Sera** (Sera, Tobin, Pell; hideout)
+- **Opens:** Ash/Aster is the most dangerous man in Halcyon, and the only one who can end it.
+- **Must happen:** Sera recruits Tobin. He doesn't care about revolution; he wants his brother. She says they want the same thing.
+- **Ends on:** Pell's look at Sera. The first clue.
 
-**6. Sera**
-- **Hook:** SERA: "Your brother is the most dangerous man in Halcyon. And the only one who can end it."
-- **Beats:**
-  - Sera recruits Tobin and tells him Ash is now Custodian of the Lattice.
-  - Tobin: "I don't care about your revolution. I want my brother."
-  - Sera: "Then we want the same thing."
-- **End:** Pell glances at Sera, a little too long.
-- **Cast:** Sera, Tobin, Pell. **Location:** Ember hideout.
+**7. First Letters** (Tobin, Pell; hideout)
+- **Opens:** a grown man reading his first word.
+- **Must happen:** montage of learning to read, with frustration and a breakthrough.
+- **Ends on:** Tobin realises from a book what the Archive could have done for people and didn't.
 
-**7. First Letters**
-- **Hook:** TOBIN: "I was twenty-five the first time I read a word. It was my own name."
-- **Beats:** Pell teaches him to read. Weeks pass in a montage of chalk, frustration and a breakthrough.
-- **End:** Tobin reads a book on chemistry: "They could have fed everyone. All this time."
-- **Cast:** Tobin, Pell. **Location:** hideout.
+**8. How to Be a God** (Sera, Tobin; hideout)
+- **Opens:** a lesson in passing as Ascended.
+- **Must happen:** Tobin fails until he copies the way Ash used to carry himself.
+- **Ends on:** the burn scar has to be hidden.
 
-**8. How to Be a God**
-- **Hook:** SERA: "Walk like you've never been hungry."
-- **Beats:**
-  - Training to pass as Ascended: posture, speech, the Archive's manners.
-  - Tobin keeps failing, until he copies how Ash used to stand.
-- **End:** Sera: "Good. Now hide that hand." (The burn scar.)
-- **Cast:** Sera, Tobin. **Location:** hideout.
-
-**9. Through the Gate**
-- **Hook:** GUARD: "Name and Archive number."
-- **Beats:** Tobin is smuggled into Halcyon under a false identity. A near-miss at the gate, with tension right to the last second.
-- **End:** He sees Halcyon from the inside for the first time. "Ash grew up here. In all this light."
-- **Cast:** Tobin, Guard, Pell (voice in his ear). **Location:** Halcyon gate, then streets.
-
----
+**9. Through the Gate** (Tobin, Guard, Pell in his ear; gate, Halcyon streets)
+- **Opens:** a challenge at the gate.
+- **Must happen:** false identity, near-miss.
+- **Ends on:** Halcyon seen from inside. This is where Ash grew up.
 
 ## PART THREE: THE BROTHERS
 
-**10. The Custodian**
-- **Hook:** ASTER: "Every light in the Tillage answers to me. They call it blessing. I call it maintenance."
-- **Beats:**
-  - Aster's point of view: he believes in the Burning and runs the Lattice with care.
-  - He oversees a Weighing, and a girl refuses the test.
-- **End:** He stares at her scarred hand. Something cracks.
-- **Cast:** Aster, a child. **Locations:** Lattice control room, Weighing hall.
+**10. The Custodian** (Aster, a child; Lattice control room, Weighing hall)
+- **Opens:** Aster's view of his own power: what the Tillage calls blessing, he knows is machinery.
+- **Must happen:** he believes in the Burning. He oversees a Weighing, and a girl refuses the test.
+- **Ends on:** her scarred hand. Something cracks in him.
 
-**11. The Prime**
-- **Hook:** PRIME: "The Burning started with one curious man. It always does."
-- **Beats:** The Prime and Aster discuss "unrest" in the Tillage, and the Archive's case for keeping knowledge locked away.
-- **End:** The Prime: "There's a rat in the Archive, Aster. Find it."
-- **Cast:** Prime, Aster. **Location:** Conclave chamber.
+**11. The Prime** (Prime, Aster; Conclave chamber)
+- **Opens:** the Archive's founding fear, the Burning.
+- **Must happen:** the Archive's case, made at its strongest; talk of unrest.
+- **Ends on:** a traitor is inside the Archive, and Aster is ordered to find them.
 
-**12. Close**
-- **Hook:** PELL (in his ear): "He's in the east library. Alone. This is your chance."
-- **Beats:** Tobin gets close to Aster and almost speaks, but a Conclave member interrupts.
-- **End:** Aster, as Tobin walks away: "Have we met?"
-- **Cast:** Tobin, Aster, Pell. **Location:** archive library.
+**12. Close** (Tobin, Aster, Pell; archive library)
+- **Opens:** Pell tells Tobin this is his chance.
+- **Must happen:** Tobin almost speaks, and they are interrupted.
+- **Ends on:** Aster half-recognises him.
 
-**13. Hello, Ash**
-- **Hook:** TOBIN: "Nobody's called you Ash in fifteen years, have they?"
-- **Beats:** Tobin reveals who he is. Aster's disbelief turns to cold fury: "My brother is dead to me. He chose the mines."
-- **End:** Tobin holds up his scarred hand. Aster's face changes.
-- **Cast:** Tobin, Aster. **Location:** private garden in Halcyon.
+**13. The Name** (Tobin, Aster; garden)
+- **Opens:** Tobin uses the name Ash.
+- **Must happen:** Aster disbelieves, then turns cold. He thinks his brother chose the mines.
+- **Ends on:** the scarred hand.
 
-**14. What You Remember**
-- **Hook:** ASTER: "Tell me something only he would know."
-- **Beats:**
-  - Tobin tells the rain-tower memory. Aster breaks.
-  - Tobin tells him the truth about the Ember. Aster refuses: "You don't know what they'd unleash."
-- **End:** Footsteps. Watchers' lights through the glass.
-- **Cast:** Tobin, Aster. **Location:** garden.
+**14. What You Remember** (Tobin, Aster; garden)
+- **Opens:** Aster demands proof.
+- **Must happen:** the rain-tower memory, and Aster breaks. Tobin tells him about the Ember, and Aster refuses, fearing the Burning.
+- **Ends on:** the Watchers' lights through the glass.
 
-**15. Taken**
-- **Hook:** WARDEN: "Heretic. By order of the Conclave."
-- **Beats:**
-  - Tobin is captured in front of Aster, who says nothing and does nothing.
-  - **Clue:** the guards knew exactly which door.
-- **End:** Tobin, being dragged away: "Ash. It's okay."
-- **Cast:** Tobin, Aster, Warden. **Location:** garden.
+**15. Taken** (Tobin, Aster, Warden; garden)
+- **Opens:** the arrest.
+- **Must happen:** Aster does nothing. **Clue:** the guards knew exactly where to come.
+- **Ends on:** Tobin forgives him as he's dragged away.
 
-**16. The Unmaking**
-- **Hook:** PRIME: "Knowledge in the wrong hands is a fire. We put out fires."
-- **Beats:**
-  - Public execution of the "heretic", kept off-screen: the light, the silence.
-  - Aster watches from the balcony.
-- **End:** Aster, in the Ember's tunnels, to Sera: "Tell me how to burn it down."
-- **Cast:** Prime, Aster, Sera. **Locations:** square, tunnels.
-
----
+**16. The Unmaking** (Prime, Aster, Sera; square, tunnels)
+- **Opens:** the Prime justifies the execution.
+- **Must happen:** execution off-screen. Aster watches.
+- **Ends on:** Aster goes to the Ember and agrees to bring the Archive down.
 
 ## PART FOUR: THE FALL
 
-**17. The Plan**
-- **Hook:** SERA: "You hold the Lattice. Switch it off, and the gods go dark."
-- **Beats:** The Ember's plan with Aster. Pell is silent and ill-looking.
-- **End:** Pell, alone, crossing out Tobin's name in a ledger.
-- **Cast:** Sera, Aster, Pell. **Location:** tunnels.
+**17. The Plan** (Sera, Aster, Pell; tunnels)
+- **Opens:** the plan: switch off the Lattice and the gods go dark.
+- **Must happen:** Pell is silent and sick.
+- **Ends on:** Pell alone, crossing Tobin's name out of a ledger.
 
-**18. The Night the Magic Died**
-- **Hook:** ASTER: "Every light in the Tillage answers to me. Tonight, they won't."
-- **Beats:**
-  - Aster shuts down the Lattice. The Watchers fall and the towers go dark.
-  - In the Tillage, people look up and the sky is just sky.
-- **End:** The Conclave chamber in darkness. The Prime: "Aster. What have you done?"
-- **Cast:** Aster, Prime. **Locations:** control room, Tillage, chamber.
+**18. The Night the Magic Died** (Aster, Prime; control room, Tillage, chamber)
+- **Opens:** Aster about to switch it off.
+- **Must happen:** Watchers fall and the towers go dark. In the Tillage, the sky is just sky.
+- **Ends on:** the Prime realises what Aster has done.
 
-**19. The Last Argument**
-- **Hook:** PRIME: "You think you're freeing them. You're handing children matches."
-- **Beats:**
-  - The Prime's best case for the Archive.
-  - Aster: "My brother learned to read in three weeks. Don't tell me what they can't do."
-- **End:** The Ember arrives. The Conclave falls.
-- **Cast:** Prime, Aster, Sera. **Location:** chamber.
+**19. The Last Argument** (Prime, Aster, Sera; chamber)
+- **Opens:** the Prime's final case that knowledge in everyone's hands ends the world.
+- **Must happen:** Aster answers with what Tobin did: he learned to read in weeks.
+- **Ends on:** the Ember arrives. The Conclave falls.
 
-**20. Pell**
-- **Hook:** PELL: "There's something you need to know about your brother."
-- **Beats:** Pell confesses. Sera gave Tobin to the Conclave: "She said you'd only move for grief."
-- **End:** Aster, perfectly calm: "Thank you, Pell. Tell no one."
-- **Cast:** Pell, Aster. **Location:** tunnels.
+**20. Pell** (Pell, Aster; tunnels)
+- **Opens:** Pell has something to confess.
+- **Must happen:** Sera gave Tobin to the Conclave, because Aster would only move for grief.
+- **Ends on:** Aster calm, too calm.
 
-**21. Sera's Sum**
-- **Hook:** SERA: "One life. Against millions. You'd have done the same."
-- **Beats:** Aster confronts Sera, who doesn't deny it. Her argument is horribly reasonable.
-- **End:** Aster: "Maybe. But I'd have told him."
-- **Cast:** Sera, Aster. **Location:** chamber (now the Ember's).
+**21. Sera's Sum** (Sera, Aster; chamber)
+- **Opens:** Sera's justification: one life against millions.
+- **Must happen:** she doesn't deny it, and her argument is reasonable.
+- **Ends on:** Aster's answer: the difference is that Tobin was never told.
 
-**22. Knowledge Is a Weapon**
-- **Hook:** ASTER: "You wanted the Tillage to know everything. Let's start with you."
-- **Beats:**
-  - Aster turns the Lattice back on for one night, to show the whole Tillage the truth. This uses option (a): the record of Sera's deal, broadcast through the old "miracle" screens.
-- **End:** The Tillage turns on the Ember.
-- **Cast:** Aster, Sera. **Locations:** control room, Tillage.
+**22. Knowledge Is a Weapon** (Aster, Sera; control room, Tillage)
+- **Opens:** Aster turns the Ember's own creed on them.
+- **Must happen:** he relights the Lattice for one night and shows the Tillage the truth of Sera's deal. (Method still to decide; see bible.)
+- **Ends on:** the Tillage turns on the Ember.
 
-**23. Alone**
-- **Hook:** ASTER: "I have every book ever saved. And no one to read them."
-- **Beats:**
-  - The aftermath. No Conclave, no Ember, food quotas collapsing. People come to Halcyon's gate and kneel to him.
-  - His temptation: rule them gently, as the Archive did.
-- **End:** A child at the gate asks: "Are you the new god?"
-- **Cast:** Aster, child. **Location:** Halcyon gate.
+**23. Alone** (Aster, a child; Halcyon gate)
+- **Opens:** every book saved, and no one able to read them.
+- **Must happen:** collapse. People kneel at the gate. Aster is tempted to rule gently, as the Archive did.
+- **Ends on:** a child asks if he is the new god.
 
-**24. First Lesson**
-- **Hook:** ASTER: "My brother's name was Tobin. This is how you write it."
-- **Beats:** A field in the Tillage. Aster teaches children their first letters, starting with the first word Tobin ever read.
-- **End:** A girl with a scarred hand asks "Why?", and Aster smiles. Hold on the field, then black.
-- **Cast:** Aster, children. **Location:** fields.
+**24. First Lesson** (Aster, children; fields)
+- **Opens:** Aster teaching the first word, his brother's name.
+- **Must happen:** a field school.
+- **Ends on:** a scarred hand and a child asking why. Black.
 
----
+## Standalone lore shorts (entry points)
+- How the Ascended fake rain
+- The first rule of Halcyon
+- What happens to the children who fail the Weighing
+- The Burning (the founding story)
+- The Watchers
+- Why there are no books in the Tillage
 
-## Standalone lore shorts (entry points, any order)
-- **How the Ascended fake rain.** A tower, a cloud seed, a kneeling crowd.
-- **The first rule of Halcyon.** "Never ask how."
-- **What happens to the children who fail the Weighing.**
-- **The Burning.** The Archive's founding story, told by the Prime to new initiates.
-- **The Watchers.** What the Tillage thinks they are, and what they really are.
-- **Why there are no books in the Tillage.**
+## How a script comes to Claude
+Plain text is fine; type it on your phone. One line per speech, for example:
 
-## Production count (approx.)
-- **Characters with sprites (8):** Tobin (child and adult), Ash/Aster (child and adult), Pell, Sera, Prime, Examiner, plus children.
-- **Locations (about 12):**
-  - fields
-  - weather tower
-  - Weighing hall
-  - Halcyon interior
-  - mines
-  - Ember hideout/tunnels
-  - Halcyon gate
-  - archive library
-  - garden
-  - Conclave chamber
-  - Lattice control room
-  - execution square
-- **Voices:** 6 main, plus 1–2 children.
+    TOBIN (angry): line
+    ASH (whisper): line
+    [BG: rain tower]   [Ash enters]   [pause]
+
+The tags (tone, background, entrances) are optional. Claude turns the script into the scene file, voices it, and builds it. Claude's notes come back as: running time, any line that's unclear to a cold viewer, any continuity clash with the bible, and whether the opening line works sound-off. No rewrites.

@@ -1,6 +1,8 @@
 # THE WEIGHING — series bible (draft 1)
 
-Working title. Stefan's story; everything below that isn't in his original outline is a proposal, marked **[proposed]**, and can be changed or cut.
+Working title. Stefan's story. Everything below that isn't in his original outline is a proposal, marked **[proposed]**, and can be changed or cut.
+
+**Dialogue and script text are written by Stefan, not Claude.** Claude helps with outline, world, continuity and production only.
 
 ## Logline
 In a world where science has been hoarded for three hundred years until people believe it is magic, two brothers are split by a childhood test. One becomes a god. The other is sent to break them, and is spent like a coin.

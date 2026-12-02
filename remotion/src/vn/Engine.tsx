@@ -19,8 +19,9 @@ export type Expr = 'neutral' | 'serious' | 'uneasy' | 'determined' | 'shocked';
 export type Beat = {who: string; expr: Expr; bg: string; fx?: 'shake' | 'bounce'};
 export type Line = {who: string; line: string; dur: number; mouth: readonly (readonly number[])[]};
 export type CharDef = {name: string; side: 'left' | 'right'; hair: string; hairDark: string; eyes: string; outfit: string; outfitDark: string; style: 'spiky' | 'long'; nameColor: string;
-  // real art: vn/art/<sprite>_{closed,half,open}.png (896x1200, alpha), made by tools/vn_sprite.py
-  sprite?: string};
+  // real art, made by tools/vn_sprite.py from art/vn/cast.json: vn/art/<sprite>_base.png + overlays
+  // (_m_half/_m_open mouths, _blink eyes, _x_<expr> expressions), all 896x1200 with alpha
+  sprite?: string; spriteExprs?: readonly Expr[]};
 
 // ---------- timeline from the voiced lines
 export const timeline = (lines: readonly Line[], lead = 12, gap = 10) => {
@@ -171,15 +172,25 @@ export const BGS: Record<string, React.FC<{t: number}>> = {
   rooftop_art: imgBg('bg_rooftop.jpg'), shrine_art: imgBg('bg_shrine.jpg'),
 };
 
-// ---------- real-art sprite: three mouth frames stacked, only the current one shown (no load flicker)
+// ---------- real-art sprite: base + expression + blink + mouth overlays, all mounted, only the active ones shown
+// (keeps every image loaded, so swaps never flicker). Blinks only play in the base expression.
 const SPRITE_SCALE = 0.78, SPRITE_W = 896 * SPRITE_SCALE, SPRITE_H = 1200 * SPRITE_SCALE;
-const Sprite: React.FC<{c: CharDef; mouth: number; t: number}> = ({c, mouth, t}) => {
+const Sprite: React.FC<{c: CharDef; expr: Expr; mouth: number; blink: number; t: number}> = ({c, expr, mouth, blink, t}) => {
   const shape = mouth > 0.7 ? 'open' : mouth > 0.25 ? 'half' : 'closed';
+  const exprs = c.spriteExprs ?? [];
+  const hasExpr = exprs.includes(expr);
+  const layers: [string, boolean][] = [
+    ['base', true],
+    ...exprs.map((e): [string, boolean] => [`x_${e}`, e === expr]),
+    ['blink', blink > 0.5 && !hasExpr],
+    ['m_half', shape === 'half'],
+    ['m_open', shape === 'open'],
+  ];
   const breathe = 1 + 0.006 * Math.sin(t / 22);
   return (
     <div style={{position: 'absolute', left: -SPRITE_W / 2, top: -SPRITE_H, width: SPRITE_W, height: SPRITE_H, transform: `scaleY(${breathe})`, transformOrigin: '50% 100%'}}>
-      {(['closed', 'half', 'open'] as const).map((m) => (
-        <Img key={m} src={staticFile(`vn/art/${c.sprite}_${m}.png`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: m === shape ? 1 : 0}} />
+      {layers.map(([l, on]) => (
+        <Img key={l} src={staticFile(`vn/art/${c.sprite}_${l}.png`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: on ? 1 : 0}} />
       ))}
     </div>
   );
@@ -246,7 +257,7 @@ export const Scene: React.FC<{id: string; lines: readonly Line[]; beats: Beat[];
       <AbsoluteFill style={{transform: `translate(${shake}px, 0)`}}>
         {chars.filter((k) => k.visible).sort((a, b) => a.lit - b.lit).map((k) => k.c.sprite ? (
           <div key={k.c.name} style={{position: 'absolute', left: k.x, top: 1620 + k.bounce, transform: `scale(${k.scale / 0.86})`, transformOrigin: '50% 100%', filter: `brightness(${k.lit})`}}>
-            <Sprite c={k.c} mouth={k.mouth} t={f} />
+            <Sprite c={k.c} expr={k.expr} mouth={k.mouth} blink={k.blink} t={f} />
           </div>
         ) : (
           <svg key={k.c.name} width={1080} height={1920} style={{position: 'absolute', inset: 0}}>

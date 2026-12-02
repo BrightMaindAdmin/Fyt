@@ -18,6 +18,9 @@ export const VN_TEST_FRAMES = TL[TL.length - 1].next + 30;
 export const VNTest: React.FC = () => <Scene id="test" lines={LINES} beats={BEATS} cast={CAST} />;
 
 // same scene with real art (Gemini-generated sprites + painted backgrounds)
-const CAST_ART: Record<string, CharDef> = {Kai: {...CAST.Kai, sprite: 'kai'}, Mira: {...CAST.Mira, sprite: 'mira'}};
+const CAST_ART: Record<string, CharDef> = {
+  Kai: {...CAST.Kai, sprite: 'kai', spriteExprs: ['determined']},
+  Mira: {...CAST.Mira, sprite: 'mira', spriteExprs: ['shocked']},
+};
 const BEATS_ART: Beat[] = BEATS.map((b) => ({...b, bg: `${b.bg}_art`}));
 export const VNTestArt: React.FC = () => <Scene id="test" lines={LINES} beats={BEATS_ART} cast={CAST_ART} />;

@@ -1,56 +1,87 @@
 #!/usr/bin/env python3
-"""Turn green-screen character art into VN engine sprites.
+"""Turn green-screen character art into layered VN engine sprites.
 
-  python3 tools/vn_sprite.py <name> <mouth_x> <mouth_y> [--rx 80 --ry 62]
+  python3 tools/vn_sprite.py [name ...]        (default: every character in art/vn/cast.json)
 
-Reads art/vn/src/<name>_{closed,half,open}.jpg (closed = base; half/open = edits of it).
-Only the mouth area of each edit is pasted onto the base (feathered ellipse), so the rest of the
-face never shimmers when mouth frames swap. Then the green is keyed to alpha with edge despill.
-Writes remotion/public/vn/art/<name>_{closed,half,open}.png.
+Inputs, art/vn/src/<name>_<variant>.jpg, all edits of the same base image:
+  closed            base (mouth closed, default expression)
+  half, open        mouth frames for lip-sync
+  blink             eyes closed
+  <expr>            other expressions (e.g. determined, shocked)
+
+Only the changed region of each edit is kept (feathered ellipses from art/vn/cast.json), so the rest of
+the face never shimmers when layers swap. Outputs in remotion/public/vn/art/, all 896x1200 RGBA:
+  <name>_base.png            keyed base
+  <name>_m_half/_m_open.png  mouth overlays
+  <name>_blink.png           eye overlay
+  <name>_x_<expr>.png        expression overlays
+The engine stacks base → expression → blink → mouth.
 """
-import argparse, os
+import json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
 
-SRC, OUT = "art/vn/src", "remotion/public/vn/art"
+SRC, OUT, CAST = "art/vn/src", "remotion/public/vn/art", "art/vn/cast.json"
 
 
-def ellipse_mask(shape, cx, cy, rx, ry, feather):
+def ellipse(shape, cx, cy, rx, ry, feather=20):
     h, w = shape
     y, x = np.mgrid[0:h, 0:w]
-    d = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)  # 1.0 at the edge
-    inner = 1 - feather / min(rx, ry)
+    d = np.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
+    inner = max(0.0, 1 - feather / min(rx, ry))
     return np.clip((1 - d) / (1 - inner), 0, 1)
 
 
-def key(rgb):
-    f = rgb.astype(float)
+def mask(shape, regions):
+    m = np.zeros(shape)
+    for r in regions:
+        m = np.maximum(m, ellipse(shape, *r))
+    return m
+
+
+def key_alpha(f):
     r, g, b = f[..., 0], f[..., 1], f[..., 2]
-    gdom = g - np.maximum(r, b)
-    alpha = np.clip(1 - (gdom - 35) / (120 - 35), 0, 1)
-    # despill only in a band around the keyed edge (keeps teal eyes / green-ish details inside)
-    hard = Image.fromarray((alpha < 0.98).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(7))
-    band = np.asarray(hard) > 0
+    return np.clip(1 - (g - np.maximum(r, b) - 35) / (120 - 35), 0, 1)
+
+
+def keyed(f):
+    r, g, b = f[..., 0], f[..., 1], f[..., 2]
+    alpha = key_alpha(f)
+    # despill only in a band around the keyed edge (keeps teal eyes etc. intact)
+    band = np.asarray(Image.fromarray((alpha < 0.98).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(7))) > 0
     g2 = np.where(band, np.minimum(g, np.maximum(r, b) * 1.02), g)
     out = np.dstack([r, g2, b, alpha * 255]).clip(0, 255).astype(np.uint8)
-    # soften the matte by a hair to kill JPEG stair-steps
-    a = Image.fromarray(out[..., 3]).filter(ImageFilter.GaussianBlur(0.7))
-    out[..., 3] = np.minimum(out[..., 3], np.asarray(a))
+    soft = np.asarray(Image.fromarray(out[..., 3]).filter(ImageFilter.GaussianBlur(0.7)))
+    out[..., 3] = np.minimum(out[..., 3], soft)
     return Image.fromarray(out, "RGBA")
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("name"); ap.add_argument("mx", type=float); ap.add_argument("my", type=float)
-    ap.add_argument("--rx", type=float, default=80); ap.add_argument("--ry", type=float, default=62)
-    a = ap.parse_args()
+def overlay(f, m):
+    a = (m * key_alpha(f) * 255).clip(0, 255)
+    return Image.fromarray(np.dstack([f, a]).clip(0, 255).astype(np.uint8), "RGBA")
+
+
+def load(name, v):
+    return np.asarray(Image.open(f"{SRC}/{name}_{v}.jpg").convert("RGB")).astype(float)
+
+
+def build(name, cfg):
     os.makedirs(OUT, exist_ok=True)
-    base = np.asarray(Image.open(f"{SRC}/{a.name}_closed.jpg").convert("RGB")).astype(float)
-    for v in ["closed", "half", "open"]:
-        img = base
-        if v != "closed":
-            ed = np.asarray(Image.open(f"{SRC}/{a.name}_{v}.jpg").convert("RGB")).astype(float)
-            m = ellipse_mask(base.shape[:2], a.mx, a.my, a.rx, a.ry, feather=22)[..., None]
-            img = base * (1 - m) + ed * m
-        key(img.clip(0, 255).astype(np.uint8)).save(f"{OUT}/{a.name}_{v}.png", optimize=True)
-        print(f"{OUT}/{a.name}_{v}.png")
+    base = load(name, "closed")
+    sh = base.shape[:2]
+    outs = {f"{name}_base.png": keyed(base)}
+    for v in ["half", "open"]:
+        outs[f"{name}_m_{v}.png"] = overlay(load(name, v), mask(sh, [cfg["mouth"]]))
+    if "blink" in cfg:
+        outs[f"{name}_blink.png"] = overlay(load(name, "blink"), mask(sh, cfg["blink"]))
+    for expr, regions in cfg.get("expr", {}).items():
+        outs[f"{name}_x_{expr}.png"] = overlay(load(name, expr), mask(sh, regions))
+    for fn, im in outs.items():
+        im.save(f"{OUT}/{fn}", optimize=True)
+        print(f"{OUT}/{fn}")
+
+
+if __name__ == "__main__":
+    cast = json.load(open(CAST))
+    for n in sys.argv[1:] or [k for k in cast if not k.startswith("_")]:
+        build(n, cast[n])

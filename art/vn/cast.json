@@ -1,0 +1,68 @@
+{
+ "_doc": "Patch regions per character, in base-image pixels (896x1200): [cx, cy, rx, ry, feather?]. Find them by diffing an edit against <name>_closed.jpg. Base expression = the expression of <name>_closed.jpg. Blinks only play in the base expression (the blink patch also carries the base brows).",
+ "kai": {
+  "baseExpr": "serious",
+  "mouth": [
+   450,
+   515,
+   82,
+   66
+  ],
+  "blink": [
+   [
+    449,
+    398,
+    150,
+    58,
+    12
+   ]
+  ],
+  "expr": {
+   "determined": [
+    [
+     449,
+     396,
+     152,
+     62,
+     12
+    ]
+   ]
+  }
+ },
+ "mira": {
+  "baseExpr": "uneasy",
+  "mouth": [
+   449,
+   452,
+   78,
+   56
+  ],
+  "blink": [
+   [
+    450,
+    331,
+    150,
+    58,
+    12
+   ]
+  ],
+  "expr": {
+   "shocked": [
+    [
+     450,
+     322,
+     152,
+     66,
+     12
+    ],
+    [
+     449,
+     456,
+     62,
+     40,
+     16
+    ]
+   ]
+  }
+ }
+}

@@ -5,6 +5,7 @@ import {Audio, Sequence, continueRender, delayRender, staticFile} from 'remotion
 import WORDS from './words01.json';
 
 export const FPS = 30;
+export const RUN = 1; // goes up each time the hero dies and the adventure restarts
 export const NAVY = '#1F2340';
 export const RED = '#FF4A4A';
 export const BLUE = '#4A9BFF';
@@ -114,7 +115,10 @@ export const Hud: React.FC<{f: number}> = ({f}) => {
           </div>
         ))}
       </Panel>
-      <div style={{position: 'absolute', top: 400, width: '100%', textAlign: 'center', opacity: k}}>
+      <div style={{position: 'absolute', top: 400, width: '100%', display: 'flex', justifyContent: 'center', gap: 16, opacity: k}}>
+        <span style={{...txt(40, '#FFFFFF', 7), background: '#FFD12E', border: '4px solid #fff', borderRadius: 40, padding: '8px 26px', boxShadow: `0 6px 0 ${NAVY}`}}>
+          RUN #{RUN}
+        </span>
         <span style={{...txt(40, '#FFFFFF', 7), background: 'rgba(31,35,64,0.82)', border: '4px solid #fff', borderRadius: 40, padding: '8px 26px'}}>
           CHAPTER 1 · THE DOORS
         </span>

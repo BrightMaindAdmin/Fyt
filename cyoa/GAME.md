@@ -4,7 +4,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 
 ## Format
 - 2D side-scroller, no voice: speech bubbles + babble blips, series theme music (danger/other moods to add later).
-- HUD: health bar, level, coins, gear slots (weapon / armour / gadget), chapter tag. To add: "RUN #n".
+- HUD: health bar, level, coins, gear slots (weapon / armour / gadget), RUN #n badge (`RUN` in shared.tsx), chapter tag.
 - Each episode ends on a choice; viewers comment their pick. Most comments by the deadline wins.
 - Later: open "do anything" episodes, most-liked suggestion wins (rules: fits the world, creator veto,
   unbuildable ideas = he tries and fails in a funny way).

@@ -1,4 +1,4 @@
-# The Doors (working title): TikTok choose-your-own-adventure
+# Comment Quest: TikTok + YouTube Shorts interactive adventure (@commentquest)
 
 Stefan decides the story; Claude builds it. Resume point for any session.
 
@@ -25,4 +25,4 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 ## Vote log
 | Ep | Choice | Deadline | Result |
 |---|---|---|---|
-| 1 | red / blue | | |
+| 1 | red / blue | Fri 4 Dec 2026, 8pm UK | |

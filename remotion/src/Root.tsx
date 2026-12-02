@@ -50,6 +50,7 @@ import {Pilot as E7, PILOT_FRAMES as E7_F} from './ep07/Pilot';
 import {Ep07Cover} from './ep07/Cover';
 import {Silhouette, SIL_FRAMES} from './lab/Silhouette';
 import {CharacterTest, CHAR_FRAMES} from './lab/CharacterTest';
+import {Irn01, IRN01_FRAMES} from './toytown/Irn01';
 import {VNTest, VNTestArt, VN_TEST_FRAMES} from './vn/TestScene';
 import {StyleFrames as E7SF, STYLE_FRAMES as E7SF_F} from './ep07/StyleFrames';
 export const Root: React.FC = () => (
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (
   <Composition id="ep07-cover" component={Ep07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep07-cover-guides" component={Ep07Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="vn-test" component={VNTest} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="toytown-irn01" component={Irn01} durationInFrames={IRN01_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="vn-test-art" component={VNTestArt} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="lab-character" component={CharacterTest} durationInFrames={CHAR_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="lab-silhouette" component={Silhouette} durationInFrames={SIL_FRAMES} fps={30} width={1080} height={1920} />

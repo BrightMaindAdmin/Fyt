@@ -26,3 +26,11 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 | Ep | Choice | Deadline | Result |
 |---|---|---|---|
 | 1 | red / blue | Fri 4 Dec 2026, 8pm UK | |
+
+## Episode 2 (built 3 Dec 2026, both versions ready before the vote closes)
+- `cq02-red` (24.7 s): red door → treasure room (sword from a stone, armour from a stand, +50 gold) → "Now... the blue door." →
+  out through blue → eyes in the dark → lair: dragon sleeps, wakes, roars fire at the ceiling → choice FIGHT or RUN (armed).
+- `cq02-blue` (11.8 s): blue door → eyes in the dark → lair (bare hands) → same dragon wake → choice FIGHT or RUN.
+- Bubble lines ("Whoa...", "Now... the blue door.", "Shh...", "...hello?") and the FIGHT/RUN end choice are placeholders: Stefan to confirm.
+- Kit: `remotion/src/cyoa/kit.tsx` (hero with gear + emotions, live HUD, bubbles + babble, choice, floaters),
+  `rooms.tsx` (treasure room, lair, dragon, fire), `Ep02.tsx`. Sounds: `cyoa/tools/sfx2.py`. Music: theme + `danger.wav`.

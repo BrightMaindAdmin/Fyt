@@ -3,14 +3,14 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {BLUE, ChoicePanel, Captions, FRAMES, Hud, NAVY, RED, Sound, T, VO_AT, W, doorGlow, heroLook, heroX, mouth, pop, thinking, useFont, walking} from './shared';
 
-const GROUND = 1180; // y of the grass line
-const OL = {stroke: NAVY, strokeWidth: 6, strokeLinejoin: 'round' as const};
-const rnd = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+export const GROUND = 1180; // y of the grass line
+export const OL = {stroke: NAVY, strokeWidth: 6, strokeLinejoin: 'round' as const};
+export const rnd = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // world x (px) → screen x for a layer with parallax p
-const sx = (wx: number, camX: number, p: number) => 540 + (wx - camX * p);
+export const sx = (wx: number, camX: number, p: number) => 540 + (wx - camX * p);
 
-const Sky: React.FC<{f: number}> = ({f}) => (
+export const Sky: React.FC<{f: number}> = ({f}) => (
   <>
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -25,13 +25,13 @@ const Sky: React.FC<{f: number}> = ({f}) => (
   </>
 );
 
-const Cloud: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+export const Cloud: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-120 30 a50 50 0 0 1 40-70 a65 65 0 0 1 120-10 a45 45 0 0 1 80 40 a35 35 0 0 1 0 40 Z" fill="#FBE3D2" {...OL} strokeWidth={5} />
   </g>
 );
 
-const Mountains: React.FC<{camX: number}> = ({camX}) => {
+export const Mountains: React.FC<{camX: number}> = ({camX}) => {
   const pts = [...Array(14).keys()].map((i) => {
     const x = -900 + i * 260, h = 330 + rnd(i, 5) * 260;
     return {x, h};
@@ -66,7 +66,7 @@ const Mountains: React.FC<{camX: number}> = ({camX}) => {
   );
 };
 
-const Hills: React.FC<{camX: number; p: number; y: number; col: string; dark: string; seed: number; trees: number}> = ({camX, p, y, col, dark, seed, trees}) => {
+export const Hills: React.FC<{camX: number; p: number; y: number; col: string; dark: string; seed: number; trees: number}> = ({camX, p, y, col, dark, seed, trees}) => {
   const off = -camX * p;
   let d = `M-200 1920 L-200 ${y}`;
   for (let i = 0; i <= 16; i++) { const x = -1400 + i * 200 + off + 540; d += ` Q${x - 100} ${y - 60 - rnd(i, seed) * 70} ${x} ${y}`; }
@@ -90,8 +90,8 @@ const Hills: React.FC<{camX: number; p: number; y: number; col: string; dark: st
 };
 
 // ---------- the wall and doors (parallax 1)
-const DOOR_W = 230, DOOR_H = 340;
-const Door: React.FC<{cx: number; col: string; dark: string; glow: number; glowCol: string}> = ({cx, col, dark, glow, glowCol}) => {
+export const DOOR_W = 230, DOOR_H = 340;
+export const Door: React.FC<{cx: number; col: string; dark: string; glow: number; glowCol: string; open?: number; inside?: 'gold' | 'dark'; eyes?: number}> = ({cx, col, dark, glow, glowCol, open = 0, inside = 'dark', eyes = 0}) => {
   const l = cx - DOOR_W / 2, r = cx + DOOR_W / 2, top = GROUND - DOOR_H, rad = DOOR_W / 2;
   const arch = (pad: number) => `M${l - pad} ${GROUND} V${top + rad} A${rad + pad} ${rad + pad} 0 0 1 ${r + pad} ${top + rad} V${GROUND} Z`;
   return (
@@ -102,17 +102,27 @@ const Door: React.FC<{cx: number; col: string; dark: string; glow: number; glowC
         const a = Math.PI * (i / 8); const R = rad + 13;
         return <line key={i} x1={cx - Math.cos(a) * rad} y1={top + rad - Math.sin(a) * rad} x2={cx - Math.cos(a) * (R + 13)} y2={top + rad - Math.sin(a) * (R + 13)} stroke={NAVY} strokeWidth={4} />;
       })}
-      <path d={arch(0)} fill={col} {...OL} />
-      {[-1, 0, 1].map((k) => <line key={k} x1={cx + k * 58} y1={top + (k === 0 ? 8 : 30)} x2={cx + k * 58} y2={GROUND - 4} stroke={dark} strokeWidth={6} />)}
-      {[0.38, 0.8].map((k) => <rect key={k} x={l + 3} y={top + DOOR_H * k} width={DOOR_W - 6} height={18} fill="#3A3550" />)}
-      {[0.38, 0.8].map((k) => [l + 18, r - 18].map((x) => <circle key={`${k}${x}`} cx={x} cy={top + DOOR_H * k + 9} r={5} fill="#BDB6D6" />))}
-      <circle cx={r - 46} cy={top + DOOR_H * 0.6} r={14} fill="#FFD12E" {...OL} strokeWidth={4} />
+      {open > 0 ? <>
+        <path d={arch(0)} fill={inside === 'gold' ? '#FFC94A' : '#120E1E'} {...OL} />
+        {inside === 'gold' ? <path d={arch(-26)} fill="#FFF1B0" opacity={0.85} filter="url(#blur)" /> : null}
+        {inside === 'dark' && eyes > 0 ? [-1, 1].map((k) => (
+          <ellipse key={k} cx={cx + k * 34} cy={top + DOOR_H * 0.45} rx={16} ry={9 * eyes} fill="#FFE14A" />
+        )) : null}
+      </> : null}
+      <g transform={`translate(${l} 0) scale(${1 - 0.82 * open} 1) translate(${-l} 0)`}>
+        <path d={arch(0)} fill={col} {...OL} />
+        {[-1, 0, 1].map((k) => <line key={k} x1={cx + k * 58} y1={top + (k === 0 ? 8 : 30)} x2={cx + k * 58} y2={GROUND - 4} stroke={dark} strokeWidth={6} />)}
+        {[0.38, 0.8].map((k) => <rect key={k} x={l + 3} y={top + DOOR_H * k} width={DOOR_W - 6} height={18} fill="#3A3550" />)}
+        {[0.38, 0.8].map((k) => [l + 18, r - 18].map((x) => <circle key={`${k}${x}`} cx={x} cy={top + DOOR_H * k + 9} r={5} fill="#BDB6D6" />))}
+        <circle cx={r - 46} cy={top + DOOR_H * 0.6} r={14} fill="#FFD12E" {...OL} strokeWidth={4} />
+        {open > 0 ? <path d={arch(0)} fill="#000" opacity={0.3 * open} /> : null}
+      </g>
       <path d={`M${cx - 30} ${GROUND + 6} L${cx + 30} ${GROUND + 6}`} stroke="none" />
     </g>
   );
 };
 
-const Wall: React.FC<{camX: number; f: number}> = ({camX, f}) => {
+export const Wall: React.FC<{camX: number; f: number}> = ({camX, f}) => {
   const X = (wx: number) => sx(wx, camX, 1);
   const L = -520, R = 520, top = GROUND - 470;
   const bricks: React.ReactNode[] = [];
@@ -210,7 +220,7 @@ const Hero: React.FC<{f: number; x: number; noQ?: boolean}> = ({f, x, noQ}) => {
   );
 };
 
-const Ground: React.FC<{camX: number}> = ({camX}) => {
+export const Ground: React.FC<{camX: number}> = ({camX}) => {
   const off = (-camX) % 120;
   return (
     <g>

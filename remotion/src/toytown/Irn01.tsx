@@ -200,7 +200,7 @@ const NumberSign: React.FC<{f: number; at: number; out?: number; text: string; x
   const slam = f - a < 6 ? 1.7 - 0.7 * ease((f - a) / 6) : 1 - 0.05 * Math.sin(Math.min(1, (f - a - 6) / 6) * Math.PI);
   const leave = f > out ? ease((f - out) / 8) : 0;
   return (
-    <div style={{position: 'absolute', left: x, top: y + 900 * leave, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${slam})`, opacity: f - a < 1 ? 0.5 : 1,
+    <div style={{position: 'absolute', left: x, top: y - 520 * leave, transform: `translate(-50%,-50%) rotate(${rot - 14 * leave}deg) scale(${slam * (1 - 0.3 * leave)})`, opacity: f - a < 1 ? 0.5 : 1,
       background: '#FFD12E', border: `9px solid ${NAVY}`, borderRadius: 34, padding: '6px 46px', boxShadow: `0 14px 0 ${NAVY}`,
       fontFamily: 'Lilita One', fontSize: 150, color: '#FFFFFF', WebkitTextStroke: `12px ${NAVY}`, paintOrder: 'stroke fill', lineHeight: 1.05}}>{text}</div>
   );

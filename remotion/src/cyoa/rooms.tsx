@@ -144,71 +144,133 @@ const headAt = (wake: number, roar: number) => ({
 });
 export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
   const br = Math.sin(f / (s.wake > 0.5 ? 9 : 22));
-  const h = headAt(s.wake, s.roar);
+  const h0 = headAt(s.wake, s.roar);
+  const idle = s.wake * (1 - s.roar);
+  const h = {...h0, y: h0.y + Math.sin(f / 12) * 6 * idle, rot: h0.rot + Math.sin(f / 17) * 2 * idle};
   const jaw = -38 * s.roar;
-  const wingRot = -34 * s.roar - 6 * s.wake;
-  const neckBase = {x: 740, y: GROUND - 190};
-  const neck = `M${neckBase.x} ${neckBase.y} Q${(neckBase.x + h.x) / 2 - 20} ${Math.min(neckBase.y, h.y) - 40 * s.wake + 30} ${h.x + 20} ${h.y + 10}`;
+  const blinkLid = s.eye > 0.95 && idle > 0.9 && f % 74 > 70 ? 0.1 : 1;
+  const eye = s.eye * blinkLid;
+
+  // ---- neck: a tapered tube built from a curve, throat plates on the front, spikes on the back
+  const P0 = {x: 745, y: GROUND - 190}, P2 = {x: h.x + 22, y: h.y + 8};
+  const P1 = {x: (P0.x + P2.x) / 2 - 30 - 40 * s.wake, y: (P0.y + P2.y) / 2 + 40 - 20 * s.wake};
+  const N = 14;
+  const pts = [...Array(N + 1).keys()].map((i) => {
+    const t = i / N, u = 1 - t;
+    const x = u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x, y = u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y;
+    const tx = 2 * u * (P1.x - P0.x) + 2 * t * (P2.x - P1.x), ty = 2 * u * (P1.y - P0.y) + 2 * t * (P2.y - P1.y);
+    const l = Math.hypot(tx, ty) || 1;
+    return {x, y, fx: ty / l, fy: -tx / l, w: 66 - 24 * t}; // f = front (throat) normal, w = half width
+  });
+  const side = (k: number) => pts.map((p) => `${p.x + p.fx * p.w * k} ${p.y + p.fy * p.w * k}`);
+  const neckPath = `M${side(1).join(' L')} L${side(-1).reverse().join(' L')} Z`;
+  const throat = `M${pts.map((p) => `${p.x + p.fx * p.w * 0.95} ${p.y + p.fy * p.w * 0.95}`).join(' L')} L${pts.slice().reverse().map((p) => `${p.x + p.fx * p.w * 0.35} ${p.y + p.fy * p.w * 0.35}`).join(' L')} Z`;
+
+  // ---- wing (bat wing): folded asleep, half-raised awake, spread on the roar
+  const Wing: React.FC<{col: string; bone: string; k: number}> = ({col, bone, k}) => {
+    const spread = 0.62 + 0.18 * s.wake + 0.35 * s.roar;
+    return (
+      <g transform={`rotate(${24 * (1 - s.wake) - 22 * s.roar}) scale(${k * spread} ${k * (0.75 + 0.35 * s.wake + 0.25 * s.roar)})`}>
+        <path d="M0 0 L120 -150 L60 -270 Q130 -200 235 -240 Q240 -150 310 -95 Q220 -60 150 15 Z" fill={col} {...OL} />
+        {[[120, -150, 60, -270], [120, -150, 235, -240], [120, -150, 310, -95]].map(([a, b, c, d], i) => (
+          <g key={i}><path d={`M${a} ${b} L${c} ${d}`} stroke={NAVY} strokeWidth={13} strokeLinecap="round" /><path d={`M${a} ${b} L${c} ${d}`} stroke={bone} strokeWidth={7} strokeLinecap="round" /></g>
+        ))}
+        <path d="M0 0 L120 -150" stroke={NAVY} strokeWidth={22} strokeLinecap="round" /><path d="M0 0 L120 -150" stroke={bone} strokeWidth={14} strokeLinecap="round" />
+        <path d="M120 -150 l-6 -22 l18 10 Z" fill={HORN} {...OL} strokeWidth={3} />
+      </g>
+    );
+  };
+  const tail = `M1030 ${GROUND - 80} Q1120 ${GROUND - 10} 990 ${GROUND - 8} Q830 ${GROUND + 4} 765 ${GROUND - 26}`;
   return (
     <g>
-      {/* tail */}
-      <path d={`M1000 ${GROUND - 90} Q1110 ${GROUND - 20} 980 ${GROUND - 10} Q820 ${GROUND + 6} 760 ${GROUND - 24}`} fill="none" stroke={NAVY} strokeWidth={70} strokeLinecap="round" />
-      <path d={`M1000 ${GROUND - 90} Q1110 ${GROUND - 20} 980 ${GROUND - 10} Q820 ${GROUND + 6} 760 ${GROUND - 24}`} fill="none" stroke={BODY_D} strokeWidth={58} strokeLinecap="round" />
-      <path d={`M760 ${GROUND - 24} l-60 -30 l20 34 l-20 34 Z`} fill={BODY_D} {...OL} />
-      {/* wing (folded, spreads on the roar) */}
-      <g transform={`translate(860 ${GROUND - 300}) rotate(${wingRot}) scale(${1 + 0.35 * s.roar})`}>
-        <path d="M0 0 L180 -170 L250 -60 L200 -20 L150 10 L90 20 Z" fill="#6E1A2C" {...OL} />
-        {[[180, -170, 120, 14], [180, -170, 180, 0], [180, -170, 230, -50]].map(([a, b, c, d], i) => <path key={i} d={`M${a} ${b} L${c} ${d}`} stroke={NAVY} strokeWidth={5} />)}
-      </g>
-      {/* body */}
+      <defs>
+        <clipPath id="dBody"><ellipse cx={0} cy={0} rx={230} ry={150} /></clipPath>
+      </defs>
+      {/* far wing, behind everything */}
+      <g transform={`translate(800 ${GROUND - 280})`}><Wing col="#4E1020" bone="#6E1A2C" k={0.85} /></g>
+      {/* tail with spikes */}
+      <path d={tail} fill="none" stroke={NAVY} strokeWidth={72} strokeLinecap="round" />
+      <path d={tail} fill="none" stroke={BODY_D} strokeWidth={60} strokeLinecap="round" />
+      {[[1080, GROUND - 52, -0.3], [1030, GROUND - 26, 0.2], [930, GROUND - 32, 0], [850, GROUND - 36, 0]].map(([x, y, r], i) => (
+        <path key={i} d={`M${x - 14} ${y} L${x} ${y - 30} L${x + 14} ${y} Z`} transform={`rotate(${(r as number) * 57} ${x} ${y})`} fill={HORN} {...OL} strokeWidth={4} />
+      ))}
+      <path d={`M770 ${GROUND - 26} l-46 -40 l6 40 l-6 40 Z`} fill={BODY_D} {...OL} />
+      {/* back leg */}
+      <path d={`M905 ${GROUND} Q890 ${GROUND - 110} 985 ${GROUND - 125} Q1065 ${GROUND - 110} 1045 ${GROUND} Z`} fill={BODY_D} {...OL} />
+      {/* neck sits behind the body so it grows out of the shoulders */}
+      <path d={neckPath} fill={BODY} {...OL} />
+      <path d={throat} fill={BELLY} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
+      {pts.filter((_, i) => i % 2 === 0 && i < N).map((p, i) => (
+        <path key={`r${i}`} d={`M${p.x + p.fx * p.w * 0.37} ${p.y + p.fy * p.w * 0.37} L${p.x + p.fx * p.w * 0.93} ${p.y + p.fy * p.w * 0.93}`} stroke="#C9973E" strokeWidth={4} />
+      ))}
+      {pts.filter((_, i) => i % 3 === 1).map((p, i) => { // back spikes along the neck
+        const bx = p.x - p.fx * p.w, by = p.y - p.fy * p.w;
+        return <path key={`s${i}`} d={`M${bx + p.fy * 14} ${by - p.fx * 14} L${bx - p.fx * 26} ${by - p.fy * 26} L${bx - p.fy * 14} ${by + p.fx * 14} Z`} fill={HORN} {...OL} strokeWidth={4} />;
+      })}
+      {/* body: shaded, with scales, back spikes and chest plates */}
       <g transform={`translate(860 ${GROUND - 150}) scale(${1 + 0.025 * br} ${1 - 0.02 * br})`}>
-        <ellipse cx={0} cy={0} rx={230} ry={150} fill={BODY} {...OL} />
-        {[...Array(7)].map((_, i) => { // back spikes
-          const a = Math.PI * (1.12 + i * 0.11); const x = Math.cos(a) * 225, y = Math.sin(a) * 146;
-          return <path key={i} d={`M${x - 18} ${y + 6} L${x + Math.cos(a) * 30} ${y + Math.sin(a) * 40} L${x + 18} ${y + 6} Z`} fill={HORN} {...OL} strokeWidth={4} />;
+        {[...Array(6)].map((_, i) => {
+          const a = Math.PI * (1.2 + i * 0.12); const x = Math.cos(a) * 222, y = Math.sin(a) * 144;
+          return <path key={i} d={`M${x - 20} ${y + 8} L${x + Math.cos(a) * 34} ${y + Math.sin(a) * 44} L${x + 20} ${y + 8} Z`} fill={HORN} {...OL} strokeWidth={4} />;
         })}
-        <path d="M-200 20 Q-120 140 60 140 Q-40 90 -200 20 Z" fill={BELLY} {...OL} strokeWidth={5} />
-        {[0, 1, 2, 3].map((i) => <path key={i} d={`M${-170 + i * 50} ${46 + i * 22} q20 10 40 2`} fill="none" stroke="#C9973E" strokeWidth={5} />)}
+        <ellipse cx={0} cy={0} rx={230} ry={150} fill={BODY} />
+        <g clipPath="url(#dBody)">
+          <ellipse cx={60} cy={90} rx={240} ry={120} fill={BODY_D} opacity={0.55} />
+          <ellipse cx={-60} cy={-90} rx={150} ry={50} fill="#D9566E" opacity={0.6} />
+          {[...Array(5)].map((_, r) => [...Array(9)].map((_, c) => (
+            <path key={`${r}_${c}`} d={`M${-200 + c * 50 + (r % 2) * 25} ${-90 + r * 42} q14 14 28 0`} fill="none" stroke={BODY_D} strokeWidth={4} opacity={0.55} />
+          )))}
+          <path d="M-235 -40 Q-150 -20 -120 150 L-260 150 Z" fill={BELLY} />
+          {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-240 ${-20 + i * 34} Q${-190 + i * 4} ${-10 + i * 34} ${-150 + i * 6} ${-4 + i * 36}`} fill="none" stroke="#C9973E" strokeWidth={5} />)}
+        </g>
+        <ellipse cx={0} cy={0} rx={230} ry={150} fill="none" {...OL} />
       </g>
-      {/* legs */}
-      <path d={`M960 ${GROUND - 90} q40 10 40 90 h-90 q0 -40 50 -90 Z`} fill={BODY_D} {...OL} />
-      <path d={`M700 ${GROUND - 110} q-30 30 -40 110 h90 q10 -60 30 -100 Z`} fill={BODY} {...OL} />
-      {[0, 1, 2].map((i) => <path key={i} d={`M${664 + i * 24} ${GROUND} l8 -18 l8 18 Z`} fill={HORN} {...OL} strokeWidth={3} />)}
-      {/* neck: an outlined tube */}
-      <path d={neck} fill="none" stroke={NAVY} strokeWidth={112} strokeLinecap="round" />
-      <path d={neck} fill="none" stroke={BODY} strokeWidth={100} strokeLinecap="round" />
+      {/* near wing */}
+      <g transform={`translate(840 ${GROUND - 270})`}><Wing col="#7A1E32" bone={BODY} k={1} /></g>
+      {/* front leg: upper arm, bent forearm, a paw with toes and claws */}
+      <path d={`M800 ${GROUND - 150} Q720 ${GROUND - 150} 700 ${GROUND - 80} Q692 ${GROUND - 46} 668 ${GROUND - 30} Q636 ${GROUND - 16} 640 ${GROUND}
+        H752 Q760 ${GROUND - 24} 748 ${GROUND - 50} Q746 ${GROUND - 96} 812 ${GROUND - 104} Z`} fill={BODY} {...OL} />
+      <path d={`M716 ${GROUND - 104} Q712 ${GROUND - 76} 724 ${GROUND - 54}`} fill="none" stroke={BODY_D} strokeWidth={5} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => <path key={`t${i}`} d={`M${668 + i * 26} ${GROUND - 2} q-2 -16 10 -18`} fill="none" stroke={BODY_D} strokeWidth={4} strokeLinecap="round" />)}
+      {[0, 1, 2].map((i) => <path key={i} d={`M${648 + i * 26} ${GROUND} q-14 -2 -18 -16 l24 4 Z`} fill={HORN} {...OL} strokeWidth={3} />)}
       {/* head */}
       <g transform={`translate(${h.x} ${h.y}) rotate(${h.rot})`}>
-        {/* open mouth (behind the jaw) */}
         <path d="M0 10 L-190 0 L-180 40 L0 40 Z" fill="#4A0E1C" opacity={s.roar > 0.02 ? 1 : 0} />
-        {/* lower jaw */}
+        {s.roar > 0.3 ? <ellipse cx={-120} cy={28} rx={40} ry={10} fill="#FF7A2B" opacity={s.roar} /> : null}
         <g transform={`translate(10 14) rotate(${jaw})`}>
           <path d="M0 0 L-195 -6 Q-210 12 -190 26 L-100 34 Q-20 36 4 24 Z" fill={BODY_D} {...OL} />
           {[...Array(5)].map((_, i) => <path key={i} d={`M${-180 + i * 32} -4 l8 -16 l8 16 Z`} fill="#fff" {...OL} strokeWidth={3} />)}
         </g>
-        {/* skull */}
+        {/* cheek frills */}
+        {[[18, 4, 40], [10, 24, 20]].map(([x, y, r], i) => <path key={i} d={`M${x} ${y - 12} L${x + 46} ${y + 4} L${x} ${y + 12} Z`} transform={`rotate(${r} ${x} ${y})`} fill={HORN} {...OL} strokeWidth={4} />)}
         <path d="M30 -10 C24 -80 -70 -90 -130 -62 L-202 -38 Q-226 -26 -212 -4 L-120 4 L30 26 Z" fill={BODY} {...OL} />
+        <path d="M-40 -74 Q-90 -76 -136 -58" fill="none" stroke="#D9566E" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
         {[...Array(5)].map((_, i) => <path key={i} d={`M${-190 + i * 32} 0 l8 16 l8 -16 Z`} fill="#fff" {...OL} strokeWidth={3} />)}
         <ellipse cx={-188} cy={-30} rx={9} ry={6} fill={NAVY} />
-        {/* horns */}
         <path d="M-10 -66 Q40 -130 110 -120 Q50 -100 20 -52 Z" fill={HORN} {...OL} />
         <path d="M-50 -70 Q-20 -140 50 -150 Q0 -120 -18 -64 Z" fill={HORN} {...OL} />
-        {/* eye: lid closed asleep, opens to a glowing slit */}
         <g transform="translate(-74 -44)">
-          {s.eye > 0.05 ? <>
-            <ellipse rx={30} ry={22} fill="#FFE14A" opacity={0.5 * s.eye} filter="url(#blur)" />
-            <ellipse rx={24} ry={16 * s.eye} fill="#FFE14A" {...OL} strokeWidth={5} />
-            <ellipse rx={4} ry={14 * s.eye} fill={NAVY} />
+          {eye > 0.05 ? <>
+            <ellipse rx={34} ry={26} fill="#FFE14A" opacity={0.45 * eye} filter="url(#blur)" />
+            <ellipse rx={24} ry={16 * eye} fill="#FFE14A" {...OL} strokeWidth={5} />
+            <ellipse rx={4} ry={14 * eye} fill={NAVY} />
+            <circle cx={-8} cy={-6 * eye} r={3.5} fill="#fff" />
           </> : <path d="M-24 0 Q0 12 24 0" fill="none" stroke={NAVY} strokeWidth={6} strokeLinecap="round" />}
-          <path d={`M-30 ${-22 + 6 * s.wake} L26 ${-14 - 6 * s.wake}`} stroke={NAVY} strokeWidth={9} strokeLinecap="round" />
+          <path d={`M-34 ${-22 + 8 * s.wake} L28 ${-12 - 8 * s.wake}`} stroke={NAVY} strokeWidth={10} strokeLinecap="round" />
         </g>
       </g>
-      {/* sleeping: Zzz and nostril smoke */}
-      {s.wake < 0.05 ? [0, 1, 2].map((k) => {
-        const t = ((f + k * 22) % 66) / 66;
-        return <text key={k} x={h.x - 160 + 60 * t + k * 10} y={h.y - 90 - 180 * t} fontFamily="Lilita One" fontSize={44 + 30 * t}
-          fill="#fff" stroke={NAVY} strokeWidth={5} paintOrder="stroke" opacity={Math.sin(Math.PI * t)}>Z</text>;
-      }) : null}
+      {/* asleep: Zzz and nostril smoke */}
+      {s.wake < 0.05 ? <>
+        {[0, 1, 2].map((k) => {
+          const t = ((f + k * 22) % 66) / 66;
+          return <text key={k} x={h.x - 160 + 60 * t + k * 10} y={h.y - 90 - 180 * t} fontFamily="Lilita One" fontSize={44 + 30 * t}
+            fill="#fff" stroke={NAVY} strokeWidth={5} paintOrder="stroke" opacity={Math.sin(Math.PI * t)}>Z</text>;
+        })}
+        {[0, 1, 2].map((k) => {
+          const t = ((f + k * 15) % 45) / 45;
+          return <circle key={`p${k}`} cx={h.x - 200 - 40 * t} cy={h.y - 36 - 50 * t} r={8 + 16 * t} fill="#B8A8C8" opacity={0.5 * Math.sin(Math.PI * t)} />;
+        })}
+      </> : null}
     </g>
   );
 };
@@ -228,8 +290,9 @@ export const Fire: React.FC<{f: number; at: number; dur: number; s: DragonState}
     const d = age * 34;
     const x = tip.x + (dir.x + spread * dir.y) * d, y = tip.y + (dir.y - spread * dir.x) * d - age * age * 0.6;
     const r = 16 + age * 4;
-    const col = age < 4 ? '#FFF3B0' : age < 8 ? '#FFC93A' : age < 12 ? '#FF7A2B' : '#C9404A';
-    parts.push(<circle key={i} cx={x} cy={y} r={r} fill={col} opacity={1 - age / 17} />);
+    const col = age < 4 ? '#FFF3B0' : age < 8 ? '#FFC93A' : age < 12 ? '#FF7A2B' : '#7A6A80';
+    if (age < 12) parts.push(<circle key={`g${i}`} cx={x} cy={y} r={r * 1.6} fill="#FF7A2B" opacity={0.35 * (1 - age / 12)} filter="url(#blur)" />);
+    parts.push(<circle key={i} cx={x} cy={y} r={r} fill={col} opacity={age < 12 ? 1 - age / 17 : 0.45 * (1 - (age - 12) / 5)} />);
   }
   return <g>{parts}</g>;
 };

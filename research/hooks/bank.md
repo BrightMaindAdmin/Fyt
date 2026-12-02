@@ -23,6 +23,7 @@ Real first lines from ≥5× outliers on small channels (from transcripts), and 
 | 03 | "In 2012, a student with two gaming graphics cards in his bedroom beat the best AI labs on Earth." | Hidden origin story | | | | | | |
 | 04 | "Tidal is about to delete 27 million songs. Almost nobody has ever played them." | News-tied mystery | | | | | | |
 | 05 | "AI has just found a crack in the lock that protects your messages. Using it would take more steps than there are atoms in the universe." | Belief reversal + astonishing number (news-tied) | | | | | | locked 1 Dec |
+| 06 | "What if robots colonised the solar system? Here are six things nobody planned for." | What-if + numbered payoff (No.6 = 🤯) | 62.2% (YT) | 53% (YT, 0:47 of 1:28) | graph pending; avg duration ~1:05 early, fell as reach widened; views flat after ~18 h | no | 1,056 (YT, ~20 h) / 636 engaged | best YT by 3×; 88 s too long, half the run lost |
 | 01 | (see episodes/01-contactless/publish.md) | Twist fact | | | | | | |
 
 ## Whyre TikTok results (1 Dec 2026, from TikTok analytics; all ~95-100% For You)

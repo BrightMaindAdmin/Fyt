@@ -70,3 +70,8 @@
 Say: "Use the whyre-episode skill to continue ep03 (GPUs) from episodes/03-gpus/NOTES.md." TubeAlfred is enabled on the account.
 
 - **Posted ~21:15 UK on 30 Nov 2026** to YouTube Shorts, TikTok, Instagram and X. Check-ins scheduled: 48h on 2 Dec, 7-day on 7 Dec (21:31 UTC).
+
+## 48h check-in (2 Dec 2026, 21:32 UTC)
+- **YouTube (public, Data API):** 352 views, 6 likes, 1 comment (our own pinned "Comment GPU" ask). **"GPU" replies: 0**, so the one-word comment-ask test drew nothing at this reach.
+- Context: ep03 is the channel's 2nd-best video (ep06 what-if: 1,056; ep02: 146 at 48 h).
+- Waiting on Stefan (Studio/TikTok only): YouTube "stayed to watch" %, average view duration and the second the curve drops; TikTok views, average watch, % watched full, where most stopped; X views. Instagram: account disabled 1 Dec, so no data.

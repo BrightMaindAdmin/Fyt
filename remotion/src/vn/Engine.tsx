@@ -5,7 +5,7 @@
 // Characters here are PLACEHOLDER art drawn in SVG; real art (sprite layers: body, face per expression, eyes open/shut,
 // mouth closed/half/open) drops into the same slots.
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import {ANTON} from '../fonts';
 import {FONT} from '../Parts';
 
@@ -18,7 +18,9 @@ const rnd = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7
 export type Expr = 'neutral' | 'serious' | 'uneasy' | 'determined' | 'shocked';
 export type Beat = {who: string; expr: Expr; bg: string; fx?: 'shake' | 'bounce'};
 export type Line = {who: string; line: string; dur: number; mouth: readonly (readonly number[])[]};
-export type CharDef = {name: string; side: 'left' | 'right'; hair: string; hairDark: string; eyes: string; outfit: string; outfitDark: string; style: 'spiky' | 'long'; nameColor: string};
+export type CharDef = {name: string; side: 'left' | 'right'; hair: string; hairDark: string; eyes: string; outfit: string; outfitDark: string; style: 'spiky' | 'long'; nameColor: string;
+  // real art: vn/art/<sprite>_{closed,half,open}.png (896x1200, alpha), made by tools/vn_sprite.py
+  sprite?: string};
 
 // ---------- timeline from the voiced lines
 export const timeline = (lines: readonly Line[], lead = 12, gap = 10) => {
@@ -160,10 +162,31 @@ const Shrine: React.FC<{t: number}> = ({t}) => (
     <rect x={0} y={1320} width={1080} height={600} fill="#121A33" />
   </svg>
 );
-export const BGS: Record<string, React.FC<{t: number}>> = {rooftop: Rooftop, shrine: Shrine};
+// painted backgrounds (vn/art/bg_<name>.jpg, 9:16), with a slow push-in
+const imgBg = (file: string): React.FC<{t: number}> => ({t}) => (
+  <Img src={staticFile(`vn/art/${file}`)} style={{width: 1080, height: 1920, objectFit: 'cover', transform: `scale(${1.02 + t * 0.00012})`}} />
+);
+export const BGS: Record<string, React.FC<{t: number}>> = {
+  rooftop: Rooftop, shrine: Shrine,
+  rooftop_art: imgBg('bg_rooftop.jpg'), shrine_art: imgBg('bg_shrine.jpg'),
+};
+
+// ---------- real-art sprite: three mouth frames stacked, only the current one shown (no load flicker)
+const SPRITE_SCALE = 0.78, SPRITE_W = 896 * SPRITE_SCALE, SPRITE_H = 1200 * SPRITE_SCALE;
+const Sprite: React.FC<{c: CharDef; mouth: number; t: number}> = ({c, mouth, t}) => {
+  const shape = mouth > 0.7 ? 'open' : mouth > 0.25 ? 'half' : 'closed';
+  const breathe = 1 + 0.006 * Math.sin(t / 22);
+  return (
+    <div style={{position: 'absolute', left: -SPRITE_W / 2, top: -SPRITE_H, width: SPRITE_W, height: SPRITE_H, transform: `scaleY(${breathe})`, transformOrigin: '50% 100%'}}>
+      {(['closed', 'half', 'open'] as const).map((m) => (
+        <Img key={m} src={staticFile(`vn/art/${c.sprite}_${m}.png`)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: m === shape ? 1 : 0}} />
+      ))}
+    </div>
+  );
+};
 
 // ---------- particles: petals at dusk, fireflies at night
-const Particles: React.FC<{kind: string; t: number}> = ({kind, t}) => (
+const Particles: React.FC<{kind: string; t: number}> = ({kind: raw, t}) => { const kind = raw.split('_')[0]; return (
   <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
     {[...Array(kind === 'rooftop' ? 22 : 30)].map((_, i) => {
       if (kind === 'rooftop') {
@@ -174,7 +197,7 @@ const Particles: React.FC<{kind: string; t: number}> = ({kind, t}) => (
       return <circle key={i} cx={x} cy={y} r={4} fill="#E6FF9A" opacity={0.4 + 0.6 * Math.abs(Math.sin(t / 9 + i))} />;
     })}
   </svg>
-);
+); };
 
 // ---------- the scene player
 export const Scene: React.FC<{id: string; lines: readonly Line[]; beats: Beat[]; cast: Record<string, CharDef>}> = ({id, lines, beats, cast}) => {
@@ -206,7 +229,8 @@ export const Scene: React.FC<{id: string; lines: readonly Line[]; beats: Beat[];
     const blink = ((f + c.name.length * 23) % period) < 4 ? 1 : 0;
     const bounce = speaking && beats[cur].fx === 'bounce' ? -20 * Math.max(0, Math.sin((f - s.start) / 3)) * (f - s.start < 12 ? 1 : 0) : 0;
     const dir = c.side === 'left' ? -1 : 1;
-    const x = 540 + dir * (265 + (speaking ? -25 : 35) * focus) + dir * 700 * (1 - inK);
+    const spread = c.sprite ? 245 : 265;
+    const x = 540 + dir * (spread + (speaking ? -25 : 35) * focus) + dir * 760 * (1 - inK);
     return {c, x, lit, mouth, blink, expr, bounce, scale: 0.86 * (speaking ? 1 + 0.04 * focus : 0.95), visible: f >= enterAt};
   });
   const line = lines[cur], s = tl[cur];
@@ -220,13 +244,17 @@ export const Scene: React.FC<{id: string; lines: readonly Line[]; beats: Beat[];
         <Particles kind={beat.bg} t={f} />
       </AbsoluteFill>
       <AbsoluteFill style={{transform: `translate(${shake}px, 0)`}}>
-        <svg width={1080} height={1920}>
-          {chars.filter((k) => k.visible).sort((a, b) => a.lit - b.lit).map((k) => (
-            <g key={k.c.name} transform={`translate(${k.x} ${1240 + k.bounce}) scale(${k.scale * (k.c.side === 'right' ? -1 : 1)} ${k.scale})`} style={{filter: `brightness(${k.lit})`}}>
+        {chars.filter((k) => k.visible).sort((a, b) => a.lit - b.lit).map((k) => k.c.sprite ? (
+          <div key={k.c.name} style={{position: 'absolute', left: k.x, top: 1620 + k.bounce, transform: `scale(${k.scale / 0.86})`, transformOrigin: '50% 100%', filter: `brightness(${k.lit})`}}>
+            <Sprite c={k.c} mouth={k.mouth} t={f} />
+          </div>
+        ) : (
+          <svg key={k.c.name} width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+            <g transform={`translate(${k.x} ${1240 + k.bounce}) scale(${k.scale * (k.c.side === 'right' ? -1 : 1)} ${k.scale})`} style={{filter: `brightness(${k.lit})`}}>
               <Bust c={k.c} expr={k.expr} mouth={k.mouth} blink={k.blink} t={f} />
             </g>
-          ))}
-        </svg>
+          </svg>
+        ))}
       </AbsoluteFill>
       {/* dialogue box with a name tag */}
       <div style={{position: 'absolute', left: 50, right: 50, top: 1500, height: 300, transform: `translateY(${30 * (1 - boxIn)}px)`, opacity: boxIn}}>

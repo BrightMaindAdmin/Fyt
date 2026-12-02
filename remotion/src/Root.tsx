@@ -1,3 +1,6 @@
+import {Doors2D} from './cyoa/Doors2D';
+import {Doors3D} from './cyoa/Doors3D';
+import {FRAMES as CYOA01_F} from './cyoa/shared';
 import React from 'react';
 import {Composition} from 'remotion';
 import {Tap} from './ep01/Tap';
@@ -58,6 +61,8 @@ export const Root: React.FC = () => (
   <Composition id="ep07-cover" component={Ep07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep07-cover-guides" component={Ep07Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="vn-test" component={VNTest} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cyoa01-2d" component={Doors2D} durationInFrames={CYOA01_F} fps={30} width={1080} height={1920} />
+  <Composition id="cyoa01-3d" component={Doors3D} durationInFrames={CYOA01_F} fps={30} width={1080} height={1920} />
   <Composition id="toytown-irn01" component={Irn01} durationInFrames={IRN01_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="vn-test-art" component={VNTestArt} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="lab-character" component={CharacterTest} durationInFrames={CHAR_FRAMES} fps={30} width={1080} height={1920} />

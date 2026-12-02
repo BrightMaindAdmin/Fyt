@@ -1,7 +1,7 @@
 // CYOA ep01, 2D side-scroller version: parallax SVG world, sticker-outlined hero, game HUD on top.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {BLUE, ChoicePanel, Captions, Hud, NAVY, RED, Sound, T, doorGlow, heroLook, heroX, mouth, pop, thinking, useFont, walking} from './shared';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {BLUE, ChoicePanel, Captions, FRAMES, Hud, NAVY, RED, Sound, T, VO_AT, W, doorGlow, heroLook, heroX, mouth, pop, thinking, useFont, walking} from './shared';
 
 const GROUND = 1180; // y of the grass line
 const OL = {stroke: NAVY, strokeWidth: 6, strokeLinejoin: 'round' as const};
@@ -144,7 +144,7 @@ const Wall: React.FC<{camX: number; f: number}> = ({camX, f}) => {
 };
 
 // ---------- hero
-const Hero: React.FC<{f: number; x: number}> = ({f, x}) => {
+const Hero: React.FC<{f: number; x: number; noQ?: boolean}> = ({f, x, noQ}) => {
   const walk = walking(f);
   const ph = f * 0.62;
   const swing = walk ? Math.sin(ph) * 28 : 0;
@@ -156,7 +156,7 @@ const Hero: React.FC<{f: number; x: number}> = ({f, x}) => {
   const m = mouth(f);
   const think = thinking(f);
   const armF = think ? -150 : walk ? -swing : -6;
-  const bubble = think ? pop(f, T.hmm, 7) : 0;
+  const bubble = think && !noQ ? pop(f, T.hmm, 7) : 0;
   return (
     <g transform={`translate(${x} ${GROUND})`}>
       <ellipse cx={0} cy={4} rx={78} ry={14} fill="#000" opacity={0.25} />
@@ -227,37 +227,112 @@ const Ground: React.FC<{camX: number}> = ({camX}) => {
   );
 };
 
+// ---------- no-voice mode: the same performance, slowed between the first and last line so bubbles can be read
+const K = 1.7;
+const MID_END = VO_AT + (T.choice - VO_AT) * K;
+const HOLD = 36; // let the last bubble be read before the vote appears
+const warp = (f: number) => (f < VO_AT ? f : f < MID_END ? VO_AT + (f - VO_AT) / K : f < MID_END + HOLD ? T.choice - 0.01 : T.choice + (f - MID_END - HOLD));
+const unwarp = (x: number) => (x < VO_AT ? x : VO_AT + (x - VO_AT) * K);
+export const MUTE_FRAMES = Math.round(FRAMES + (T.choice - VO_AT) * (K - 1)) + HOLD;
+
+const GROUPS = [[0, 1], [2], [3, 4], [5], [6, 7, 8, 9, 10, 11]];
+const wordCol = (w: string) => (/^red/i.test(w) ? RED : /^blue/i.test(w) ? BLUE : NAVY);
+const SpeechBubble: React.FC<{fw: number; x: number}> = ({fw, x}) => {
+  if (fw >= T.choice) return null;
+  const gi = GROUPS.map((g, i) => [g, i] as const).reverse().find(([g]) => fw >= W[g[0]].f);
+  if (!gi) return null;
+  const [g, idx] = gi;
+  const think = W[g[0]].w.startsWith('Hmm');
+  const s = pop(fw, W[g[0]].f, 5);
+  return (
+    <div style={{position: 'absolute', left: x - 420, width: 840, bottom: 1920 - 780, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div key={idx} style={{transform: `scale(${s})`, transformOrigin: '50% 100%', background: '#fff', border: `7px solid ${NAVY}`, borderRadius: think ? 90 : 46,
+        padding: '22px 40px', boxShadow: `0 10px 0 ${NAVY}`, maxWidth: 760, textAlign: 'center', fontFamily: 'Lilita One', fontSize: 78, lineHeight: 1.08}}>
+        {g.map((i) => {
+          const w = W[i]; const n = w.w.length;
+          const shown = fw >= w.fe ? n : fw < w.f ? 0 : Math.max(1, Math.round(n * (fw - w.f) / Math.max(1, w.fe - w.f)));
+          return <span key={i} style={{color: wordCol(w.w)}}>{w.w.slice(0, shown)}<span style={{opacity: 0}}>{w.w.slice(shown)}</span>{' '}</span>;
+        })}
+      </div>
+      {think
+        ? <svg width={120} height={70} style={{transform: `scale(${s})`}}><circle cx={70} cy={16} r={13} fill="#fff" stroke={NAVY} strokeWidth={5} /><circle cx={52} cy={50} r={8} fill="#fff" stroke={NAVY} strokeWidth={5} /></svg>
+        : <svg width={80} height={56} style={{marginTop: -7, transform: `scale(${s})`}}><path d="M10 0 L40 52 L64 0" fill="#fff" stroke={NAVY} strokeWidth={7} strokeLinejoin="round" /><rect x={14} y={0} width={46} height={7} fill="#fff" /></svg>}
+    </div>
+  );
+};
+
+// babble: a blip per syllable while each word types out; a hum on "Hmm"; a rising "huh" on the question
+const BABBLE: [number, string, number][] = (() => {
+  const out: [number, string, number][] = [];
+  W.forEach((w, i) => {
+    const a = unwarp(w.f), b = unwarp(w.fe);
+    if (w.w.startsWith('Hmm')) { out.push([Math.round(a), 'hmm', 0.7]); return; }
+    if (w.w.endsWith('?') && i === W.length - 1) { out.push([Math.round(a), 'huh', 0.6]); return; }
+    const n = Math.max(1, Math.round(w.w.replace(/[^a-z]/gi, '').length / 2.5));
+    for (let k = 0; k < n; k++) out.push([Math.round(a + (b - a) * (k / n)), `blip${1 + ((i * 3 + k * 2) % 5)}`, 0.55]);
+  });
+  return out;
+})();
+const STEPS2 = [...Array(9).keys()].map((i) => 2 + i * 5).filter((fr) => fr < unwarp(T.stop) - 2);
+const CH = MID_END + HOLD;
+const MuteSound: React.FC = () => {
+  const sfx: [number, string, number][] = [
+    ...STEPS2.map((fr) => [fr, 'toytown/sfx/tick', 0.35] as [number, string, number]),
+    [Math.round(unwarp(T.red)), 'toytown/sfx/pop', 0.6], [Math.round(unwarp(T.blue)), 'toytown/sfx/pop', 0.6],
+    [Math.round(CH), 'toytown/sfx/whoosh', 0.5], [Math.round(CH) + 1, 'toytown/sfx/pop', 0.7], [Math.round(CH) + 5, 'toytown/sfx/pop', 0.7],
+    [Math.round(CH) + 12, 'toytown/sfx/sparkle', 0.45],
+    ...BABBLE.map(([fr, id, v]) => [fr, `cyoa/sfx/${id}`, v] as [number, string, number]),
+  ];
+  return <>{sfx.map(([fr, id, v], i) => <Sequence key={i} from={fr}><Audio src={staticFile(`${id}.wav`)} volume={v} /></Sequence>)}</>;
+};
+
+const World: React.FC<{f: number; fw: number; mute: boolean}> = ({f, fw, mute}) => {
+  const heroW = heroX(fw) * 900; // world px
+  const camX = heroW * 0.85;
+  const glowR = doorGlow(fw, 'red'), glowB = doorGlow(fw, 'blue');
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+      <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+      <Sky f={f} />
+      <Cloud x={sx(-200, camX, 0.08) + f * 0.4} y={560} s={1} />
+      <Cloud x={sx(330, camX, 0.08) + f * 0.3} y={480} s={0.8} />
+      <Cloud x={sx(900, camX, 0.08) + f * 0.4} y={620} s={1.1} />
+      <Mountains camX={camX} />
+      <Hills camX={camX} p={0.4} y={1060} col="#5C8F6A" dark="#3F7552" seed={2} trees={14} />
+      <Hills camX={camX} p={0.65} y={1130} col="#4C8058" dark="#356A47" seed={6} trees={10} />
+      <Ground camX={camX} />
+      <Wall camX={camX} f={f} />
+      <Door cx={sx(-200, camX, 1)} col="#D9453F" dark="#A82E2E" glow={glowR} glowCol={RED} />
+      <Door cx={sx(200, camX, 1)} col="#3F78D9" dark="#2C58A8" glow={glowB} glowCol={BLUE} />
+      {glowR > 0.01 ? <ellipse cx={sx(-200, camX, 1)} cy={GROUND + 30} rx={170} ry={26} fill={RED} opacity={0.45 * glowR} filter="url(#blur)" /> : null}
+      {glowB > 0.01 ? <ellipse cx={sx(200, camX, 1)} cy={GROUND + 30} rx={170} ry={26} fill={BLUE} opacity={0.45 * glowB} filter="url(#blur)" /> : null}
+      <Hero f={fw} x={sx(heroW, camX, 1)} noQ={mute} />
+    </svg>
+  );
+};
+
 export const Doors2D: React.FC = () => {
   const f = useCurrentFrame();
   const ready = useFont();
-  const heroW = heroX(f) * 900; // world px
-  const camX = heroW * 0.85;
-  const glowR = doorGlow(f, 'red'), glowB = doorGlow(f, 'blue');
   return (
     <AbsoluteFill style={{background: '#34386E'}}>
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-        <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter></defs>
-        <Sky f={f} />
-        <Cloud x={sx(-200, camX, 0.08) + f * 0.4} y={560} s={1} />
-        <Cloud x={sx(330, camX, 0.08) + f * 0.3} y={480} s={0.8} />
-        <Cloud x={sx(900, camX, 0.08) + f * 0.4} y={620} s={1.1} />
-        <Mountains camX={camX} />
-        <Hills camX={camX} p={0.4} y={1060} col="#5C8F6A" dark="#3F7552" seed={2} trees={14} />
-        <Hills camX={camX} p={0.65} y={1130} col="#4C8058" dark="#356A47" seed={6} trees={10} />
-        <Ground camX={camX} />
-        <Wall camX={camX} f={f} />
-        <Door cx={sx(-200, camX, 1)} col="#D9453F" dark="#A82E2E" glow={glowR} glowCol={RED} />
-        <Door cx={sx(200, camX, 1)} col="#3F78D9" dark="#2C58A8" glow={glowB} glowCol={BLUE} />
-        {glowR > 0.01 ? <ellipse cx={sx(-200, camX, 1)} cy={GROUND + 30} rx={170} ry={26} fill={RED} opacity={0.45 * glowR} filter="url(#blur)" /> : null}
-        {glowB > 0.01 ? <ellipse cx={sx(200, camX, 1)} cy={GROUND + 30} rx={170} ry={26} fill={BLUE} opacity={0.45 * glowB} filter="url(#blur)" /> : null}
-        <Hero f={f} x={sx(heroW, camX, 1)} />
-      </svg>
-      {ready ? <>
-        <Hud f={f} />
-        <Captions f={f} y={1380} />
-        <ChoicePanel f={f} y={1330} />
-      </> : null}
+      <World f={f} fw={f} mute={false} />
+      {ready ? <><Hud f={f} /><Captions f={f} y={1380} /><ChoicePanel f={f} y={1330} /></> : null}
       <Sound />
+    </AbsoluteFill>
+  );
+};
+
+export const Doors2DMute: React.FC = () => {
+  const f = useCurrentFrame();
+  const fw = warp(f);
+  const ready = useFont();
+  const heroW = heroX(fw) * 900;
+  return (
+    <AbsoluteFill style={{background: '#34386E'}}>
+      <World f={f} fw={fw} mute />
+      {ready ? <><Hud f={f} /><SpeechBubble fw={fw} x={sx(heroW, heroW * 0.85, 1)} /><ChoicePanel f={fw} y={1330} /></> : null}
+      <MuteSound />
     </AbsoluteFill>
   );
 };

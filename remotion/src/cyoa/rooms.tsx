@@ -152,7 +152,7 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
   const eye = s.eye * blinkLid;
 
   // ---- neck: a tapered tube built from a curve, throat plates on the front, spikes on the back
-  const P0 = {x: 745, y: GROUND - 190}, P2 = {x: h.x + 22, y: h.y + 8};
+  const P0 = {x: 730, y: GROUND - 180}, P2 = {x: h.x + 22, y: h.y + 8};
   const P1 = {x: (P0.x + P2.x) / 2 - 30 - 40 * s.wake, y: (P0.y + P2.y) / 2 + 40 - 20 * s.wake};
   const N = 14;
   const pts = [...Array(N + 1).keys()].map((i) => {
@@ -180,23 +180,25 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
       </g>
     );
   };
-  const tail = `M1030 ${GROUND - 80} Q1120 ${GROUND - 10} 990 ${GROUND - 8} Q830 ${GROUND + 4} 765 ${GROUND - 26}`;
+  const tail = `M1080 ${GROUND - 140} Q1160 ${GROUND - 40} 1000 ${GROUND - 22} Q860 ${GROUND - 8} 780 ${GROUND - 30}`;
   return (
     <g>
       <defs>
-        <clipPath id="dBody"><ellipse cx={0} cy={0} rx={230} ry={150} /></clipPath>
+        <clipPath id="dBody"><path d="M-205 -40 C-185 -112 -40 -104 60 -88 C160 -76 235 -52 252 -2 C262 48 200 66 120 60 C40 56 -60 66 -140 58 C-212 52 -238 8 -205 -40 Z" /></clipPath>
       </defs>
+      <ellipse cx={860} cy={GROUND + 4} rx={290} ry={20} fill="#000" opacity={0.35} />
       {/* far wing, behind everything */}
-      <g transform={`translate(800 ${GROUND - 280})`}><Wing col="#4E1020" bone="#6E1A2C" k={0.85} /></g>
+      <g transform={`translate(800 ${GROUND - 240})`}><Wing col="#4E1020" bone="#6E1A2C" k={0.85} /></g>
       {/* tail with spikes */}
       <path d={tail} fill="none" stroke={NAVY} strokeWidth={72} strokeLinecap="round" />
       <path d={tail} fill="none" stroke={BODY_D} strokeWidth={60} strokeLinecap="round" />
-      {[[1080, GROUND - 52, -0.3], [1030, GROUND - 26, 0.2], [930, GROUND - 32, 0], [850, GROUND - 36, 0]].map(([x, y, r], i) => (
+      {[[1112, GROUND - 76, 0.5], [1050, GROUND - 40, 0.15], [950, GROUND - 32, 0], [860, GROUND - 34, -0.1]].map(([x, y, r], i) => (
         <path key={i} d={`M${x - 14} ${y} L${x} ${y - 30} L${x + 14} ${y} Z`} transform={`rotate(${(r as number) * 57} ${x} ${y})`} fill={HORN} {...OL} strokeWidth={4} />
       ))}
-      <path d={`M770 ${GROUND - 26} l-46 -40 l6 40 l-6 40 Z`} fill={BODY_D} {...OL} />
-      {/* back leg */}
-      <path d={`M905 ${GROUND} Q890 ${GROUND - 110} 985 ${GROUND - 125} Q1065 ${GROUND - 110} 1045 ${GROUND} Z`} fill={BODY_D} {...OL} />
+      <path d={`M786 ${GROUND - 30} l-46 -40 l6 40 l-6 40 Z`} fill={BODY_D} {...OL} />
+      {/* far legs (behind the body) */}
+      <path d={`M900 ${GROUND - 120} Q930 ${GROUND - 60} 905 ${GROUND - 20} L925 ${GROUND} H850 L862 ${GROUND - 30} Q870 ${GROUND - 70} 860 ${GROUND - 120} Z`} fill="#6E1A2C" {...OL} />
+      <path d={`M760 ${GROUND - 120} Q740 ${GROUND - 60} 735 ${GROUND - 20} L725 ${GROUND} H790 L792 ${GROUND - 30} Q800 ${GROUND - 70} 805 ${GROUND - 120} Z`} fill="#6E1A2C" {...OL} />
       {/* neck sits behind the body so it grows out of the shoulders */}
       <path d={neckPath} fill={BODY} {...OL} />
       <path d={throat} fill={BELLY} stroke={NAVY} strokeWidth={4} strokeLinejoin="round" />
@@ -209,24 +211,27 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
       })}
       {/* body: shaded, with scales, back spikes and chest plates */}
       <g transform={`translate(860 ${GROUND - 150}) scale(${1 + 0.025 * br} ${1 - 0.02 * br})`}>
-        {[...Array(6)].map((_, i) => {
-          const a = Math.PI * (1.2 + i * 0.12); const x = Math.cos(a) * 222, y = Math.sin(a) * 144;
-          return <path key={i} d={`M${x - 20} ${y + 8} L${x + Math.cos(a) * 34} ${y + Math.sin(a) * 44} L${x + 20} ${y + 8} Z`} fill={HORN} {...OL} strokeWidth={4} />;
-        })}
-        <ellipse cx={0} cy={0} rx={230} ry={150} fill={BODY} />
+        {[[-150, -86, -0.35], [-80, -100, -0.15], [0, -97, 0], [80, -84, 0.12], [160, -70, 0.25], [225, -38, 0.6]].map(([x, y, r], i) => (
+          <path key={i} d={`M${x - 20} ${y + 10} L${x} ${y - 36} L${x + 20} ${y + 10} Z`} transform={`rotate(${r * 57} ${x} ${y})`} fill={HORN} {...OL} strokeWidth={4} />
+        ))}
+        <path d="M-205 -40 C-185 -112 -40 -104 60 -88 C160 -76 235 -52 252 -2 C262 48 200 66 120 60 C40 56 -60 66 -140 58 C-212 52 -238 8 -205 -40 Z" fill={BODY} />
         <g clipPath="url(#dBody)">
-          <ellipse cx={60} cy={90} rx={240} ry={120} fill={BODY_D} opacity={0.55} />
-          <ellipse cx={-60} cy={-90} rx={150} ry={50} fill="#D9566E" opacity={0.6} />
-          {[...Array(5)].map((_, r) => [...Array(9)].map((_, c) => (
-            <path key={`${r}_${c}`} d={`M${-200 + c * 50 + (r % 2) * 25} ${-90 + r * 42} q14 14 28 0`} fill="none" stroke={BODY_D} strokeWidth={4} opacity={0.55} />
+          <ellipse cx={40} cy={62} rx={300} ry={62} fill={BODY_D} opacity={0.55} />
+          <ellipse cx={-40} cy={-82} rx={170} ry={28} fill="#D9566E" opacity={0.6} />
+          {[...Array(4)].map((_, r) => [...Array(10)].map((_, c) => (
+            <path key={`${r}_${c}`} d={`M${-210 + c * 48 + (r % 2) * 24} ${-70 + r * 32} q13 13 26 0`} fill="none" stroke={BODY_D} strokeWidth={4} opacity={0.55} />
           )))}
-          <path d="M-235 -40 Q-150 -20 -120 150 L-260 150 Z" fill={BELLY} />
-          {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M-240 ${-20 + i * 34} Q${-190 + i * 4} ${-10 + i * 34} ${-150 + i * 6} ${-4 + i * 36}`} fill="none" stroke="#C9973E" strokeWidth={5} />)}
+          <path d="M-240 -10 C-220 44 -150 58 -60 56 L140 52 L140 90 L-260 90 Z" fill={BELLY} />
+          {[...Array(8)].map((_, i) => <path key={i} d={`M${-190 + i * 40} ${40 + (i < 2 ? 0 : 6)} l-6 30`} stroke="#C9973E" strokeWidth={5} />)}
         </g>
-        <ellipse cx={0} cy={0} rx={230} ry={150} fill="none" {...OL} />
+        <path d="M-205 -40 C-185 -112 -40 -104 60 -88 C160 -76 235 -52 252 -2 C262 48 200 66 120 60 C40 56 -60 66 -140 58 C-212 52 -238 8 -205 -40 Z" fill="none" {...OL} />
       </g>
+      {/* near back leg: haunch and foot */}
+      <path d={`M915 ${GROUND - 175} Q1015 ${GROUND - 190} 1030 ${GROUND - 95} Q1036 ${GROUND - 46} 1004 ${GROUND - 26} L1030 ${GROUND} H945 L958 ${GROUND - 32} Q910 ${GROUND - 70} 915 ${GROUND - 175} Z`} fill={BODY} {...OL} />
+      <path d={`M960 ${GROUND - 150} Q1000 ${GROUND - 140} 1006 ${GROUND - 96}`} fill="none" stroke={BODY_D} strokeWidth={5} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => <path key={`b${i}`} d={`M${952 + i * 26} ${GROUND} q-14 -2 -18 -16 l24 4 Z`} fill={HORN} {...OL} strokeWidth={3} />)}
       {/* near wing */}
-      <g transform={`translate(840 ${GROUND - 270})`}><Wing col="#7A1E32" bone={BODY} k={1} /></g>
+      <g transform={`translate(840 ${GROUND - 228})`}><Wing col="#7A1E32" bone={BODY} k={1} /></g>
       {/* front leg: upper arm, bent forearm, a paw with toes and claws */}
       <path d={`M800 ${GROUND - 150} Q720 ${GROUND - 150} 700 ${GROUND - 80} Q692 ${GROUND - 46} 668 ${GROUND - 30} Q636 ${GROUND - 16} 640 ${GROUND}
         H752 Q760 ${GROUND - 24} 748 ${GROUND - 50} Q746 ${GROUND - 96} 812 ${GROUND - 104} Z`} fill={BODY} {...OL} />

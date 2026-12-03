@@ -62,3 +62,5 @@ Stefan decides the story; Claude builds it. Resume point for any session.
   Samples: `cyoa/02/announcer/samples2/`. Episode 2 versions still use the older robosoft voice.
 - Speed-up (Stefan, 3 Dec): corridor dashes, treasure pickups, walk past the dragon, passage door and the walk into the
   tower are about 35-40% faster; the fight and the wizard lines keep their pace.
+- Opening (Stefan, 3 Dec): draft 1 "proper scrap" (`Ep03Drafts.tsx` V1): punch, punch, kick, flying headbutt, dragon
+  head-bash -30 HP, he charges again, fire -50 HP -> 20 HP, NOPE. Full FIGHT episode now ~39.5 s.

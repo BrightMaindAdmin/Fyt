@@ -7,6 +7,8 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {NAVY, RED, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {DOOR_H, Door, GROUND, OL, rnd, sx} from './Doors2D';
 import {Corridor} from './Ep02';
+import {DRAFTS, DraftShot, draftCues, draftDanger, draftHp} from './Ep03Drafts';
+const brawl = () => DRAFTS[0]; // Stefan's pick (3 Dec): the proper scrap, head-bash -30 then fire -50
 import {Bubbles, Choice, Cue, Flash, Floater, GOLD, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Bricks, CoinFlight, Dragon, DragonState, Fire, Floor, Lair, TREASURE, Torch, TreasureRoom} from './rooms';
 
@@ -605,7 +607,7 @@ const Track: React.FC<{src: string; from: number; to: number; vol: number}> = ({
 );
 
 const blueTimes = (mode: 'fight' | 'run') => {
-  const open = mode === 'fight' ? BH.len : RN.len;
+  const open = mode === 'fight' ? brawl().len : RN.len;
   const c1 = open, tr = c1 + C.len, c2 = tr + T2.len, fight = c2 + C.len + 12; // fight t=0 after a 12-frame walk-in
   const pass = fight + F.len, wiz = pass + P.len;
   return {c1, tr, c2, fight, pass, wiz, end: wiz + W.len};
@@ -618,23 +620,23 @@ export const CQ03Blue: React.FC<{mode: 'fight' | 'run'}> = ({mode}) => {
   const S2 = blueTimes(mode);
   const fight = mode === 'fight';
   const heal = fight; // armour gives +10 HP; on RUN he is already at full health
-  const shot = f < S2.c1 ? <OpenShot t={f} f={f} mode={mode} />
+  const shot = f < S2.c1 ? (fight ? <DraftShot v={brawl()} t={f} f={f} /> : <OpenShot t={f} f={f} mode={mode} />)
     : f < S2.tr ? <DashToRed c={f - S2.c1} f={f} />
     : f < S2.c2 ? <TreasureDash t={f - S2.tr} f={f} heal={heal} />
     : f < S2.fight - 12 ? <DashToBlue c={f - S2.c2} f={f} />
     : f < S2.pass ? <FightShot t={f - S2.fight} f={f} walkIn />
     : f < S2.wiz ? <PassageShot p={f - S2.pass} f={f} /> : <WizardShot w={f - S2.wiz} f={f} />;
   const t = f - S2.fight, tt = f - S2.tr;
-  const hp = (fight ? 100 - 80 * ease(progress(f, BH.hit, 10)) + (heal ? 10 * progress(tt, T2.armour + 8, 10) : 0) : 100) - 20 * ease(progress(t, F.hit, 10));
+  const hp = (fight ? draftHp(brawl(), f) + (heal ? 10 * progress(tt, T2.armour + 8, 10) : 0) : 100) - 20 * ease(progress(t, F.hit, 10));
   const hud: HudState = {
     hp, coins: 50 * ease(clamp01((tt - T2.gold - 10) / 30)), weapon: clamp01((tt - T2.swordUp) / 10), armour: clamp01((tt - T2.armour - 4) / 10),
     level: t >= F.lvl ? 2 : 1, levelUp: progress(t, F.lvl, 12),
-    danger: (fight ? f >= BH.roar && f < BH.hit + 14 : f >= RN.roar && f < RN.run) || (t >= F.roar && t < F.hit + 14) ? 1 : 0,
+    danger: (fight ? draftDanger(brawl(), f) === 1 : f >= RN.roar && f < RN.run) || (t >= F.roar && t < F.hit + 14) ? 1 : 0,
     chapter: f < S2.c1 ? (fight ? 'CHAPTER 3 · BARE HANDS' : 'CHAPTER 3 · RUN!') : f < S2.c2 + C.len ? 'CHAPTER 3 · THE RED DOOR'
       : f < S2.pass ? 'CHAPTER 3 · ROUND TWO' : f < S2.wiz ? 'CHAPTER 3 · A HIDDEN DOOR' : 'CHAPTER 3 · THE WIZARD',
   };
   const cues: Cue[] = [
-    ...openCues(0, mode),
+    ...(fight ? draftCues(brawl()) : openCues(0, mode)),
     ...[2, 8, 14].map((fr) => [S2.c1 + fr, TT('tick'), 0.3] as Cue), [S2.c1 + 10, SFX('creak'), 0.6], [S2.c1 + C.enter, TT('whoosh'), 0.4],
     ...treasureCues(S2.tr, heal),
     ...[4, 10, 16].map((fr) => [S2.c2 + fr, TT('tick'), 0.3] as Cue), [S2.c2 + C.enter, TT('whoosh'), 0.4], [S2.c2 + C.enter + 8, SFX('sting'), 0.5],

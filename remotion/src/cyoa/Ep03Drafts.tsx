@@ -62,7 +62,7 @@ const Star: React.FC<{x: number; y: number; s: number; col?: string}> = ({x, y, 
 );
 const HIT_AT: Record<HitKind, [number, number]> = {punch: [480, GROUND - 340], kick: [500, GROUND - 230], head: [470, GROUND - 370]};
 
-const DraftShot: React.FC<{v: V; t: number; f: number}> = ({v, t, f}) => {
+export const DraftShot: React.FC<{v: V; t: number; f: number}> = ({v, t, f}) => {
   const x = track(t, v.keys);
   const lines: Line[] = [{at: 4, text: 'HYAAA!', x: 180, until: 26}, {at: v.nope, text: 'NOPE!', x: 200, until: v.run + 12}];
   // dragon
@@ -132,9 +132,23 @@ export const Ep03Draft: React.FC<{n: number}> = ({n}) => {
   const ready = useFont();
   const v = DRAFTS[n - 1];
   const t = warp(vf, v.slow);
-  const hp = 100 - (v.swipe ? v.swipe.dmg * ease(progress(t, v.swipe.at + 4, 8)) : 0) - v.dmg * ease(progress(t, v.hit, 10));
-  const U = (s: number) => Math.round(unwarp(s, v.slow));
-  const cues: Cue[] = [
+  const hp = draftHp(v, t);
+  const cues = draftCues(v);
+  return (
+    <AbsoluteFill style={{background: NAVY}}>
+      <DraftShot v={v} t={t} f={vf} />
+      {ready ? <Hud f={vf} s={{hp, coins: 0, chapter: 'CHAPTER 3 · BARE HANDS', danger: draftDanger(v, t)}} /> : null}
+      <Sounds cues={cues} />
+      <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.18 * Math.min(1, fr / 8)} />
+    </AbsoluteFill>
+  );
+};
+export const draftHp = (v: V, t: number) => 100 - (v.swipe ? v.swipe.dmg * ease(progress(t, v.swipe.at + 4, 8)) : 0) - v.dmg * ease(progress(t, v.hit, 10));
+export const draftDanger = (v: V, t: number) => ((t >= v.roar && t < v.hit + 14) || (v.swipe && t >= v.swipe.at && t < v.swipe.at + 14) ? 1 : 0);
+// sound cues in video frames (offset `at`)
+export const draftCues = (v: V, at = 0): Cue[] => {
+  const U = (s: number) => at + Math.round(unwarp(s, v.slow));
+  return [
     [U(14), TT('whoosh'), 0.4],
     ...v.hits.flatMap(([h, k]) => (k === 'punch' ? [[U(h), TT('pop'), 0.6]] : k === 'kick' ? [[U(h), TT('pop'), 0.6], [U(h), SFX('hit'), 0.3]] : [[U(h - 8), TT('whoosh'), 0.35], [U(h), SFX('hit'), 0.45], [U(h + 1), TT('boing'), 0.3]]) as Cue[]),
     ...(v.bounce ? [[U(v.bounce.from), TT('whoosh'), 0.35], [U(v.bounce.at), TT('boing'), 0.7], [U(v.bounce.land), SFX('thud'), 0.3]] as Cue[] : []),
@@ -143,12 +157,4 @@ export const Ep03Draft: React.FC<{n: number}> = ({n}) => {
     ...(v.slow ? [[U(v.slow[0]), SFX('sting'), 0.5]] as Cue[] : []),
     [U(v.nope - 6), SFX('gulp'), 0.6], ...babble([{at: U(v.nope), text: 'NOPE!', x: 0}]), [U(v.run), TT('whoosh'), 0.5],
   ];
-  return (
-    <AbsoluteFill style={{background: NAVY}}>
-      <DraftShot v={v} t={t} f={vf} />
-      {ready ? <Hud f={vf} s={{hp, coins: 0, chapter: 'CHAPTER 3 · BARE HANDS', danger: (t >= v.roar && t < v.hit + 14) || (v.swipe && t >= v.swipe.at && t < v.swipe.at + 14) ? 1 : 0}} /> : null}
-      <Sounds cues={cues} />
-      <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.18 * Math.min(1, fr / 8)} />
-    </AbsoluteFill>
-  );
 };

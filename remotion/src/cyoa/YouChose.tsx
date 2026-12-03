@@ -7,7 +7,7 @@ import {sx} from './Doors2D';
 import {Hud, txt} from './kit';
 import {Corridor} from './Ep02';
 
-export const INTRO = 48; // frames of card before the episode starts
+export const INTRO = 62; // frames of card before the episode starts
 
 const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, col}) => {
   const out = ease(clamp01((f - INTRO + 8) / 12)); // leaves as the episode starts
@@ -43,10 +43,10 @@ export const WithYouChose: React.FC<{choice: 'red' | 'blue'; ep: React.FC; chapt
       ) : null}
       <Sequence from={INTRO}><Ep /></Sequence>
       {ready ? <Banner f={f} label={choice.toUpperCase()} col={col} /> : null}
-      <Sequence from={0}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.5} /></Sequence>
-      <Sequence from={7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.7} /></Sequence>
-      <Sequence from={4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={0.9} /></Sequence>
-      <Sequence from={9}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.35} /></Sequence>
+      <Sequence from={0}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
+      <Sequence from={7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>
+      <Sequence from={4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={1} /></Sequence>
+      <Sequence from={9}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.12} /></Sequence>
     </AbsoluteFill>
   );
 };

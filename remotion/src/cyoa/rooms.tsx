@@ -109,16 +109,21 @@ export const TreasureRoom: React.FC<{f: number; swordTaken: number; armourTaken:
       ) : null}
     </g>
     {/* gold */}
-    <CoinPile x={TREASURE.pile + 60} w={300} h={170 * (1 - 0.35 * goldTaken)} f={f} seed={4} />
+    {/* gold: both piles shrink to nothing as he scoops it up; the chest's glow goes out */}
+    {goldTaken < 0.8 ? (() => { const g = ease(clamp01(goldTaken / 0.8)); return (
+      <g opacity={1 - clamp01((g - 0.7) / 0.3)}><CoinPile x={TREASURE.pile + 60} w={300 * (1 - 0.5 * g)} h={170 * (1 - g) + 6} f={f} seed={4} /></g>
+    ); })() : null}
     <g transform={`translate(${TREASURE.pile - 40} ${GROUND})`}>
-      <ellipse cx={0} cy={-90} rx={110} ry={70} fill="#FFE07A" opacity={0.5} filter="url(#blur)" />
+      <ellipse cx={0} cy={-90} rx={110} ry={70} fill="#FFE07A" opacity={0.5 * (1 - goldTaken)} filter="url(#blur)" />
       <rect x={-80} y={-90} width={160} height={90} rx={10} fill="#8A5530" {...OL} />
       <rect x={-80} y={-60} width={160} height={14} fill="#C99A0E" />
       <path d="M-80 -90 L-70 -150 Q0 -176 70 -150 L80 -90 Z" fill="#9C6238" {...OL} />
-      <path d="M-70 -92 Q0 -118 70 -92" fill="#FFD86B" />
+      <path d="M-70 -92 Q0 -118 70 -92" fill="#FFD86B" opacity={1 - goldTaken} />
       <rect x={-14} y={-74} width={28} height={30} rx={4} fill={GOLD} {...OL} strokeWidth={4} />
     </g>
-    <CoinPile x={TREASURE.pile - 160} w={150} h={70} f={f} seed={9} />
+    {goldTaken < 1 ? (() => { const g = ease(clamp01((goldTaken - 0.2) / 0.8)); return (
+      <g opacity={1 - clamp01((g - 0.7) / 0.3)}><CoinPile x={TREASURE.pile - 160} w={150 * (1 - 0.5 * g)} h={70 * (1 - g) + 4} f={f} seed={9} /></g>
+    ); })() : null}
   </g>
 );
 

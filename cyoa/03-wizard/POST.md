@@ -1,6 +1,6 @@
-# Episode posts (4 Dec 2026)
+# Episode posts (3 Dec 2026)
 
-## Today: Episode 2 (BLUE, the TikTok vote) -> `remotion/out/cq02-blue.mp4`
+## After 8pm Fri 4 Dec: Episode 2, whichever wins (BLUE leads 1-0). If BLUE -> `remotion/out/cq02-blue.mp4`
 Caption: Comment Quest ep 2: you chose BLUE. No sword. No armour. One very awake dragon. FIGHT or RUN? Comment to choose ⬇️ #commentquest #chooseyourownadventure #pixelgame #interactive #gaming
 Pinned comment: FIGHT or RUN? Most comments by 8pm tomorrow decides what happens next ⚔️🏃
 

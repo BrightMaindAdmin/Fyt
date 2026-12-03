@@ -25,7 +25,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 ## Vote log
 | Ep | Choice | Deadline | Result |
 |---|---|---|---|
-| 1 | red / blue | Fri 4 Dec 2026, 8pm UK | BLUE (1 TikTok vote; posting cq02-blue) |
+| 1 | red / blue | Fri 4 Dec 2026, 8pm UK | open: BLUE leads 1-0 (TikTok, 3 Dec). Post the winner after 8pm Fri |
 | 2 | fight / run (bare hands) | | |
 
 ## Episode 2 (built 3 Dec 2026, both versions ready before the vote closes)
@@ -38,7 +38,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 - Kit: `remotion/src/cyoa/kit.tsx` (hero with gear + emotions, live HUD, bubbles + babble, choice, floaters),
   `rooms.tsx` (treasure room, lair, dragon, fire), `Ep02.tsx`. Sounds: `cyoa/tools/sfx2.py`. Music: theme + `danger.wav`.
 
-## Episode 3, armed version (built 4 Dec 2026, before the blue vote came in; reusable once he has gear): `cq03-fight` (30.9 s), `remotion/src/cyoa/Ep03.tsx`
+## Episode 3, armed version (built 3 Dec 2026, before the blue vote came in; reusable once he has gear): `cq03-fight` (30.9 s), `remotion/src/cyoa/Ep03.tsx`
 - Story (Stefan): FIGHT -> dragon breathes fire at him (-20 HP), he beats it (3 hits + a jump strike), dragon knocked out,
   VICTORY + LEVEL UP (LV 2) -> walks past it -> a glowing door in the cave -> an old wizard: the princess is held prisoner at
   the top of the castle; rescue her and you get the Wand of Thor -> ACCEPT or REFUSE.

@@ -1,4 +1,4 @@
-// Comment Quest episode 3 (Stefan's story, 4 Dec 2026): YOU CHOSE FIGHT (armed, after the treasure room).
+// Comment Quest episode 3 (Stefan's story, 3 Dec 2026): YOU CHOSE FIGHT (armed, after the treasure room).
 //   fight: dragon breathes fire at him (-20 HP), he gets up, three sword hits + a jump strike, dragon knocked out,
 //   VICTORY + LEVEL UP -> he tiptoes past -> a glowing door in the cave -> the wizard's tower:
 //   the princess is held at the top of the castle; rescue her and the Wand of Thor is yours -> ACCEPT or REFUSE.

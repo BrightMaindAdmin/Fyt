@@ -248,7 +248,7 @@ export const Choice: React.FC<{f: number; at: number; a: [string, string]; b: [s
         <span style={{...txt(60, '#FFFFFF', 9), transform: `scale(${p1})`}}>or</span>
         {btn(b, p2, pulse(-1))}
       </div>
-      <span style={{...txt(56, GOLD, 9), transform: `scale(${p3})`}}>COMMENT + TAG A FRIEND ⬇</span>
+      <span style={{...txt(56, GOLD, 9), transform: `scale(${p3})`}}>COMMENT TO CHOOSE ⬇</span>
     </div>
   );
 };

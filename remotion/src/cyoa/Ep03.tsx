@@ -534,8 +534,9 @@ const OpenShot: React.FC<{t: number; f: number; mode: 'fight' | 'run'}> = ({t, f
     </AbsoluteFill>
   );
 };
+// (no babble on "HYAAA!": it lands under the announcer's "You chose...")
 const openCues = (at: number, mode: 'fight' | 'run'): Cue[] => mode === 'fight' ? [
-  ...babble(bhLines.map((l) => ({...l, at: l.at + at}))),
+  ...babble(bhLines.slice(1).map((l) => ({...l, at: l.at + at}))),
   [at + BH.charge, TT('whoosh'), 0.4], ...PUNCHES.map((p) => [at + p, TT('pop'), 0.6] as Cue), [at + BH.p3 + 4, TT('boing'), 0.4],
   [at + BH.roar, SFX('roar'), 0.7], [at + BH.fire, SFX('fire'), 0.6], [at + BH.hit, SFX('hurt'), 0.7], [at + BH.hit + 2, SFX('sting'), 0.6],
   [at + BH.nope - 6, SFX('gulp'), 0.6], [at + BH.run, TT('whoosh'), 0.5],

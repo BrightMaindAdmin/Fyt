@@ -54,3 +54,9 @@ Stefan decides the story; Claude builds it. Resume point for any session.
   (fire -20 HP) -> victory, LV 2 -> hidden door -> wizard -> ACCEPT or REFUSE.
 - HP: FIGHT 100 -> 20 -> 30 -> 10 (heart flashes red). RUN 100 -> 80 (armour heal does nothing at full health).
 - Placeholder lines: "HYAAA!", "NOPE!", "Round two." plus the wizard lines above.
+
+## Cold open + announcer v2 (Stefan, 3 Dec 2026)
+- Episode 3 on: no still "YOU CHOSE" card. The episode is already moving at frame 0 (first 12 frames trimmed on FIGHT,
+  6 on RUN), with the card popping up over the floor and the voice playing on top (`WithYouChose cold skip=N`).
+- Announcer voice: espeak-ng `en-us+announcer`, speed 175, pitch 40 (Stefan's pick: sample 15, a bit faster).
+  Samples: `cyoa/02/announcer/samples2/`. Episode 2 versions still use the older robosoft voice.

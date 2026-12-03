@@ -31,20 +31,21 @@ const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, co
 // choice: the winning option (its robot line is public/cyoa/vo/robot_<choice>.wav). bg/hud: the intro backdrop and HUD
 // (default: the two-door corridor, fresh hero), so later episodes open on where the last one ended.
 export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC; chapter: string; heroX?: number;
-  bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>}> = ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud}) => {
+  bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>; cold?: boolean; skip?: number}> = ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0}) => {
   const f = useCurrentFrame();
   const ready = useFont();
   const col = colIn ?? (choice === 'red' ? RED : BLUE);
   return (
     <AbsoluteFill style={{background: NAVY}}>
-      {f < INTRO ? (
+      {/* cold: the episode is already moving from frame 0, with the card and voice over it (no still hold) */}
+      {!cold && f < INTRO ? (
         <AbsoluteFill>
           {bg ? bg(f) : <Corridor f={f} red={{open: 0, inside: 'gold', eyes: 0}} blue={{open: 0, inside: 'dark', eyes: 0}}
             hero={{f, x: sx(heroX, 0, 1), look: choice === 'red' ? -1 : 1, emo: f > 10 ? 'determined' : 'wow'}} />}
           {ready ? <Hud f={f} s={{hp: 100, coins: 0, ...hud, chapter}} /> : null}
         </AbsoluteFill>
       ) : null}
-      <Sequence from={INTRO}><Ep /></Sequence>
+      <Sequence from={cold ? -skip : INTRO}><Ep /></Sequence>
       {ready ? <Banner f={f} label={choice.toUpperCase()} col={col} /> : null}
       <Sequence from={0}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
       <Sequence from={7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>

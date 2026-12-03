@@ -43,3 +43,13 @@ Reading (n = 2, so tentative): every video loses most viewers in the first secon
 - What happens in between: no clock or physical journey, so it becomes a concept list.
 - Belief reversal: the "myth" isn't actually widely believed.
 - Stakes for you: the cost is small or unlikely (reads as scaremongering, which Whyre avoids).
+
+## Public numbers, 3 Dec 2026 12:15 UTC (YouTube API; channel: 1,904 views, 2 subs)
+| Video | Posted (UTC) | Age | Views | Views/hour | Likes | Comments |
+|---|---|---|---|---|---|---|
+| What If Robots Colonised the Solar System? (made outside this session) | 1 Dec 18:59 | 41 h | 1,082 | 26.4 | 14 | 2 |
+| ep03 Two Gaming Cards in a Bedroom Beat the AI Labs | 30 Nov 21:06 | 63 h | 352 | 5.6 | 6 | 1 |
+| ep05 AI Found a Crack in the Lock on Your Messages | 1 Dec 11:54 | 48 h | 210 | 4.4 | 1 | 0 |
+| ep02 Scientists Made an AI Think It Was the Golden Gate Bridge | 29 Nov 21:08 | 87 h | 147 | 1.7 | 3 | 0 |
+| ep04 Tidal Is Deleting 27 Million Songs Nobody Played | 1 Dec 11:58 | 48 h | 136 | 2.8 | 1 | 0 |
+The first "what if" video is ~5x the next best per hour and has the best like rate (1.3%). Still needed from YouTube Studio: stayed-to-watch %, average % viewed and graph shape for each; and how the robots video was made (style/tool), so we know whether the hook type or the look drove it.

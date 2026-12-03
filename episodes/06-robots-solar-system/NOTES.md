@@ -38,3 +38,7 @@ Before the first full render on the cloud box: self-host Noto Color Emoji (OFL) 
 - Sound: ~55 cues across the blocks, Lumina library first (15 new installs: rocket pass, landing gear, metal collision, debris, distant blast, frost, capacitor charge, pops, implosion pop, scan ping, blink, crunch, rumble, rune solved) plus the el/ kit. Music: bed_1 from a new cosmic prompt in episode.json (-18.3 LUFS), default ducking.
 - finalize.sh now takes `GL=swangle CONCURRENCY=4` (three.js needs a GL backend here). Full render ~9.5 min. Delivery re-encoded at CRF 26 (47 MB; CRF 22 was 83 MB, the 3D swarms are bit-hungry).
 - Resume: user's notes on v1 (sound, music level, any shot) → re-finalize as v2 → cover (`ep06-cover`, 4:5 safe) + publish.md + post pack.
+
+## 48 h check-in (3 Dec 2026, public YouTube API)
+- Posted on YouTube ~18:59 UTC 1 Dec as "What If Robots Colonised the Solar System?". At 41 h: **1,082 views, 14 likes, 2 comments** = 26 views/hour, about 5x the best explainer (ep03, 5.6/h) and ~9x ep04/ep05 (2.8-4.4/h, posted the same day). Like rate 1.3% vs 0.5-2% on the others.
+- Several things changed at once (hook type, format, voice, 3D look, cover), so this can't yet say which one did it. Studio retention (stayed-to-watch, average % viewed, graph shape) still to collect.

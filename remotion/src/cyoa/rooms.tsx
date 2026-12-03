@@ -152,7 +152,7 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
   const br = Math.sin(f / (s.wake > 0.5 ? 9 : 22));
   const h0 = headAt(s.wake, s.roar, s.aim ?? 0, s.hit ?? 0);
   const ko = s.ko ?? 0;
-  const idle = s.wake * (1 - s.roar) * (1 - (s.hit ?? 0));
+  const idle = s.wake * (1 - s.roar) * Math.max(0, 1 - Math.abs(s.hit ?? 0)); // hit < 0 = head lunges forward
   const h = {...h0, y: h0.y + Math.sin(f / 12) * 6 * idle, rot: h0.rot + Math.sin(f / 17) * 2 * idle};
   const jaw = -38 * s.roar;
   const blinkLid = s.eye > 0.95 && idle > 0.9 && f % 74 > 70 ? 0.1 : 1;

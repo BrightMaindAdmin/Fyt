@@ -10,14 +10,14 @@ import {Corridor} from './Ep02';
 import {Bubbles, Choice, Cue, Flash, Floater, GOLD, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Bricks, CoinFlight, Dragon, DragonState, Fire, Floor, Lair, TREASURE, Torch, TreasureRoom} from './rooms';
 
-const Defs: React.FC = () => <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter></defs>;
-const SFX = (p: string) => `cyoa/sfx/${p}`, TT = (p: string) => `toytown/sfx/${p}`;
+export const Defs: React.FC = () => <defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" /></filter></defs>;
+export const SFX = (p: string) => `cyoa/sfx/${p}`, TT = (p: string) => `toytown/sfx/${p}`;
 const SKIN = '#F4C9A0', GREEN = '#3FBF55';
-const pulse = (t: number, at: number, d: number) => (t < at || t > at + d ? 0 : Math.sin((Math.PI * (t - at)) / d));
+export const pulse = (t: number, at: number, d: number) => (t < at || t > at + d ? 0 : Math.sin((Math.PI * (t - at)) / d));
 
 // dragon group: drawn at translate(1060 G) scale(0.9) translate(-1110 -G). Screen <-> dragon coords.
-const DG = `translate(1060 ${GROUND}) scale(0.9) translate(-1110 ${-GROUND})`;
-const toG = (X: number, Y: number): [number, number] => [1110 + (X - 1060) / 0.9, GROUND + (Y - GROUND) / 0.9];
+export const DG = `translate(1060 ${GROUND}) scale(0.9) translate(-1110 ${-GROUND})`;
+export const toG = (X: number, Y: number): [number, number] => [1110 + (X - 1060) / 0.9, GROUND + (Y - GROUND) / 0.9];
 
 // =====================================================================================================
 // shot 1: the fight (local frame t)
@@ -60,7 +60,7 @@ const Slash: React.FC<{t: number; at: number; p: [number, number]; big?: boolean
     </g>
   );
 };
-const Smoke: React.FC<{t: number; at: number; x: number}> = ({t, at, x}) => (
+export const Smoke: React.FC<{t: number; at: number; x: number}> = ({t, at, x}) => (
   <g>{[...Array(7)].map((_, i) => {
     const u = (t - at - i * 3) / 30;
     if (u < 0 || u > 1) return null;

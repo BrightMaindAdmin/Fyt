@@ -25,7 +25,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 ## Vote log
 | Ep | Choice | Deadline | Result |
 |---|---|---|---|
-| 1 | red / blue | Fri 4 Dec 2026, 8pm UK | open: BLUE leads 1-0 (TikTok, 3 Dec). Post the winner after 8pm Fri |
+| 1 | red / blue | Fri 4 Dec 2026, 8pm UK | open: BLUE leads 2-0 (1 TikTok, 1 YouTube, 3 Dec). Post the winner after 8pm Fri |
 | 2 | fight / run (bare hands) | | |
 
 ## Episode 2 (built 3 Dec 2026, both versions ready before the vote closes)
@@ -47,3 +47,10 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 - Visions (castle with the princess, the wand) appear in a magic circle on the floor area. Wizard babble = `wblip1-5` (low, wobbly).
 - New sounds: `cyoa/tools/sfx3.py` (slash, hit, hurt, thud, fanfare, levelup, magic, thunder, wblip). Music: `wizard.wav` (ElevenLabs).
 - `WithYouChose` now takes any choice + colour, an intro backdrop (`bg`) and HUD, so each episode opens where the last ended.
+
+## Episode 3, blue path (built 3 Dec 2026): `cq03-blue-fight` (47.0 s), `cq03-blue-run` (44.5 s), `CQ03Blue` in Ep03.tsx
+- Stefan: no knockout. FIGHT = punches do nothing, fire takes him to 20 HP, "NOPE!", he runs. RUN = he runs at once.
+  Both: out of blue -> red door -> sword, armour (+10 HP), +50 gold, "Round two." -> back through blue -> armed fight
+  (fire -20 HP) -> victory, LV 2 -> hidden door -> wizard -> ACCEPT or REFUSE.
+- HP: FIGHT 100 -> 20 -> 30 -> 10 (heart flashes red). RUN 100 -> 80 (armour heal does nothing at full health).
+- Placeholder lines: "HYAAA!", "NOPE!", "Round two." plus the wizard lines above.

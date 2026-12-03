@@ -1,6 +1,6 @@
 import {INTRO as CQ_INTRO, WithYouChose} from './cyoa/YouChose';
 import {CQ02Blue, CQ02Red, CQ02_BLUE_FRAMES, CQ02_RED_FRAMES} from './cyoa/Ep02';
-import {CQ03Fight, CQ03_FRAMES, Ep03IntroBg} from './cyoa/Ep03';
+import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
 import {Doors2D, Doors2DMute, MUTE_FRAMES as CYOA01_MF} from './cyoa/Doors2D';
 import {Doors3D} from './cyoa/Doors3D';
 import {FRAMES as CYOA01_F} from './cyoa/shared';
@@ -69,6 +69,8 @@ export const Root: React.FC = () => (
   <Composition id="cq02-red" component={() => <WithYouChose choice="red" ep={CQ02Red} chapter="CHAPTER 2 · TREASURE" heroX={0} />} durationInFrames={CQ_INTRO + CQ02_RED_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq02-blue" component={() => <WithYouChose choice="blue" ep={CQ02Blue} chapter="CHAPTER 2 · THE BLUE DOOR" heroX={-60} />} durationInFrames={CQ_INTRO + CQ02_BLUE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq03-fight" component={() => <WithYouChose choice="fight" col="#FF4A4A" ep={CQ03Fight} chapter="CHAPTER 3 · THE FIGHT" bg={Ep03IntroBg} hud={{coins: 50, weapon: 1, armour: 1}} />} durationInFrames={CQ_INTRO + CQ03_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq03-blue-fight" component={() => <WithYouChose choice="fight" col="#FF4A4A" ep={() => <CQ03Blue mode="fight" />} chapter="CHAPTER 3 · BARE HANDS" bg={ep03IntroBg(false)} />} durationInFrames={CQ_INTRO + cq03BlueFrames('fight')} fps={30} width={1080} height={1920} />
+  <Composition id="cq03-blue-run" component={() => <WithYouChose choice="run" col="#4A9BFF" ep={() => <CQ03Blue mode="run" />} chapter="CHAPTER 3 · RUN!" bg={ep03IntroBg(false)} />} durationInFrames={CQ_INTRO + cq03BlueFrames('run')} fps={30} width={1080} height={1920} />
   <Composition id="cyoa01-3d" component={Doors3D} durationInFrames={CYOA01_F} fps={30} width={1080} height={1920} />
   <Composition id="toytown-irn01" component={Irn01} durationInFrames={IRN01_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="vn-test-art" component={VNTestArt} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />

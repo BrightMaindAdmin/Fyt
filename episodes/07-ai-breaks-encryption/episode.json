@@ -1,0 +1,37 @@
+{
+  "id": "ep07",
+  "slug": "07-ai-breaks-encryption",
+  "title": "What if AI broke encryption?",
+  "status": "draft",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "voice": {
+    "voice_id": "8ZBQD0m1R6EIchgSltwB",
+    "model_id": "eleven_v4",
+    "settings": {
+      "stability": 0.25,
+      "similarity_boost": 0.8,
+      "style": 0.45,
+      "use_speaker_boost": true
+    },
+    "post": {
+      "tempo": 1.08,
+      "max_pause": 0.32,
+      "fx": "radio-light"
+    },
+    "name": "Arthur - Classic, British and Steady (Voice Library)"
+  },
+  "gaps": {
+    "default": 0.32,
+    "after": {}
+  },
+  "paths": {
+    "remotion_src": "remotion/src/ep07",
+    "remotion_public": "remotion/public/ep07"
+  },
+  "composition": "ep07",
+  "music_prompt": "Instrumental underscore for a short speculative tech thriller told by an older narrator. Low pulsing synth bass, ticking clockwork percussion, cold glassy pads, sparse piano; tense and curious, like a vault door slowly opening. Steady 95 BPM, builds through the middle, darker and quieter in the final third, ends on a soft unresolved chord. No vocals, no big drops, sits under a voiceover."
+}

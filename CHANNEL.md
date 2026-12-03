@@ -2,6 +2,22 @@
 
 Read this before BRIEF.md. BRIEF.md covers the contactless pilot only; this file covers the channel it belongs to.
 
+## Pivot: the "What if" channel (decided by the user, 1 Dec 2026)
+**This section overrides anything below that conflicts with it.**
+- Whyre is now a **"What if" channel: speculation grounded in science.** Every video asks one "What if…?" and follows it to dramatic, surprising consequences. The everyday-tech explainers (ep01-05) and the AI run are the back catalogue, not the plan.
+- **Drama and shock over absolute accuracy.** Outcomes can be pushed to their speculative extreme ("we get trapped on Earth forever"). What stays real is the science underneath: the mechanism, the numbers we quote, and the named studies. Record in each fact-check table which lines are dramatised on purpose, so nobody "fixes" them later.
+- **Default format:** the hook "What if…?" + a numbered chain of consequences in rising order of surprise, each causing the next; the first frame and thumbnail show the premise mid-action with "WHAT IF" and "No.N = 🤯", where N is the last number (ep06: No.6). **The count is set by the topic, never forced (user, 1 Dec 2026):** use as many consequences as there are genuinely distinct, causally linked ones (typically 3-7). Merge beats that overlap; never pad to reach a number. Varying the count across episodes also helps the monetisation safeguards.
+- **Look:** Remotion, with three.js for depth-heavy shots (swarms, planets, galaxies) drawn to read as the 2D house style (toon shading, ink outlines, house palette); SVG for information. See `episodes/06-robots-solar-system/NOTES.md`.
+- **Monetisation safeguards (user, 1 Dec 2026).** YouTube's "inauthentic content" rule (renamed July 2025, clarified July 2026; https://support.google.com/youtube/answer/1311392) demonetises channels whose uploads look templated or mass-produced, judged across the whole channel, not per video. A recurring format is fine; sameness of substance is not. So, for every episode:
+  1. **New hero visuals per topic.** Recurring parts (countdown rail, stamps, title band, source tags) are branding only; the main scenes of each episode are built for that topic. Never reskin a previous episode's scenes.
+  2. **Causal scripts, not lists.** Each consequence causes the next ("therefore", "so"); no six loosely related facts read in the same cadence.
+  3. **Rotate the structure** every 3-4 episodes, and let the count vary with the topic: an N-step countdown (N from the topic), one deep chain ("and then…"), or a "which is worse?" pair. Same channel identity, visibly different videos.
+  4. **Show the original work.** Fact-check table per episode, source tags on screen, sources in every description; Dramatised lines flagged as speculation in the description.
+  5. **Quality over cadence.** Never thin the research or the build to post faster.
+  6. **Disclose.** Name the AI voice in every description; TikTok AI label on; YouTube "altered content" = Yes only for realistic synthetic footage (our stylised animation = No).
+  7. **Audit before applying to YPP** (and every ~10 uploads): the last 10 covers and first frames side by side must look like different videos.
+- First episode in the new format: ep06, "What if robots colonised the solar system?". Candidate topics: `research/hooks/what-if-shortlist.md`.
+
 ## What the channel is
 - A faceless YouTube channel (TikTok and Shorts for reach) that explains how everyday technology works, using animated explainers made with Claude.
 - Angle: **everyday tech you use daily but don't understand.** Mostly digital and electrical things (payments, wireless, sensors, audio), explained with clean diagrams of signals, flows and layers.
@@ -41,6 +57,7 @@ Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days
 - **Average % viewed:** the story's job. Aim for 80%+ on a 60–90s Short.
 - **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
 - After ep06, rank the angles and make the winner the default hook style; retire the worst.
+- **Results so far (1 Dec 2026):** YouTube public views at check time: ep02 145 (48 h), ep03 286 (24 h), ep04 121 (9 h), ep05 50 (9 h), ep06 94 (2 h). ep02 Studio at 25 h: 65.2% stayed, ~56% average viewed. TikTok: ep02 219 views / 10.0 s avg / 2% full; ep05 655 / 13.4 s / 4.9%; ep06 211 (2 h) / 10.3 s / 2.6%. Every TikTok loses most viewers at 0:01; YouTube keeps ~2× more past the first second. **ep02 on YouTube at 48 h: 65.2% stayed, 92% average viewed (1:17 of 1:23), rewatches above 100% at 0:30.** So on YouTube the story works and the hook is close to target; the gaps are TikTok's first second and reach on both. Details: `research/hooks/bank.md`. Instagram account disabled 1 Dec 2026 (final): post to YouTube, TikTok and X only.
 
 ## Topic backlog (after the AI run)
 Each topic has a packaging angle (see Packaging below; angles drafted in the parallel thumbnails conversation, 29 Nov 2026). ⚑ = check the claim at fact-check before using it.
@@ -81,7 +98,7 @@ More AI candidates: how voice assistants hear their wake word, how AI recommends
 Rule: every title + thumbnail pair must carry an **outcome** or an **open loop** (ideally both). A plain statement like "HOW X WORKS" has neither, so it is not used as thumbnail text.
 - **Pick the angle before designing anything.** A strong angle with plain execution beats a polished thumbnail with no angle.
 - **Our triggers, in order of fit:** belief reversal (a common myth corrected), hidden knowledge (the surprising thing inside), blind mechanism (point at a part without naming what it does), open loop with stakes.
-- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Our credibility is accuracy; every packaging claim must survive the fact-check.
+- **Not for us:** polarisation/conspiracy ("they're lying", "don't trust them"), hype adverbs ("insanely", "brutally"), face/credential proof. Every packaging claim must be grounded in real science (since the 1 Dec 2026 pivot, dramatised outcomes are fine; invented facts are not).
 - **Titles (long-form):** lead with the angle, keep the search term too, e.g. "Your Phone Never Talks to GPS Satellites (How GPS Works)". Shorts can drop the search term.
 - **Shorts/TikTok:** the thumbnail is barely seen in the feed, so the first line and first image are the packaging. Test: does the first 2s raise a question or promise a payoff? The title should say the same thing as the cold open, not a different hook.
 

@@ -1,0 +1,52 @@
+[
+ {
+  "n": 0,
+  "text": "Someone just got access to every message you've ever sent. That's what would happen if AI breaks encryption.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 1,
+  "text": "Say an AI cracks the maths that keeps your messages private.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 2,
+  "text": "One. That little padlock in your browser means nothing. A fake bank can convince you it's real.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 3,
+  "text": "Two. Your phone installs a hacker's update. Phones trust any update with the right signature, and now anyone can forge one. It happened to Asus computers in 2019.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 4,
+  "text": "Three. Your bank card stops working. The till checks it with the same maths, so it's cash only. And anyone could empty any Bitcoin wallet.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 5,
+  "text": "Four. Real secrets go back to paper, with keys carried by hand. That's how the Cold War hotline to Moscow worked.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 6,
+  "text": "Five. This is the one nobody can fix.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 7,
+  "text": "Attackers are already saving locked messages, waiting for a key. A new lock can't protect something stolen years ago.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 8,
+  "text": "So every message you've ever sent opens. All of them, at once.",
+  "src": "take_v4-script"
+ },
+ {
+  "n": 9,
+  "text": "That's why Britain's cyber agency wants every lock swapped by 2035. And an AI has already found a crack in the new ones. Far too slow to use. For now.",
+  "src": "take_v4-script"
+ }
+]

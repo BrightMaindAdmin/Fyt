@@ -41,6 +41,8 @@ remotion/public/
 1. Copy `episodes/_template/` to `episodes/<NN-slug>/` and fill in `episode.json`. Keep the channel voice unless the user says otherwise. Set `id` (`ep02`), `composition` (`ep02`) and `paths`.
 2. Create `remotion/src/ep<NN>/` with a `timing.ts` like ep01's, and register compositions in `remotion/src/Root.tsx` with ids `ep<NN>`, `ep<NN>-b<k>`.
 
+**Monetisation safeguards (CHANNEL.md, 1 Dec 2026):** check them at script (causal chain; consequence count set by the topic, not forced to six; structure not identical to the last 3 episodes), at shot list (hero scenes new for this topic) and at packaging (sources + AI-voice line in the description; cover distinct from the last 10).
+
 ### 1. Packaging angle, then script (Opus)
 - **Use the `hook-lab` skill** for hooks, titles, thumbnail text and the beat check (it draws on `research/hooks/bank.md` and the latest scans).
 - **Angle first** (CHANNEL.md, Packaging): pick the title + thumbnail-text pair (outcome or open loop; trigger: belief reversal, hidden knowledge, blind mechanism, open loop with stakes) before writing. Line 0 must make the same promise as the title.
@@ -60,6 +62,7 @@ remotion/public/
 ### 2. Fact-check (Opus)
 - Check every claim on the web; record a verdict, the source and any line edit in `shot_list.md` (see ep01's table). Flag, don't assert. Mark checked shots with ⚑.
 - Fact-check the title and thumbnail claim too.
+- **What if channel (1 Dec 2026, CHANNEL.md):** outcomes pushed to a speculative extreme on purpose get the verdict **Dramatised** (with the real science noted), not Wrong. Invented numbers or studies are still Wrong.
 - **Gate:** no unresolved "Wrong" verdicts. The script is frozen for voicing.
 
 ### 3. Shot list (Opus)
@@ -72,7 +75,7 @@ python3 tools/gen_take.py <slug>          # full take, consistent delivery
 python3 tools/build_vo.py <slug>          # trims pauses, -16 LUFS, writes ep<NN>/vo.ts + public/ep<NN>/vo.mp3
 ```
 - `script.json` is the script as voiced: one entry per shot line, `n` = shot number, line 0 = cold open.
-- The key is a network secret on the cloud environment (host `api.elevenlabs.io`, header `xi-api-key`) with TTS, Music and Sound Effects permissions. The tools send the placeholder `proxy-injected`. HTTP 401 `missing_permissions` means the key lacks that scope: the user edits it in ElevenLabs. They can't list voices, so ask the user for the voice ID.
+- The key is a network secret on the cloud environment (host `api.elevenlabs.io`, header `xi-api-key`) with TTS, Music and Sound Effects permissions. The tools send the placeholder `proxy-injected`. HTTP 401 `missing_permissions` means the key lacks that scope: the user edits it in ElevenLabs. The key can list voices (`el.get('voices')`, user, 1 Dec 2026). On a local machine there is no proxy: the user puts the key in `~/.elevenlabs_key` (or `ELEVENLABS_API_KEY`) themselves and the tools pick it up; never ask for the key in chat.
 - Send the user the take and ask about pace and any mis-stressed words. Fix single lines with `python3 tools/gen_line.py <slug> <n> ["new text"]` (it uses the neighbouring lines as context), then `build_vo.py` again.
 - **Gate:** the user approves the voice. Shot lengths now come from `vo.ts`, so build to them.
 
@@ -114,13 +117,14 @@ tools/finalize.sh <slug> v1             # renders composition, encodes -14 LUFS 
 - **Gate:** the user locks it. Record the status, decisions and resume point in `NOTES.md`, and commit.
 
 ### 9. Package and publish
-- Write `episodes/<slug>/publish.md` from `episodes/_template/publish.md`: Shorts title (repeats the cold open's promise), an alternative title, description (2-3 plain sentences + sources for any surprising claim), hashtags (3-5), pinned comment (a question that invites topic requests), TikTok caption, Instagram Reels caption, thumbnail text + source frame, posting slot, AI-disclosure note.
+- Write `episodes/<slug>/publish.md` from `episodes/_template/publish.md`: Shorts title (repeats the cold open's promise), an alternative title, description (2-3 plain sentences + sources for any surprising claim), hashtags (3-5), pinned comment (a question that invites topic requests), TikTok caption, thumbnail text + source frame, posting slot, AI-disclosure note.
 - Every packaging claim must already be in the fact-check table.
-- **Cover (never a video frame):** build `remotion/src/ep<NN>/Cover.tsx` (composition `ep<NN>-cover`, see ep03/ep05) at 1080x1920 with the title band, date/source tag and hero object **all inside the centre 4:5 crop (y 285-1635)**, which also clears TikTok's 3:4 grid crop (y 240-1680). Instagram crops Reels covers to 4:5 in the feed and 3:4 on the profile grid, and the web editor can't change covers, so: no text above y 285 or below y 1635, no captions, and check it with the crop guides drawn before sending. Save as `post-pack/ep<NN>-cover.png` and use it on every platform (lesson: ep05's first cover lost its title on Instagram, 1 Dec 2026).
-- Make a **post pack** in `episodes/<slug>/post-pack/` (see ep01's): `0-checklist.txt` plus one paste-ready file per platform (`1-youtube.txt`, `2-tiktok.txt`, `3-instagram.txt`, `4-x.txt`: X post ≤280 chars with the video attached, links and sources in a reply because X down-ranks link posts, 1-2 hashtags) with captions and settings. Send the user those files with the final MP4 and the cover PNG.
+- **Cover (never a video frame):** build `remotion/src/ep<NN>/Cover.tsx` (composition `ep<NN>-cover`, see ep03/ep05) at 1080x1920 with the title band, date/source tag and hero object **all inside the centre 4:5 crop (y 285-1635)**, which also clears TikTok's 3:4 grid crop (y 240-1680). Keep the 4:5 rule anyway (it's also the safe area for any future platform that crops): no text above y 285 or below y 1635, no captions, and check it with the crop guides drawn before sending. Save as `post-pack/ep<NN>-cover.png` and use it on every platform (lesson: ep05's first cover lost its title on Instagram, 1 Dec 2026).
+- Make a **post pack** in `episodes/<slug>/post-pack/` (see ep01's): `0-checklist.txt` plus one paste-ready file per platform (`1-youtube.txt`, `2-tiktok.txt`, `3-x.txt`: X post ≤280 chars with the video attached, links and sources in a reply because X down-ranks link posts, 1-2 hashtags) with captions and settings. Send the user those files with the final MP4 and the cover PNG.
 - **Thumbnails:** follow CHANNEL.md (Thumbnails). The thumbnails session owns `thumbnails/` (own Remotion entry `thumbnails/src/index.ts`) and `brand/`; it works on branch `claude/awesome-bardeen-jleybw`, which gets merged into the main branch. Its thumbnails import shared parts read-only (`BlackBox`, `Bridge`, `Background`, `ScanFigure`, `Coin`, `FigFrame`, fonts, brand): **tell that session before changing those props**, and re-render the thumbnails after.
-- Post about a day apart (same-day, hours apart, also works) and always at the **same time of day**, so each video gets its own first-day push and comparable audiences. Compare each video's own first 48h in YouTube Studio. Post to YouTube, TikTok, Instagram and X the same day.
+- Post about a day apart (same-day, hours apart, also works) and always at the **same time of day**, so each video gets its own first-day push and comparable audiences. Compare each video's own first 48h in YouTube Studio. Post to YouTube, TikTok and X the same day. **No Instagram:** the account was disabled by Meta on 1 Dec 2026 (final); don't create a replacement (Meta's terms forbid it).
 - Uploading stays manual for now (YouTube API uploads from an unaudited project are locked private). Revisit scheduling tools when posting daily.
+- **First second (TikTok data, 1 Dec 2026: every video lost ~70% at 0:01):** frame 0 must have motion in the first 0.3 s, high contrast (brighter than the house teal), ≤5 words of text, and the first spoken words are the concrete surprise. The cover is a separate image, but design frame 0 so it would also work as a frame-picked YouTube thumbnail (Shorts custom upload isn't always available).
 - **Gate:** the user posts. Record the publish date and links in `NOTES.md`; read the 48h and 7-day numbers into CHANNEL.md's angle test.
 
 ## Lessons from episode 01

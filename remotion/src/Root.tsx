@@ -1,3 +1,9 @@
+import {INTRO as CQ_INTRO, WithYouChose} from './cyoa/YouChose';
+import {CQ02Blue, CQ02Red, CQ02_BLUE_FRAMES, CQ02_RED_FRAMES} from './cyoa/Ep02';
+import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
+import {Doors2D, Doors2DMute, MUTE_FRAMES as CYOA01_MF} from './cyoa/Doors2D';
+import {Doors3D} from './cyoa/Doors3D';
+import {FRAMES as CYOA01_F} from './cyoa/shared';
 import React from 'react';
 import {Composition} from 'remotion';
 import {Tap} from './ep01/Tap';
@@ -37,8 +43,51 @@ import {Block3 as E5B3, BLOCK3_FRAMES as E5B3_F} from './ep05/Block3';
 import {Pilot as E5, PILOT_FRAMES as E5_F} from './ep05/Pilot';
 import {Ep05Cover} from './ep05/Cover';
 import {Ep04Cover} from './ep04/Cover';
+import {RobotsProof, PROOF_FRAMES} from "./robots/Proof";
+import {SwarmTest, SWARM_TEST_FRAMES} from "./ep06/SwarmTest";
+import {Block1 as E6B1, BLOCK1_FRAMES as E6B1_F} from './ep06/Block1';
+import {Pilot as E6, PILOT_FRAMES as E6_F} from './ep06/Pilot';
+import {Block2 as E6B2, BLOCK2_FRAMES as E6B2_F} from './ep06/Block2';
+import {Block3 as E6B3, BLOCK3_FRAMES as E6B3_F} from './ep06/Block3';
+import {Ep06Cover} from './ep06/Cover';
+import {Block1 as E7B1, BLOCK1_FRAMES as E7B1_F} from './ep07/Block1';
+import {Block2 as E7B2, BLOCK2_FRAMES as E7B2_F} from './ep07/Block2';
+import {Pilot as E7, PILOT_FRAMES as E7_F} from './ep07/Pilot';
+import {Ep07Cover} from './ep07/Cover';
+import {Silhouette, SIL_FRAMES} from './lab/Silhouette';
+import {CharacterTest, CHAR_FRAMES} from './lab/CharacterTest';
+import {Irn01, IRN01_FRAMES} from './toytown/Irn01';
+import {VNTest, VNTestArt, VN_TEST_FRAMES} from './vn/TestScene';
+import {StyleFrames as E7SF, STYLE_FRAMES as E7SF_F} from './ep07/StyleFrames';
 export const Root: React.FC = () => (
   <>
+  <Composition id="ep07-cover" component={Ep07Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="ep07-cover-guides" component={Ep07Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="vn-test" component={VNTest} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cyoa01-2d" component={Doors2D} durationInFrames={CYOA01_F} fps={30} width={1080} height={1920} />
+  <Composition id="cyoa01-2d-mute" component={Doors2DMute} durationInFrames={CYOA01_MF} fps={30} width={1080} height={1920} />
+  <Composition id="cq02-red" component={() => <WithYouChose choice="red" ep={CQ02Red} chapter="CHAPTER 2 · TREASURE" heroX={0} />} durationInFrames={CQ_INTRO + CQ02_RED_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq02-blue" component={() => <WithYouChose choice="blue" ep={CQ02Blue} chapter="CHAPTER 2 · THE BLUE DOOR" heroX={-60} />} durationInFrames={CQ_INTRO + CQ02_BLUE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq03-fight" component={() => <WithYouChose choice="fight" col="#FF4A4A" ep={CQ03Fight} chapter="CHAPTER 3 · THE FIGHT" bg={Ep03IntroBg} hud={{coins: 50, weapon: 1, armour: 1}} />} durationInFrames={CQ_INTRO + CQ03_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq03-blue-fight" component={() => <WithYouChose choice="fight" col="#FF4A4A" ep={() => <CQ03Blue mode="fight" />} chapter="CHAPTER 3 · BARE HANDS" bg={ep03IntroBg(false)} />} durationInFrames={CQ_INTRO + cq03BlueFrames('fight')} fps={30} width={1080} height={1920} />
+  <Composition id="cq03-blue-run" component={() => <WithYouChose choice="run" col="#4A9BFF" ep={() => <CQ03Blue mode="run" />} chapter="CHAPTER 3 · RUN!" bg={ep03IntroBg(false)} />} durationInFrames={CQ_INTRO + cq03BlueFrames('run')} fps={30} width={1080} height={1920} />
+  <Composition id="cyoa01-3d" component={Doors3D} durationInFrames={CYOA01_F} fps={30} width={1080} height={1920} />
+  <Composition id="toytown-irn01" component={Irn01} durationInFrames={IRN01_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="vn-test-art" component={VNTestArt} durationInFrames={VN_TEST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="lab-character" component={CharacterTest} durationInFrames={CHAR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="lab-silhouette" component={Silhouette} durationInFrames={SIL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="ep07-style" component={E7SF} durationInFrames={E7SF_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep07" component={E7} durationInFrames={E7_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep07-b1" component={E7B1} durationInFrames={E7B1_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep07-b2" component={E7B2} durationInFrames={E7B2_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-cover" component={Ep06Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-cover-guides" component={Ep06Cover} defaultProps={{guides: true}} durationInFrames={1} fps={30} width={1080} height={1920} />
+  <Composition id="ep06" component={E6} durationInFrames={E6_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-b3" component={E6B3} durationInFrames={E6B3_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-b2" component={E6B2} durationInFrames={E6B2_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-b1" component={E6B1} durationInFrames={E6B1_F} fps={30} width={1080} height={1920} />
+  <Composition id="ep06-swarm-test" component={SwarmTest} durationInFrames={SWARM_TEST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="robots-proof" component={RobotsProof} durationInFrames={PROOF_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="style-dark" component={StyleDark} durationInFrames={STYLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="ep04-cover" component={Ep04Cover} durationInFrames={1} fps={30} width={1080} height={1920} />
   <Composition id="ep05-cover" component={Ep05Cover} durationInFrames={1} fps={30} width={1080} height={1920} />

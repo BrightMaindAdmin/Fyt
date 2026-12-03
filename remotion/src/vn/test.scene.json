@@ -1,0 +1,13 @@
+{
+  "id": "test",
+  "cast": {
+    "Kai": {"voice": "TX3LPaxmHKxFdv7VOQHJ"},
+    "Mira": {"voice": "cgSgspJ2msm6clMCkdW9"}
+  },
+  "beats": [
+    {"who": "Kai", "line": "You saw it too, didn't you? The light over the old shrine."},
+    {"who": "Mira", "line": "Everyone saw it. Nobody's talking about it."},
+    {"who": "Kai", "line": "Then we go tonight."},
+    {"who": "Mira", "line": "Tonight?!"}
+  ]
+}

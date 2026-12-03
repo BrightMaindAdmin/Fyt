@@ -1,6 +1,7 @@
 # Shared helpers for the Whyre tools: ElevenLabs calls and episode config.
 # The API key is never in code: the session's network proxy injects it for api.elevenlabs.io
 # (network secret on the cloud environment, header xi-api-key). "proxy-injected" is a placeholder the proxy overwrites.
+# On a local machine (e.g. the laptop), put the key in ~/.elevenlabs_key (or ELEVENLABS_API_KEY) yourself instead.
 import json, os, urllib.request, urllib.error, base64
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,9 +17,29 @@ def episode(path):
     return cfg
 
 
+def _key():
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return os.environ["ELEVENLABS_API_KEY"].strip()
+    f = os.path.expanduser("~/.elevenlabs_key")  # local machines: a one-line file outside the repo
+    if os.path.exists(f):
+        return open(f, encoding="utf-8-sig").read().strip()
+    return "proxy-injected"
+
+
+KEY = _key()
+
+
+def get(endpoint, timeout=60):
+    req = urllib.request.Request(f"{API}/{endpoint}", headers={"xi-api-key": KEY})
+    try:
+        return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"ElevenLabs {endpoint}: HTTP {e.code} {e.read()[:400].decode(errors='replace')}")
+
+
 def post(endpoint, body, timeout=300):
     req = urllib.request.Request(f"{API}/{endpoint}", data=json.dumps(body).encode(),
-                                 headers={"xi-api-key": "proxy-injected", "Content-Type": "application/json"})
+                                 headers={"xi-api-key": KEY, "Content-Type": "application/json"})
     try:
         return urllib.request.urlopen(req, timeout=timeout).read()
     except urllib.error.HTTPError as e:

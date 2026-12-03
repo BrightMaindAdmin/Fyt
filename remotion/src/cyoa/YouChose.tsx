@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {BLUE, NAVY, RED, clamp01, ease, pop, useFont} from './shared';
 import {sx} from './Doors2D';
-import {Hud, txt} from './kit';
+import {Hud, HudState, txt} from './kit';
 import {Corridor} from './Ep02';
 
 export const INTRO = 62; // frames of card before the episode starts
@@ -28,17 +28,20 @@ const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, co
   );
 };
 
-export const WithYouChose: React.FC<{choice: 'red' | 'blue'; ep: React.FC; chapter: string; heroX: number}> = ({choice, ep: Ep, chapter, heroX}) => {
+// choice: the winning option (its robot line is public/cyoa/vo/robot_<choice>.wav). bg/hud: the intro backdrop and HUD
+// (default: the two-door corridor, fresh hero), so later episodes open on where the last one ended.
+export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC; chapter: string; heroX?: number;
+  bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>}> = ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud}) => {
   const f = useCurrentFrame();
   const ready = useFont();
-  const col = choice === 'red' ? RED : BLUE;
+  const col = colIn ?? (choice === 'red' ? RED : BLUE);
   return (
     <AbsoluteFill style={{background: NAVY}}>
       {f < INTRO ? (
         <AbsoluteFill>
-          <Corridor f={f} red={{open: 0, inside: 'gold', eyes: 0}} blue={{open: 0, inside: 'dark', eyes: 0}}
-            hero={{f, x: sx(heroX, 0, 1), look: choice === 'red' ? -1 : 1, emo: f > 10 ? 'determined' : 'wow'}} />
-          {ready ? <Hud f={f} s={{hp: 100, coins: 0, chapter}} /> : null}
+          {bg ? bg(f) : <Corridor f={f} red={{open: 0, inside: 'gold', eyes: 0}} blue={{open: 0, inside: 'dark', eyes: 0}}
+            hero={{f, x: sx(heroX, 0, 1), look: choice === 'red' ? -1 : 1, emo: f > 10 ? 'determined' : 'wow'}} />}
+          {ready ? <Hud f={f} s={{hp: 100, coins: 0, ...hud, chapter}} /> : null}
         </AbsoluteFill>
       ) : null}
       <Sequence from={INTRO}><Ep /></Sequence>

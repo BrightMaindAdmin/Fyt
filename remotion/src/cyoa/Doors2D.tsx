@@ -91,7 +91,7 @@ export const Hills: React.FC<{camX: number; p: number; y: number; col: string; d
 
 // ---------- the wall and doors (parallax 1)
 export const DOOR_W = 230, DOOR_H = 340;
-export const Door: React.FC<{cx: number; col: string; dark: string; glow: number; glowCol: string; open?: number; inside?: 'gold' | 'dark'; eyes?: number}> = ({cx, col, dark, glow, glowCol, open = 0, inside = 'dark', eyes = 0}) => {
+export const Door: React.FC<{cx: number; col: string; dark: string; glow: number; glowCol: string; open?: number; inside?: 'gold' | 'dark' | 'magic'; eyes?: number}> = ({cx, col, dark, glow, glowCol, open = 0, inside = 'dark', eyes = 0}) => {
   const l = cx - DOOR_W / 2, r = cx + DOOR_W / 2, top = GROUND - DOOR_H, rad = DOOR_W / 2;
   const arch = (pad: number) => `M${l - pad} ${GROUND} V${top + rad} A${rad + pad} ${rad + pad} 0 0 1 ${r + pad} ${top + rad} V${GROUND} Z`;
   return (
@@ -103,7 +103,8 @@ export const Door: React.FC<{cx: number; col: string; dark: string; glow: number
         return <line key={i} x1={cx - Math.cos(a) * rad} y1={top + rad - Math.sin(a) * rad} x2={cx - Math.cos(a) * (R + 13)} y2={top + rad - Math.sin(a) * (R + 13)} stroke={NAVY} strokeWidth={4} />;
       })}
       {open > 0 ? <>
-        <path d={arch(0)} fill={inside === 'gold' ? '#FFC94A' : '#120E1E'} {...OL} />
+        <path d={arch(0)} fill={inside === 'gold' ? '#FFC94A' : inside === 'magic' ? '#6A3FB8' : '#120E1E'} {...OL} />
+        {inside === 'magic' ? <path d={arch(-26)} fill="#D9B8FF" opacity={0.8} filter="url(#blur)" /> : null}
         {inside === 'gold' ? <path d={arch(-26)} fill="#FFF1B0" opacity={0.85} filter="url(#blur)" /> : null}
         {inside === 'dark' && eyes > 0 ? [-1, 1].map((k) => (
           <ellipse key={k} cx={cx + k * 34} cy={top + DOOR_H * 0.45} rx={16} ry={9 * eyes} fill="#FFE14A" />

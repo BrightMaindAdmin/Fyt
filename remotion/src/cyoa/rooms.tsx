@@ -4,7 +4,7 @@ import {NAVY, clamp01, ease} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
 import {GOLD} from './kit';
 
-const Torch: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, f, s = 1}) => {
+export const Torch: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, f, s = 1}) => {
   const fl = 1 + 0.12 * Math.sin(f * 1.3 + x) + 0.08 * Math.sin(f * 2.7 + 1);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -16,7 +16,7 @@ const Torch: React.FC<{x: number; y: number; f: number; s?: number}> = ({x, y, f
   );
 };
 
-const Bricks: React.FC<{top: number; bottom: number; cols: string[]; mortar: string; seed: number}> = ({top, bottom, cols, mortar, seed}) => {
+export const Bricks: React.FC<{top: number; bottom: number; cols: string[]; mortar: string; seed: number}> = ({top, bottom, cols, mortar, seed}) => {
   const rows = Math.ceil((bottom - top) / 62);
   return (
     <g>
@@ -29,7 +29,7 @@ const Bricks: React.FC<{top: number; bottom: number; cols: string[]; mortar: str
   );
 };
 
-const Floor: React.FC<{top: string; fill: string; tile: string}> = ({top, fill, tile}) => (
+export const Floor: React.FC<{top: string; fill: string; tile: string}> = ({top, fill, tile}) => (
   <g>
     <rect x={0} y={GROUND} width={1080} height={1920 - GROUND} fill={fill} />
     {[...Array(6)].map((_, r) => [...Array(10)].map((_, i) => (
@@ -141,16 +141,18 @@ export const CoinFlight: React.FC<{f: number; at: number; n?: number; from: [num
 );
 
 // ---------- the dragon
-export type DragonState = {wake: number; eye: number; roar: number; fire: number; breathe?: number};
+// hit: 0..1 recoil pulse when struck · ko: 0..1 knocked out (dizzy stars, X eyes) · aim: extra head tilt in degrees (negative = snout down)
+export type DragonState = {wake: number; eye: number; roar: number; fire: number; breathe?: number; hit?: number; ko?: number; aim?: number};
 const BODY = '#B8344A', BODY_D = '#8A2236', BELLY = '#F2C46B', HORN = '#F4E9D0';
 // head positions: asleep on the floor -> raised
-const headAt = (wake: number, roar: number) => ({
-  x: 600 + 30 * wake, y: GROUND - 70 - 300 * ease(wake) - 40 * roar, rot: -6 * (1 - wake) + 28 * roar,
+const headAt = (wake: number, roar: number, aim = 0, hit = 0) => ({
+  x: 600 + 30 * wake + 50 * hit, y: GROUND - 70 - 300 * ease(wake) - 40 * roar - 20 * hit, rot: -6 * (1 - wake) + 28 * roar + aim + 14 * hit,
 });
 export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
   const br = Math.sin(f / (s.wake > 0.5 ? 9 : 22));
-  const h0 = headAt(s.wake, s.roar);
-  const idle = s.wake * (1 - s.roar);
+  const h0 = headAt(s.wake, s.roar, s.aim ?? 0, s.hit ?? 0);
+  const ko = s.ko ?? 0;
+  const idle = s.wake * (1 - s.roar) * (1 - (s.hit ?? 0));
   const h = {...h0, y: h0.y + Math.sin(f / 12) * 6 * idle, rot: h0.rot + Math.sin(f / 17) * 2 * idle};
   const jaw = -38 * s.roar;
   const blinkLid = s.eye > 0.95 && idle > 0.9 && f % 74 > 70 ? 0.1 : 1;
@@ -260,7 +262,9 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
         <path d="M-10 -66 Q40 -130 110 -120 Q50 -100 20 -52 Z" fill={HORN} {...OL} />
         <path d="M-50 -70 Q-20 -140 50 -150 Q0 -120 -18 -64 Z" fill={HORN} {...OL} />
         <g transform="translate(-74 -44)">
-          {eye > 0.05 ? <>
+          {ko > 0.5 ? <path d="M-16 -12 L16 12 M-16 12 L16 -12" stroke={NAVY} strokeWidth={8} strokeLinecap="round" />
+          : (s.hit ?? 0) > 0.3 ? <path d="M-22 -6 L0 4 L22 -6" fill="none" stroke={NAVY} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+          : eye > 0.05 ? <>
             <ellipse rx={34} ry={26} fill="#FFE14A" opacity={0.45 * eye} filter="url(#blur)" />
             <ellipse rx={24} ry={16 * eye} fill="#FFE14A" {...OL} strokeWidth={5} />
             <ellipse rx={4} ry={14 * eye} fill={NAVY} />
@@ -269,8 +273,17 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
           <path d={`M-34 ${-22 + 8 * s.wake} L28 ${-12 - 8 * s.wake}`} stroke={NAVY} strokeWidth={10} strokeLinecap="round" />
         </g>
       </g>
+      {/* knocked out: tongue out, stars circling the head */}
+      {ko > 0.5 ? <>
+        <path d={`M${h.x - 150} ${h.y + 30} q-10 34 14 40 q18 2 12 -36 Z`} fill="#FF7A9A" {...OL} strokeWidth={4} />
+        {[0, 1, 2].map((k) => {
+          const a = f / 7 + (k * 2 * Math.PI) / 3;
+          const cx = h.x - 70 + Math.cos(a) * 90, cy = h.y - 120 + Math.sin(a) * 26;
+          return <path key={k} transform={`translate(${cx} ${cy}) scale(${0.8 + 0.2 * Math.sin(a)})`} d="M0 -24 L7 -7 L24 -6 L11 5 L15 22 L0 13 L-15 22 L-11 5 L-24 -6 L-7 -7 Z" fill={GOLD} {...OL} strokeWidth={4} opacity={ko} />;
+        })}
+      </> : null}
       {/* asleep: Zzz and nostril smoke */}
-      {s.wake < 0.05 ? <>
+      {s.wake < 0.05 && ko < 0.5 ? <>
         {[0, 1, 2].map((k) => {
           const t = ((f + k * 22) % 66) / 66;
           return <text key={k} x={h.x - 160 + 60 * t + k * 10} y={h.y - 90 - 180 * t} fontFamily="Lilita One" fontSize={44 + 30 * t}
@@ -286,11 +299,13 @@ export const Dragon: React.FC<{f: number; s: DragonState}> = ({f, s}) => {
 };
 
 // fire breath from the snout, aimed up and to the left (a warning blast, not at the hero)
-export const Fire: React.FC<{f: number; at: number; dur: number; s: DragonState}> = ({f, at, dur, s}) => {
-  const h = headAt(s.wake, s.roar);
+// aimAt (dragon-group coords) overrides the direction, e.g. to breathe fire at the hero
+export const Fire: React.FC<{f: number; at: number; dur: number; s: DragonState; aimAt?: [number, number]}> = ({f, at, dur, s, aimAt}) => {
+  const h = headAt(s.wake, s.roar, s.aim ?? 0, s.hit ?? 0);
   const a = ((h.rot - 4) * Math.PI) / 180; // snout direction rotates with the head
   const tip = {x: h.x + Math.cos(Math.PI + a) * 205, y: h.y + Math.sin(Math.PI + a) * 205 - 10};
-  const dir = {x: -Math.cos(a + 0.22), y: -Math.sin(a + 0.22)};
+  const aimL = aimAt ? Math.hypot(aimAt[0] - tip.x, aimAt[1] - tip.y) || 1 : 1;
+  const dir = aimAt ? {x: (aimAt[0] - tip.x) / aimL, y: (aimAt[1] - tip.y) / aimL} : {x: -Math.cos(a + 0.22), y: -Math.sin(a + 0.22)};
   const parts: React.ReactNode[] = [];
   for (let i = 0; i < 60; i++) {
     const born = at + i * (dur / 60);

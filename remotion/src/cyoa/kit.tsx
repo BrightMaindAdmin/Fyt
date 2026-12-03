@@ -13,9 +13,9 @@ const SKIN = '#F4C9A0', TUNIC = '#3E9A5E', TUNIC_D = '#357A4D', STEEL = '#C3CBD8
 export type Emo = 'neutral' | 'happy' | 'wow' | 'think' | 'worried' | 'shock' | 'determined';
 export type HeroProps = {
   f: number; x: number; y?: number; walk?: boolean; tiptoe?: boolean; look?: number; emo?: Emo; mouth?: number;
-  armF?: number; sword?: number; armour?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
+  armF?: number; swordRot?: number; sword?: number; armour?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
 };
-export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1}) => {
+export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1}) => {
   const ph = f * (tiptoe ? 0.3 : 0.62);
   const swing = walk ? Math.sin(ph) * (tiptoe ? 16 : 28) : 0;
   const bob = (walk ? -Math.abs(Math.sin(ph)) * (tiptoe ? 6 : 10) : Math.sin(f / 7) * 2) - jump - (tiptoe ? 6 : 0);
@@ -41,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
   const arm = (side: number, rot: number, col: string, held: boolean) => (
     <g transform={`translate(${side * 52} -200) rotate(${rot})`}>
       {held && sword > 0 ? (
-        <g transform={`translate(0 96) rotate(${30 - rot}) scale(${pop(6 * sword, 0, 6)})`}>
+        <g transform={`translate(0 96) rotate(${(swordRot ?? 30) - rot}) scale(${pop(6 * sword, 0, 6)})`}>
           <rect x={-7} y={-16} width={14} height={36} rx={4} fill="#6B4423" {...OL} strokeWidth={4} />
           <rect x={-30} y={-26} width={60} height={14} rx={6} fill={GOLD} {...OL} strokeWidth={4} />
           <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill="#E8EEF6" {...OL} strokeWidth={5} />
@@ -108,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
 };
 
 // ---------- HUD (live): health, level, coins, gear, run + chapter
-export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number};
+export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number};
 const Panel: React.FC<{style: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
   <div style={{position: 'absolute', background: 'rgba(31,35,64,0.82)', border: '5px solid #FFFFFF', borderRadius: 22, boxShadow: `0 8px 0 ${NAVY}`, ...style}}>{children}</div>
 );
@@ -141,7 +141,7 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
           </div>
         </div>
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12}}>
-          <span style={txt(40, GOLD, 7)}>LV 1</span>
+          <span style={{...txt(40, GOLD, 7), display: 'inline-block', transform: `scale(${1 + 0.6 * Math.sin(Math.PI * clamp01(s.levelUp ?? 0))})`}}>LV {s.level ?? 1}</span>
           <span style={txt(34, '#FFFFFF', 6)}>{Math.round(s.hp)}/100</span>
           <span style={{display: 'flex', alignItems: 'center', gap: 8}}>
             <svg width={40} height={40} viewBox="0 0 24 24"><circle cx={12} cy={12} r={10} fill={GOLD} stroke="#fff" strokeWidth={2} /><circle cx={12} cy={12} r={5.5} fill="none" stroke="#C99A0E" strokeWidth={2} /></svg>
@@ -179,7 +179,8 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
 
 // ---------- speech bubbles: typed at CPS, babble while typing
 export const CPS = 22;
-export type Line = {at: number; text: string; x: number; until?: number; think?: boolean};
+// x = speaker (tail points there); bx = bubble centre if different; y = bubble bottom for this line
+export type Line = {at: number; text: string; x: number; until?: number; think?: boolean; bx?: number; y?: number; size?: number};
 const tint = (w: string) => (/^red/i.test(w) ? RED : /^blue/i.test(w) ? BLUE : NAVY);
 export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, lines, y = 780}) => {
   const cur = [...lines].reverse().find((l) => f >= l.at);
@@ -188,9 +189,9 @@ export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, li
   const s = pop(f, cur.at, 5);
   let used = 0;
   return (
-    <div style={{position: 'absolute', left: cur.x - 420, width: 840, bottom: 1920 - y, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+    <div style={{position: 'absolute', left: (cur.bx ?? cur.x) - 420, width: 840, bottom: 1920 - (cur.y ?? y), display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
       <div style={{transform: `scale(${s})`, transformOrigin: '50% 100%', background: '#fff', border: `7px solid ${NAVY}`, borderRadius: cur.think ? 90 : 46,
-        padding: '22px 40px', boxShadow: `0 10px 0 ${NAVY}`, maxWidth: 760, textAlign: 'center', fontFamily: 'Lilita One', fontSize: 78, lineHeight: 1.08}}>
+        padding: '22px 40px', boxShadow: `0 10px 0 ${NAVY}`, maxWidth: 760, textAlign: 'center', fontFamily: 'Lilita One', fontSize: cur.size ?? 78, lineHeight: 1.08}}>
         {cur.text.split(' ').map((w, i) => {
           const vis = Math.max(0, Math.min(w.length, shown - used)); used += w.length + 1;
           return <span key={i} style={{color: tint(w)}}>{w.slice(0, vis)}<span style={{opacity: 0}}>{w.slice(vis)}</span>{' '}</span>;
@@ -198,7 +199,7 @@ export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, li
       </div>
       {cur.think
         ? <svg width={120} height={70} style={{transform: `scale(${s})`}}><circle cx={70} cy={16} r={13} fill="#fff" stroke={NAVY} strokeWidth={5} /><circle cx={52} cy={50} r={8} fill="#fff" stroke={NAVY} strokeWidth={5} /></svg>
-        : <svg width={80} height={56} style={{marginTop: -7, transform: `scale(${s})`}}><path d="M10 0 L40 52 L64 0" fill="#fff" stroke={NAVY} strokeWidth={7} strokeLinejoin="round" /><rect x={14} y={0} width={46} height={7} fill="#fff" /></svg>}
+        : <svg width={80} height={56} style={{marginTop: -7, transform: `translateX(${cur.x - (cur.bx ?? cur.x)}px) scale(${s})`}}><path d="M10 0 L40 52 L64 0" fill="#fff" stroke={NAVY} strokeWidth={7} strokeLinejoin="round" /><rect x={14} y={0} width={46} height={7} fill="#fff" /></svg>}
     </div>
   );
 };
@@ -209,11 +210,11 @@ export const typing = (f: number, lines: Line[]) => {
   return f < end ? 0.35 + 0.65 * Math.abs(Math.sin((f - cur.at) * 0.9)) : 0;
 };
 export type Cue = [number, string, number]; // frame, sound path under public/ (no .wav), volume
-export const babble = (lines: Line[]): Cue[] => lines.flatMap((l, li) => {
+export const babble = (lines: Line[], voice = 'blip', vol = 0.55): Cue[] => lines.flatMap((l, li) => {
   if (l.think) return [[l.at, 'cyoa/sfx/hmm', 0.6] as Cue];
   const syl = Math.max(1, Math.round(l.text.replace(/[^a-z]/gi, '').length / 2.5));
   const dur = (l.text.length / CPS) * 30;
-  return [...Array(syl).keys()].map((k) => [Math.round(l.at + (dur * k) / syl), `cyoa/sfx/blip${1 + ((li * 3 + k * 2) % 5)}`, 0.55] as Cue);
+  return [...Array(syl).keys()].map((k) => [Math.round(l.at + (dur * k) / syl), `cyoa/sfx/${voice}${1 + ((li * 3 + k * 2) % 5)}`, vol] as Cue);
 });
 export const Sounds: React.FC<{cues: Cue[]}> = ({cues}) => (
   <>{cues.map(([fr, id, v], i) => <Sequence key={i} from={Math.max(0, Math.round(fr))}><Audio src={staticFile(`${id}.wav`)} volume={v} /></Sequence>)}</>

@@ -13,7 +13,7 @@ const SFX = (p: string) => `cyoa/sfx/${p}`, TT = (p: string) => `toytown/sfx/${p
 
 // ---------- shot: the corridor with the two doors (camera still, doors at world -200 / +200)
 type DoorState = {open: number; inside: 'gold' | 'dark'; eyes: number};
-const Corridor: React.FC<{f: number; red: DoorState; blue: DoorState; hero: HeroProps; shake?: number}> = ({f, red, blue, hero, shake = 0}) => (
+export const Corridor: React.FC<{f: number; red: DoorState; blue: DoorState; hero: HeroProps; shake?: number}> = ({f, red, blue, hero, shake = 0}) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `translate(${Math.sin(f * 2.1) * shake}px, ${Math.cos(f * 2.7) * shake}px)`}}>
     <Defs />
     <Sky f={f} />
@@ -202,7 +202,7 @@ export const CQ02Blue: React.FC = () => {
   return (
     <AbsoluteFill style={{background: NAVY}}>
       {shot}
-      {ready ? <Hud f={f} slideIn s={{hp: 100, coins: 0, chapter: lairOn ? 'CHAPTER 2 · THE DRAGON' : 'CHAPTER 2 · THE BLUE DOOR',
+      {ready ? <Hud f={f} s={{hp: 100, coins: 0, chapter: lairOn ? 'CHAPTER 2 · THE DRAGON' : 'CHAPTER 2 · THE BLUE DOOR',
         danger: lairOn && f - B.lair > LAIR.roar && f - B.lair < LAIR.calm ? 1 : 0}} /> : null}
       <Sounds cues={cues} />
       <Music dangerAt={40} total={CQ02_BLUE_FRAMES} />

@@ -1,6 +1,6 @@
 # NOTES: ep04 AI songs (news-tied: Tidal deletes fully AI-generated tracks from 9 Dec 2026)
 
-- **Posted ~12:00 UK, 1 Dec 2026** (YouTube, TikTok, Instagram, X). Check-ins: 48h on 3 Dec 12:10 UTC, 7-day on 8 Dec 12:10 UTC. User's first read: most viewers swiping away almost immediately.
+- **Posted ~12:00 UK, 1 Dec 2026** (YouTube, TikTok, Instagram, X). Check-ins: 48h on 3 Dec 12:10 UTC, 7-day on 8 Dec 12:10 UTC. User's first read: most viewers swiping away almost immediately. **48 h (3 Dec): 136 views, 1 like at 48 h** (public API); Studio retention still to collect.
 ## Status
 - 1 Dec 2026: cover rebuilt 4:5-safe (`remotion/src/ep04/Cover.tsx`, composition ep04-cover; the old one touched Instagram's crop). Posting now (user), with ep05.
 - **LOCKED 30 Nov 2026.** Final `final/whyre-ep04-ai-songs.mp4` (61.1 s, -14.5 LUFS, -1.4 dBFS). Publish notes `publish.md`, post pack `post-pack/` (cover = the thumbnails session's ep04-thumb). Post by 8 Dec. Sound: 27 library cues; music bed_1 (-15.8 LUFS, ducked 0.095/0.19).

@@ -23,9 +23,9 @@ const toG = (X: number, Y: number): [number, number] => [1110 + (X - 1060) / 0.9
 // shot 1: the fight (local frame t)
 // =====================================================================================================
 const F = {cry: 4, charge: 16, roar: 28, fire: 34, fireDur: 14, hit: 41, up: 66, charge2: 76, s1: 96, s2: 112, s3: 128,
-  jump: 146, big: 156, ko: 160, thud: 182, win: 194, lvl: 222, walk: 252, len: 312};
+  jump: 146, big: 156, ko: 160, thud: 182, win: 194, lvl: 218, walk: 240, len: 278};
 const fightKeys: [number, number][] = [[0, 150], [F.charge, 150], [F.charge + 16, 330], [F.hit, 330], [F.hit + 12, 140], [F.charge2, 140],
-  [F.charge2 + 16, 400], [F.jump, 400], [F.jump + 20, 290], [F.walk, 290], [F.walk + 56, 1260]];
+  [F.charge2 + 16, 400], [F.jump, 400], [F.jump + 20, 290], [F.walk, 290], [F.walk + 34, 1260]];
 const SLASHES = [F.s1, F.s2, F.s3, F.big];
 // sword swing around impact frame `at`: wind up, strike, recover. Returns undefined when not swinging.
 const swing = (t: number, at: number) => {
@@ -80,7 +80,7 @@ const Victory: React.FC<{t: number}> = ({t}) => {
 // walkIn: the hero walks in from the left over the 20 frames before t = 0 (blue path: he comes back armed)
 const FightShot: React.FC<{t: number; f: number; walkIn?: boolean}> = ({t, f, walkIn = false}) => {
   const d = dragonFight(t);
-  const x = walkIn && t < 0 ? track(t, [[-20, -120], [0, 150]]) : track(t, fightKeys);
+  const x = walkIn && t < 0 ? track(t, [[-12, -120], [0, 150]]) : track(t, fightKeys);
   const sw = SLASHES.map((s) => swing(t, s)).find(Boolean);
   const knock = t >= F.hit && t < F.hit + 12;
   const jumping = t >= F.jump && t < F.jump + 20;
@@ -97,7 +97,7 @@ const FightShot: React.FC<{t: number; f: number; walkIn?: boolean}> = ({t, f, wa
           <Dragon f={f} s={d} />
           <Fire f={t} at={F.fire} dur={F.fireDur} s={d} aimAt={toG(300, GROUND - 210)} />
         </g>
-        <Hero f={f} x={x} y={walkOut ? GROUND + 70 * progress(t, F.walk, 14) : GROUND} walk={(walkIn && t < 0) || (!knock && !jumping && moving(t, fightKeys))} tiptoe={walkOut}
+        <Hero f={f} x={x} y={walkOut ? GROUND + 70 * progress(t, F.walk, 14) : GROUND} walk={(walkIn && t < 0) || (!knock && !jumping && moving(t, fightKeys))} tiptoe={false}
           look={walkOut ? -0.4 : 1} emo={emo} mouth={typing(t, fightLines)} sword={1} armour={1} sweat={t >= F.hit && t < F.up + 20 || walkOut}
           armF={(sw ?? winArm)?.armF ?? (t < F.hit + 12 && t >= F.hit ? -120 : -60)} swordRot={(sw ?? winArm)?.swordRot}
           jump={knock ? 50 * Math.sin((Math.PI * (t - F.hit)) / 12) : jumping ? 190 * Math.sin((Math.PI * (t - F.jump)) / 20) : t >= F.win && t < F.win + 10 ? 40 * Math.sin((Math.PI * (t - F.win)) / 10) : 0} />
@@ -122,15 +122,15 @@ const fightCues = (at: number): Cue[] => [
   ...SLASHES.flatMap((s, i) => [[at + s - 3, SFX('slash'), 0.7], [at + s + 3, SFX('hit'), i === 3 ? 0.8 : 0.55]] as Cue[]),
   [at + F.jump, TT('boing'), 0.35], [at + F.ko + 2, SFX('roar'), 0.45], [at + F.thud, SFX('thud'), 0.8],
   [at + F.win, SFX('fanfare'), 0.8], [at + F.lvl, SFX('levelup'), 0.6],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [at + F.walk + 4 + i * 9, TT('tick'), 0.25] as Cue),
+  ...[0, 1, 2, 3, 4].map((i) => [at + F.walk + 3 + i * 6, TT('tick'), 0.25] as Cue),
 ];
 
 // =====================================================================================================
 // shot 2: the cave passage and a glowing door (local frame p)
 // =====================================================================================================
-const P = {open: 40, enter: 62, len: 84};
+const P = {open: 20, enter: 34, len: 52};
 const DOOR_X = 640;
-const passKeys: [number, number][] = [[0, -120], [34, DOOR_X - 220], [P.enter, DOOR_X - 220], [P.enter + 16, DOOR_X]];
+const passKeys: [number, number][] = [[0, -120], [18, DOOR_X - 220], [P.enter, DOOR_X - 220], [P.enter + 12, DOOR_X]];
 const Rune: React.FC<{x: number; y: number; i: number; f: number}> = ({x, y, i, f}) => (
   <g transform={`translate(${x} ${y})`} opacity={0.6 + 0.4 * Math.sin(f / 8 + i)}>
     <path d={['M-12 -16 L0 16 L12 -16', 'M-12 0 H12 M0 -16 V16', 'M-12 16 L0 -16 L12 16 M-6 4 H6', 'M-12 -16 H12 L-12 16 H12'][i % 4]}
@@ -160,7 +160,7 @@ const PassageShot: React.FC<{p: number; f: number}> = ({p, f}) => {
   );
 };
 const passCues = (at: number): Cue[] => [
-  ...[6, 14, 22, 30].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
+  ...[3, 9, 15].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
   [at + P.open, SFX('creak'), 0.8], [at + P.open + 4, SFX('magic'), 0.7], [at + P.enter + 4, TT('whoosh'), 0.4],
 ];
 
@@ -393,7 +393,7 @@ const Vision: React.FC<{w: number; f: number; aAt: number; bAt: number; end: num
   );
 };
 
-const W = {enter: 0, l1: 40, l2: 104, visA: 112, l3: 216, visB: 224, zap: 250, l1end: 100, visEnd: 318, think: 322, choice: 346, len: 470};
+const W = {enter: 0, l1: 22, l2: 86, visA: 94, l3: 198, visB: 206, zap: 232, l1end: 82, visEnd: 300, think: 304, choice: 328, len: 452};
 const WIZ_X = 860, HERO_X = 270;
 const wizLines: Line[] = [
   {at: W.l1, text: 'A dragon slayer! At last...', x: 800, bx: 440, y: 770, size: 58, until: W.l1end},
@@ -401,7 +401,7 @@ const wizLines: Line[] = [
   {at: W.l3, text: 'Rescue her... and the Wand of Thor is yours!', x: 800, bx: 440, y: 770, size: 58, until: W.visEnd + 2},
 ];
 const heroLines: Line[] = [{at: W.think, text: 'Hmm...', x: HERO_X, think: true, until: W.choice + 6}];
-const wizKeys: [number, number][] = [[0, -140], [34, HERO_X]];
+const wizKeys: [number, number][] = [[0, -140], [18, HERO_X]];
 
 const WizardShot: React.FC<{w: number; f: number}> = ({w, f}) => {
   const ball = Math.max(progress(w, W.visA - 6, 10) * (1 - progress(w, W.visEnd, 12)), 0);
@@ -430,7 +430,7 @@ const WizardShot: React.FC<{w: number; f: number}> = ({w, f}) => {
   );
 };
 const wizCues = (at: number): Cue[] => [
-  [at, SFX('magic'), 0.35], ...[6, 14, 22, 30].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
+  [at, SFX('magic'), 0.35], ...[3, 9, 15].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
   [at + 22, SFX('huh'), 0.4],
   ...babble(wizLines.map((l) => ({...l, at: l.at + at})), 'wblip', 0.85),
   [at + W.visA, SFX('magic'), 0.55], [at + W.visA + 2, TT('sparkle'), 0.4],
@@ -490,8 +490,8 @@ export const Ep03IntroBg = ep03IntroBg(true);
 //   then the armed fight (fire -20 HP), the hidden door and the wizard -> ACCEPT or REFUSE.
 //   HP on FIGHT: 100 -> 20 -> 30 (armour) -> 10. On RUN: 100 -> 80.
 // =====================================================================================================
-const BH = {cry: 4, charge: 14, p1: 34, p2: 42, p3: 50, roar: 60, fire: 64, fireDur: 14, hit: 71, nope: 94, run: 102, len: 132};
-const bhKeys: [number, number][] = [[0, 140], [BH.charge, 140], [BH.charge + 16, 360], [BH.hit, 360], [BH.hit + 12, 170], [BH.run, 170], [BH.run + 26, -170]];
+const BH = {cry: 4, charge: 14, p1: 34, p2: 42, p3: 50, roar: 60, fire: 64, fireDur: 14, hit: 71, nope: 92, run: 98, len: 120};
+const bhKeys: [number, number][] = [[0, 140], [BH.charge, 140], [BH.charge + 16, 360], [BH.hit, 360], [BH.hit + 12, 170], [BH.run, 170], [BH.run + 20, -170]];
 const bhLines: Line[] = [{at: BH.cry, text: 'HYAAA!', x: 180, until: BH.charge + 6}, {at: BH.nope, text: 'NOPE!', x: 200, until: BH.run + 12}];
 const PUNCHES = [BH.p1, BH.p2, BH.p3];
 const RN = {roar: 8, fire: 12, nope: 18, run: 30, len: 58};
@@ -546,25 +546,25 @@ const openCues = (at: number, mode: 'fight' | 'run'): Cue[] => mode === 'fight' 
 ];
 
 // corridor dashes: out of blue -> into red (scared), then out of red -> into blue (armed)
-const C = {len: 56, enter: 40};
+const C = {len: 36, enter: 24};
 const DashToRed: React.FC<{c: number; f: number}> = ({c, f}) => {
-  const keys: [number, number][] = [[0, 200], [6, 200], [30, -200]];
-  const enter = progress(c, C.enter, 12);
-  return <Corridor f={f} red={{open: progress(c, 22, 14), inside: 'gold', eyes: 0}} blue={{open: 1, inside: 'dark', eyes: 1}}
+  const keys: [number, number][] = [[0, 200], [3, 200], [20, -200]];
+  const enter = progress(c, C.enter, 10);
+  return <Corridor f={f} red={{open: progress(c, 10, 10), inside: 'gold', eyes: 0}} blue={{open: 1, inside: 'dark', eyes: 1}}
     hero={{f, x: sx(track(c, keys), 0, 1), walk: moving(c, keys), look: -1, emo: 'shock', sweat: true,
       opacity: Math.min(progress(c, 0, 6), 1 - enter), scale: 1 - 0.15 * enter}} />;
 };
 const DashToBlue: React.FC<{c: number; f: number}> = ({c, f}) => {
-  const keys: [number, number][] = [[0, -200], [8, -200], [34, 200]];
-  const enter = progress(c, C.enter, 12);
+  const keys: [number, number][] = [[0, -200], [3, -200], [20, 200]];
+  const enter = progress(c, C.enter, 10);
   return <Corridor f={f} red={{open: 1, inside: 'gold', eyes: 0}} blue={{open: 1, inside: 'dark', eyes: 1}}
     hero={{f, x: sx(track(c, keys), 0, 1), walk: moving(c, keys), look: 1, emo: 'determined', sword: 1, armour: 1, armF: -60,
       opacity: Math.min(progress(c, 0, 6), 1 - enter), scale: 1 - 0.15 * enter}} />;
 };
 
 // a quicker treasure room (he's in a hurry this time)
-const T2 = {swordGrab: 40, swordUp: 46, walk2: 64, armour: 92, walk3: 112, gold: 140, ready: 168, leave: 188, len: 218};
-const t2Keys: [number, number][] = [[0, -120], [24, 160], [T2.walk2, 160], [T2.armour - 6, 470], [T2.walk3, 470], [T2.gold - 6, 690], [T2.leave, 690], [T2.leave + 28, -160]];
+const T2 = {swordGrab: 24, swordUp: 29, walk2: 42, armour: 58, walk3: 72, gold: 88, ready: 106, leave: 122, len: 142};
+const t2Keys: [number, number][] = [[0, -120], [14, 160], [T2.walk2, 160], [T2.armour - 4, 470], [T2.walk3, 470], [T2.gold - 4, 690], [T2.leave, 690], [T2.leave + 18, -160]];
 const t2Lines: Line[] = [{at: T2.ready, text: 'Round two.', x: 690, until: T2.leave + 10}];
 const TreasureDash: React.FC<{t: number; f: number; heal: boolean}> = ({t, f, heal}) => {
   const swordGot = progress(t, T2.swordGrab, 8), armourGot = progress(t, T2.armour, 10);
@@ -574,7 +574,7 @@ const TreasureDash: React.FC<{t: number; f: number; heal: boolean}> = ({t, f, he
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <Defs />
-        <TreasureRoom f={f} swordTaken={swordGot} armourTaken={armourGot} goldTaken={progress(t, T2.gold, 30)} />
+        <TreasureRoom f={f} swordTaken={swordGot} armourTaken={armourGot} goldTaken={progress(t, T2.gold, 20)} />
         <Hero f={f} x={track(t, t2Keys)} walk={moving(t, t2Keys)} look={t > T2.leave ? -1 : 1} emo={emo} mouth={typing(t, t2Lines)} sweat={t < T2.armour}
           sword={progress(t, T2.swordUp - 2, 6)} armour={armourGot > 0.5 ? progress(t, T2.armour + 4, 8) : 0} armF={raise}
           jump={t >= T2.swordUp && t < T2.swordUp + 10 ? 30 * Math.sin((Math.PI * (t - T2.swordUp)) / 10) : 0} />
@@ -584,16 +584,16 @@ const TreasureDash: React.FC<{t: number; f: number; heal: boolean}> = ({t, f, he
       <Flash f={t} at={T2.armour + 4} col={heal ? '#8EF59A' : '#FFFFFF'} max={0.3} />
       <Floater f={t} at={T2.swordUp + 2} text="+ SWORD" x={160} y={700} />
       <Floater f={t} at={T2.armour + 6} text="+ ARMOUR" x={470} y={700} />
-      {heal ? <Floater f={t} at={T2.armour + 22} text="+10 HP" x={470} y={560} col="#8EF59A" /> : null}
+      {heal ? <Floater f={t} at={T2.armour + 14} text="+10 HP" x={250} y={860} col="#8EF59A" /> : null}
       <Floater f={t} at={T2.gold + 12} text="+50 GOLD" x={690} y={700} />
       <Bubbles f={t} lines={t2Lines} />
     </AbsoluteFill>
   );
 };
 const treasureCues = (at: number, heal: boolean): Cue[] => [
-  ...[4, 10, 16, 22].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
+  ...[2, 7, 12].map((fr) => [at + fr, TT('tick'), 0.3] as Cue),
   [at + T2.swordGrab, SFX('clank'), 0.5], [at + T2.swordUp, TT('sparkle'), 0.6], [at + T2.swordUp + 2, TT('pop'), 0.5],
-  [at + T2.armour + 4, SFX('clank'), 0.7], [at + T2.armour + 6, TT('pop'), 0.5], ...(heal ? [[at + T2.armour + 22, SFX('levelup'), 0.45] as Cue] : []),
+  [at + T2.armour + 4, SFX('clank'), 0.7], [at + T2.armour + 6, TT('pop'), 0.5], ...(heal ? [[at + T2.armour + 14, SFX('levelup'), 0.45] as Cue] : []),
   ...[...Array(8).keys()].map((i) => [at + T2.gold + 14 + i * 3, SFX('coin'), 0.45] as Cue),
   ...babble(t2Lines.map((l) => ({...l, at: l.at + at}))), [at + T2.leave + 22, TT('whoosh'), 0.4],
 ];
@@ -606,7 +606,7 @@ const Track: React.FC<{src: string; from: number; to: number; vol: number}> = ({
 
 const blueTimes = (mode: 'fight' | 'run') => {
   const open = mode === 'fight' ? BH.len : RN.len;
-  const c1 = open, tr = c1 + C.len, c2 = tr + T2.len, fight = c2 + C.len + 20; // fight t=0 after a 20-frame walk-in
+  const c1 = open, tr = c1 + C.len, c2 = tr + T2.len, fight = c2 + C.len + 12; // fight t=0 after a 12-frame walk-in
   const pass = fight + F.len, wiz = pass + P.len;
   return {c1, tr, c2, fight, pass, wiz, end: wiz + W.len};
 };
@@ -621,7 +621,7 @@ export const CQ03Blue: React.FC<{mode: 'fight' | 'run'}> = ({mode}) => {
   const shot = f < S2.c1 ? <OpenShot t={f} f={f} mode={mode} />
     : f < S2.tr ? <DashToRed c={f - S2.c1} f={f} />
     : f < S2.c2 ? <TreasureDash t={f - S2.tr} f={f} heal={heal} />
-    : f < S2.fight - 20 ? <DashToBlue c={f - S2.c2} f={f} />
+    : f < S2.fight - 12 ? <DashToBlue c={f - S2.c2} f={f} />
     : f < S2.pass ? <FightShot t={f - S2.fight} f={f} walkIn />
     : f < S2.wiz ? <PassageShot p={f - S2.pass} f={f} /> : <WizardShot w={f - S2.wiz} f={f} />;
   const t = f - S2.fight, tt = f - S2.tr;
@@ -635,9 +635,9 @@ export const CQ03Blue: React.FC<{mode: 'fight' | 'run'}> = ({mode}) => {
   };
   const cues: Cue[] = [
     ...openCues(0, mode),
-    ...[4, 10, 16, 22].map((fr) => [S2.c1 + fr, TT('tick'), 0.3] as Cue), [S2.c1 + 22, SFX('creak'), 0.6], [S2.c1 + C.enter, TT('whoosh'), 0.4],
+    ...[2, 8, 14].map((fr) => [S2.c1 + fr, TT('tick'), 0.3] as Cue), [S2.c1 + 10, SFX('creak'), 0.6], [S2.c1 + C.enter, TT('whoosh'), 0.4],
     ...treasureCues(S2.tr, heal),
-    ...[10, 16, 22, 28].map((fr) => [S2.c2 + fr, TT('tick'), 0.3] as Cue), [S2.c2 + C.enter, TT('whoosh'), 0.4], [S2.c2 + C.enter + 8, SFX('sting'), 0.5],
+    ...[4, 10, 16].map((fr) => [S2.c2 + fr, TT('tick'), 0.3] as Cue), [S2.c2 + C.enter, TT('whoosh'), 0.4], [S2.c2 + C.enter + 8, SFX('sting'), 0.5],
     ...fightCues(S2.fight), ...passCues(S2.pass), ...wizCues(S2.wiz),
   ];
   return (

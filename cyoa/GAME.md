@@ -48,7 +48,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 - New sounds: `cyoa/tools/sfx3.py` (slash, hit, hurt, thud, fanfare, levelup, magic, thunder, wblip). Music: `wizard.wav` (ElevenLabs).
 - `WithYouChose` now takes any choice + colour, an intro backdrop (`bg`) and HUD, so each episode opens where the last ended.
 
-## Episode 3, blue path (built 3 Dec 2026): `cq03-blue-fight` (47.0 s), `cq03-blue-run` (44.5 s), `CQ03Blue` in Ep03.tsx
+## Episode 3, blue path (built 3 Dec 2026): `cq03-blue-fight` (37.2 s after the speed-up), `cq03-blue-run` (35.3 s), `CQ03Blue` in Ep03.tsx
 - Stefan: no knockout. FIGHT = punches do nothing, fire takes him to 20 HP, "NOPE!", he runs. RUN = he runs at once.
   Both: out of blue -> red door -> sword, armour (+10 HP), +50 gold, "Round two." -> back through blue -> armed fight
   (fire -20 HP) -> victory, LV 2 -> hidden door -> wizard -> ACCEPT or REFUSE.
@@ -60,3 +60,5 @@ Stefan decides the story; Claude builds it. Resume point for any session.
   6 on RUN), with the card popping up over the floor and the voice playing on top (`WithYouChose cold skip=N`).
 - Announcer voice: espeak-ng `en-us+announcer`, speed 175, pitch 40 (Stefan's pick: sample 15, a bit faster).
   Samples: `cyoa/02/announcer/samples2/`. Episode 2 versions still use the older robosoft voice.
+- Speed-up (Stefan, 3 Dec): corridor dashes, treasure pickups, walk past the dragon, passage door and the walk into the
+  tower are about 35-40% faster; the fight and the wizard lines keep their pace.

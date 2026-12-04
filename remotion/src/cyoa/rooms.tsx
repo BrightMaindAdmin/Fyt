@@ -128,13 +128,13 @@ export const TreasureRoom: React.FC<{f: number; swordTaken: number; armourTaken:
 );
 
 // coins flying from the pile up to the HUD counter (HUD coin icon ~ x 410, y 290)
-export const CoinFlight: React.FC<{f: number; at: number; n?: number; from: [number, number]}> = ({f, at, n = 8, from}) => (
+export const CoinFlight: React.FC<{f: number; at: number; n?: number; from: [number, number]; to?: [number, number]}> = ({f, at, n = 8, from, to = [410, 290]}) => (
   <g>
     {[...Array(n)].map((_, i) => {
       const t = (f - at - i * 3) / 18;
       if (t < 0 || t > 1) return null;
-      const x = from[0] + (410 - from[0]) * ease(t) + (rnd(i, 3) - 0.5) * 120 * Math.sin(Math.PI * t);
-      const y = from[1] + (290 - from[1]) * ease(t) - 260 * Math.sin(Math.PI * t);
+      const x = from[0] + (to[0] - from[0]) * ease(t) + (rnd(i, 3) - 0.5) * 120 * Math.sin(Math.PI * t);
+      const y = from[1] + (to[1] - from[1]) * ease(t) - 260 * Math.sin(Math.PI * t);
       return <ellipse key={i} cx={x} cy={y} rx={20} ry={20 * Math.abs(Math.cos(f * 0.5 + i))} fill={GOLD} stroke="#B8860B" strokeWidth={4} />;
     })}
   </g>

@@ -30,7 +30,7 @@ const fightKeys: [number, number][] = [[0, 150], [F.charge, 150], [F.charge + 16
   [F.charge2 + 16, 400], [F.jump, 400], [F.jump + 20, 290], [F.walk, 290], [F.walk + 34, 1260]];
 const SLASHES = [F.s1, F.s2, F.s3, F.big];
 // sword swing around impact frame `at`: wind up, strike, recover. Returns undefined when not swinging.
-const swing = (t: number, at: number) => {
+export const swing = (t: number, at: number) => {
   if (t < at - 8 || t > at + 12) return undefined;
   if (t < at) { const u = ease((t - (at - 8)) / 8); return {armF: lerp(-60, -170, u), swordRot: lerp(30, -20, u)}; }
   if (t < at + 4) { const u = easeOut((t - at) / 4); return {armF: lerp(-170, -40, u), swordRot: lerp(-20, 125, u)}; }
@@ -47,7 +47,7 @@ const dragonFight = (t: number): DragonState => {
   return {wake: 1 - ease(progress(t, F.ko, 22)), eye: 1, roar, fire: 0, aim: aimFire + aimFight, hit, ko: progress(t, F.ko + 18, 4)};
 };
 
-const Slash: React.FC<{t: number; at: number; p: [number, number]; big?: boolean}> = ({t, at, p, big}) => {
+export const Slash: React.FC<{t: number; at: number; p: [number, number]; big?: boolean}> = ({t, at, p, big}) => {
   const u = (t - at) / 8;
   if (u < 0 || u > 1) return null;
   const k = big ? 1.5 : 1;
@@ -170,11 +170,11 @@ const passCues = (at: number): Cue[] => [
 // shot 3: the wizard's tower (local frame w)
 // =====================================================================================================
 const ROBE = '#3B4BB0', ROBE_D = '#2C3889', BEARD = '#F4F1EA';
-const Star4: React.FC<{x: number; y: number; r: number; col?: string}> = ({x, y, r, col = GOLD}) => (
+export const Star4: React.FC<{x: number; y: number; r: number; col?: string}> = ({x, y, r, col = GOLD}) => (
   <path d={`M${x} ${y - r} Q${x + r * 0.2} ${y - r * 0.2} ${x + r} ${y} Q${x + r * 0.2} ${y + r * 0.2} ${x} ${y + r} Q${x - r * 0.2} ${y + r * 0.2} ${x - r} ${y} Q${x - r * 0.2} ${y - r * 0.2} ${x} ${y - r} Z`} fill={col} />
 );
 // the old wizard: faces left (toward the hero), origin at his feet
-export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: number; glow?: number; scale?: number; brows?: number}> = ({f, x, mouth = 0, raise = 0, glow = 0, scale = 1, brows = 0}) => {
+export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: number; glow?: number; scale?: number; brows?: number; angry?: number; glowCol?: string}> = ({f, x, mouth = 0, raise = 0, glow = 0, scale = 1, brows = 0, angry = 0, glowCol = '#B98CFF'}) => {
   const br = Math.sin(f / 9);
   const blink = f % 97 > 93 ? 0.15 : 1;
   const sy = -46 * ease(raise); // staff lifts when he makes a point
@@ -199,8 +199,8 @@ export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: num
         <rect x={-9} y={-500} width={18} height={500} rx={8} fill="#7A4E2A" {...OL} strokeWidth={5} />
         <path d="M0 -500 Q-6 -560 30 -566 Q62 -566 58 -530" fill="none" stroke={NAVY} strokeWidth={22} strokeLinecap="round" />
         <path d="M0 -500 Q-6 -560 30 -566 Q62 -566 58 -530" fill="none" stroke="#7A4E2A" strokeWidth={13} strokeLinecap="round" />
-        <circle cx={26} cy={-528} r={60 + 40 * glow} fill="#B98CFF" opacity={0.35 + 0.45 * glow + 0.1 * Math.sin(f / 5)} filter="url(#blur)" />
-        <circle cx={26} cy={-528} r={21} fill="#C9A2FF" {...OL} strokeWidth={5} />
+        <circle cx={26} cy={-528} r={60 + 40 * glow} fill={glowCol} opacity={0.35 + 0.45 * glow + 0.1 * Math.sin(f / 5)} filter="url(#blur)" />
+        <circle cx={26} cy={-528} r={21} fill={angry > 0.5 ? "#FF6B6B" : "#C9A2FF"} {...OL} strokeWidth={5} />
         <circle cx={19} cy={-535} r={7} fill="#fff" opacity={0.8} />
       </g>
       {/* head (tilts a touch as he talks) */}
@@ -211,7 +211,7 @@ export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: num
         {[-64, -24].map((ex) => (
           <g key={ex}>
             <ellipse cx={ex} cy={-384} rx={9} ry={11 * blink} fill="#fff" {...OL} strokeWidth={3} />
-            {blink > 0.5 ? <circle cx={ex - 3} cy={-382} r={5} fill={NAVY} /> : null}
+            {blink > 0.5 ? <circle cx={ex - 3} cy={-382} r={5 + 1.5 * angry} fill={angry > 0.5 ? '#D91E1E' : NAVY} /> : null}
           </g>
         ))}
         <path d="M-62 -364 Q-84 -300 -66 -262 Q-74 -222 -44 -204 Q-36 -172 -16 -160 Q2 -182 16 -204 Q42 -232 34 -272 Q48 -310 40 -346 Q0 -326 -62 -364 Z" fill={BEARD} {...OL} />
@@ -220,12 +220,20 @@ export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: num
         <path d="M-36 -346 Q-66 -352 -78 -330 Q-58 -338 -36 -334 Z" fill={BEARD} {...OL} strokeWidth={4} />
         <path d="M-36 -346 Q-6 -352 6 -332 Q-14 -338 -36 -334 Z" fill={BEARD} {...OL} strokeWidth={4} />
         <ellipse cx={-50} cy={-358} rx={17} ry={14} fill="#F0B48E" {...OL} strokeWidth={4} />
-        {[-64, -24].map((ex) => (
-          <g key={ex}>
-            <path d={`M${ex - 16} ${-398 - brows * 6} q16 ${-12 - brows * 8} 32 0`} fill="none" stroke={NAVY} strokeWidth={19} strokeLinecap="round" />
-            <path d={`M${ex - 16} ${-398 - brows * 6} q16 ${-12 - brows * 8} 32 0`} fill="none" stroke={BEARD} strokeWidth={11} strokeLinecap="round" />
-          </g>
-        ))}
+        {[-64, -24].map((ex) => {
+          // angry: brows slant down toward the nose (inner ends low)
+          const inner = ex < -44 ? 1 : -1, a = 12 * angry;
+          const d = angry > 0.02
+            ? `M${ex - 16} ${-398 - brows * 6 - a * inner} q16 ${-6 * (1 - angry)} 32 ${2 * a * inner}`
+            : `M${ex - 16} ${-398 - brows * 6} q16 ${-12 - brows * 8} 32 0`;
+          return (
+            <g key={ex}>
+              <path d={d} fill="none" stroke={NAVY} strokeWidth={19} strokeLinecap="round" />
+              <path d={d} fill="none" stroke={BEARD} strokeWidth={11} strokeLinecap="round" />
+            </g>
+          );
+        })}
+        {angry > 0 ? <circle cx={0} cy={-370} r={56} fill="#C0182B" opacity={0.28 * angry} /> : null}
         {/* hat */}
         <path d="M-60 -418 Q-40 -520 -12 -600 Q8 -652 60 -662 Q92 -652 104 -618 Q72 -632 50 -604 Q36 -524 62 -418 Z" fill={ROBE} {...OL} />
         <path d="M-56 -440 Q2 -456 58 -440 L60 -418 Q0 -432 -60 -418 Z" fill={GOLD} {...OL} strokeWidth={4} />
@@ -240,7 +248,7 @@ export const Wizard: React.FC<{f: number; x: number; mouth?: number; raise?: num
   );
 };
 
-const WizardRoom: React.FC<{f: number; ball: number}> = ({f, ball}) => (
+export const WizardRoom: React.FC<{f: number; ball: number}> = ({f, ball}) => (
   <g>
     <defs>
       <linearGradient id="wzWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C1638" /><stop offset="1" stopColor="#352B5E" /></linearGradient>
@@ -396,7 +404,7 @@ const Vision: React.FC<{w: number; f: number; aAt: number; bAt: number; end: num
 };
 
 const W = {enter: 0, l1: 22, l2: 86, visA: 94, l3: 198, visB: 206, zap: 232, l1end: 82, visEnd: 300, think: 304, choice: 328, len: 452};
-const WIZ_X = 860, HERO_X = 270;
+export const WIZ_X = 860, HERO_X = 270;
 const wizLines: Line[] = [
   {at: W.l1, text: 'A dragon slayer! At last...', x: 800, bx: 440, y: 770, size: 58, until: W.l1end},
   {at: W.l2, text: 'The princess is locked at the top of the castle.', x: 800, bx: 440, y: 770, size: 58, until: W.l3 - 2},

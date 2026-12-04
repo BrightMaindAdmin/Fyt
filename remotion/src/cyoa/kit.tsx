@@ -108,7 +108,27 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
 };
 
 // ---------- HUD (live): health, level, coins, gear, run + chapter
-export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number};
+// shield: magic shield points (bar under HP, max shieldMax); gadgetIcon: what fills the GADGET slot;
+// gadgetFull: 0..1 flashes the slot red with "FULL"; run: overrides the RUN counter
+export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number;
+  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: 'amulet' | 'key'; gadgetFull?: number; run?: number};
+export const AMULET_BLUE = '#3FA9FF';
+// gadget icons in a 24x24 box
+export const GadgetIcon: React.FC<{kind: 'amulet' | 'key'; f?: number}> = ({kind, f = 0}) => kind === 'amulet' ? (
+  <g>
+    <path d="M6 3 Q12 9 18 3" fill="none" stroke={GOLD} strokeWidth={1.6} strokeLinecap="round" />
+    <path d="M12 8 L17.5 13.5 L12 21 L6.5 13.5 Z" fill={AMULET_BLUE} stroke={NAVY} strokeWidth={1.3} strokeLinejoin="round" />
+    <path d="M12 8 L17.5 13.5 L12 21 L6.5 13.5 Z" fill="none" stroke={GOLD} strokeWidth={0.7} strokeLinejoin="round" transform="translate(12 14.5) scale(0.7) translate(-12 -14.5)" />
+    <path d="M10.4 11.8 q1.6 -1.4 3.2 0" fill="none" stroke="#fff" strokeWidth={0.9} strokeLinecap="round" opacity={0.6 + 0.4 * Math.sin(f / 6)} />
+  </g>
+) : (
+  <g transform="rotate(-40 12 12)">
+    <circle cx={12} cy={5.5} r={3.8} fill="#EDE6D3" stroke={NAVY} strokeWidth={1.3} />
+    <circle cx={10.6} cy={4.8} r={0.9} fill={NAVY} /><circle cx={13.4} cy={4.8} r={0.9} fill={NAVY} />
+    <rect x={10.9} y={9} width={2.2} height={11} rx={1} fill="#EDE6D3" stroke={NAVY} strokeWidth={1.1} />
+    <path d="M13 16 h3 v1.8 h-3 M13 18.6 h2.2 v1.6 h-2.2" fill="#EDE6D3" stroke={NAVY} strokeWidth={0.9} />
+  </g>
+);
 const Panel: React.FC<{style: React.CSSProperties; children: React.ReactNode}> = ({style, children}) => (
   <div style={{position: 'absolute', background: 'rgba(31,35,64,0.82)', border: '5px solid #FFFFFF', borderRadius: 22, boxShadow: `0 8px 0 ${NAVY}`, ...style}}>{children}</div>
 );
@@ -140,6 +160,21 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
             ))}
           </div>
         </div>
+        {s.shield !== undefined && (s.shieldMax ?? 30) > 0 ? (() => {
+          const sm = s.shieldMax ?? 30, sh = Math.max(0, s.shield), hit = clamp01(s.shieldHit ?? 0);
+          return (
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 10, transform: `translateX(${Math.sin(f * 3) * 8 * hit}px)`}}>
+              <svg width={58} height={58} viewBox="0 0 24 24">
+                <path d="M12 3 L19 6 L19 12 C19 16 16 19 12 21 C8 19 5 16 5 12 L5 6 Z" fill={AMULET_BLUE} stroke="#fff" strokeWidth={2} strokeLinejoin="round" />
+              </svg>
+              <div style={{flex: 1, height: 30, padding: 5, background: '#0E1028', borderRadius: 10, position: 'relative'}}>
+                <div style={{width: `${(100 * sh) / sm}%`, height: '100%', borderRadius: 6, background: `linear-gradient(#BDE6FF, ${AMULET_BLUE})`,
+                  boxShadow: `0 0 ${12 + 18 * hit}px ${hit > 0 ? '#FFFFFF' : AMULET_BLUE}`}} />
+              </div>
+              <span style={{...txt(32, '#BDE6FF', 6), width: 46, textAlign: 'right'}}>{Math.round(sh)}</span>
+            </div>
+          );
+        })() : null}
         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12}}>
           <span style={{...txt(40, GOLD, 7), display: 'inline-block', transform: `scale(${1 + 0.6 * Math.sin(Math.PI * clamp01(s.levelUp ?? 0))})`}}>LV {s.level ?? 1}</span>
           <span style={txt(34, '#FFFFFF', 6)}>{Math.round(s.hp)}/100</span>
@@ -153,24 +188,33 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
         {SLOTS.map(([key, name, empty, filled]) => {
           const v = (s[key] as number | undefined) ?? 0; // 0 = empty, 0..1 = popping in, 1 = owned
           const sc = v > 0 ? pop(v * 8, 0, 8) : 1;
+          const full = key === 'gadget' ? clamp01(s.gadgetFull ?? 0) : 0;
+          const ring = full > 0 ? (Math.sin(f / 3) > 0 ? RED : '#FF9A9A') : GOLD;
           return (
-            <div key={name} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+            <div key={name} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, position: 'relative'}}>
               <div style={{width: 96, height: 96, borderRadius: 16, background: v > 0 ? '#3A3270' : '#0E1028',
-                border: v > 0 ? `4px solid ${GOLD}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8}px ${GOLD}` : 'none', transform: `scale(${sc})`}}>
-                <svg width={58} height={58} viewBox="0 0 24 24">
+                border: v > 0 ? `4px solid ${ring}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8 + 20 * full}px ${ring}` : 'none',
+                transform: `scale(${sc}) translateX(${Math.sin(f * 2.4) * 6 * full}px)`}}>
+                <svg width={key === 'gadget' && s.gadgetIcon ? 76 : 58} height={key === 'gadget' && s.gadgetIcon ? 76 : 58} viewBox="0 0 24 24">
                   {v > 0
-                    ? <path d={filled} fill={key === 'weapon' ? '#E8EEF6' : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
+                    ? key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
+                      : <path d={filled} fill={key === 'weapon' ? '#E8EEF6' : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
                     : <path d={empty} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={2} strokeLinejoin="round" />}
                 </svg>
               </div>
+              {full > 0 ? (
+                <div style={{position: 'absolute', top: 30, left: -20, right: -20, display: 'flex', justifyContent: 'center', transform: `rotate(-12deg) scale(${pop(full * 8, 0, 8)})`}}>
+                  <span style={{...txt(34, '#FFFFFF', 6), background: RED, border: '4px solid #fff', borderRadius: 12, padding: '4px 10px'}}>FULL</span>
+                </div>
+              ) : null}
               <span style={{fontFamily: 'Lilita One', fontSize: 22, color: v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{name}</span>
             </div>
           );
         })}
       </Panel>
       <div style={{position: 'absolute', top: 400, width: '100%', display: 'flex', justifyContent: 'center', gap: 16, opacity: k}}>
-        <span style={{...txt(40, '#FFFFFF', 7), background: GOLD, border: '4px solid #fff', borderRadius: 40, padding: '8px 26px', boxShadow: `0 6px 0 ${NAVY}`}}>RUN #{RUN}</span>
+        <span style={{...txt(40, '#FFFFFF', 7), background: GOLD, border: '4px solid #fff', borderRadius: 40, padding: '8px 26px', boxShadow: `0 6px 0 ${NAVY}`}}>RUN #{s.run ?? RUN}</span>
         <span style={{...txt(40, '#FFFFFF', 7), background: 'rgba(31,35,64,0.82)', border: '4px solid #fff', borderRadius: 40, padding: '8px 26px'}}>{s.chapter}</span>
       </div>
     </>
@@ -233,18 +277,18 @@ export const Floater: React.FC<{f: number; at: number; text: string; x: number; 
 };
 
 // ---------- the vote
-export const Choice: React.FC<{f: number; at: number; a: [string, string]; b: [string, string]; y?: number}> = ({f, at, a, b, y = 1330}) => {
+export const Choice: React.FC<{f: number; at: number; a: [string, string]; b: [string, string]; y?: number; size?: number}> = ({f, at, a, b, y = 1330, size = 96}) => {
   if (f < at) return null;
   const p1 = pop(f, at, 7), p2 = pop(f, at + 4, 7), p3 = pop(f, at + 12, 7);
   const pulse = (side: number) => 1 + 0.05 * Math.max(0, side * Math.sin((f - at) / 9));
   const btn = ([label, col]: [string, string], s: number, p: number) => (
-    <div style={{transform: `scale(${s * p})`, background: col, border: '7px solid #fff', borderRadius: 30, padding: '14px 40px', boxShadow: `0 12px 0 ${NAVY}`}}>
-      <span style={txt(96, '#FFFFFF', 12)}>{label}</span>
+    <div style={{transform: `scale(${s * p})`, background: col, border: '7px solid #fff', borderRadius: 30, padding: `14px ${size < 96 ? 26 : 40}px`, boxShadow: `0 12px 0 ${NAVY}`}}>
+      <span style={txt(size, '#FFFFFF', Math.round(size / 8))}>{label}</span>
     </div>
   );
   return (
     <div style={{position: 'absolute', top: y, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 26}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: size < 96 ? 16 : 26}}>
         {btn(a, p1, pulse(1))}
         <span style={{...txt(60, '#FFFFFF', 9), transform: `scale(${p1})`}}>or</span>
         {btn(b, p2, pulse(-1))}

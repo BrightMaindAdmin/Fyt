@@ -13,23 +13,23 @@ Vote closes: **Sat 5 Dec 2026, 8pm UK**.
 2. Cover: pick the last frame (ACCEPT or REFUSE), or upload `cover.png`.
 3. Caption (paste):
    ```
-   You chose FIGHT. Bare hands vs a dragon went... about how you'd expect 🔥 Now a wizard wants a favour. ACCEPT or REFUSE? Comment to choose 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
+   You chose FIGHT. No sword. No armour. Just fists vs a dragon 🐉 Watch to the end, then YOU decide what he does next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
 4. Settings: comments **on**, Duet/Stitch **on**, "AI-generated content" label **off**.
 5. Post, then add this comment and **pin** it:
    ```
-   📜 Episode 3: comment ACCEPT or REFUSE. Most votes by Saturday 8pm UK decides. Ties go to the first vote. YouTube votes count too. He's on 10 HP 😬
+   📜 Episode 3: comment ACCEPT or REFUSE. Most votes by Saturday 8pm UK decides. Ties go to the first vote. YouTube votes count too. (Comment once you've watched to the end 👀)
    ```
 
 ## YouTube Shorts
 1. **+** → **Upload a video** → `comment-quest-03.mp4`.
 2. Title (paste):
    ```
-   He punched a dragon. It did not go well 🐉🔥 #shorts
+   You told him to FIGHT a dragon with his bare hands 🐉 #shorts
    ```
 3. Description (paste):
    ```
-   Episode 3 of Comment Quest. You chose FIGHT. Now the wizard has a quest: rescue the princess for the Wand of Thor. Comment ACCEPT or REFUSE: most votes by Saturday 8pm UK decides. Ties go to the first vote. TikTok votes count too.
+   Episode 3 of Comment Quest. You chose FIGHT. Watch to the end, then comment your choice: most votes by Saturday 8pm UK decides. Ties go to the first vote. TikTok votes count too.
    #commentquest #choices #game
    ```
 4. Audience: **No, it's not made for kids.** Visibility: Public.

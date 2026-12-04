@@ -224,7 +224,8 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
 // ---------- speech bubbles: typed at CPS, babble while typing
 export const CPS = 22;
 // x = speaker (tail points there); bx = bubble centre if different; y = bubble bottom for this line
-export type Line = {at: number; text: string; x: number; until?: number; think?: boolean; bx?: number; y?: number; size?: number};
+// right: pin the bubble's right edge at this x (it grows leftward), so the tail always sits under the bubble at x
+export type Line = {at: number; text: string; x: number; until?: number; think?: boolean; bx?: number; y?: number; size?: number; right?: number};
 const tint = (w: string) => (/^red/i.test(w) ? RED : /^blue/i.test(w) ? BLUE : NAVY);
 export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, lines, y = 780}) => {
   const cur = [...lines].reverse().find((l) => f >= l.at);
@@ -233,8 +234,10 @@ export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, li
   const s = pop(f, cur.at, 5);
   let used = 0;
   return (
-    <div style={{position: 'absolute', left: (cur.bx ?? cur.x) - 420, width: 840, bottom: 1920 - (cur.y ?? y), display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-      <div style={{transform: `scale(${s})`, transformOrigin: '50% 100%', background: '#fff', border: `7px solid ${NAVY}`, borderRadius: cur.think ? 90 : 46,
+    <div style={cur.right !== undefined
+      ? {position: 'absolute', right: 1080 - cur.right, width: 840, bottom: 1920 - (cur.y ?? y), display: 'flex', flexDirection: 'column', alignItems: 'flex-end'}
+      : {position: 'absolute', left: (cur.bx ?? cur.x) - 420, width: 840, bottom: 1920 - (cur.y ?? y), display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{transform: `scale(${s})`, transformOrigin: cur.right !== undefined ? `calc(100% - ${cur.right - cur.x}px) 100%` : '50% 100%', background: '#fff', border: `7px solid ${NAVY}`, borderRadius: cur.think ? 90 : 46,
         padding: '22px 40px', boxShadow: `0 10px 0 ${NAVY}`, maxWidth: 760, textAlign: 'center', fontFamily: 'Lilita One', fontSize: cur.size ?? 78, lineHeight: 1.08}}>
         {cur.text.split(' ').map((w, i) => {
           const vis = Math.max(0, Math.min(w.length, shown - used)); used += w.length + 1;
@@ -243,7 +246,7 @@ export const Bubbles: React.FC<{f: number; lines: Line[]; y?: number}> = ({f, li
       </div>
       {cur.think
         ? <svg width={120} height={70} style={{transform: `scale(${s})`}}><circle cx={70} cy={16} r={13} fill="#fff" stroke={NAVY} strokeWidth={5} /><circle cx={52} cy={50} r={8} fill="#fff" stroke={NAVY} strokeWidth={5} /></svg>
-        : <svg width={80} height={56} style={{marginTop: -7, transform: `translateX(${cur.x - (cur.bx ?? cur.x)}px) scale(${s})`}}><path d="M10 0 L40 52 L64 0" fill="#fff" stroke={NAVY} strokeWidth={7} strokeLinejoin="round" /><rect x={14} y={0} width={46} height={7} fill="#fff" /></svg>}
+        : <svg width={80} height={56} style={cur.right !== undefined ? {marginTop: -7, marginRight: cur.right - cur.x - 40, transform: `scale(${s})`} : {marginTop: -7, transform: `translateX(${cur.x - (cur.bx ?? cur.x)}px) scale(${s})`}}><path d="M10 0 L40 52 L64 0" fill="#fff" stroke={NAVY} strokeWidth={7} strokeLinejoin="round" /><rect x={14} y={0} width={46} height={7} fill="#fff" /></svg>}
     </div>
   );
 };

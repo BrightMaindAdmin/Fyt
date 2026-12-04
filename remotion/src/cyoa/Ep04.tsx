@@ -256,9 +256,9 @@ const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = (
 // =====================================================================================================
 const WZ = {heal: 36, healHp: 44, lvl: 68, shield: 92, shieldUp: 100, amulet: 124, amHero: 150, amFly: 206, amSlot: 220, tele: 254, flash: 286, len: 292};
 const giftLines: Line[] = [
-  {at: 2, text: 'Splendid! SPLENDID!', x: 800, bx: 440, y: 770, size: 58, until: 44},
-  {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 800, bx: 440, y: 770, size: 58, until: WZ.amFly + 14},
-  {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 800, bx: 440, y: 770, size: 58, until: WZ.flash},
+  {at: 2, text: 'Splendid! SPLENDID!', x: 812, right: 1040, y: 770, size: 58, until: 44},
+  {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 812, right: 1040, y: 770, size: 58, until: WZ.amFly + 14},
+  {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 812, right: 1040, y: 770, size: 58, until: WZ.flash},
 ];
 const SLOT: [number, number] = [971, 217]; // GADGET slot centre on screen
 const amuletPos = (w: number, f: number): [number, number, number, number] | null => { // x, y, scale, rot
@@ -548,10 +548,10 @@ export const CQ04Accept: React.FC = () => {
 // =====================================================================================================
 // REFUSE: the wizard is furious -> zap -> GAME OVER -> RUN #2 (local frame r)
 // =====================================================================================================
-const R = {h1: 54, l2: 86, raise: 92, zap: 114, zapEnd: 136, fall: 142, ghost: 150, over: 164, run: 228, len: 330};
+const R = {h1: 54, l2: 86, raise: 92, zap: 114, zapEnd: 136, fall: 142, ghost: 150, over: 164, run: 216, pick: 252, choice: 262, len: 430};
 const refuseWiz: Line[] = [
-  {at: 2, text: 'You dare REFUSE me?!', x: 800, bx: 440, y: 770, size: 58, until: 50},
-  {at: R.l2, text: 'Then be GONE!', x: 800, bx: 440, y: 770, size: 66, until: R.zap + 4},
+  {at: 2, text: 'You dare REFUSE me?!', x: 812, right: 1040, y: 770, size: 58, until: 50},
+  {at: R.l2, text: 'Then be GONE!', x: 812, right: 1040, y: 770, size: 66, until: R.zap + 4},
 ];
 const refuseHero: Line[] = [{at: R.h1, text: '...yes?', x: HERO_X, until: R.l2 - 2}];
 const bolt = (from: [number, number], to: [number, number], seed: number) => {
@@ -569,7 +569,7 @@ const GameOver: React.FC<{r: number}> = ({r}) => {
   return (
     <>
       <AbsoluteFill style={{background: '#0A0614', opacity: 0.62 * ease(progress(r, R.over, 14))}} />
-      <div style={{position: 'absolute', top: 640, width: '100%', display: 'flex', justifyContent: 'center', gap: 4}}>
+      <div style={{position: 'absolute', top: 540, width: '100%', display: 'flex', justifyContent: 'center', gap: 4}}>
         {letters.map((ch, i) => {
           const at = R.over + 4 + i * 3, u = progress(r, at, 10);
           const y = -500 * (1 - easeOut(u)) + (u >= 1 ? Math.sin((r - at) / 6 + i) * 6 : 0);
@@ -578,14 +578,19 @@ const GameOver: React.FC<{r: number}> = ({r}) => {
         })}
       </div>
       {r >= R.run ? (
-        <div style={{position: 'absolute', top: 1340, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30}}>
+        <div style={{position: 'absolute', top: 780, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
           <div style={{transform: `scale(${pop(r, R.run, 8) * (1 + 0.04 * Math.sin(r / 6))}) rotate(-3deg)`, background: GOLD, border: '8px solid #fff', borderRadius: 40, padding: '14px 54px', boxShadow: `0 12px 0 ${NAVY}`}}>
             <span style={txt(120, '#FFFFFF', 14)}>RUN #2</span>
           </div>
           <span style={{...txt(56, '#FFFFFF', 9), transform: `scale(${pop(r, R.run + 14, 8)})`}}>Same hero. New adventure.</span>
-          <span style={{...txt(48, GOLD, 8), transform: `scale(${pop(r, R.run + 30, 8)})`}}>Next episode ⬇</span>
         </div>
       ) : null}
+      {r >= R.pick ? (
+        <div style={{position: 'absolute', top: 1180, width: '100%', textAlign: 'center', transform: `scale(${pop(r, R.pick, 8)}) rotate(${Math.sin(r / 10) * 1.5}deg)`}}>
+          <span style={txt(64, GOLD, 10)}>PICK HIS NEXT ADVENTURE</span>
+        </div>
+      ) : null}
+      <Choice f={r} at={R.choice} a={['COWBOY', '#D9822B']} b={['OUTER SPACE', '#6A3FB8']} y={1290} size={80} />
     </>
   );
 };
@@ -625,7 +630,7 @@ const RefuseShot: React.FC<{r: number; f: number}> = ({r, f}) => {
         <Smoke t={r} at={R.zapEnd - 4} x={HERO_X + 150} />
         {/* his ghost floats up */}
         {r >= R.ghost ? (() => {
-          const u = progress(r, R.ghost, 150);
+          const u = progress(r, R.ghost, 300);
           return (
             <g transform={`translate(${HERO_X + 200 + Math.sin(r / 9) * 30} ${GROUND - 80 - 700 * u})`} opacity={0.75 * Math.min(1, (r - R.ghost) / 10)}>
               <path d="M-50 0 Q-60 -120 0 -130 Q60 -120 50 0 L34 -14 L18 0 L0 -14 L-18 0 L-34 -14 Z" fill="#F2F4FF" {...OL} strokeWidth={5} />
@@ -659,7 +664,8 @@ export const CQ04Refuse: React.FC = () => {
     [60, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
     [R.zap, SFX('zap'), 0.9], [R.zap + 2, SFX('hurt'), 0.7], [R.zap + 10, SFX('zap'), 0.5], [R.fall + 10, SFX('thud'), 0.8],
     [R.ghost, TT('sparkle'), 0.3], [R.over + 2, SFX('gameover'), 0.9], [R.run, SFX('levelup'), 0.5], [R.run + 1, TT('pop'), 0.7],
-    [R.run + 14, TT('pop'), 0.5], [R.run + 30, TT('pop'), 0.5],
+    [R.run + 14, TT('pop'), 0.5], [R.pick, TT('pop'), 0.6],
+    [R.choice, TT('whoosh'), 0.5], [R.choice + 1, TT('pop'), 0.7], [R.choice + 5, TT('pop'), 0.7], [R.choice + 12, TT('sparkle'), 0.4],
   ];
   return (
     <AbsoluteFill style={{background: NAVY}}>

@@ -11,6 +11,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 - Build: `remotion/src/cyoa/`, render with `cyoa/tools/render.sh <comp> <out.mp4>` (lands -14 LUFS).
 
 ## Rules (Stefan, 2 Dec 2026)
+- Ties: the option with the first comment wins (used on ep 2).
 - Death: the run restarts with the SAME hero in a NEW place with new routes. HUD run counter goes up.
 - Early mistakes cost HP, not life.
 
@@ -26,7 +27,8 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 | Ep | Choice | Deadline | Result |
 |---|---|---|---|
 | 1 | red / blue | closed early by Stefan, Thu 3 Dec 8pm | BLUE 2-0 (1 TikTok, 1 YouTube) |
-| 2 | fight / run (bare hands) | Fri 4 Dec 2026, 8pm UK | (posted Thu 3 Dec 8pm, pack: cyoa/02-blue/post) |
+| 2 | fight / run (bare hands) | Fri 4 Dec 2026, 8pm UK | FIGHT (tie 1-1, first vote breaks ties) |
+| 3 | accept / refuse | Sat 5 Dec 2026, 8pm UK | (posted Fri 4 Dec 8pm, pack: cyoa/03-wizard/post) |
 
 ## Episode 2 (built 3 Dec 2026, both versions ready before the vote closes)
 - `cq02-red` (24.7 s): red door → treasure room (sword from a stone, armour from a stand, +50 gold) → "Now... the blue door." →

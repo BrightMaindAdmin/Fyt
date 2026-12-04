@@ -48,7 +48,7 @@ export const skelArm = (t: number, at: number) => {
   if (t < at + 3) return lerp(-140, 82, easeOut((t - (at - 2)) / 5));
   return lerp(82, 30, ease((t - at - 3) / 11));
 };
-export const Skeleton: React.FC<{f: number; x: number; s: SkelState; helmet?: boolean; face?: number; seed?: number; tint?: string}> = ({f, x, s, helmet = false, face = -1, seed = 1, tint}) => {
+export const Skeleton: React.FC<{f: number; x: number; s: SkelState; helmet?: boolean; horns?: boolean; face?: number; seed?: number; tint?: string}> = ({f, x, s, helmet = false, horns = false, face = -1, seed = 1, tint}) => {
   const sc = clamp01(s.scatter ?? 0);
   const ph = f * 0.55;
   const swingL = s.walk ? Math.sin(ph) * 24 : 0;
@@ -106,7 +106,8 @@ export const Skeleton: React.FC<{f: number; x: number; s: SkelState; helmet?: bo
   const hOff = s.helmetOff ?? [0, 0, 0];
   const helmetNode = helmet ? (
     <g transform={`translate(${skullOff[0] + hOff[0]} ${skullOff[1] + hOff[1]}) rotate(${hOff[2]} 0 -360)`}>
-      <path d="M-54 -350 Q-54 -404 -4 -406 Q46 -404 46 -350 Z" fill="#8D97A8" {...OL} />
+      {horns ? [-1, 1].map((k) => <path key={k} d={`M${-4 + k * 40} -384 Q${-4 + k * 86} -400 ${-4 + k * 78} -456 Q${-4 + k * 66} -414 ${-4 + k * 26} -398 Z`} fill="#F4EBD0" {...OL} strokeWidth={5} />) : null}
+      <path d="M-54 -350 Q-54 -404 -4 -406 Q46 -404 46 -350 Z" fill={horns ? '#5E6676' : '#8D97A8'} {...OL} />
       <rect x={-58} y={-358} width={110} height={16} rx={6} fill="#6E7788" {...OL} strokeWidth={5} />
       <path d="M-4 -406 l0 -26" stroke={NAVY} strokeWidth={9} strokeLinecap="round" /><path d="M-4 -406 l0 -26" stroke="#8D97A8" strokeWidth={4} strokeLinecap="round" />
       <path d="M14 -396 q8 10 2 22" fill="none" stroke="#5E6676" strokeWidth={4} />
@@ -139,7 +140,7 @@ export const Skeleton: React.FC<{f: number; x: number; s: SkelState; helmet?: bo
         {part(1, [0, -230], [6, -40, 92], ribs)}
         {part(4, [-14, -150], [-30, -14, -84], leg(-14, -swingL))}
         {part(0, [0, -330], [-58, -40, -70], skullNode)}
-        {helmet ? part(7, [0, -370], [118, -24, 160], helmetNode) : null}
+        {helmet ? part(7, [0, -370], [118, -34, 0], helmetNode) : null}
         {part(6, [-34, -268], [-120, -16, -95], armNode(-34, arm, true))}
       </g>
     </g>
@@ -253,9 +254,9 @@ const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = (
 // =====================================================================================================
 // ACCEPT shot 1: the wizard's gifts (local frame w)
 // =====================================================================================================
-const WZ = {heal: 40, healHp: 50, lvl: 86, shield: 124, shieldUp: 134, amulet: 170, amHero: 200, amFly: 240, amSlot: 256, tele: 282, flash: 312, len: 320};
+const WZ = {heal: 36, healHp: 44, lvl: 68, shield: 92, shieldUp: 100, amulet: 124, amHero: 150, amFly: 206, amSlot: 220, tele: 254, flash: 286, len: 292};
 const giftLines: Line[] = [
-  {at: 2, text: 'Splendid! SPLENDID!', x: 800, bx: 440, y: 770, size: 58, until: 40},
+  {at: 2, text: 'Splendid! SPLENDID!', x: 800, bx: 440, y: 770, size: 58, until: 44},
   {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 800, bx: 440, y: 770, size: 58, until: WZ.amFly + 14},
   {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 800, bx: 440, y: 770, size: 58, until: WZ.flash},
 ];
@@ -339,24 +340,27 @@ const giftCues = (at: number): Cue[] => [
 ];
 
 // =====================================================================================================
-// ACCEPT shot 2: the castle hall, two skeletons (local frame c)
+// ACCEPT shot 2: the castle hall, three skeletons (local frame c). A drops gold, B is tougher (blocks), C (horned) drops the key.
 // =====================================================================================================
-const E = {land: 12, look1: 18, look2: 30, twitch: 24, asm: 40, eyes: 64, shock: 44, aWalk: 74, aAt: 92,
-  aStrike1: 104, hSlash1: 120, aStrike2: 138, hSlash2: 154, hSlash3: 168, aDown: 171, coins: 185,
-  bWalk: 200, bAt: 218, hSlash4: 234, bStrike1: 264, bStrike2: 286, jump: 294, big: 306, bDown: 309,
-  keyPop: 330, keyLand: 350, keyFly: 366, full: 386, keyBack: 390, cards: 412, choice: 436, len: 602};
-const A_X = 640, B_X0 = 900, B_X = 700;
-const heroKeys: [number, number][] = [[0, 330], [E.aStrike1 - 14, 330], [E.hSlash1 - 10, 370], [E.aStrike2, 370], [E.aStrike2 + 8, 320], [E.hSlash2 - 12, 320],
-  [E.hSlash2 - 5, 370], [E.aDown + 6, 370], [E.coins + 8, 420], [E.bAt, 420], [E.hSlash4 - 10, 420], [E.hSlash4 - 5, 450],
-  [E.hSlash4 + 3, 450], [E.hSlash4 + 16, 370], [E.bStrike1, 370], [E.bStrike1 + 8, 330], [E.jump, 330], [E.jump + 20, 460]];
-const H_SLASH = [E.hSlash1, E.hSlash2, E.hSlash3, E.hSlash4, E.big];
+const E = {land: 12, look1: 16, look2: 26, twitch: 20, asm: 30, eyes: 54, shock: 36,
+  aWalk: 58, aAt: 72, aStrike1: 80, hSlash1: 92, aStrike2: 104, hSlash2: 116, hSlash3: 128, aDown: 131, coins: 142,
+  bWalk: 136, bAt: 154, hSlash4: 164, bStrike1: 182, hSlash5: 194, hSlash6: 206, bDown: 209,
+  cWalk: 206, cAt: 224, cStrike1: 234, cStrike2: 250, jump: 258, big: 270, cDown: 273,
+  keyPop: 288, keyLand: 306, keyFly: 320, full: 338, keyBack: 342, cards: 362, choice: 384, len: 552};
+const A_X = 640, B_X0 = 850, B_X = 700, C_X0 = 1000, C_X = 760;
+const heroKeys: [number, number][] = [[0, 330], [E.aStrike1 - 14, 330], [E.hSlash1 - 9, 370], [E.aStrike2, 370], [E.aStrike2 + 7, 320], [E.hSlash2 - 10, 320],
+  [E.hSlash2 - 4, 370], [E.aDown + 4, 370], [E.bAt - 4, 430], [E.hSlash4 - 8, 430], [E.hSlash4 - 3, 460], [E.hSlash4 + 3, 460], [E.hSlash4 + 12, 390],
+  [E.bStrike1, 390], [E.bStrike1 + 7, 350], [E.hSlash5 - 9, 350], [E.hSlash5 - 3, 430], [E.bDown + 4, 430], [E.cAt, 490], [E.cStrike2, 490],
+  [E.cStrike2 + 7, 440], [E.jump, 440], [E.jump + 20, 560]];
+const H_SLASH = [E.hSlash1, E.hSlash2, E.hSlash3, E.hSlash4, E.hSlash5, E.hSlash6, E.big];
+const HITS: [number, number, string][] = [[E.aStrike2, 10, '-10 SHIELD'], [E.bStrike1, 8, '-8 SHIELD'], [E.cStrike2, 7, '-7 SHIELD']]; // shield 30 -> 5
 const castleLines: Line[] = [
   {at: E.shock, text: 'Uh oh.', x: 330, until: E.aWalk},
 ];
-const KEY_REST: [number, number] = [760, 900];
+const KEY_REST: [number, number] = [790, 900];
 const keyPos = (c: number, f: number): [number, number, number, number] | null => {
   if (c < E.keyPop) return null;
-  const pile: [number, number] = [B_X, GROUND - 60], land: [number, number] = [560, GROUND - 40];
+  const pile: [number, number] = [C_X, GROUND - 60], land: [number, number] = [690, GROUND - 40];
   if (c < E.keyLand) { const u = progress(c, E.keyPop, E.keyLand - E.keyPop); return [lerp(pile[0], land[0], u), lerp(pile[1], land[1], u) - 300 * Math.sin(Math.PI * u), 0.9, 720 * u]; }
   if (c < E.keyFly) return [land[0], land[1] - 20 * Math.abs(Math.sin((c - E.keyLand) / 3)) * (1 - progress(c, E.keyLand, 12)), 0.9, Math.sin(f / 4) * 6];
   if (c < E.full) { const u = ease(progress(c, E.keyFly, E.full - E.keyFly)); return [lerp(land[0], SLOT[0], u), lerp(land[1], SLOT[1] + 130, u) - 120 * Math.sin(Math.PI * u), 0.9 - 0.2 * u, -20 * u]; }
@@ -413,23 +417,22 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
   const hx = track(c, heroKeys);
   const sw = H_SLASH.map((s) => swing(c, s)).find(Boolean);
   const aArm = skelArm(c, E.aStrike1) ?? skelArm(c, E.aStrike2);
-  const bArm = skelArm(c, E.bStrike1) ?? skelArm(c, E.bStrike2) ?? (c >= E.hSlash4 - 6 && c < E.hSlash4 + 16 ? -60 : undefined);
-  const blocking = (c >= E.aStrike1 - 6 && c < E.aStrike1 + 8) || (c >= E.bStrike2 - 6 && c < E.bStrike2 + 8);
-  const knocked = (at: number) => c >= at && c < at + 10;
+  const bArm = skelArm(c, E.bStrike1) ?? (c >= E.hSlash4 - 6 && c < E.hSlash4 + 14 ? -60 : undefined);
+  const cArm = skelArm(c, E.cStrike1) ?? skelArm(c, E.cStrike2);
+  const blocking = (c >= E.aStrike1 - 6 && c < E.aStrike1 + 8) || (c >= E.cStrike1 - 6 && c < E.cStrike1 + 8);
+  const knocked = HITS.some(([at]) => c >= at && c < at + 10);
   const jumping = c >= E.jump && c < E.jump + 20;
-  const asm = ease(progress(c, E.asm, 24));
-  // A: assembles, walks in, falls apart at aDown (drops gold)
-  const aScatter = c < E.aDown ? 1 - asm : progress(c, E.aDown, 16);
-  const ax = track(c, [[0, A_X + 60], [E.aWalk, A_X + 60], [E.aAt, A_X]]);
-  const bx = track(c, [[0, B_X0], [E.bWalk, B_X0], [E.bAt, B_X]]);
-  const bScatter = c < E.bDown ? 1 - ease(progress(c, E.asm + 8, 24)) : progress(c, E.bDown, 16);
-  const hitA = Math.max(...[E.hSlash1, E.hSlash2].map((s) => Math.max(0, 1 - Math.abs(c - s - 4) / 8)));
-  const hitB = c >= E.hSlash4 && c < E.hSlash4 + 16 ? 0.3 : 0;
+  const asmAt = (k: number) => ease(progress(c, E.asm + k * 6, 22));
+  const down = (at: number) => progress(c, at, 16);
+  const aScatter = c < E.aDown ? 1 - asmAt(0) : down(E.aDown);
+  const bScatter = c < E.bDown ? 1 - asmAt(1) : down(E.bDown);
+  const cScatter = c < E.cDown ? 1 - asmAt(2) : down(E.cDown);
+  const aK: [number, number][] = [[E.aWalk, A_X + 60], [E.aAt, A_X]], bK: [number, number][] = [[E.bWalk, B_X0], [E.bAt, B_X]], cK: [number, number][] = [[E.cWalk, C_X0], [E.cAt, C_X]];
+  const recoil = (hits: number[]) => Math.max(0, ...hits.map((s) => Math.max(0, 1 - Math.abs(c - s - 4) / 8)));
   const twitch = c >= E.twitch && c < E.asm ? 1 : c >= E.choice ? (Math.sin(c / 7) > 0.85 ? 0.5 : 0) : 0;
-  const emo = c < E.land + 6 ? 'wow' : c < E.shock ? 'wow' : c < E.aWalk ? 'shock' : c < E.keyFly ? (knocked(E.aStrike2) || knocked(E.bStrike1) ? 'shock' : 'determined') : c < E.cards ? 'wow' : 'think';
+  const emo = c < E.shock ? 'wow' : c < E.aWalk ? 'shock' : c < E.keyFly ? (knocked ? 'shock' : 'determined') : c < E.cards ? 'wow' : 'think';
   const look = c < E.look1 ? 0 : c < E.look2 ? -1 : c < E.choice ? 1 : (Math.sin((c - E.choice) / 14) > 0 ? 1 : -0.3);
-  const shieldNow = 30 - 10 * ease(progress(c, E.aStrike2 + 1, 8)) - 15 * ease(progress(c, E.bStrike1 + 1, 8));
-  const shake = 10 * pulse(c, E.aStrike2, 10) + 14 * pulse(c, E.bStrike1, 12) + 10 * pulse(c, E.big + 2, 10) + 6 * pulse(c, E.aDown, 10) + 6 * pulse(c, E.bDown, 10);
+  const shake = HITS.reduce((a, [at]) => a + 12 * pulse(c, at, 10), 0) + 10 * pulse(c, E.big + 2, 10) + 6 * (pulse(c, E.aDown, 10) + pulse(c, E.bDown, 10) + pulse(c, E.cDown, 10));
   const appear = progress(c, 2, 12);
   const push = 1 + 0.035 * progress(c, 0, E.len);
   const key = keyPos(c, f);
@@ -439,48 +442,49 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
       <path d="M0 -40 L11 -12 L40 -10 L17 8 L25 38 L0 21 L-25 38 L-17 8 L-40 -10 L-11 -12 Z" fill="#FFF3B0" {...OL} strokeWidth={5} />
     </g>
   ) : null;
+  const helmetFly = (at: number, dir: number): [number, number, number] | undefined => c >= at ? [260 * dir * progress(c, at, 20), -300 * Math.sin(Math.PI * progress(c, at, 20)), 360 * progress(c, at, 20)] : undefined;
+  const chatter = (k: [number, number][]) => c >= k[0][0] && c < k[1][0] ? Math.abs(Math.sin(c / 2)) : undefined;
   const questionMarks = c >= E.cards + 8 ? [0, 1, 2].map((k) => {
     const u = ((c - E.cards - 8 + k * 16) % 48) / 48;
     return <text key={k} x={hx - 40 + k * 40} y={GROUND - 420 - u * 60} fontFamily="Lilita One" fontSize={64} fill="#FFFFFF" stroke={NAVY} strokeWidth={8} paintOrder="stroke" textAnchor="middle" opacity={Math.sin(Math.PI * u)}>?</text>;
   }) : null;
+  const slashAt: [number, number, boolean][] = [[E.hSlash1, A_X, false], [E.hSlash2, A_X, false], [E.hSlash3, A_X, true], [E.hSlash5, B_X, false], [E.hSlash6, B_X, true], [E.big, C_X, true]];
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `translate(${Math.sin(c * 2.1) * shake}px, ${Math.cos(c * 2.7) * shake}px) scale(${push})`, transformOrigin: '540px 1000px'}}>
         <Defs />
         <CastleHall f={f} />
-        <Skeleton f={f} x={bx} helmet seed={2} s={{walk: moving(c, [[E.bWalk, B_X0], [E.bAt, B_X]]), arm: bArm, scatter: bScatter, eyes: progress(c, E.eyes + 4, 8), twitch,
-          hit: hitB, helmetOff: c >= E.bDown ? [260 * progress(c, E.bDown, 20), -300 * Math.sin(Math.PI * progress(c, E.bDown, 20)) + 0, 400 * progress(c, E.bDown, 20)] : undefined,
-          jaw: c >= E.bWalk && c < E.bAt ? Math.abs(Math.sin(c / 2)) : undefined}} />
-        <Skeleton f={f} x={ax} seed={1} s={{walk: moving(c, [[E.aWalk, A_X + 60], [E.aAt, A_X]]), arm: aArm, scatter: aScatter, eyes: c >= E.aDown ? 0 : progress(c, E.eyes, 8), twitch,
-          hit: hitA}} />
+        <Skeleton f={f} x={track(c, [[0, C_X0], ...cK])} helmet horns seed={3} s={{walk: moving(c, cK), arm: cArm, scatter: cScatter, eyes: c >= E.cDown ? 0 : progress(c, E.eyes + 8, 8), twitch,
+          hit: recoil([E.big]), helmetOff: helmetFly(E.cDown, 1), jaw: chatter(cK)}} />
+        <Skeleton f={f} x={track(c, [[0, B_X0], ...bK])} helmet seed={2} s={{walk: moving(c, bK), arm: bArm, scatter: bScatter, eyes: c >= E.bDown ? 0 : progress(c, E.eyes + 4, 8), twitch,
+          hit: Math.max(recoil([E.hSlash5]), c >= E.hSlash4 && c < E.hSlash4 + 14 ? 0.3 : 0), helmetOff: helmetFly(E.bDown, -0.6), jaw: chatter(bK)}} />
+        <Skeleton f={f} x={track(c, [[0, A_X + 60], ...aK])} seed={1} s={{walk: moving(c, aK), arm: aArm, scatter: aScatter, eyes: c >= E.aDown ? 0 : progress(c, E.eyes, 8), twitch,
+          hit: recoil([E.hSlash1, E.hSlash2])}} />
         <LightColumn f={f} x={330} w={120 * (1 - progress(c, 4, 14))} />
         {squash(hx, 0.05 + 0.95 * easeOut(appear), (
           <>
             <Hero f={f} x={hx} look={look} emo={emo} mouth={typing(c, castleLines)} sword={1} armour={1} walk={!jumping && moving(c, heroKeys)}
-              sweat={c >= E.aStrike2 && c < E.hSlash2 || c >= E.bStrike1 && c < E.jump}
+              sweat={knocked || (c >= E.cStrike2 && c < E.jump)}
               armF={sw?.armF ?? (blocking ? -120 : c >= E.cards ? undefined : -60)} swordRot={sw?.swordRot ?? (blocking ? -12 : undefined)}
               jump={heroJump} />
-            <ShieldBubble f={f} x={hx} form={1} hit={Math.max(pulse(c, E.aStrike2, 14), pulse(c, E.bStrike1, 16))} lift={heroJump} />
+            <ShieldBubble f={f} x={hx} form={1} hit={Math.max(...HITS.map(([at]) => pulse(c, at, 14)))} lift={heroJump} />
           </>
         ))}
-        {[E.hSlash1, E.hSlash2, E.hSlash3].map((s, i) => <Slash key={s} t={c} at={s + 2} p={[A_X - 20, GROUND - 280 + i * 20]} big={i === 2} />)}
-        <Slash t={c} at={E.big + 2} p={[B_X - 20, GROUND - 330]} big />
-        {spark(E.aStrike1 + 1, hx + 120)}{spark(E.bStrike2 + 1, hx + 120)}{spark(E.hSlash4 + 2, (hx + B_X) / 2)}
-        <Smoke t={c} at={E.aDown} x={A_X} /><Smoke t={c} at={E.bDown} x={B_X} />
+        {slashAt.map(([s, x, big], i) => <Slash key={s} t={c} at={s + 2} p={[x - 20, GROUND - 290 + (i % 3) * 20]} big={big} />)}
+        {spark(E.aStrike1 + 1, hx + 120)}{spark(E.cStrike1 + 1, hx + 120)}{spark(E.hSlash4 + 2, (hx + B_X) / 2)}
+        <Smoke t={c} at={E.aDown} x={A_X} /><Smoke t={c} at={E.bDown} x={B_X} /><Smoke t={c} at={E.cDown} x={C_X} />
         <CoinFlight f={c} at={E.coins} from={[A_X, GROUND - 60]} to={[410, 358]} />
         {key ? <SkKey x={key[0]} y={key[1]} s={key[2]} r={key[3]} f={f} /> : null}
         {questionMarks}
       </svg>
       <Flash f={c} at={0} col="#FFFFFF" max={0.9} />
       <Flash f={c} at={E.eyes} col="#FF3B3B" max={0.2} />
-      <Flash f={c} at={E.aStrike2 + 1} col={SHIELD_HI} max={0.4} />
-      <Flash f={c} at={E.bStrike1 + 1} col={SHIELD_HI} max={0.5} />
-      {[E.hSlash1, E.hSlash2, E.hSlash3, E.big].map((s, i) => <Flash key={s} f={c} at={s + 3} col="#FFFFFF" max={i >= 2 ? 0.45 : 0.2} />)}
+      {HITS.map(([at]) => <Flash key={at} f={c} at={at + 1} col={SHIELD_HI} max={0.4} />)}
+      {[E.hSlash1, E.hSlash2, E.hSlash3, E.hSlash5, E.hSlash6, E.big].map((s, i) => <Flash key={s} f={c} at={s + 3} col="#FFFFFF" max={[2, 4, 5].includes(i) ? 0.4 : 0.18} />)}
       <Flash f={c} at={E.keyLand} col="#FFF3B0" max={0.3} />
       <Flash f={c} at={E.full} col={RED} max={0.2} />
-      <Floater f={c} at={E.aStrike2 + 2} text="-10 SHIELD" x={600} y={640} col={SHIELD_HI} />
-      <Floater f={c} at={E.bStrike1 + 2} text="-15 SHIELD" x={600} y={640} col={SHIELD_HI} />
-      <Floater f={c} at={E.coins + 8} text="+25 GOLD" x={600} y={700} />
+      {HITS.map(([at, , t]) => <Floater key={at} f={c} at={at + 2} text={t} x={600} y={640} col={SHIELD_HI} />)}
+      <Floater f={c} at={E.coins + 6} text="+25 GOLD" x={330} y={560} />
       <Floater f={c} at={E.keyLand + 2} text="A SKELETON KEY!" x={600} y={690} />
       {c >= E.cards - 6 ? (
         <div style={{position: 'absolute', top: 482, width: '100%', display: 'flex', justifyContent: 'center', transform: `scale(${pop(c, E.cards - 6, 8)}) rotate(${Math.sin(c / 10) * 1.5}deg)`}}>
@@ -496,16 +500,17 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
 };
 const castleCues = (at: number): Cue[] => [
   [at, SFX('teleport'), 0.4], [at + E.land, SFX('thud'), 0.35],
-  [at + E.twitch, SFX('rattle'), 0.6], [at + E.asm, SFX('rattle'), 0.8], [at + E.asm + 10, SFX('rattle'), 0.7], [at + E.eyes, SFX('sting'), 0.5],
+  [at + E.twitch, SFX('rattle'), 0.6], [at + E.asm, SFX('rattle'), 0.8], [at + E.asm + 8, SFX('rattle'), 0.7], [at + E.asm + 16, SFX('rattle'), 0.6], [at + E.eyes, SFX('sting'), 0.5],
   ...babble(castleLines.map((l) => ({...l, at: l.at + at}))),
-  [at + E.aWalk, SFX('rattle'), 0.5],
-  ...[E.aStrike1, E.aStrike2, E.bStrike1, E.bStrike2].map((s) => [at + s - 4, SFX('slash'), 0.5] as Cue),
-  [at + E.aStrike1 + 1, SFX('clank'), 0.7], [at + E.bStrike2 + 1, SFX('clank'), 0.7], [at + E.hSlash4 + 2, SFX('clank'), 0.8],
-  [at + E.aStrike2 + 1, SFX('shieldhit'), 0.8], [at + E.bStrike1 + 1, SFX('shieldhit'), 0.8], [at + E.bStrike1 + 3, SFX('crack'), 0.8],
-  ...[E.hSlash1, E.hSlash2, E.hSlash3, E.big].flatMap((s, i) => [[at + s - 3, SFX('slash'), 0.7], [at + s + 3, SFX('hit'), i >= 2 ? 0.75 : 0.5]] as Cue[]),
-  [at + E.aDown + 2, SFX('collapse'), 0.85],
-  ...[...Array(6).keys()].map((i) => [at + E.coins + 10 + i * 3, SFX('coin'), 0.45] as Cue),
-  [at + E.bWalk, SFX('rattle'), 0.8], [at + E.jump, TT('boing'), 0.35], [at + E.bDown + 2, SFX('collapse'), 0.9], [at + E.bDown + 8, SFX('clank'), 0.5],
+  ...[E.aWalk, E.bWalk, E.cWalk].map((w) => [at + w, SFX('rattle'), 0.6] as Cue),
+  ...[E.aStrike1, E.aStrike2, E.bStrike1, E.cStrike1, E.cStrike2].map((s) => [at + s - 4, SFX('slash'), 0.5] as Cue),
+  [at + E.aStrike1 + 1, SFX('clank'), 0.7], [at + E.cStrike1 + 1, SFX('clank'), 0.7], [at + E.hSlash4 + 2, SFX('clank'), 0.8],
+  ...HITS.map(([s]) => [at + s + 1, SFX('shieldhit'), 0.8] as Cue),
+  ...[E.hSlash1, E.hSlash2, E.hSlash3, E.hSlash5, E.hSlash6, E.big].flatMap((s, i) => [[at + s - 3, SFX('slash'), 0.7], [at + s + 3, SFX('hit'), [2, 4, 5].includes(i) ? 0.75 : 0.5]] as Cue[]),
+  [at + E.hSlash4 - 3, SFX('slash'), 0.7],
+  ...[E.aDown, E.bDown, E.cDown].map((d) => [at + d + 2, SFX('collapse'), 0.85] as Cue), [at + E.bDown + 8, SFX('clank'), 0.4], [at + E.cDown + 8, SFX('clank'), 0.5],
+  ...[...Array(6).keys()].map((i) => [at + E.coins + 8 + i * 3, SFX('coin'), 0.45] as Cue),
+  [at + E.jump, TT('boing'), 0.35],
   [at + E.keyPop, TT('whoosh'), 0.4], [at + E.keyLand - 2, SFX('keydrop'), 0.8], [at + E.keyFly, TT('whoosh'), 0.4],
   [at + E.full, SFX('denied'), 0.6], [at + E.cards - 6, TT('pop'), 0.6], [at + E.cards, TT('pop'), 0.6], [at + E.cards + 5, TT('pop'), 0.6],
   [at + E.cards + 12, SFX('hmm'), 0.6],
@@ -520,11 +525,11 @@ export const CQ04Accept: React.FC = () => {
   const ready = useFont();
   const w = f - SA.gift, c = f - SA.castle;
   const shot = f < SA.castle ? <GiftShot w={w} f={f} /> : <CastleShot c={c} f={f} />;
-  const sh = w < WZ.shieldUp ? undefined : 30 * ease(progress(w, WZ.shieldUp, 14)) - 10 * ease(progress(c, E.aStrike2 + 1, 8)) - 15 * ease(progress(c, E.bStrike1 + 1, 8));
+  const sh = w < WZ.shieldUp ? undefined : 30 * ease(progress(w, WZ.shieldUp, 14)) - HITS.reduce((a, [at, d]) => a + d * ease(progress(c, at + 1, 8)), 0);
   const hud: HudState = {
     hp: 10 + 90 * ease(progress(w, WZ.healHp, 18)), coins: 50 + 25 * ease(progress(c, E.coins + 14, 20)), weapon: 1, armour: 1,
     level: w >= WZ.lvl + 4 ? 3 : 2, levelUp: progress(w, WZ.lvl + 4, 12),
-    shield: sh, shieldHit: Math.max(pulse(c, E.aStrike2, 12), pulse(c, E.bStrike1, 12), pulse(w, WZ.shieldUp, 12)),
+    shield: sh, shieldHit: Math.max(...HITS.map(([at]) => pulse(c, at, 12)), pulse(w, WZ.shieldUp, 12)),
     gadget: w >= WZ.amSlot ? progress(w, WZ.amSlot, 8) : 0, gadgetIcon: 'amulet', gadgetFull: c >= E.full ? progress(c, E.full, 8) : 0,
     chapter: f < SA.castle ? 'CHAPTER 4 · THE GIFTS' : 'CHAPTER 4 · THE CASTLE',
   };

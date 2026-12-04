@@ -1,40 +1,58 @@
-# Comment Quest: episode 3 (FIGHT) post pack. Post Fri 4 Dec 2026, 8pm UK
+# Comment Quest: episode 3 post pack (FIGHT). Post Fri 4 Dec 2026, 8pm UK
 
-Files: `comment-quest-03.mp4` (39.7 s), `cover.png` (the ACCEPT or REFUSE screen).
-Episode 2 vote: FIGHT 1, RUN 1. Tie broken by the first comment (FIGHT), as the rules say.
-Vote closes: **Sat 5 Dec 2026, 8pm UK**.
+**Files:** `comment-quest-03.mp4` (39.7 s) and `cover.png` (the ACCEPT or REFUSE screen).
+**Episode 2 vote:** FIGHT 1, RUN 1. Tie broken by the first comment (FIGHT).
+**Episode 3 vote closes:** Sat 5 Dec 2026, 8pm UK.
 
-## Before posting (1 min)
-- Episode 2 pinned comment, on both platforms: reply "It was a TIE 1-1 ⚔️ First vote breaks ties, so FIGHT wins. Episode 3 is up now"
-- Reply to both voters: the FIGHT voter "Your vote broke the tie ⚔️ Ep 3 is up", the RUN voter "So close! 1-1, first vote won the tie. Ep 3 is up 👀"
+---
 
-## TikTok
-1. Upload `comment-quest-03.mp4`. No extra sound.
-2. Cover: pick the last frame (ACCEPT or REFUSE), or upload `cover.png`.
-3. Caption (paste):
+## 1. TikTok
+1. Upload `comment-quest-03.mp4`. Don't add a sound (the music is in the video).
+2. **Cover:** upload `cover.png`, or pick the last frame (ACCEPT or REFUSE).
+3. **Caption** (paste):
    ```
    You chose FIGHT. Just fists vs a dragon 🐉 Watch to the end, then YOU decide what he does next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
-4. Settings: comments **on**, Duet/Stitch **on**, "AI-generated content" label **off**.
-5. Post, then add this comment and **pin** it:
+4. **Settings:** comments on, Duet/Stitch on, "AI-generated content" label off.
+5. Post, then add this comment and **pin** it (long-press → Pin):
    ```
-   📜 Episode 3: comment ACCEPT or REFUSE. Most votes by Saturday 8pm UK decides. Ties go to the first vote. YouTube votes count too. (Comment once you've watched to the end 👀)
+   📜 Ep 2 was a 1-1 tie, first vote wins ties → FIGHT. Episode 3: comment ACCEPT or REFUSE. Most votes by Saturday 8pm UK decides. YouTube votes count too. (Comment once you've watched to the end 👀)
    ```
 
-## YouTube Shorts
+## 2. YouTube Shorts
 1. **+** → **Upload a video** → `comment-quest-03.mp4`.
-2. Title (paste):
+2. **Thumbnail:** Shorts uploaded from the phone let you pick a frame: choose the ACCEPT or REFUSE frame at the end.
+3. **Title** (paste):
    ```
    You told him to FIGHT a dragon with his bare hands 🐉 #shorts
    ```
-3. Description (paste):
+4. **Description** (paste):
    ```
    Episode 3 of Comment Quest. You chose FIGHT. Watch to the end, then comment your choice: most votes by Saturday 8pm UK decides. Ties go to the first vote. TikTok votes count too.
    #commentquest #choices #game
    ```
-4. Audience: **No, it's not made for kids.** Visibility: Public.
-5. Add and pin the same comment as on TikTok.
+5. **Audience:** No, it's not made for kids. **Visibility:** Public.
+6. Post, then add and **pin** this comment:
+   ```
+   📜 Ep 2 was a 1-1 tie, first vote wins ties → FIGHT. Episode 3: comment ACCEPT or REFUSE. Most votes by Saturday 8pm UK decides. TikTok votes count too. (Comment once you've watched to the end 👀)
+   ```
 
-## While the vote runs
-- Reply to every comment in the first hour. Don't hint at the outcome.
-- Sat 8pm: count ACCEPT vs REFUSE on both platforms. Tie = whichever got the first comment.
+## 3. Straight after posting: replies on episode 2 (both platforms)
+- **Reply to episode 2's pinned comment:**
+  ```
+  It was a TIE 1-1 ⚔️ First vote breaks ties, so FIGHT wins. Episode 3 is up now 👆
+  ```
+- **Reply to the FIGHT voter:**
+  ```
+  Your vote broke the tie ⚔️ Episode 3 is up
+  ```
+- **Reply to the RUN voter:**
+  ```
+  So close, 1-1! First vote took it. Episode 3 is up, your call this time 👀
+  ```
+One reply each. Only reply again if they reply to you.
+
+## 4. While the vote runs
+- Reply to every new comment on episode 3 in the first hour, short and in character ("brave 👀", "the wizard is watching…").
+  Don't hint at what happens next.
+- **Sat 8pm:** count ACCEPT vs REFUSE on both platforms (or send Claude screenshots). A tie goes to the first vote.

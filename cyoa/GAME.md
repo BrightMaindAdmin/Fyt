@@ -66,3 +66,5 @@ Stefan decides the story; Claude builds it. Resume point for any session.
   tower are about 35-40% faster; the fight and the wizard lines keep their pace.
 - Opening (Stefan, 3 Dec): draft 1 "proper scrap" (`Ep03Drafts.tsx` V1): punch, punch, kick, flying headbutt, dragon
   head-bash -30 HP, he charges again, fire -50 HP -> 20 HP, NOPE. Full FIGHT episode now ~39.5 s.
+- Announcer voice from ep 3 on: sample 28 "terminal" (Stefan, 4 Dec): espeak-ng en-us+klatt, speed 180, pitch 55,
+  220 Hz ring-mod warble, highpass 300. Make new lines with the same chain (see cyoa/02/announcer/synth/robot_fight_28.wav).

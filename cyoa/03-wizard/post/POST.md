@@ -13,7 +13,7 @@ Vote closes: **Sat 5 Dec 2026, 8pm UK**.
 2. Cover: pick the last frame (ACCEPT or REFUSE), or upload `cover.png`.
 3. Caption (paste):
    ```
-   You chose FIGHT 🐉 Watch to the end, then YOU decide what he does next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
+   You chose FIGHT. Just fists vs a dragon 🐉 Watch to the end, then YOU decide what he does next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
 4. Settings: comments **on**, Duet/Stitch **on**, "AI-generated content" label **off**.
 5. Post, then add this comment and **pin** it:

@@ -253,9 +253,9 @@ const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = (
 // =====================================================================================================
 // ACCEPT shot 1: the wizard's gifts (local frame w)
 // =====================================================================================================
-const WZ = {heal: 30, healHp: 38, lvl: 64, shield: 92, shieldUp: 100, amulet: 128, amHero: 152, amFly: 180, amSlot: 194, tele: 214, flash: 238, len: 244};
+const WZ = {heal: 40, healHp: 50, lvl: 86, shield: 124, shieldUp: 134, amulet: 170, amHero: 200, amFly: 240, amSlot: 256, tele: 282, flash: 312, len: 320};
 const giftLines: Line[] = [
-  {at: 2, text: 'Splendid! SPLENDID!', x: 800, bx: 440, y: 770, size: 58, until: 30},
+  {at: 2, text: 'Splendid! SPLENDID!', x: 800, bx: 440, y: 770, size: 58, until: 40},
   {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 800, bx: 440, y: 770, size: 58, until: WZ.amFly + 14},
   {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 800, bx: 440, y: 770, size: 58, until: WZ.flash},
 ];
@@ -342,12 +342,12 @@ const giftCues = (at: number): Cue[] => [
 // ACCEPT shot 2: the castle hall, two skeletons (local frame c)
 // =====================================================================================================
 const E = {land: 12, look1: 18, look2: 30, twitch: 24, asm: 40, eyes: 64, shock: 44, aWalk: 74, aAt: 92,
-  aStrike1: 104, hSlash1: 120, aStrike2: 138, hSlash2: 154, hSlash3: 168, aDown: 171, skullUp: 192, bonk: 206, coins: 210,
-  bWalk: 228, bAt: 246, hSlash4: 262, bStrike1: 292, bStrike2: 314, jump: 322, big: 334, bDown: 337,
-  keyPop: 358, keyLand: 378, keyFly: 394, full: 414, keyBack: 418, cards: 440, choice: 464, len: 630};
+  aStrike1: 104, hSlash1: 120, aStrike2: 138, hSlash2: 154, hSlash3: 168, aDown: 171, coins: 185,
+  bWalk: 200, bAt: 218, hSlash4: 234, bStrike1: 264, bStrike2: 286, jump: 294, big: 306, bDown: 309,
+  keyPop: 330, keyLand: 350, keyFly: 366, full: 386, keyBack: 390, cards: 412, choice: 436, len: 602};
 const A_X = 640, B_X0 = 900, B_X = 700;
 const heroKeys: [number, number][] = [[0, 330], [E.aStrike1 - 14, 330], [E.hSlash1 - 10, 370], [E.aStrike2, 370], [E.aStrike2 + 8, 320], [E.hSlash2 - 12, 320],
-  [E.hSlash2 - 5, 370], [E.skullUp, 370], [E.bonk - 8, 420], [E.coins + 12, 420], [E.bAt, 420], [E.hSlash4 - 10, 420], [E.hSlash4 - 5, 450],
+  [E.hSlash2 - 5, 370], [E.aDown + 6, 370], [E.coins + 8, 420], [E.bAt, 420], [E.hSlash4 - 10, 420], [E.hSlash4 - 5, 450],
   [E.hSlash4 + 3, 450], [E.hSlash4 + 16, 370], [E.bStrike1, 370], [E.bStrike1 + 8, 330], [E.jump, 330], [E.jump + 20, 460]];
 const H_SLASH = [E.hSlash1, E.hSlash2, E.hSlash3, E.hSlash4, E.big];
 const castleLines: Line[] = [
@@ -418,12 +418,8 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
   const knocked = (at: number) => c >= at && c < at + 10;
   const jumping = c >= E.jump && c < E.jump + 20;
   const asm = ease(progress(c, E.asm, 24));
-  // A: assembles, walks in, falls apart at aDown, skull rises and gets bonked away
+  // A: assembles, walks in, falls apart at aDown (drops gold)
   const aScatter = c < E.aDown ? 1 - asm : progress(c, E.aDown, 16);
-  const skullLift = c >= E.skullUp && c < E.bonk ? ease(progress(c, E.skullUp, 10)) : 0;
-  const bonkU = progress(c, E.bonk + 2, 16);
-  const aSkull: [number, number, number] | undefined = c >= E.bonk + 2 ? [700 * bonkU, -1500 * easeOut(bonkU), 900 * bonkU]
-    : skullLift > 0 ? [60 * skullLift, -120 * skullLift + Math.sin(c * 1.3) * 6, Math.sin(c * 0.8) * 20] : undefined;
   const ax = track(c, [[0, A_X + 60], [E.aWalk, A_X + 60], [E.aAt, A_X]]);
   const bx = track(c, [[0, B_X0], [E.bWalk, B_X0], [E.bAt, B_X]]);
   const bScatter = c < E.bDown ? 1 - ease(progress(c, E.asm + 8, 24)) : progress(c, E.bDown, 16);
@@ -455,8 +451,8 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
         <Skeleton f={f} x={bx} helmet seed={2} s={{walk: moving(c, [[E.bWalk, B_X0], [E.bAt, B_X]]), arm: bArm, scatter: bScatter, eyes: progress(c, E.eyes + 4, 8), twitch,
           hit: hitB, helmetOff: c >= E.bDown ? [260 * progress(c, E.bDown, 20), -300 * Math.sin(Math.PI * progress(c, E.bDown, 20)) + 0, 400 * progress(c, E.bDown, 20)] : undefined,
           jaw: c >= E.bWalk && c < E.bAt ? Math.abs(Math.sin(c / 2)) : undefined}} />
-        <Skeleton f={f} x={ax} seed={1} s={{walk: moving(c, [[E.aWalk, A_X + 60], [E.aAt, A_X]]), arm: aArm, scatter: aScatter, eyes: c >= E.bonk + 2 ? 0 : progress(c, E.eyes, 8), twitch,
-          hit: hitA, skull: aSkull, jaw: skullLift > 0 ? Math.abs(Math.sin(c / 2)) : undefined}} />
+        <Skeleton f={f} x={ax} seed={1} s={{walk: moving(c, [[E.aWalk, A_X + 60], [E.aAt, A_X]]), arm: aArm, scatter: aScatter, eyes: c >= E.aDown ? 0 : progress(c, E.eyes, 8), twitch,
+          hit: hitA}} />
         <LightColumn f={f} x={330} w={120 * (1 - progress(c, 4, 14))} />
         {squash(hx, 0.05 + 0.95 * easeOut(appear), (
           <>
@@ -464,14 +460,12 @@ const CastleShot: React.FC<{c: number; f: number}> = ({c, f}) => {
               sweat={c >= E.aStrike2 && c < E.hSlash2 || c >= E.bStrike1 && c < E.jump}
               armF={sw?.armF ?? (blocking ? -120 : c >= E.cards ? undefined : -60)} swordRot={sw?.swordRot ?? (blocking ? -12 : undefined)}
               jump={heroJump} />
-            <ShieldBubble f={f} x={hx} form={1} hit={Math.max(pulse(c, E.aStrike2, 14), pulse(c, E.bStrike1, 16))} cracks={progress(c, E.bStrike1, 10)} lift={heroJump} />
+            <ShieldBubble f={f} x={hx} form={1} hit={Math.max(pulse(c, E.aStrike2, 14), pulse(c, E.bStrike1, 16))} lift={heroJump} />
           </>
         ))}
         {[E.hSlash1, E.hSlash2, E.hSlash3].map((s, i) => <Slash key={s} t={c} at={s + 2} p={[A_X - 20, GROUND - 280 + i * 20]} big={i === 2} />)}
         <Slash t={c} at={E.big + 2} p={[B_X - 20, GROUND - 330]} big />
         {spark(E.aStrike1 + 1, hx + 120)}{spark(E.bStrike2 + 1, hx + 120)}{spark(E.hSlash4 + 2, (hx + B_X) / 2)}
-        {/* bonk star on the floating skull */}
-        {c >= E.bonk && c < E.bonk + 10 ? <g transform={`translate(${A_X + 50} ${GROUND - 420}) scale(${pop(c, E.bonk, 4) * 1.6})`} opacity={1 - (c - E.bonk) / 10}><Star4 x={0} y={0} r={40} col="#FFF3B0" /></g> : null}
         <Smoke t={c} at={E.aDown} x={A_X} /><Smoke t={c} at={E.bDown} x={B_X} />
         <CoinFlight f={c} at={E.coins} from={[A_X, GROUND - 60]} to={[410, 358]} />
         {key ? <SkKey x={key[0]} y={key[1]} s={key[2]} r={key[3]} f={f} /> : null}
@@ -509,7 +503,7 @@ const castleCues = (at: number): Cue[] => [
   [at + E.aStrike1 + 1, SFX('clank'), 0.7], [at + E.bStrike2 + 1, SFX('clank'), 0.7], [at + E.hSlash4 + 2, SFX('clank'), 0.8],
   [at + E.aStrike2 + 1, SFX('shieldhit'), 0.8], [at + E.bStrike1 + 1, SFX('shieldhit'), 0.8], [at + E.bStrike1 + 3, SFX('crack'), 0.8],
   ...[E.hSlash1, E.hSlash2, E.hSlash3, E.big].flatMap((s, i) => [[at + s - 3, SFX('slash'), 0.7], [at + s + 3, SFX('hit'), i >= 2 ? 0.75 : 0.5]] as Cue[]),
-  [at + E.aDown + 2, SFX('collapse'), 0.85], [at + E.skullUp, SFX('rattle'), 0.6], [at + E.bonk, TT('boing'), 0.6], [at + E.bonk + 1, SFX('hit'), 0.6],
+  [at + E.aDown + 2, SFX('collapse'), 0.85],
   ...[...Array(6).keys()].map((i) => [at + E.coins + 10 + i * 3, SFX('coin'), 0.45] as Cue),
   [at + E.bWalk, SFX('rattle'), 0.8], [at + E.jump, TT('boing'), 0.35], [at + E.bDown + 2, SFX('collapse'), 0.9], [at + E.bDown + 8, SFX('clank'), 0.5],
   [at + E.keyPop, TT('whoosh'), 0.4], [at + E.keyLand - 2, SFX('keydrop'), 0.8], [at + E.keyFly, TT('whoosh'), 0.4],

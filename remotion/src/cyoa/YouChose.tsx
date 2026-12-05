@@ -62,6 +62,26 @@ const Board: React.FC<{f: number; comments: VoteComment[]; choice: string; optio
     </AbsoluteFill>
   );
 };
+// cold-viewer hook: two lines over the top of the scene from frame 0 (readable on the very first frame), gone before the
+// episode's first speech bubble. Line 1 says what this is, line 2 the stakes.
+const HOOK_OUT = 50;
+const Hook: React.FC<{f: number; lines: [string, string]}> = ({f, lines}) => {
+  const out = clamp01((f - HOOK_OUT) / 10);
+  if (out >= 1) return null;
+  const a = 1 + 0.18 * Math.max(0, 1 - f / 6), b = f < 5 ? 0 : pop(f, 5, 7);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 480, height: 400, background: 'linear-gradient(rgba(10,6,20,0) 0%, rgba(10,6,20,0.75) 25%, rgba(10,6,20,0.75) 75%, rgba(10,6,20,0) 100%)', opacity: 1 - out}} />
+      <div style={{position: 'absolute', top: 525, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14,
+        transform: `scale(${1 - 0.25 * out})`, opacity: 1 - out}}>
+        <span style={{...txt(90, '#FFFFFF', 14), lineHeight: 1, whiteSpace: 'pre-line', transform: `scale(${a}) rotate(${Math.sin(f / 4) * 1.5}deg)`, textAlign: 'center'}}>{lines[0]}</span>
+        <div style={{transform: `scale(${b}) rotate(-3deg)`, background: RED, border: '7px solid #fff', borderRadius: 26, padding: '6px 30px', boxShadow: `0 10px 0 ${NAVY}`}}>
+          <span style={txt(64, '#FFFFFF', 10)}>{lines[1]}</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
 const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string; col: string; showNames: boolean}> = ({f, comments, choice, col, showNames}) => {
   const shown = comments.slice(0, MAX_SHOWN), extra = comments.length - shown.length;
   const out = voteAtFor(comments.length) - 2;
@@ -124,8 +144,8 @@ const Banner: React.FC<{f: number; label: string; col: string; top?: number}> = 
 // (default: the two-door corridor, fresh hero), so later episodes open on where the last one ended.
 export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC; chapter: string; heroX?: number;
   bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>; cold?: boolean; skip?: number; comments?: VoteComment[]; showNames?: boolean;
-  options?: [string, string][]}> =
-  ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0, comments = [], showNames = false, options}) => {
+  options?: [string, string][]; hook?: [string, string]}> =
+  ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0, comments = [], showNames = false, options, hook}) => {
   const f = useCurrentFrame();
   const shots = comments.length > 0 && comments.every((c) => c.img);
   const v = shots ? 0 : voteAtFor(comments.length); // drawn cards: the result waits for them; screenshots: they land during it
@@ -143,6 +163,7 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
       ) : null}
       <Sequence from={cold ? -skip : INTRO}><Ep /></Sequence>
       {ready && comments.length && !shots ? <CommentStack f={f} comments={comments} choice={choice} col={col} showNames={showNames} /> : null}
+      {ready && hook ? <Hook f={f} lines={hook} /> : null}
       {ready && shots && options ? <Board f={f} comments={comments} choice={choice} options={options} /> : null}
       {comments.slice(0, MAX_SHOWN).map((_, i) => <Sequence key={i} from={shots ? SHOT_AT(i) : 2 + i * 9}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.5} /></Sequence>)}
       {ready && !shots ? <Banner f={f - v} label={choice.toUpperCase()} col={col} /> : null}

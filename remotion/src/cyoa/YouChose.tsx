@@ -39,7 +39,7 @@ const Board: React.FC<{f: number; comments: VoteComment[]; choice: string; optio
             <div style={{display: 'flex', justifyContent: 'center', transform: `scale(${pp * (win ? 1 + 0.16 * hit + 0.06 * glow : 1)}) rotate(${win ? Math.sin(f / 2.5) * 3 * hit : 0}deg)`}}>
               <div style={{background: col, border: '7px solid #fff', borderRadius: 30, padding: '10px 34px',
                 boxShadow: `0 10px 0 ${NAVY}${win && hit > 0 ? `, 0 0 ${30 + 40 * glow}px ${col}, 0 0 ${60 + 60 * glow}px #FFFFFF` : ''}`}}>
-                <span style={txt(76, '#FFFFFF', 10)}>{label.toUpperCase()}</span>
+                <span style={txt(label.length > 8 ? 60 : 76, '#FFFFFF', 10)}>{label.toUpperCase()}</span>
               </div>
             </div>
             {mine.map((c, j) => {
@@ -147,7 +147,7 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
   options?: [string, string][]; hook?: [string, string]}> =
   ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0, comments = [], showNames = false, options, hook}) => {
   const f = useCurrentFrame();
-  const shots = comments.length > 0 && comments.every((c) => c.img);
+  const shots = !!options || (comments.length > 0 && comments.every((c) => c.img)); // options: the vote board (works with no screenshots yet)
   const v = shots ? 0 : voteAtFor(comments.length); // drawn cards: the result waits for them; screenshots: they land during it
   const ready = useFont();
   const col = colIn ?? (choice === 'red' ? RED : BLUE);
@@ -170,7 +170,7 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
       {shots ? <Sequence from={WORD}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.35} /></Sequence> : null}
       <Sequence from={v}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
       <Sequence from={v + 7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>
-      <Sequence from={v + 4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={1} /></Sequence>
+      <Sequence from={v + 4}><Audio src={staticFile(`cyoa/vo/robot_${choice.replace(/ /g, '-')}.wav`)} volume={1} /></Sequence>
       <Sequence from={v + 9}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.12} /></Sequence>
     </AbsoluteFill>
   );

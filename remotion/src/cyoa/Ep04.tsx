@@ -9,13 +9,13 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {NAVY, RED, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
-import {AMULET_BLUE, Bubbles, Choice, Cue, Flash, Floater, GOLD, GadgetIcon, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
+import {AMULET_BLUE, GadgetKind, Bubbles, Choice, Cue, Flash, Floater, GOLD, GadgetIcon, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Bricks, CoinFlight, Floor, Torch} from './rooms';
 import {Defs, HERO_X, SFX, Slash, Smoke, Star4, TT, WIZ_X, Wizard, WizardRoom, pulse, swing} from './Ep03';
 
 const HEAL = '#5BE08A', SHIELD_HI = '#BDE6FF';
 const BONE = '#EDE6D3', BONE_D = '#BFB49A';
-const Track: React.FC<{src: string; from: number; to: number; vol: number}> = ({src, from, to, vol}) => (
+export const Track: React.FC<{src: string; from: number; to: number; vol: number}> = ({src, from, to, vol}) => (
   <Sequence from={from} durationInFrames={to - from}>
     <Audio src={staticFile(src)} volume={(fr) => vol * Math.min(1, fr / 12, (to - from - fr) / 14)} />
   </Sequence>
@@ -150,7 +150,7 @@ export const Skeleton: React.FC<{f: number; x: number; s: SkelState; helmet?: bo
 // =====================================================================================================
 // shared effects
 // =====================================================================================================
-const Beam: React.FC<{f: number; at: number; from: [number, number]; to: [number, number]; col: string; d?: number}> = ({f, at, from, to, col, d = 12}) => {
+export const Beam: React.FC<{f: number; at: number; from: [number, number]; to: [number, number]; col: string; d?: number}> = ({f, at, from, to, col, d = 12}) => {
   const u = (f - at) / d;
   if (u < 0 || u > 1) return null;
   const head = easeOut(clamp01(u * 2)), tail = ease(clamp01(u * 2 - 1));
@@ -168,7 +168,7 @@ const Beam: React.FC<{f: number; at: number; from: [number, number]; to: [number
   );
 };
 // a burst of little shapes rising around the hero (heal crosses / level-up stars)
-const Rise: React.FC<{f: number; at: number; x: number; col: string; kind: 'plus' | 'star'; d?: number}> = ({f, at, x, col, kind, d = 36}) => (
+export const Rise: React.FC<{f: number; at: number; x: number; col: string; kind: 'plus' | 'star'; d?: number}> = ({f, at, x, col, kind, d = 36}) => (
   <g>{[...Array(10)].map((_, i) => {
     const u = (f - at - i * 2) / d;
     if (u < 0 || u > 1) return null;
@@ -178,7 +178,7 @@ const Rise: React.FC<{f: number; at: number; x: number; col: string; kind: 'plus
       : <g key={i} transform={`translate(${px} ${py}) scale(${s})`}><Star4 x={0} y={0} r={22} col={col} /></g>;
   })}</g>
 );
-const Rings: React.FC<{f: number; at: number; x: number; col: string}> = ({f, at, x, col}) => (
+export const Rings: React.FC<{f: number; at: number; x: number; col: string}> = ({f, at, x, col}) => (
   <g>{[0, 1, 2].map((k) => {
     const u = (f - at - k * 6) / 24;
     if (u < 0 || u > 1) return null;
@@ -207,13 +207,13 @@ export const ShieldBubble: React.FC<{f: number; x: number; form: number; hit?: n
     </g>
   );
 };
-const Amulet: React.FC<{x: number; y: number; s?: number; f: number; r?: number}> = ({x, y, s = 1, f, r = 0}) => (
+export const Amulet: React.FC<{x: number; y: number; s?: number; f: number; r?: number}> = ({x, y, s = 1, f, r = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <circle r={80} fill={AMULET_BLUE} opacity={0.4 + 0.15 * Math.sin(f / 4)} filter="url(#blur)" />
     <g transform="scale(6) translate(-12 -12)"><GadgetIcon kind="amulet" f={f} /></g>
   </g>
 );
-const SkKey: React.FC<{x: number; y: number; s?: number; f: number; r?: number; glow?: number}> = ({x, y, s = 1, f, r = 0, glow = 1}) => (
+export const SkKey: React.FC<{x: number; y: number; s?: number; f: number; r?: number; glow?: number}> = ({x, y, s = 1, f, r = 0, glow = 1}) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <circle r={90} fill={GOLD} opacity={(0.3 + 0.15 * Math.sin(f / 4)) * glow} filter="url(#blur)" />
     <g transform="scale(6.5) translate(-12 -12)"><GadgetIcon kind="key" f={f} /></g>
@@ -224,7 +224,7 @@ const SkKey: React.FC<{x: number; y: number; s?: number; f: number; r?: number; 
   </g>
 );
 // item name card (HTML). icon: 'amulet' | 'key'
-const ItemCard: React.FC<{f: number; at: number; until?: number; icon: 'amulet' | 'key'; title: string; sub: string; col: string; x: number; y: number; w: number; titleSize?: number}> =
+export const ItemCard: React.FC<{f: number; at: number; until?: number; icon: GadgetKind; title: string; sub: string; col: string; x: number; y: number; w: number; titleSize?: number}> =
   ({f, at, until = 1e9, icon, title, sub, col, x, y, w, titleSize = 50}) => {
     if (f < at || f > until + 10) return null;
     const s = pop(f, at, 8) * (1 - ease((f - until) / 10));
@@ -239,8 +239,8 @@ const ItemCard: React.FC<{f: number; at: number; until?: number; icon: 'amulet' 
       </div>
     );
   };
-const squash = (x: number, sx: number, node: React.ReactNode) => <g transform={`translate(${x} ${GROUND}) scale(${sx} 1) translate(${-x} ${-GROUND})`}>{node}</g>;
-const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = ({f, x, w, col = '#D9B8FF'}) => w <= 0 ? null : (
+export const squash = (x: number, sx: number, node: React.ReactNode) => <g transform={`translate(${x} ${GROUND}) scale(${sx} 1) translate(${-x} ${-GROUND})`}>{node}</g>;
+export const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = ({f, x, w, col = '#D9B8FF'}) => w <= 0 ? null : (
   <g>
     <rect x={x - w} y={0} width={w * 2} height={GROUND + 20} fill={col} opacity={0.35} filter="url(#blur)" />
     <rect x={x - w / 2} y={0} width={w} height={GROUND + 10} fill="#FFFFFF" opacity={0.75} />
@@ -260,7 +260,7 @@ const giftLines: Line[] = [
   {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 812, right: 1040, y: 770, size: 58, until: WZ.amFly + 14},
   {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 812, right: 1040, y: 770, size: 58, until: WZ.flash},
 ];
-const SLOT: [number, number] = [971, 217]; // GADGET slot centre on screen
+export const SLOT: [number, number] = [971, 217]; // GADGET slot centre on screen
 const amuletPos = (w: number, f: number): [number, number, number, number] | null => { // x, y, scale, rot
   if (w < WZ.amulet + 2 || w >= WZ.amSlot) return null;
   const o = orb(1);
@@ -367,7 +367,7 @@ const keyPos = (c: number, f: number): [number, number, number, number] | null =
   if (c < E.keyBack + 22) { const u = easeOut(progress(c, E.keyBack, 22)); return [lerp(SLOT[0], KEY_REST[0], u) + Math.sin(c * 2) * 10 * (1 - u), lerp(SLOT[1] + 130, KEY_REST[1], u), 0.7 + 0.3 * u, Math.sin(c * 1.4) * 20 * (1 - u)]; }
   return [KEY_REST[0] + Math.sin(f / 11) * 12, KEY_REST[1] + Math.sin(f / 7) * 16, 1 + 0.05 * Math.sin(f / 5), Math.sin(f / 9) * 10];
 };
-const CastleHall: React.FC<{f: number}> = ({f}) => (
+export const CastleHall: React.FC<{f: number}> = ({f}) => (
   <g>
     <defs>
       <linearGradient id="chWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141A2C" /><stop offset="1" stopColor="#2A3250" /></linearGradient>

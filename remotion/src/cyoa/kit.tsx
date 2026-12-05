@@ -14,8 +14,9 @@ export type Emo = 'neutral' | 'happy' | 'wow' | 'think' | 'worried' | 'shock' | 
 export type HeroProps = {
   f: number; x: number; y?: number; walk?: boolean; tiptoe?: boolean; look?: number; emo?: Emo; mouth?: number;
   armF?: number; swordRot?: number; sword?: number; armour?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
+  fire?: number; // 0..1: the blade turns into the fire sword (orange blade + flickering flames)
 };
-export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1}) => {
+export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0}) => {
   const ph = f * (tiptoe ? 0.3 : 0.62);
   const swing = walk ? Math.sin(ph) * (tiptoe ? 16 : 28) : 0;
   const bob = (walk ? -Math.abs(Math.sin(ph)) * (tiptoe ? 6 : 10) : Math.sin(f / 7) * 2) - jump - (tiptoe ? 6 : 0);
@@ -44,8 +45,14 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
         <g transform={`translate(0 96) rotate(${(swordRot ?? 30) - rot}) scale(${pop(6 * sword, 0, 6)})`}>
           <rect x={-7} y={-16} width={14} height={36} rx={4} fill="#6B4423" {...OL} strokeWidth={4} />
           <rect x={-30} y={-26} width={60} height={14} rx={6} fill={GOLD} {...OL} strokeWidth={4} />
-          <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill="#E8EEF6" {...OL} strokeWidth={5} />
-          <path d="M0 -36 L0 -186" stroke="#AEB8C8" strokeWidth={4} />
+          {fire > 0 ? <ellipse cx={0} cy={-110} rx={46} ry={120} fill="#FF7A1A" opacity={0.45 * fire} filter="url(#blur)" /> : null}
+          <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill={fire > 0.5 ? '#FFB347' : '#E8EEF6'} {...OL} strokeWidth={5} />
+          <path d="M0 -36 L0 -186" stroke={fire > 0.5 ? '#FFF1A8' : '#AEB8C8'} strokeWidth={4} />
+          {fire > 0 ? [...Array(6)].map((_, i) => {
+            const u = ((f * 1.3 + i * 11) % 22) / 22, y = -40 - i * 28 - u * 40, w = (1 - u) * 18 * fire;
+            return <path key={i} d={`M${-w} ${y} Q${-w * 0.4} ${y - 34 * (1 - u)} 0 ${y - 52 * (1 - u)} Q${w * 0.4} ${y - 34 * (1 - u)} ${w} ${y} Q0 ${y + 10} ${-w} ${y} Z`}
+              transform={`translate(${Math.sin(f / 3 + i) * 8} 0)`} fill={i % 2 ? '#FFD23A' : '#FF6A1A'} stroke={NAVY} strokeWidth={3} opacity={Math.sin(Math.PI * u) * fire} />;
+          }) : null}
         </g>
       ) : null}
       <rect x={-15} y={0} width={30} height={92} rx={15} fill={col} {...OL} />
@@ -111,10 +118,28 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
 // shield: magic shield points (bar under HP, max shieldMax); gadgetIcon: what fills the GADGET slot;
 // gadgetFull: 0..1 flashes the slot red with "FULL"; run: overrides the RUN counter
 export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number;
-  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: 'amulet' | 'key'; gadgetFull?: number; run?: number};
+  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: GadgetKind; gadgetFull?: number; run?: number; weaponFire?: number};
+export type GadgetKind = 'amulet' | 'key' | 'elixir' | 'firesword';
+export const ELIXIR = '#FF4F7B';
 export const AMULET_BLUE = '#3FA9FF';
 // gadget icons in a 24x24 box
-export const GadgetIcon: React.FC<{kind: 'amulet' | 'key'; f?: number}> = ({kind, f = 0}) => kind === 'amulet' ? (
+export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'firesword' ? (
+  <g transform="rotate(45 12 12)">
+    <path d={`M12 ${1 - Math.sin(f / 3)} Q15.5 5 14 9 Q12 7 10 9 Q8.5 5 12 ${1 - Math.sin(f / 3)} Z`} fill="#FFD23A" stroke={NAVY} strokeWidth={0.8} />
+    <path d="M10.6 17 L10.6 5 L12 2.6 L13.4 5 L13.4 17 Z" fill="#FFB347" stroke={NAVY} strokeWidth={1.2} strokeLinejoin="round" />
+    <path d="M12 4.5 L12 16" stroke="#FFF1A8" strokeWidth={0.8} />
+    <rect x={8} y={16.6} width={8} height={2} rx={0.8} fill={GOLD} stroke={NAVY} strokeWidth={1} />
+    <rect x={11} y={18.6} width={2} height={3.6} rx={0.8} fill="#6B4423" stroke={NAVY} strokeWidth={1} />
+  </g>
+) : kind === 'elixir' ? (
+  <g>
+    <rect x={9.6} y={2.4} width={4.8} height={3.6} rx={0.8} fill="#B07A4A" stroke={NAVY} strokeWidth={1.1} />
+    <path d="M10.2 6 L10.2 9 Q5 11 5 15.5 Q5 21 12 21 Q19 21 19 15.5 Q19 11 13.8 9 L13.8 6 Z" fill="#E8F4FF" stroke={NAVY} strokeWidth={1.3} strokeLinejoin="round" />
+    <path d={`M5.8 ${14 + 0.4 * Math.sin(f / 5)} Q12 ${12.6 - 0.6 * Math.sin(f / 5)} 18.2 ${14 + 0.4 * Math.sin(f / 5)} Q18.6 20.2 12 20.2 Q5.4 20.2 5.8 14 Z`} fill={ELIXIR} />
+    <path d="M12 18.2 s-2.6 -1.6 -2.6 -3.2 a1.3 1.3 0 0 1 2.6 -0.6 a1.3 1.3 0 0 1 2.6 0.6 c0 1.6 -2.6 3.2 -2.6 3.2z" fill="#fff" opacity={0.9} />
+    <path d="M7.4 12.6 q-0.8 2 0 4" fill="none" stroke="#fff" strokeWidth={0.9} strokeLinecap="round" opacity={0.7} />
+  </g>
+) : kind === 'amulet' ? (
   <g>
     <path d="M6 3 Q12 9 18 3" fill="none" stroke={GOLD} strokeWidth={1.6} strokeLinecap="round" />
     <path d="M12 8 L17.5 13.5 L12 21 L6.5 13.5 Z" fill={AMULET_BLUE} stroke={NAVY} strokeWidth={1.3} strokeLinejoin="round" />
@@ -199,7 +224,7 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                 <svg width={key === 'gadget' && s.gadgetIcon ? 76 : 58} height={key === 'gadget' && s.gadgetIcon ? 76 : 58} viewBox="0 0 24 24">
                   {v > 0
                     ? key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
-                      : <path d={filled} fill={key === 'weapon' ? '#E8EEF6' : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
+                      : <path d={filled} fill={key === 'weapon' ? (s.weaponFire ? '#FF8A2A' : '#E8EEF6') : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
                     : <path d={empty} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={2} strokeLinejoin="round" />}
                 </svg>
               </div>

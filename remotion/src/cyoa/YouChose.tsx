@@ -12,7 +12,7 @@ export const INTRO = 62; // frames of card before the episode starts
 // the vote comments that land one by one before the result (second half of each handle blurred unless showNames)
 export type VoteComment = {user: string; text: string};
 const MAX_SHOWN = 5;
-export const voteAtFor = (n: number) => (n > 0 ? 14 + 9 * Math.min(n, MAX_SHOWN) : 0);
+export const voteAtFor = (n: number) => (n > 0 ? 24 + 9 * Math.min(n, MAX_SHOWN) : 0);
 const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string; col: string; showNames: boolean}> = ({f, comments, choice, col, showNames}) => {
   const shown = comments.slice(0, MAX_SHOWN), extra = comments.length - shown.length;
   const out = voteAtFor(comments.length) - 2;
@@ -25,10 +25,12 @@ const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string
           if (f < at || gone >= 1) return null;
           const p = pop(f, at, 7);
           const last = i === shown.length - 1 && extra > 0;
+          const won = re.test(c.text); // losing votes stay, but dim once the result is near
+          const dim = won ? 0 : clamp01((f - out + 14) / 8);
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, background: '#FFFFFF', border: `5px solid ${NAVY}`, borderRadius: 26, padding: '10px 22px',
               boxShadow: `0 8px 0 ${NAVY}`, transform: `translateX(${-500 * (1 - Math.min(1, p))}px) translateY(${700 * gone}px) rotate(${(i % 2 ? 1 : -1) * 1.5}deg) scale(${0.85 + 0.15 * Math.min(1, p)})`,
-              opacity: Math.min(1, p * 2)}}>
+              opacity: Math.min(1, p * 2) * (1 - 0.45 * dim), filter: `grayscale(${dim})`}}>
               <svg width={64} height={64} viewBox="0 0 24 24" style={{flexShrink: 0}}>
                 <circle cx={12} cy={12} r={11} fill={['#8FA3C8', '#C89F8F', '#9FC88F', '#B48FC8', '#C8C28F'][i % 5]} stroke={NAVY} strokeWidth={1.5} />
                 <circle cx={12} cy={9.5} r={4} fill="#FFFFFF" opacity={0.85} /><path d="M5 19.5 Q12 12.5 19 19.5" fill="#FFFFFF" opacity={0.85} />

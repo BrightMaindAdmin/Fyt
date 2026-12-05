@@ -45,14 +45,10 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
         <g transform={`translate(0 96) rotate(${(swordRot ?? 30) - rot}) scale(${pop(6 * sword, 0, 6)})`}>
           <rect x={-7} y={-16} width={14} height={36} rx={4} fill="#6B4423" {...OL} strokeWidth={4} />
           <rect x={-30} y={-26} width={60} height={14} rx={6} fill={GOLD} {...OL} strokeWidth={4} />
-          {fire > 0 ? <ellipse cx={0} cy={-110} rx={46} ry={120} fill="#FF7A1A" opacity={0.45 * fire} filter="url(#blur)" /> : null}
-          <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill={fire > 0.5 ? '#FFB347' : '#E8EEF6'} {...OL} strokeWidth={5} />
-          <path d="M0 -36 L0 -186" stroke={fire > 0.5 ? '#FFF1A8' : '#AEB8C8'} strokeWidth={4} />
-          {fire > 0 ? [...Array(6)].map((_, i) => {
-            const u = ((f * 1.3 + i * 11) % 22) / 22, y = -40 - i * 28 - u * 40, w = (1 - u) * 18 * fire;
-            return <path key={i} d={`M${-w} ${y} Q${-w * 0.4} ${y - 34 * (1 - u)} 0 ${y - 52 * (1 - u)} Q${w * 0.4} ${y - 34 * (1 - u)} ${w} ${y} Q0 ${y + 10} ${-w} ${y} Z`}
-              transform={`translate(${Math.sin(f / 3 + i) * 8} 0)`} fill={i % 2 ? '#FFD23A' : '#FF6A1A'} stroke={NAVY} strokeWidth={3} opacity={Math.sin(Math.PI * u) * fire} />;
-          }) : null}
+          {fire > 0.5 ? <circle cx={0} cy={-19} r={7} fill="#E0242B" stroke={NAVY} strokeWidth={3} /> : null}
+          {fire > 0.5 ? <FireBlade f={f} len={200} base={-26} w={20} k={1.35} /> : <>
+          <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill="#E8EEF6" {...OL} strokeWidth={5} />
+          <path d="M0 -36 L0 -186" stroke="#AEB8C8" strokeWidth={4} /></>}
         </g>
       ) : null}
       <rect x={-15} y={0} width={30} height={92} rx={15} fill={col} {...OL} />
@@ -114,6 +110,29 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
   );
 };
 
+
+// ---------- the fire sword's blade: wavy, red-to-yellow, flame tongues licking up both edges, embers. Points up from y=base.
+export const FireBlade: React.FC<{f: number; len?: number; base?: number; w?: number; k?: number}> = ({f, len = 180, base = -26, w = 15, k = 1}) => {
+  const N = 10, pts = [...Array(N + 1)].map((_, i) => { const t = i / N; return [w * (1 - 0.75 * t) + 3 * Math.sin(t * Math.PI * 5), base - len * t * 0.94]; });
+  const d = `M${-pts[0][0]} ${pts[0][1]} ` + pts.map(([hw, y]) => `L${-hw} ${y}`).join(' ') + ` L0 ${base - len - 22} ` + [...pts].reverse().map(([hw, y]) => `L${hw} ${y}`).join(' ') + ' Z';
+  return (
+    <g>
+      <defs><linearGradient id="fbGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#C8231B" /><stop offset="0.35" stopColor="#FF7A1A" /><stop offset="0.5" stopColor="#FFF1A8" /><stop offset="0.65" stopColor="#FF7A1A" /><stop offset="1" stopColor="#C8231B" /></linearGradient></defs>
+      <ellipse cx={0} cy={base - len / 2} rx={w * 3.6 * k} ry={len * 0.75} fill="#FF6A1A" opacity={0.42 + 0.1 * Math.sin(f / 3)} filter="url(#blur)" />
+      {[...Array(9)].map((_, i) => { // flame tongues
+        const u = ((f * 1.5 + i * 7.3) % 20) / 20, side = i % 2 ? 1 : -1, t = 0.08 + (i / 9) * 0.85, y = base - len * t - u * 46 * k;
+        const fw = (1 - u) * (13 + 6 * Math.sin(i)) * k, fx = side * (w * (1 - 0.75 * t) + 4) + side * u * 10;
+        return <path key={i} d={`M${fx - fw} ${y} Q${fx - fw * 0.3} ${y - 40 * (1 - u) * k} ${fx + side * 6} ${y - 62 * (1 - u) * k} Q${fx + fw * 0.4} ${y - 30 * (1 - u) * k} ${fx + fw} ${y} Q${fx} ${y + 10} ${fx - fw} ${y} Z`}
+          fill={i % 3 === 0 ? '#FFD23A' : '#FF5A14'} stroke={NAVY} strokeWidth={2.5} opacity={Math.sin(Math.PI * u)} />;
+      })}
+      <path d={d} fill="url(#fbGrad)" stroke={NAVY} strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M0 ${base - 8} L0 ${base - len * 0.9}`} stroke="#FFFDE8" strokeWidth={3} opacity={0.8} />
+      {[...Array(6)].map((_, i) => { const u = ((f * 1.2 + i * 13) % 34) / 34;
+        return <circle key={`e${i}`} cx={Math.sin(i * 2.3 + f / 6) * w * 2.4} cy={base - len * (0.2 + 0.8 * ((i * 0.37) % 1)) - u * 90} r={(3 + (i % 3)) * k} fill={i % 2 ? '#FFD23A' : '#FF8A2A'} opacity={Math.sin(Math.PI * u)} />; })}
+    </g>
+  );
+};
+
 // ---------- HUD (live): health, level, coins, gear, run + chapter
 // shield: magic shield points (bar under HP, max shieldMax); gadgetIcon: what fills the GADGET slot;
 // gadgetFull: 0..1 flashes the slot red with "FULL"; run: overrides the RUN counter
@@ -124,12 +143,15 @@ export const ELIXIR = '#FF4F7B';
 export const AMULET_BLUE = '#3FA9FF';
 // gadget icons in a 24x24 box
 export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'firesword' ? (
-  <g transform="rotate(45 12 12)">
-    <path d={`M12 ${1 - Math.sin(f / 3)} Q15.5 5 14 9 Q12 7 10 9 Q8.5 5 12 ${1 - Math.sin(f / 3)} Z`} fill="#FFD23A" stroke={NAVY} strokeWidth={0.8} />
-    <path d="M10.6 17 L10.6 5 L12 2.6 L13.4 5 L13.4 17 Z" fill="#FFB347" stroke={NAVY} strokeWidth={1.2} strokeLinejoin="round" />
-    <path d="M12 4.5 L12 16" stroke="#FFF1A8" strokeWidth={0.8} />
-    <rect x={8} y={16.6} width={8} height={2} rx={0.8} fill={GOLD} stroke={NAVY} strokeWidth={1} />
-    <rect x={11} y={18.6} width={2} height={3.6} rx={0.8} fill="#6B4423" stroke={NAVY} strokeWidth={1} />
+  <g transform="rotate(40 12 12)">
+    {[0, 1, 2, 3].map((i) => { const u = ((f * 1.4 + i * 5) % 20) / 20, y = 15 - i * 3.2 - u * 3, side = i % 2 ? 1 : -1, w = (1 - u) * 2.2;
+      return <path key={i} d={`M${12 + side * 1.6 - w} ${y} Q${12 + side * 2.2} ${y - 4.5 * (1 - u)} ${12 + side * 2.6 + w} ${y} Z`} fill={i % 2 ? '#FFD23A' : '#FF5A14'} stroke={NAVY} strokeWidth={0.5} opacity={Math.sin(Math.PI * u)} />; })}
+    <path d="M10.4 17 L10.1 13 L10.7 10 L10.2 7 L10.9 4.4 L12 1.6 L13.1 4.4 L13.8 7 L13.3 10 L13.9 13 L13.6 17 Z" fill="#FF7A1A" stroke={NAVY} strokeWidth={1.1} strokeLinejoin="round" />
+    <path d="M12 3.4 L12 16" stroke="#FFF1A8" strokeWidth={1} />
+    <rect x={7.6} y={16.6} width={8.8} height={2.1} rx={0.9} fill={GOLD} stroke={NAVY} strokeWidth={1} />
+    <circle cx={12} cy={17.65} r={0.9} fill="#E0242B" />
+    <rect x={11} y={18.7} width={2} height={3.4} rx={0.8} fill="#6B4423" stroke={NAVY} strokeWidth={1} />
+    <circle cx={12} cy={22.6} r={1} fill={GOLD} stroke={NAVY} strokeWidth={0.8} />
   </g>
 ) : kind === 'elixir' ? (
   <g>
@@ -217,13 +239,15 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
           const ring = full > 0 ? (Math.sin(f / 3) > 0 ? RED : '#FF9A9A') : GOLD;
           return (
             <div key={name} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, position: 'relative'}}>
-              <div style={{width: 96, height: 96, borderRadius: 16, background: v > 0 ? '#3A3270' : '#0E1028',
-                border: v > 0 ? `4px solid ${ring}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8 + 20 * full}px ${ring}` : 'none',
+              {key === 'weapon' && s.weaponFire ? <div style={{position: 'absolute', left: -14, top: -14, width: 124, height: 124, borderRadius: 24, background: '#FF6A1A', opacity: 0.35 + 0.2 * Math.sin(f / 4), filter: 'blur(16px)'}} /> : null}
+              <div style={{width: 96, height: 96, borderRadius: 16, background: key === 'weapon' && s.weaponFire ? '#5A1E14' : v > 0 ? '#3A3270' : '#0E1028',
+                border: v > 0 ? `4px solid ${key === 'weapon' && s.weaponFire ? (Math.sin(f / 3) > 0 ? '#FF8A2A' : '#FFD23A') : ring}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: key === 'weapon' && s.weaponFire ? `0 0 ${22 + 14 * Math.sin(f / 4) + 40 * (1 - clamp01(s.weaponFire))}px #FF7A1A` : v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8 + 20 * full}px ${ring}` : 'none',
                 transform: `scale(${sc}) translateX(${Math.sin(f * 2.4) * 6 * full}px)`}}>
-                <svg width={key === 'gadget' && s.gadgetIcon ? 76 : 58} height={key === 'gadget' && s.gadgetIcon ? 76 : 58} viewBox="0 0 24 24">
+                <svg width={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && s.weaponFire) ? 80 : 58} height={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && s.weaponFire) ? 80 : 58} viewBox="0 0 24 24" style={{overflow: 'visible'}}>
                   {v > 0
-                    ? key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
+                    ? key === 'weapon' && s.weaponFire ? <GadgetIcon kind="firesword" f={f} />
+                    : key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
                       : <path d={filled} fill={key === 'weapon' ? (s.weaponFire ? '#FF8A2A' : '#E8EEF6') : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
                     : <path d={empty} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={2} strokeLinejoin="round" />}
                 </svg>
@@ -233,7 +257,7 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                   <span style={{...txt(34, '#FFFFFF', 6), background: RED, border: '4px solid #fff', borderRadius: 12, padding: '4px 10px'}}>FULL</span>
                 </div>
               ) : null}
-              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{name}</span>
+              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: key === 'weapon' && s.weaponFire ? '#FF9A3A' : v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{key === 'weapon' && s.weaponFire ? 'FIRE SWORD' : name}</span>
             </div>
           );
         })}

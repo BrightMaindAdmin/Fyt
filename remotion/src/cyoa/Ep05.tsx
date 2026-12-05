@@ -9,12 +9,12 @@ import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {NAVY, RED, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
-import {AMULET_BLUE, Bubbles, Cue, ELIXIR, Flash, Floater, GOLD, GadgetIcon, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
+import {AMULET_BLUE, Bubbles, Cue, ELIXIR, FireBlade, Flash, Floater, GOLD, GadgetIcon, Hero, Hud, HudState, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Bricks, Floor, Torch} from './rooms';
 import {Defs, SFX, Slash, Smoke, Star4, TT, pulse, swing} from './Ep03';
 import {Amulet, CastleHall, ItemCard, SLOT, ShieldBubble, SkKey, Skeleton, Track} from './Ep04';
 
-const FIRE = '#FF7A1A', SKIN_T = '#7FA56B', SKIN_TD = '#5E8450', WOOD = '#8B5A2B';
+const FIRE = '#FF7A1A', WOOD = '#8B5A2B';
 
 // =====================================================================================================
 // timeline (episode frame m). Three scenes joined by iris wipes: A hall + locked door, B troll dungeon + chest, C guards.
@@ -81,65 +81,90 @@ const Troll: React.FC<{f: number; x: number; s: TrollState}> = ({f, x, s}) => {
   const ko = ease(clamp01(s.ko ?? 0)), roar = clamp01(s.roar ?? 0), hit = s.hit ?? 0;
   const arm = s.arm ?? 35 + 4 * Math.sin(f / 8);
   const breathe = 1 + 0.025 * Math.sin(f / 9);
-  const blink = (f % 97) > 93 || (s.eyes ?? 1) < 0.5 ? 0.15 : 1;
+  const blink = (f % 97) > 94 || (s.eyes ?? 1) < 0.5 ? 0.15 : 1;
   const dizzy = ko > 0.9;
+  const snarl = 0.35 + 0.65 * roar; // the mouth is always a little open: teeth showing
+  const sk = '#5C7547', skD = '#3E5432', skL = '#738C5A';
+  const glowEye = dizzy ? 0 : 0.7 + 0.3 * Math.sin(f / 4);
   return (
     <g transform={`translate(${x} ${GROUND}) rotate(${84 * ko + 8 * hit} 90 0)`}>
-      <ellipse cx={0} cy={4} rx={170} ry={20} fill="#000" opacity={0.25 * (1 - ko)} />
+      <ellipse cx={0} cy={4} rx={180} ry={22} fill="#000" opacity={0.3 * (1 - ko)} />
       {/* back arm */}
       <g transform={`translate(120 -420) rotate(${-12 + 5 * Math.sin(f / 9)})`}>
-        <rect x={-30} y={0} width={60} height={190} rx={30} fill={SKIN_TD} {...OL} />
-        <circle cx={0} cy={196} r={38} fill={SKIN_TD} {...OL} />
+        <path d="M-32 0 Q-40 100 -26 190 L26 190 Q40 100 32 0 Z" fill={skD} {...OL} />
+        <path d="M-40 176 Q0 236 40 176 Q46 222 0 240 Q-46 222 -40 176 Z" fill={skD} {...OL} />
+        {[-24, -2, 20].map((cx) => <path key={cx} d={`M${cx} 234 l6 16 l6 -14`} fill="#D9CFAE" stroke={NAVY} strokeWidth={3} />)}
       </g>
-      {/* legs */}
+      {/* legs: thick, clawed */}
       {[-56, 56].map((lx) => (
         <g key={lx}>
-          <rect x={lx - 36} y={-200} width={72} height={190} rx={32} fill={SKIN_TD} {...OL} />
-          <ellipse cx={lx - 20} cy={-12} rx={62} ry={26} fill={SKIN_TD} {...OL} />
-          {[0, 1, 2].map((k) => <circle key={k} cx={lx - 64 + k * 16} cy={-14} r={7} fill="#E9E3C8" stroke={NAVY} strokeWidth={3} />)}
+          <path d={`M${lx - 40} -210 Q${lx - 46} -100 ${lx - 34} -16 L${lx + 34} -16 Q${lx + 44} -110 ${lx + 40} -210 Z`} fill={skD} {...OL} />
+          <path d={`M${lx - 88} -2 Q${lx - 90} -40 ${lx - 30} -42 L${lx + 40} -36 Q${lx + 50} -10 ${lx + 40} 0 Z`} fill={skD} {...OL} />
+          {[0, 1, 2].map((k) => <path key={k} d={`M${lx - 86 + k * 20} -6 l-14 6 l12 4 Z`} fill="#D9CFAE" stroke={NAVY} strokeWidth={3} strokeLinejoin="round" />)}
         </g>
       ))}
       <g transform={`translate(0 -300) scale(${breathe}) translate(0 300)`}>
-        {/* body */}
-        <path d="M-160 -300 Q-190 -470 -40 -505 Q130 -530 160 -390 Q175 -260 130 -200 Q0 -150 -130 -200 Q-170 -240 -160 -300 Z" fill={SKIN_T} {...OL} />
-        <ellipse cx={-40} cy={-290} rx={92} ry={88} fill="#A9C48E" opacity={0.85} />
-        <path d="M-70 -300 q20 10 40 0 M-80 -260 q30 12 60 0" fill="none" stroke={SKIN_TD} strokeWidth={5} strokeLinecap="round" />
-        {/* loincloth + rope belt */}
-        <path d="M-136 -226 Q0 -196 140 -226 L120 -140 L60 -160 L10 -126 L-50 -160 L-112 -140 Z" fill="#7A4E2D" {...OL} />
-        <path d="M-140 -222 Q0 -190 144 -222" fill="none" stroke="#C9A46A" strokeWidth={12} />
-        {/* head (low and forward) */}
-        <g transform={`translate(-120 -500) rotate(${-10 * roar + 6 * Math.sin(f / 13) + (s.look ?? 0) * 8})`}>
-          <path d="M60 -30 L104 -70 L84 -6 Z" fill={SKIN_T} {...OL} strokeWidth={5} />
-          <circle cx={0} cy={0} r={78} fill={SKIN_T} {...OL} />
-          {[...Array(4)].map((_, i) => <path key={i} d={`M${-10 + i * 14} -74 q${-6 + i * 4} -26 ${-14 + i * 6} -34`} fill="none" stroke={NAVY} strokeWidth={6} strokeLinecap="round" />)}
-          <path d="M-74 -26 Q-30 -52 20 -30" fill="none" stroke={SKIN_TD} strokeWidth={16} strokeLinecap="round" />
-          <path d="M-74 -26 Q-30 -52 20 -30" fill="none" stroke={NAVY} strokeWidth={4} opacity={0.6} />
-          {[-48, -6].map((ex) => (
+        {/* body: hunched, heavy */}
+        <path d="M-170 -300 Q-200 -480 -50 -520 Q140 -560 170 -390 Q186 -250 136 -196 Q0 -150 -136 -196 Q-180 -240 -170 -300 Z" fill={sk} {...OL} />
+        <path d="M-150 -300 Q-140 -220 -40 -206 Q60 -200 110 -250" fill="none" stroke={skD} strokeWidth={10} strokeLinecap="round" opacity={0.7} />
+        {/* scars + warts */}
+        <path d="M-90 -400 l60 40 M-80 -414 l-6 10 M-60 -394 l-8 12 M-40 -380 l-8 12" stroke="#8E3B3B" strokeWidth={6} strokeLinecap="round" />
+        {[[40, -330, 9], [70, -420, 7], [-110, -270, 8], [100, -290, 6]].map(([wx, wy, r], i) => <circle key={i} cx={wx} cy={wy} r={r} fill={skL} stroke={NAVY} strokeWidth={3} />)}
+        {/* spiked iron pauldron on the far shoulder */}
+        <path d="M40 -500 Q120 -540 176 -460 Q150 -430 60 -440 Z" fill="#4A4E5E" {...OL} />
+        {[[70, -520], [110, -532], [150, -510]].map(([px, py], i) => <path key={i} d={`M${px - 12} ${py + 8} L${px} ${py - 34} L${px + 12} ${py + 8} Z`} fill="#9AA2B6" {...OL} strokeWidth={4} />)}
+        {/* belt + loincloth + bone trophies */}
+        <path d="M-146 -230 Q0 -196 150 -230 L126 -138 L70 -160 L14 -122 L-48 -158 L-118 -136 Z" fill="#4E3320" {...OL} />
+        <path d="M-150 -226 Q0 -190 154 -226" fill="none" stroke="#2A1C12" strokeWidth={16} />
+        <circle cx={0} cy={-206} r={20} fill="#9AA2B6" {...OL} strokeWidth={4} />
+        <g transform="translate(-90 -214) rotate(20)"><rect x={-6} y={0} width={12} height={46} rx={6} fill="#E9E3C8" stroke={NAVY} strokeWidth={3} /><circle cx={0} cy={50} r={12} fill="#E9E3C8" stroke={NAVY} strokeWidth={3} /><circle cx={-4} cy={48} r={3} fill={NAVY} /><circle cx={5} cy={48} r={3} fill={NAVY} /></g>
+        {/* head: low, forward, scowling */}
+        <g transform={`translate(-128 -500) rotate(${-10 * roar + 5 * Math.sin(f / 13) + (s.look ?? 0) * 8})`}>
+          <path d="M54 -40 L118 -96 L84 -8 Z" fill={skD} {...OL} strokeWidth={5} />
+          <path d="M-84 -10 Q-86 -84 -6 -86 Q74 -84 76 -8 Q78 60 0 80 Q-80 70 -84 -10 Z" fill={sk} {...OL} />
+          {[...Array(5)].map((_, i) => <path key={i} d={`M${-26 + i * 14} -82 q${-10 + i * 4} -30 ${-20 + i * 6} -40`} fill="none" stroke={NAVY} strokeWidth={6} strokeLinecap="round" />)}
+          {/* heavy brow ridge, angled down to the middle */}
+          <path d="M-88 -40 Q-60 -18 -28 -14 Q2 -18 30 -40 Q2 -54 -30 -46 Q-60 -56 -88 -40 Z" fill={skD} {...OL} strokeWidth={5} />
+          {/* deep sockets + glowing eyes */}
+          {[-56, -6].map((ex, i) => (
             <g key={ex}>
-              <ellipse cx={ex} cy={-12} rx={13} ry={13 * blink} fill="#FFF4C2" {...OL} strokeWidth={4} />
-              {blink > 0.5 ? (dizzy ? <path d={`M${ex - 6} -18 l12 12 M${ex + 6} -18 l-12 12`} stroke={NAVY} strokeWidth={4} /> : <circle cx={ex - 4} cy={-11} r={6} fill="#C0392B" />) : null}
+              <ellipse cx={ex} cy={-6} rx={17} ry={12} fill="#1A1410" />
+              {blink > 0.5 && !dizzy ? <>
+                <circle cx={ex - 3} cy={-6} r={16} fill="#FF3B1F" opacity={0.45 * glowEye} filter="url(#blur)" />
+                <ellipse cx={ex - 3} cy={-6} rx={9} ry={6 * blink} fill="#FFD23A" />
+                <ellipse cx={ex - 5} cy={-6} rx={3} ry={5} fill="#7A1A10" />
+              </> : dizzy ? <path d={`M${ex - 7} -13 l14 14 M${ex + 7} -13 l-14 14`} stroke="#FFD23A" strokeWidth={4} /> : null}
+              <path d={i ? `M${ex - 22} -26 L${ex + 18} -36` : `M${ex - 20} -34 L${ex + 20} -22`} stroke={NAVY} strokeWidth={9} strokeLinecap="round" />
             </g>
           ))}
-          <ellipse cx={-70} cy={12} rx={26} ry={20} fill={SKIN_TD} {...OL} strokeWidth={5} />
-          {/* mouth: underbite, opens on roar */}
-          <path d={`M-84 ${36} Q-30 ${48 + 40 * roar} 40 ${34} Q-20 ${30 + 50 * roar} -84 36 Z`} fill="#4A1E1E" {...OL} strokeWidth={5} />
-          <path d={`M-70 ${40 + 6 * roar} l8 -26 l8 26 Z M10 ${38 + 6 * roar} l8 -24 l8 24 Z`} fill="#F4EBD0" {...OL} strokeWidth={4} />
+          {/* flat broad nose */}
+          <path d="M-104 6 Q-110 30 -80 34 Q-60 30 -58 14 Q-70 -4 -104 6 Z" fill={skD} {...OL} strokeWidth={5} />
+          <circle cx={-90} cy={24} r={4} fill={NAVY} /><circle cx={-72} cy={24} r={4} fill={NAVY} />
+          {/* snarling mouth: jagged teeth top and bottom, big tusks */}
+          <path d={`M-96 ${46} Q-30 ${38 - 6 * snarl} 46 ${40} Q30 ${50 + 46 * snarl} -30 ${54 + 50 * snarl} Q-80 ${52 + 36 * snarl} -96 46 Z`} fill="#3A1212" {...OL} strokeWidth={5} />
+          <path d={`M-86 ${46} l10 14 l8 -12 l10 14 l8 -12 l10 14 l8 -12 l10 14 l8 -12 l10 14 l8 -12 l10 12 l8 -14`} fill="#EDE6CF" stroke={NAVY} strokeWidth={3} strokeLinejoin="round" />
+          <path d={`M-74 ${52 + 40 * snarl} l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12`} fill="#EDE6CF" stroke={NAVY} strokeWidth={3} strokeLinejoin="round" />
+          <path d={`M-84 ${58 + 34 * snarl} q-6 -44 10 -60 q4 30 4 58 Z M22 ${54 + 34 * snarl} q-4 -44 14 -58 q2 30 -2 56 Z`} fill="#F4EBD0" {...OL} strokeWidth={4} />
+          {roar > 0.2 ? <path d={`M-40 ${60 + 50 * snarl} q4 ${20 + 20 * Math.abs(Math.sin(f / 4))} 0 ${34 + 20 * Math.abs(Math.sin(f / 4))}`} fill="none" stroke="#BFE3E8" strokeWidth={5} strokeLinecap="round" opacity={0.8} /> : null}
+          <path d="M20 -66 l-28 40" stroke="#8E3B3B" strokeWidth={5} strokeLinecap="round" />
         </g>
-        {/* front arm + club */}
-        <g transform={`translate(-110 -420) rotate(${arm})`}>
+        {/* front arm + iron-studded club */}
+        <g transform={`translate(-118 -420) rotate(${arm})`}>
           <g>
-            <path d="M-18 150 L18 150 L46 400 Q0 456 -46 400 Z" fill={WOOD} {...OL} />
-            <path d="M-6 170 L-14 380 M10 180 L18 360" stroke="#6B4423" strokeWidth={5} />
-            {[[-44, 360, -1], [46, 380, 1], [-40, 410, -1], [40, 425, 1], [0, 440, 0]].map(([px, py, d], i) => (
-              <path key={i} d={d === 0 ? `M${px - 10} ${py} L${px} ${py + 30} L${px + 10} ${py} Z` : `M${px} ${py - 10} L${px + d * 26} ${py} L${px} ${py + 10} Z`} fill="#D8D2C2" {...OL} strokeWidth={4} />
+            <path d="M-18 150 L18 150 L54 404 Q0 468 -54 404 Z" fill="#5E3B1E" {...OL} />
+            <path d="M-6 170 L-16 390 M10 180 L22 370" stroke="#3E2612" strokeWidth={5} />
+            <rect x={-30} y={300} width={60} height={20} rx={6} fill="#4A4E5E" {...OL} strokeWidth={4} transform="rotate(0)" />
+            {[[-52, 356, -1], [54, 372, 1], [-50, 412, -1], [52, 428, 1], [-30, 448, -1], [30, 452, 1], [0, 462, 0]].map(([px, py, d], i) => (
+              <path key={i} d={d === 0 ? `M${px - 12} ${py} L${px} ${py + 38} L${px + 12} ${py} Z` : `M${px} ${py - 12} L${px + d * 34} ${py} L${px} ${py + 12} Z`} fill="#AEB6C6" {...OL} strokeWidth={4} />
             ))}
           </g>
-          <rect x={-34} y={-10} width={68} height={190} rx={34} fill={SKIN_T} {...OL} />
-          <circle cx={0} cy={178} r={44} fill={SKIN_T} {...OL} />
+          <path d="M-38 -10 Q-48 90 -30 186 L30 186 Q48 90 38 -10 Z" fill={sk} {...OL} />
+          <path d="M-46 170 Q0 236 46 170 Q52 220 0 238 Q-52 220 -46 170 Z" fill={sk} {...OL} />
+          <path d="M-30 60 l22 30" stroke="#8E3B3B" strokeWidth={5} strokeLinecap="round" />
         </g>
       </g>
       {dizzy ? [0, 1, 2].map((k) => { const a = f / 7 + (k * Math.PI * 2) / 3;
-        return <g key={k} transform={`translate(${-120 + Math.cos(a) * 90} ${-600 + Math.sin(a) * 26})`}><Star4 x={0} y={0} r={20} col={GOLD} /></g>; }) : null}
+        return <g key={k} transform={`translate(${-128 + Math.cos(a) * 90} ${-620 + Math.sin(a) * 26})`}><Star4 x={0} y={0} r={20} col={GOLD} /></g>; }) : null}
     </g>
   );
 };
@@ -210,13 +235,19 @@ const Chest: React.FC<{x: number; f: number; lid: number; glow: number}> = ({x, 
 
 const FireSword: React.FC<{x: number; y: number; r: number; s: number; f: number}> = ({x, y, r, s, f}) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <ellipse cx={0} cy={-40} rx={70} ry={170} fill={FIRE} opacity={0.45} filter="url(#blur)" />
-    <g transform="scale(9) translate(-12 -12) rotate(-45 12 12)"><GadgetIcon kind="firesword" f={f} /></g>
-    {[...Array(5)].map((_, i) => { const u = ((f * 1.3 + i * 9) % 22) / 22, yy = 40 - i * 34 - u * 50, w = (1 - u) * 20;
-      return <path key={i} d={`M${-w} ${yy} Q0 ${yy - 60 * (1 - u)} ${w} ${yy} Z`} transform={`translate(${Math.sin(f / 3 + i) * 10} 0)`} fill={i % 2 ? '#FFD23A' : '#FF6A1A'} stroke={NAVY} strokeWidth={3} opacity={Math.sin(Math.PI * u)} />; })}
+    <circle cx={0} cy={-150} r={190} fill="#FF6A1A" opacity={0.25 + 0.08 * Math.sin(f / 3)} filter="url(#blur)" />
+    <g transform="translate(0 40)">
+      <FireBlade f={f} len={330} base={-40} w={24} k={1.5} />
+      <rect x={-56} y={-46} width={112} height={24} rx={10} fill={GOLD} {...OL} strokeWidth={5} />
+      <path d="M-56 -34 q-22 -4 -26 -24 M56 -34 q22 -4 26 -24" fill="none" stroke={GOLD} strokeWidth={12} strokeLinecap="round" />
+      <path d="M-56 -34 q-22 -4 -26 -24 M56 -34 q22 -4 26 -24" fill="none" stroke={NAVY} strokeWidth={4} strokeLinecap="round" opacity={0.6} />
+      <circle cx={0} cy={-34} r={12} fill="#E0242B" stroke={NAVY} strokeWidth={4} /><circle cx={-3} cy={-37} r={3} fill="#fff" opacity={0.8} />
+      <rect x={-12} y={-22} width={24} height={64} rx={8} fill="#6B4423" {...OL} strokeWidth={5} />
+      {[0, 1, 2].map((k) => <path key={k} d={`M-12 ${-12 + k * 18} L12 ${-4 + k * 18}`} stroke="#3E2612" strokeWidth={4} />)}
+      <circle cx={0} cy={50} r={15} fill={GOLD} {...OL} strokeWidth={5} />
+    </g>
   </g>
 );
-
 const Elixir: React.FC<{x: number; y: number; r: number; s: number; f: number}> = ({x, y, r, s, f}) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <circle r={84} fill={ELIXIR} opacity={0.35 + 0.12 * Math.sin(f / 4)} filter="url(#blur)" />

@@ -7,7 +7,7 @@ const EP3_OPTIONS: [string, string][] = [['accept', '#3FBF55'], ['refuse', '#FF4
 // hook test on hold (Stefan, 5 Dec): try ep4 with the comment board alone first; add hook={EP4_HOOK} if 2 s retention stays poor
 const EP4_HOOK: [string, string] = ['THE COMMENTS\nCONTROL HIM', 'ONE BAD VOTE = DEAD'];
 // episode 4 vote (TAKE KEY or KEEP AMULET): add screenshots {img, vote} when they're in
-const EP4_VOTES: {img: string; vote: string}[] = [];
+const EP4_VOTES = [{img: 'cyoa/votes/ep4_kole.png', vote: 'take key'}, {img: 'cyoa/votes/ep4_caseoh.png', vote: 'take key'}];
 const EP4_OPTIONS: [string, string][] = [['take key', '#E0A92E'], ['keep amulet', '#3FA9FF']];
 const EP3_WINNERS = EP3_VOTES.filter((c) => c.vote === 'accept');
 import {CQ05Cold, CQ05TakeKey, CQ05_COLD_FRAMES, CQ05_MAIN_FRAMES} from './cyoa/Ep05';

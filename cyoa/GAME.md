@@ -68,3 +68,10 @@ Stefan decides the story; Claude builds it. Resume point for any session.
   head-bash -30 HP, he charges again, fire -50 HP -> 20 HP, NOPE. Full FIGHT episode now ~39.5 s.
 - Announcer voice from ep 3 on: sample 28 "terminal" (Stefan, 4 Dec): espeak-ng en-us+klatt, speed 180, pitch 55,
   220 Hz ring-mod warble, highpass 300. Make new lines with the same chain (see cyoa/02/announcer/synth/robot_fight_28.wav).
+
+## Retention log (opening test)
+| Ep | Opening | TikTok 2 s retention | TikTok For You % | YT stayed to watch | Checked |
+|---|---|---|---|---|---|
+| 3 | "YOU CHOSE FIGHT" card over action, 40 s | 58% | 92.2% | 29.7% (70.3% swiped) | Sat 5 Dec, ~1 day in |
+| 4 | vote board with real comments, no hook text | | | | check ~48 h after posting |
+Rule: if ep4 YT "stayed" is not ≥ 40% (or TikTok 2 s ≥ 65%), ep5 gets the hook overlay (hook={EP4_HOOK} in Root.tsx).

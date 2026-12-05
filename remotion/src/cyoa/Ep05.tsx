@@ -19,12 +19,12 @@ const FIRE = '#FF7A1A', WOOD = '#8B5A2B';
 // =====================================================================================================
 // timeline (episode frame m). Three scenes joined by iris wipes: A hall + locked door, B troll dungeon + chest, C guards.
 // =====================================================================================================
-const A = {walk0: 4, keyGrab: 18, keySlot: 34, amOut: 36, amLand: 54, walk1: 60, door: 98, push: 100, keyOut: 116, keyIn: 130, turn: 132,
-  drop: 140, keyBack: 142, keyHome: 156, open: 148, opened: 166, walkIn: 168, iris: 180, len: 194};
-const B = {in: 0, roar: 26, s1: 64, h1: 88, s2: 108, lie: 118, up: 138, stand: 150, h2: 166, h3: 180, s3: 198, jump: 190, land: 214,
-  big: 228, ko: 232, thud: 254, elix: 260, elixLand: 280, card: 284, elixFly: 312, elixSlot: 326, keyLand: 344,
-  walk3: 346, chest: 394, lid: 398, swordUp: 408, swordCard: 420, swordFly: 452, ignite: 466, walk4: 494, door2: 520, walkIn: 530, iris: 540, len: 554};
-const C = {walk: 0, halt: 16, l1: 30, l2: 94, l3: 142, l4: 192, l5: 256, think: 296, vote: 312, len: 462};
+const A = {walk0: 4, keyGrab: 14, keySlot: 28, amOut: 30, amLand: 46, walk1: 48, door: 78, push: 80, keyOut: 92, keyIn: 104, turn: 106,
+  drop: 112, keyBack: 114, keyHome: 126, open: 116, opened: 132, walkIn: 132, iris: 140, len: 154};
+const B = {in: 0, roar: 18, s1: 46, h1: 70, s2: 88, lie: 96, up: 110, stand: 120, h2: 132, s3: 146, jump: 138, land: 160,
+  big: 172, ko: 176, thud: 194, elix: 196, elixLand: 212, card: 208, elixFly: 236, elixSlot: 248, keyLand: 264,
+  walk3: 252, chest: 286, lid: 288, swordUp: 296, swordCard: 302, swordFly: 322, ignite: 334, walk4: 354, door2: 372, walkIn: 380, iris: 388, len: 402};
+const C = {walk: 0, halt: 14, l1: 24, l2: 94, l3: 158, think: 186, vote: 196, len: 310};
 const SB = A.len, SC = A.len + B.len;
 export const CQ05_MAIN_FRAMES = SC + C.len;
 const COLD = {len: 30, rew: 16}; // cold open: 34 frames of the big hit, then a 16-frame rewind
@@ -354,7 +354,7 @@ const SceneA: React.FC<{a: number; f: number}> = ({a, f}) => {
       <Flash f={a} at={A.turn + 6} col="#FFF3B0" max={0.25} />
       <Floater f={a} at={A.keySlot} text="+ SKELETON KEY" x={700} y={560} />
       <Floater f={a} at={A.push + 2} text="LOCKED!" x={620} y={620} col={RED} />
-      <Floater f={a} at={A.turn + 6} text="CLICK!" x={540} y={620} />
+      <Floater f={a} at={A.turn + 6} text="CLICK!" x={540} y={720} />
       <Iris r={irisR(a, A.iris, null)} cx={1780 - camA(A.len)} cy={GROUND - 240} />
     </AbsoluteFill>
   );
@@ -372,17 +372,17 @@ const cuesA = (at: number): Cue[] => [
 // scene B: the troll fight, the elixir, the chest and the fire sword (local b)
 // =====================================================================================================
 const TROLL_X = 2160 + 760;
-const heroB: [number, number][] = [[0, 2160 + 110], [22, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 440],
+const heroB: [number, number][] = [[0, 2160 + 110], [18, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 440],
   [B.s2, 2160 + 440], [B.s2 + 10, 2160 + 380], [B.stand, 2160 + 380], [B.h2 - 4, 2160 + 450], [B.jump, 2160 + 450], [B.land, 2160 + 560],
   [B.big - 12, 2160 + 560], [B.big - 2, 2160 + 600], [B.ko + 6, 2160 + 540], [B.walk3, 2160 + 540], [B.chest, 3240 + 250], [B.walk4, 3240 + 250], [B.walkIn, 3240 + 820], [B.walkIn + 14, 3240 + 900]];
 const CHEST_X = 3240 + 420, DOOR2_X = 3240 + 860;
-const B_SLASH = [B.h1, B.h2, B.h3];
-const heroLinesB: Line[] = [{at: B.up + 2, text: 'Not... yet.', x: 2160 + 380 - 2160, until: B.stand + 10}];
+const B_SLASH = [B.h1, B.h2];
+const heroLinesB: Line[] = [{at: B.up + 2, text: 'Not... yet.', x: 2160 + 380 - 2160, until: B.up + 30}];
 export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, noFx = false}) => {
   const cam = camB(b), hx = track(b, heroB), sx = hx - cam, tx = TROLL_X - cam;
   const sw = [...B_SLASH, B.big].map((s) => swing(b, s)).find(Boolean);
   const tArm = trollArm(b, B.s1) ?? trollArm(b, B.s2) ?? trollArm(b, B.s3, 24);
-  const roar = b < B.roar ? 0 : b < B.roar + 26 ? Math.sin(Math.PI * clamp01((b - B.roar) / 26)) : Math.max(pulse(b, B.s1 - 6, 12), pulse(b, B.s2 - 6, 12)) * 0.7;
+  const roar = b < B.roar ? 0 : b < B.roar + 22 ? Math.sin(Math.PI * clamp01((b - B.roar) / 22)) : Math.max(pulse(b, B.s1 - 6, 12), pulse(b, B.s2 - 6, 12)) * 0.7;
   const recoil = (hits: number[]) => Math.max(0, ...hits.map((s) => Math.max(0, 1 - Math.abs(b - s - 4) / 8)));
   const fall = b < B.s2 ? 0 : b < B.up ? ease(progress(b, B.s2, 8)) : 1 - ease(progress(b, B.up, 12));
   const jumpOver = b >= B.jump && b < B.land ? 230 * Math.sin((Math.PI * (b - B.jump)) / (B.land - B.jump)) : 0;
@@ -437,7 +437,7 @@ export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, 
           {b < B.s1 + 2 ? <ShieldBubble f={f} x={sx} form={1 - progress(b, B.s1, 2)} hit={pulse(b, B.s1 - 2, 6)} lift={jumpOver} /> : null}
         </g>
         {shards}
-        {[...B_SLASH, B.big].map((s, i) => <Slash key={s} t={b} at={s + 2} p={[tx - 120 + (i % 2) * 30, GROUND - (s === B.big ? 520 : 330)]} big={s === B.big || s === B.h3} />)}
+        {[...B_SLASH, B.big].map((s, i) => <Slash key={s} t={b} at={s + 2} p={[tx - 120 + (i % 2) * 30, GROUND - (s === B.big ? 520 : 330)]} big={s === B.big} />)}
         <Smoke t={b} at={B.thud - 4} x={tx + 160} />
         {elix ? <Elixir x={elix[0]} y={elix[1]} r={elix[3]} s={elix[2]} f={f} /> : null}
         {sword ? <FireSword x={sword[0]} y={sword[1]} r={sword[2]} s={sword[3]} f={f} /> : null}
@@ -486,11 +486,9 @@ const cuesB = (at: number): Cue[] => [
 // =====================================================================================================
 const GL = 470, GR = 840;
 const guardLines: Line[] = [
-  {at: C.l1, text: 'One door leads to the princess.', x: GL, bx: 470, y: 690, size: 58, until: C.l2 - 2},
-  {at: C.l2, text: 'The other... to DOOM!', x: GR, right: 1040, y: 690, size: 58, until: C.l3 - 2},
-  {at: C.l3, text: 'One of us always lies.', x: GL, bx: 470, y: 690, size: 58, until: C.l4 - 2},
-  {at: C.l4, text: 'One of us always tells the truth.', x: GR, right: 1040, y: 690, size: 58, until: C.l5 - 2},
-  {at: C.l5, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58, until: C.vote},
+  {at: C.l1, text: 'One door: the princess. The other: DOOM!', x: GL, bx: 470, y: 690, size: 58, until: C.l2 - 2},
+  {at: C.l2, text: 'One of us lies. One tells the truth.', x: GR, right: 1040, y: 690, size: 58, until: C.l3 - 2},
+  {at: C.l3, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58},
 ];
 const heroC: [number, number][] = [[0, 60], [18, 200]];
 const SceneC: React.FC<{g: number; f: number}> = ({g, f}) => {
@@ -499,7 +497,7 @@ const SceneC: React.FC<{g: number; f: number}> = ({g, f}) => {
   const lower = progress(g, C.halt, 8);
   const qm = g >= C.think ? [0, 1, 2].map((k) => { const u = ((g - C.think + k * 16) % 48) / 48;
     return <text key={k} x={hx - 40 + k * 40} y={GROUND - 420 - u * 60} fontFamily="Lilita One" fontSize={64} fill="#FFFFFF" stroke={NAVY} strokeWidth={8} paintOrder="stroke" textAnchor="middle" opacity={Math.sin(Math.PI * u)}>?</text>; }) : null;
-  const doorGlow = (k: number) => g >= C.l1 && g < C.l3 ? 0.3 + 0.3 * Math.sin(f / 5 + k * Math.PI) : 0;
+  const doorGlow = (k: number) => g >= C.l1 && g < C.l2 ? 0.3 + 0.3 * Math.sin(f / 5 + k * Math.PI) : 0;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `scale(${1 + 0.03 * progress(g, 0, C.len)})`, transformOrigin: '540px 1000px'}}>
@@ -538,7 +536,7 @@ const OpenVote: React.FC<{f: number; at: number}> = ({f, at}) => {
 const cuesC = (at: number): Cue[] => [
   [at, TT('whoosh'), 0.3], [at + C.halt, SFX('clank'), 0.8], [at + C.halt + 2, SFX('huh'), 0.5],
   ...babble(guardLines.map((l) => ({...l, at: l.at + at})), 'wblip', 0.7),
-  [at + C.l2 + 6, SFX('sting'), 0.4], [at + C.think, SFX('hmm'), 0.6],
+  [at + C.l1 + 30, SFX('sting'), 0.4], [at + C.think, SFX('hmm'), 0.6],
   [at + C.vote, TT('whoosh'), 0.5], [at + C.vote + 1, TT('pop'), 0.7], [at + C.vote + 9, TT('pop'), 0.6], [at + C.vote + 17, TT('pop'), 0.6], [at + C.vote + 20, TT('sparkle'), 0.4],
 ];
 

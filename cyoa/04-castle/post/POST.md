@@ -21,7 +21,7 @@ Only post the winner. The other one is never posted.
 2. **Cover:** `cover-accept.png` (the TAKE KEY or KEEP AMULET screen).
 3. **Caption:**
    ```
-   You told him to ACCEPT the wizard's quest 🧙 Now he's in the castle... Watch to the end, then YOU decide what he does 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
+   You told him to ACCEPT the wizard's quest 🧙 Watch to the end, then YOU decide what he does 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
 4. **Settings:** comments on, Duet/Stitch on, "AI-generated content" label off.
 5. Post, then add and **pin** this comment:

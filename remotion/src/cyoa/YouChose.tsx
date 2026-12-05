@@ -9,7 +9,7 @@ import {Corridor} from './Ep02';
 
 export const INTRO = 62; // frames of card before the episode starts
 
-// the vote comments that land one by one before the result (handles blurred unless showNames)
+// the vote comments that land one by one before the result (second half of each handle blurred unless showNames)
 export type VoteComment = {user: string; text: string};
 const MAX_SHOWN = 5;
 export const voteAtFor = (n: number) => (n > 0 ? 14 + 9 * Math.min(n, MAX_SHOWN) : 0);
@@ -34,7 +34,9 @@ const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string
                 <circle cx={12} cy={9.5} r={4} fill="#FFFFFF" opacity={0.85} /><path d="M5 19.5 Q12 12.5 19 19.5" fill="#FFFFFF" opacity={0.85} />
               </svg>
               <div style={{display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0}}>
-                <span style={{fontFamily: 'Lilita One', fontSize: 30, color: '#7A8099', filter: showNames ? 'none' : 'blur(7px)'}}>@{c.user}</span>
+                <span style={{fontFamily: 'Lilita One', fontSize: 30, color: '#7A8099'}}>
+                  {showNames ? `@${c.user}` : <>@{c.user.slice(0, Math.ceil(c.user.length / 2))}<span style={{filter: 'blur(6px)'}}>{c.user.slice(Math.ceil(c.user.length / 2))}</span></>}
+                </span>
                 <span style={{fontFamily: 'Lilita One', fontSize: 50, color: NAVY, lineHeight: 1.05, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>
                   {c.text.split(re).map((part, k) => re.test(part) ? <span key={k} style={{color: col}}>{part}</span> : <span key={k}>{part}</span>)}
                 </span>

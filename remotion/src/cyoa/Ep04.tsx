@@ -568,17 +568,19 @@ const GameOver: React.FC<{r: number}> = ({r}) => {
   const letters = 'GAME OVER'.split('');
   return (
     <>
-      <AbsoluteFill style={{background: '#0A0614', opacity: 0.62 * ease(progress(r, R.over, 14))}} />
-      <div style={{position: 'absolute', top: 540, width: '100%', display: 'flex', justifyContent: 'center', gap: 4}}>
+      <AbsoluteFill style={{background: '#0A0614', opacity: 0.62 * ease(progress(r, R.over, 14)) + 0.3 * ease(progress(r, R.run - 6, 12))}} />
+      {r < R.run + 10 ? <div style={{position: 'absolute', top: 540, width: '100%', display: 'flex', justifyContent: 'center', gap: 4,
+        opacity: 1 - progress(r, R.run - 4, 10), transform: `translateY(${-260 * progress(r, R.run - 4, 12) ** 2}px)`}}>
         {letters.map((ch, i) => {
           const at = R.over + 4 + i * 3, u = progress(r, at, 10);
           const y = -500 * (1 - easeOut(u)) + (u >= 1 ? Math.sin((r - at) / 6 + i) * 6 : 0);
           return <span key={i} style={{...txt(150, RED, 16), display: 'inline-block', width: ch === ' ' ? 44 : undefined, opacity: r >= at ? 1 : 0,
             transform: `translateY(${y}px) rotate(${Math.sin(r / 9 + i) * 4}deg)`}}>{ch}</span>;
         })}
-      </div>
+      </div> : null}
+      {r >= R.run - 2 && r < R.run + 8 ? <AbsoluteFill style={{background: '#fff', opacity: 0.7 * (1 - progress(r, R.run - 2, 10))}} /> : null}
       {r >= R.run ? (
-        <div style={{position: 'absolute', top: 780, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
+        <div style={{position: 'absolute', top: 560, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
           <div style={{transform: `scale(${pop(r, R.run, 8) * (1 + 0.04 * Math.sin(r / 6))}) rotate(-3deg)`, background: GOLD, border: '8px solid #fff', borderRadius: 40, padding: '14px 54px', boxShadow: `0 12px 0 ${NAVY}`}}>
             <span style={txt(120, '#FFFFFF', 14)}>RUN #2</span>
           </div>
@@ -586,11 +588,11 @@ const GameOver: React.FC<{r: number}> = ({r}) => {
         </div>
       ) : null}
       {r >= R.pick ? (
-        <div style={{position: 'absolute', top: 1180, width: '100%', textAlign: 'center', transform: `scale(${pop(r, R.pick, 8)}) rotate(${Math.sin(r / 10) * 1.5}deg)`}}>
+        <div style={{position: 'absolute', top: 1000, width: '100%', textAlign: 'center', transform: `scale(${pop(r, R.pick, 8)}) rotate(${Math.sin(r / 10) * 1.5}deg)`}}>
           <span style={txt(64, GOLD, 10)}>PICK HIS NEXT ADVENTURE</span>
         </div>
       ) : null}
-      <Choice f={r} at={R.choice} a={['COWBOY', '#D9822B']} b={['OUTER SPACE', '#6A3FB8']} y={1290} size={80} />
+      <Choice f={r} at={R.choice} a={['COWBOY', '#D9822B']} b={['OUTER SPACE', '#6A3FB8']} y={1110} size={80} />
     </>
   );
 };
@@ -663,7 +665,7 @@ export const CQ04Refuse: React.FC = () => {
     [0, SFX('sting'), 0.4], ...babble(refuseWiz, 'wblip', 0.9), ...babble(refuseHero),
     [120, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
     [R.zap, SFX('zap'), 0.9], [R.zap + 2, SFX('hurt'), 0.7], [R.zap + 10, SFX('zap'), 0.5], [R.fall + 10, SFX('thud'), 0.8],
-    [R.ghost, TT('sparkle'), 0.3], [R.over + 2, SFX('gameover'), 0.9], [R.run, SFX('levelup'), 0.5], [R.run + 1, TT('pop'), 0.7],
+    [R.ghost, TT('sparkle'), 0.3], [R.over + 2, SFX('gameover'), 0.9], [R.run, SFX('levelup'), 0.5], [R.run + 6, SFX('heal'), 0.5], [R.run + 1, TT('pop'), 0.7],
     [R.run + 14, TT('pop'), 0.5], [R.pick, TT('pop'), 0.6],
     [R.choice, TT('whoosh'), 0.5], [R.choice + 1, TT('pop'), 0.7], [R.choice + 5, TT('pop'), 0.7], [R.choice + 12, TT('sparkle'), 0.4],
   ];
@@ -671,7 +673,7 @@ export const CQ04Refuse: React.FC = () => {
     <AbsoluteFill style={{background: NAVY}}>
       <RefuseShot r={r} f={r} />
       {ready && r < R.over + 10 ? <div style={{opacity: 1 - progress(r, R.over, 10)}}><Hud f={r} s={hud} /></div> : null}
-      {ready && r >= R.run ? <div style={{opacity: progress(r, R.run, 8)}}><Hud f={r} s={{...hud, hp: 0}} /></div> : null}
+      {ready && r >= R.run ? <div style={{opacity: progress(r, R.run, 8)}}><Hud f={r} s={{...hud, run: 2, danger: 0, chapter: 'NEW ADVENTURE', hp: 100 * ease(progress(r, R.run + 6, 18))}} /></div> : null}
       <Sounds cues={cues} />
       <Track src="cyoa/danger.wav" from={0} to={R.over} vol={0.2} />
       <Track src="cyoa/wizard.wav" from={R.over - 4} to={R.len} vol={0.55} />

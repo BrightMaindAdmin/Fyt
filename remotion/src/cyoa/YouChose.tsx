@@ -27,15 +27,15 @@ const Board: React.FC<{f: number; comments: VoteComment[]; choice: string; optio
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {options.map(([label, col], k) => {
         const win = label.toLowerCase() === choice.toLowerCase();
-        const cx = k === 0 ? 278 : 802;
+        const cx = k === 0 ? 272 : 808;
         const mine = order.filter((c) => (c.vote ?? '').toLowerCase() === label.toLowerCase());
-        const step = mine.length > 1 ? Math.min(165, 340 / (mine.length - 1)) : 0;
+        const step = mine.length > 1 ? Math.min(210, 360 / (mine.length - 1)) : 0;
         const dim = win ? 0 : clamp01((f - WORD - 2) / 6);
         const g = gone(k);
         if (g >= 1) return null;
         const pp = pop(f, 0, 7);
         return (
-          <div key={label} style={{position: 'absolute', left: cx - 262, width: 524, top: 1190, transform: `translateY(${900 * g}px)`, filter: `grayscale(${dim}) brightness(${1 - 0.35 * dim})`}}>
+          <div key={label} style={{position: 'absolute', left: cx - 266, width: 532, top: 1190, transform: `translateY(${900 * g}px)`, filter: `grayscale(${dim}) brightness(${1 - 0.35 * dim})`}}>
             <div style={{display: 'flex', justifyContent: 'center', transform: `scale(${pp * (win ? 1 + 0.16 * hit + 0.06 * glow : 1)}) rotate(${win ? Math.sin(f / 2.5) * 3 * hit : 0}deg)`}}>
               <div style={{background: col, border: '7px solid #fff', borderRadius: 30, padding: '10px 34px',
                 boxShadow: `0 10px 0 ${NAVY}${win && hit > 0 ? `, 0 0 ${30 + 40 * glow}px ${col}, 0 0 ${60 + 60 * glow}px #FFFFFF` : ''}`}}>
@@ -47,7 +47,7 @@ const Board: React.FC<{f: number; comments: VoteComment[]; choice: string; optio
               if (f < at) return null;
               const p = pop(f, at, 7);
               return (
-                <div key={c.i} style={{position: 'absolute', left: (j % 2) * 12, top: 130 + j * step, width: 512, borderRadius: 20, overflow: 'hidden', background: '#fff',
+                <div key={c.i} style={{position: 'absolute', left: (j % 2) * 8, top: 130 + j * step, width: 524, borderRadius: 20, overflow: 'hidden', background: '#fff',
                   border: `5px solid ${win && hit > 0 ? '#FFFFFF' : NAVY}`,
                   boxShadow: `0 8px 0 ${NAVY}${win && hit > 0 ? `, 0 0 ${24 + 36 * glow}px ${col}` : ''}`,
                   transform: `translateY(${(1 - Math.min(1, p)) * -120}px) rotate(${j % 2 ? 1.5 : -1.5}deg) scale(${(0.8 + 0.2 * Math.min(1, p)) * (win ? 1 + 0.05 * glow * hit : 1)})`,

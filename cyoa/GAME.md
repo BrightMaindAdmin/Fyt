@@ -76,7 +76,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 | 1 | straight into the doors, no vote card, 11 s | 43% | 95.5% | 40.6% (59.4% swiped); viewers avg 114.3% | Sat 5 Dec |
 | 2 | "YOU CHOSE BLUE" card over the door walk, 14 s | 43% | 96.5% | 31.9% (68.1% swiped); viewers avg 103.5% (loops) | Sat 5 Dec |
 | 3 | "YOU CHOSE FIGHT" card over action, 40 s | 58% | 92.2% | 29.7% (70.3% swiped) | Sat 5 Dec, ~1 day in |
-| 4 | vote board with real comments, no hook text | | | | check ~48 h after posting |
+| 4 | vote board with real comments, no hook text, 29.5 s | 54% (most left at 0:01) | 96.9% | (pending) | Sat 5 Dec 22:04, ~2 h in |
 Read (5 Dec): weak opening on every episode so far (2 s: 43-58%, YT stayed ~30%). Ep2 at 14 s looped (103.5%); ep3 at 40 s did not, so length likely cost ep3 its reach after the first test.
 One change per episode (Stefan, 5 Dec): ep4 tests the opening only (comment board), length unchanged. Length test comes after.
-Rule: if ep4 YT "stayed" is not ≥ 40% (or TikTok 2 s ≥ 65%), ep5 gets the hook overlay (hook={EP4_HOOK} in Root.tsx).
+Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a cold open: frame 0 = the most dramatic moment of the episode, then rewind into the story.

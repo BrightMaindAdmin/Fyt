@@ -29,7 +29,7 @@ const ShotStack: React.FC<{f: number; comments: VoteComment[]; choice: string}> 
           <div key={i} style={{position: 'absolute', left: 60 + (i % 2) * 30, top: 1190 + i * step, width: 900, borderRadius: 24, overflow: 'hidden',
             border: `5px solid ${NAVY}`, boxShadow: `0 10px 0 ${NAVY}, 0 14px 30px rgba(0,0,0,0.4)`, background: '#fff',
             transform: `translateY(${(1 - Math.min(1, p)) * 160 + 800 * gone}px) rotate(${(i % 2 ? 1.5 : -1.5)}deg) scale(${0.8 + 0.2 * Math.min(1, p)})`,
-            opacity: Math.min(1, p * 2) * (1 - 0.5 * dim), filter: `grayscale(${dim})`}}>
+            opacity: Math.min(1, p * 2), filter: `grayscale(${dim}) brightness(${1 - 0.35 * dim})`}}>
             <Img src={staticFile(c.img!)} style={{width: '100%', display: 'block'}} />
           </div>
         );

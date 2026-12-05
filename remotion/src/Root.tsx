@@ -2,7 +2,8 @@ import {INTRO as CQ_INTRO, WithYouChose} from './cyoa/YouChose';
 import {CQ02Blue, CQ02Red, CQ02_BLUE_FRAMES, CQ02_RED_FRAMES} from './cyoa/Ep02';
 import {DRAFTS as CQ3D, Ep03Draft, draftFrames} from './cyoa/Ep03Drafts';
 // episode 3 vote comments: real screenshots in posting order (cyoa/tools/vote_card.py half-blurs the names)
-const EP3_VOTES = [{img: 'cyoa/votes/ep3_1.png', vote: 'accept'}, {img: 'cyoa/votes/ep3_2.png', vote: 'accept'}];
+const EP3_VOTES = [{img: 'cyoa/votes/ep3_kole.png', vote: 'accept'}, {img: 'cyoa/votes/ep3_caseoh.png', vote: 'refuse'}, {img: 'cyoa/votes/ep3_unstable.png', vote: 'accept'}];
+const EP3_WINNERS = EP3_VOTES.filter((c) => c.vote === 'accept');
 import {CQ04Accept, CQ04Refuse, CQ04_ACCEPT_FRAMES, CQ04_REFUSE_FRAMES} from './cyoa/Ep04';
 import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
 import {Doors2D, Doors2DMute, MUTE_FRAMES as CYOA01_MF} from './cyoa/Doors2D';
@@ -76,6 +77,7 @@ export const Root: React.FC = () => (
   <Composition id="cq03-blue-fight" component={() => <WithYouChose cold skip={12} choice="fight" col="#FF4A4A" ep={() => <CQ03Blue mode="fight" />} chapter="CHAPTER 3 · BARE HANDS" bg={ep03IntroBg(false)} />} durationInFrames={cq03BlueFrames('fight') - 12} fps={30} width={1080} height={1920} />
   <Composition id="cq03-blue-run" component={() => <WithYouChose cold skip={6} choice="run" col="#4A9BFF" ep={() => <CQ03Blue mode="run" />} chapter="CHAPTER 3 · RUN!" bg={ep03IntroBg(false)} />} durationInFrames={cq03BlueFrames('run') - 6} fps={30} width={1080} height={1920} />
   <Composition id="cq04-accept" component={() => <WithYouChose cold choice="accept" col="#3FBF55" comments={EP3_VOTES} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq04-accept-winners" component={() => <WithYouChose cold choice="accept" col="#3FBF55" comments={EP3_WINNERS} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-refuse" component={() => <WithYouChose cold choice="refuse" col="#FF4A4A" comments={EP3_VOTES} ep={CQ04Refuse} chapter="CHAPTER 4 · REFUSED" />} durationInFrames={CQ04_REFUSE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq03-draft-1" component={() => <WithYouChose cold skip={12} choice="fight" col="#FF4A4A" ep={() => <Ep03Draft n={1} />} chapter="CHAPTER 3 · BARE HANDS" />} durationInFrames={draftFrames(CQ3D[0]) - 12} fps={30} width={1080} height={1920} />
   <Composition id="cq03-draft-2" component={() => <WithYouChose cold skip={12} choice="fight" col="#FF4A4A" ep={() => <Ep03Draft n={2} />} chapter="CHAPTER 3 · BARE HANDS" />} durationInFrames={draftFrames(CQ3D[1]) - 12} fps={30} width={1080} height={1920} />

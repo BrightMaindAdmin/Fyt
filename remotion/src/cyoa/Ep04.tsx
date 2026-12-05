@@ -673,7 +673,7 @@ export const CQ04Refuse: React.FC = () => {
     <AbsoluteFill style={{background: NAVY}}>
       <RefuseShot r={r} f={r} />
       {ready && r < R.over + 10 ? <div style={{opacity: 1 - progress(r, R.over, 10)}}><Hud f={r} s={hud} /></div> : null}
-      {ready && r >= R.run ? <div style={{opacity: progress(r, R.run, 8)}}><Hud f={r} s={{...hud, run: 2, danger: 0, chapter: 'NEW ADVENTURE', hp: 100 * ease(progress(r, R.run + 6, 18))}} /></div> : null}
+      {ready && r >= R.run ? <div style={{opacity: progress(r, R.run, 8)}}><Hud f={r} s={{...hud, run: 2, danger: 0, level: 1, coins: 0, weapon: 0, armour: 0, chapter: 'NEW ADVENTURE', hp: 100 * ease(progress(r, R.run + 6, 18))}} /></div> : null}
       <Sounds cues={cues} />
       <Track src="cyoa/danger.wav" from={0} to={R.over} vol={0.2} />
       <Track src="cyoa/wizard.wav" from={R.over - 4} to={R.len} vol={0.55} />

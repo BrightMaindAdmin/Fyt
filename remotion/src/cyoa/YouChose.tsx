@@ -1,7 +1,7 @@
 // "YOU CHOSE ___" opening card: the game announcer (robot voice) confirms last episode's vote, then the episode plays.
 // Reusable: wrap any episode with <WithYouChose choice=... ep={Component} />.
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {BLUE, NAVY, RED, clamp01, ease, pop, useFont} from './shared';
 import {sx} from './Doors2D';
 import {Hud, HudState, txt} from './kit';
@@ -10,9 +10,34 @@ import {Corridor} from './Ep02';
 export const INTRO = 62; // frames of card before the episode starts
 
 // the vote comments that land one by one before the result (second half of each handle blurred unless showNames)
-export type VoteComment = {user: string; text: string};
+// img: a real comment screenshot (made with cyoa/tools/vote_card.py, name half-blurred); vote: which option it voted for
+export type VoteComment = {user?: string; text?: string; img?: string; vote?: string};
 const MAX_SHOWN = 5;
 export const voteAtFor = (n: number) => (n > 0 ? 24 + 9 * Math.min(n, MAX_SHOWN) : 0);
+// real screenshots: they land on the floor WHILE the banner (moved up above the characters) and the voice play
+const ShotStack: React.FC<{f: number; comments: VoteComment[]; choice: string}> = ({f, comments, choice}) => {
+  const shown = comments.slice(0, MAX_SHOWN), n = shown.length;
+  const step = n > 1 ? Math.min(210, 420 / (n - 1)) : 0;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {shown.map((c, i) => {
+        const at = SHOT_AT(i), gone = ease(clamp01((f - INTRO + 10 - i * 2) / 10));
+        if (f < at || gone >= 1) return null;
+        const p = pop(f, at, 7);
+        const dim = c.vote && c.vote.toLowerCase() !== choice.toLowerCase() ? clamp01((f - INTRO + 18) / 6) : 0;
+        return (
+          <div key={i} style={{position: 'absolute', left: 60 + (i % 2) * 30, top: 1190 + i * step, width: 900, borderRadius: 24, overflow: 'hidden',
+            border: `5px solid ${NAVY}`, boxShadow: `0 10px 0 ${NAVY}, 0 14px 30px rgba(0,0,0,0.4)`, background: '#fff',
+            transform: `translateY(${(1 - Math.min(1, p)) * 160 + 800 * gone}px) rotate(${(i % 2 ? 1.5 : -1.5)}deg) scale(${0.8 + 0.2 * Math.min(1, p)})`,
+            opacity: Math.min(1, p * 2) * (1 - 0.5 * dim), filter: `grayscale(${dim})`}}>
+            <Img src={staticFile(c.img!)} style={{width: '100%', display: 'block'}} />
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+const SHOT_AT = (i: number) => 8 + i * 10;
 const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string; col: string; showNames: boolean}> = ({f, comments, choice, col, showNames}) => {
   const shown = comments.slice(0, MAX_SHOWN), extra = comments.length - shown.length;
   const out = voteAtFor(comments.length) - 2;
@@ -52,17 +77,17 @@ const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string
   );
 };
 
-const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, col}) => {
+const Banner: React.FC<{f: number; label: string; col: string; top?: number}> = ({f, label, col, top = 1250}) => {
   const out = ease(clamp01((f - INTRO + 8) / 12)); // leaves as the episode starts
   if (out >= 1 || f < 0) return null;
   const a = pop(f, 2, 7), b = pop(f, 7, 7);
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1180, bottom: 0, background: NAVY, opacity: 0.35 * (1 - out)}} />
-      <div style={{position: 'absolute', top: 1250, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24,
+      {top > 1000 ? <div style={{position: 'absolute', left: 0, right: 0, top: 1180, bottom: 0, background: NAVY, opacity: 0.35 * (1 - out)}} /> : null}
+      <div style={{position: 'absolute', top, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24,
         transform: `translateY(${500 * out}px) scale(${1 - 0.3 * out})`, opacity: 1 - out}}>
-        <span style={{...txt(84, '#FFFFFF', 12), transform: `scale(${a})`}}>YOU CHOSE</span>
-        <div style={{transform: `scale(${b * 1.25}) rotate(-4deg)`, background: col, border: '9px solid #fff', borderRadius: 36, padding: '16px 64px',
+        <span style={{...txt(top > 1000 ? 84 : 66, '#FFFFFF', 12), transform: `scale(${a})`}}>YOU CHOSE</span>
+        <div style={{transform: `scale(${b * (top > 1000 ? 1.25 : 0.95)}) rotate(-4deg)`, background: col, border: '9px solid #fff', borderRadius: 36, padding: '16px 64px',
           boxShadow: `0 16px 0 ${NAVY}`}}>
           <span style={txt(150, '#FFFFFF', 16)}>{label}</span>
         </div>
@@ -77,7 +102,8 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
   bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>; cold?: boolean; skip?: number; comments?: VoteComment[]; showNames?: boolean}> =
   ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0, comments = [], showNames = false}) => {
   const f = useCurrentFrame();
-  const v = voteAtFor(comments.length); // the result card waits for the comments to land
+  const shots = comments.length > 0 && comments.every((c) => c.img);
+  const v = shots ? 0 : voteAtFor(comments.length); // drawn cards: the result waits for them; screenshots: they land during it
   const ready = useFont();
   const col = colIn ?? (choice === 'red' ? RED : BLUE);
   return (
@@ -91,9 +117,10 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
         </AbsoluteFill>
       ) : null}
       <Sequence from={cold ? -skip : INTRO}><Ep /></Sequence>
-      {ready && comments.length ? <CommentStack f={f} comments={comments} choice={choice} col={col} showNames={showNames} /> : null}
-      {comments.slice(0, MAX_SHOWN).map((_, i) => <Sequence key={i} from={2 + i * 9}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.5} /></Sequence>)}
-      {ready ? <Banner f={f - v} label={choice.toUpperCase()} col={col} /> : null}
+      {ready && comments.length && !shots ? <CommentStack f={f} comments={comments} choice={choice} col={col} showNames={showNames} /> : null}
+      {ready && shots ? <ShotStack f={f} comments={comments} choice={choice} /> : null}
+      {comments.slice(0, MAX_SHOWN).map((_, i) => <Sequence key={i} from={shots ? SHOT_AT(i) : 2 + i * 9}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.5} /></Sequence>)}
+      {ready ? <Banner f={f - v} label={choice.toUpperCase()} col={col} top={shots ? 478 : 1250} /> : null}
       <Sequence from={v}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
       <Sequence from={v + 7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>
       <Sequence from={v + 4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={1} /></Sequence>

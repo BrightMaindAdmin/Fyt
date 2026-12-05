@@ -256,7 +256,7 @@ const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = (
 // =====================================================================================================
 const WZ = {heal: 76, healHp: 84, lvl: 108, shield: 132, shieldUp: 140, amulet: 164, amHero: 190, amFly: 246, amSlot: 260, tele: 294, flash: 326, len: 332};
 const giftLines: Line[] = [
-  {at: 2, text: 'Splendid! SPLENDID!', x: 812, right: 1040, y: 770, size: 58, until: 84},
+  {at: 62, text: 'Splendid! SPLENDID!', x: 812, right: 1040, y: 770, size: 58, until: 104},
   {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 812, right: 1040, y: 770, size: 58, until: WZ.amFly + 14},
   {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 812, right: 1040, y: 770, size: 58, until: WZ.flash},
 ];
@@ -331,7 +331,7 @@ const GiftShot: React.FC<{w: number; f: number}> = ({w, f}) => {
 };
 const giftCues = (at: number): Cue[] => [
   [at, TT('sparkle'), 0.5], [at + 6, TT('boing'), 0.3],
-  ...babble(giftLines.slice(1).map((l) => ({...l, at: l.at + at})), 'wblip', 0.85),
+  ...babble(giftLines.map((l) => ({...l, at: l.at + at})), 'wblip', 0.85),
   [at + WZ.heal, SFX('magic'), 0.5], [at + WZ.healHp, SFX('heal'), 0.7],
   [at + WZ.lvl - 2, SFX('magic'), 0.4], [at + WZ.lvl + 4, SFX('levelup'), 0.7],
   [at + WZ.shield, SFX('magic'), 0.4], [at + WZ.shieldUp, SFX('shield'), 0.75],
@@ -548,9 +548,9 @@ export const CQ04Accept: React.FC = () => {
 // =====================================================================================================
 // REFUSE: the wizard is furious -> zap -> GAME OVER -> RUN #2 (local frame r)
 // =====================================================================================================
-const R = {h1: 90, l2: 122, raise: 128, zap: 150, zapEnd: 172, fall: 178, ghost: 186, over: 200, run: 252, pick: 288, choice: 298, len: 466};
+const R = {h1: 114, l2: 146, raise: 152, zap: 174, zapEnd: 196, fall: 202, ghost: 210, over: 224, run: 276, pick: 312, choice: 322, len: 490};
 const refuseWiz: Line[] = [
-  {at: 2, text: 'You dare REFUSE me?!', x: 812, right: 1040, y: 770, size: 58, until: 86},
+  {at: 62, text: 'You dare REFUSE me?!', x: 812, right: 1040, y: 770, size: 58, until: 110},
   {at: R.l2, text: 'Then be GONE!', x: 812, right: 1040, y: 770, size: 66, until: R.zap + 4},
 ];
 const refuseHero: Line[] = [{at: R.h1, text: '...yes?', x: HERO_X, until: R.l2 - 2}];
@@ -602,7 +602,7 @@ const RefuseShot: React.FC<{r: number; f: number}> = ({r, f}) => {
   const xray = zapping && Math.floor(r / 3) % 2 === 0;
   const fall = ease(progress(r, R.fall, 12));
   const dark = 0.5 * ease(progress(r, 0, 30));
-  const lightning = Math.max(pulse(r, 96, 6), pulse(r, R.raise + 8, 6), zapping ? 0.6 : 0);
+  const lightning = Math.max(pulse(r, 120, 6), pulse(r, R.raise + 8, 6), zapping ? 0.6 : 0);
   const hop = r < R.h1 ? Math.abs(Math.sin(r / 2.5)) * 6 * angry : 0; // shaking with rage
   return (
     <AbsoluteFill>
@@ -643,7 +643,7 @@ const RefuseShot: React.FC<{r: number; f: number}> = ({r, f}) => {
       </svg>
       <Flash f={r} at={R.zap} col="#FF3B3B" max={0.6} />
       <Flash f={r} at={R.zap + 8} col="#FFFFFF" max={0.4} />
-      <Flash f={r} at={96} col="#E8E0FF" max={0.15} />
+      <Flash f={r} at={120} col="#E8E0FF" max={0.15} />
       <Floater f={r} at={R.zap + 6} text="-10 HP" x={HERO_X} y={700} col="#FF6B6B" />
       <Bubbles f={r} lines={refuseWiz} />
       <Bubbles f={r} lines={refuseHero} />
@@ -660,8 +660,8 @@ export const CQ04Refuse: React.FC = () => {
     danger: r >= R.zap && r < R.over ? 1 : 0, run: r >= R.run + 6 ? 2 : 1, chapter: r < R.over ? 'CHAPTER 4 · REFUSED' : 'GAME OVER',
   };
   const cues: Cue[] = [
-    [0, SFX('sting'), 0.4], ...babble(refuseWiz.slice(1).map((l) => l), 'wblip', 0.9), ...babble(refuseHero),
-    [96, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
+    [0, SFX('sting'), 0.4], ...babble(refuseWiz, 'wblip', 0.9), ...babble(refuseHero),
+    [120, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
     [R.zap, SFX('zap'), 0.9], [R.zap + 2, SFX('hurt'), 0.7], [R.zap + 10, SFX('zap'), 0.5], [R.fall + 10, SFX('thud'), 0.8],
     [R.ghost, TT('sparkle'), 0.3], [R.over + 2, SFX('gameover'), 0.9], [R.run, SFX('levelup'), 0.5], [R.run + 1, TT('pop'), 0.7],
     [R.run + 14, TT('pop'), 0.5], [R.pick, TT('pop'), 0.6],

@@ -1,8 +1,8 @@
 import {INTRO as CQ_INTRO, WithYouChose} from './cyoa/YouChose';
 import {CQ02Blue, CQ02Red, CQ02_BLUE_FRAMES, CQ02_RED_FRAMES} from './cyoa/Ep02';
 import {DRAFTS as CQ3D, Ep03Draft, draftFrames} from './cyoa/Ep03Drafts';
-// episode 3 vote comments, in posting order (handles are blurred on screen)
-const EP3_VOTES = [{user: 'Kole', text: 'Accept'}, {user: 'caseoh', text: 'Refuse(my call)'}, {user: 'UnstablePEAK', text: 'Accept'}];
+// episode 3 vote comments: real screenshots in posting order (cyoa/tools/vote_card.py half-blurs the names)
+const EP3_VOTES = [{img: 'cyoa/votes/ep3_1.png', vote: 'accept'}, {img: 'cyoa/votes/ep3_2.png', vote: 'accept'}];
 import {CQ04Accept, CQ04Refuse, CQ04_ACCEPT_FRAMES, CQ04_REFUSE_FRAMES} from './cyoa/Ep04';
 import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
 import {Doors2D, Doors2DMute, MUTE_FRAMES as CYOA01_MF} from './cyoa/Doors2D';

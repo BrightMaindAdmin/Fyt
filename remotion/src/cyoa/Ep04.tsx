@@ -254,9 +254,9 @@ const LightColumn: React.FC<{f: number; x: number; w: number; col?: string}> = (
 // =====================================================================================================
 // ACCEPT shot 1: the wizard's gifts (local frame w)
 // =====================================================================================================
-const WZ = {heal: 36, healHp: 44, lvl: 68, shield: 92, shieldUp: 100, amulet: 124, amHero: 150, amFly: 206, amSlot: 220, tele: 254, flash: 286, len: 292};
+const WZ = {heal: 76, healHp: 84, lvl: 108, shield: 132, shieldUp: 140, amulet: 164, amHero: 190, amFly: 246, amSlot: 260, tele: 294, flash: 326, len: 332};
 const giftLines: Line[] = [
-  {at: 2, text: 'Splendid! SPLENDID!', x: 812, right: 1040, y: 770, size: 58, until: 44},
+  {at: 2, text: 'Splendid! SPLENDID!', x: 812, right: 1040, y: 770, size: 58, until: 84},
   {at: WZ.amulet, text: 'Take this amulet. You will need it later.', x: 812, right: 1040, y: 770, size: 58, until: WZ.amFly + 14},
   {at: WZ.amFly + 18, text: 'Now... to the castle!', x: 812, right: 1040, y: 770, size: 58, until: WZ.flash},
 ];
@@ -275,12 +275,12 @@ const amuletPos = (w: number, f: number): [number, number, number, number] | nul
 const GiftShot: React.FC<{w: number; f: number}> = ({w, f}) => {
   const casting = w < WZ.amulet - 6 || (w >= WZ.amFly + 14);
   const raise = casting ? 1 : 1 - ease(progress(w, WZ.amulet - 6, 8)) * (1 - ease(progress(w, WZ.amFly + 8, 8)));
-  const hop = w < 26 ? Math.abs(Math.sin((w / 13) * Math.PI)) * 26 : 0;
+  const hop = w < 66 ? Math.abs(Math.sin((w / 13) * Math.PI)) * 26 : 0;
   const glow = Math.max(pulse(w, WZ.heal - 4, 20), pulse(w, WZ.lvl - 4, 20), pulse(w, WZ.shield - 4, 20), pulse(w, WZ.amulet - 2, 16), ease(progress(w, WZ.tele - 10, 12)));
   const hx = HERO_X;
   const tele = progress(w, WZ.tele + 8, 14);
   const emo = w < WZ.heal ? 'happy' : w < WZ.lvl ? 'wow' : w < WZ.shield ? 'happy' : w < WZ.tele ? 'wow' : 'shock';
-  const jump = w >= WZ.lvl + 4 && w < WZ.lvl + 18 ? 60 * Math.sin((Math.PI * (w - WZ.lvl - 4)) / 14) : w < 20 ? 14 * Math.abs(Math.sin(w / 4)) : 0;
+  const jump = w >= WZ.lvl + 4 && w < WZ.lvl + 18 ? 60 * Math.sin((Math.PI * (w - WZ.lvl - 4)) / 14) : w < 60 ? 14 * Math.abs(Math.sin(w / 4)) : 0;
   const am = amuletPos(w, f);
   const colW = 120 * ease(progress(w, WZ.tele, 10)) * (1 - ease(progress(w, WZ.flash - 4, 6)));
   return (
@@ -548,9 +548,9 @@ export const CQ04Accept: React.FC = () => {
 // =====================================================================================================
 // REFUSE: the wizard is furious -> zap -> GAME OVER -> RUN #2 (local frame r)
 // =====================================================================================================
-const R = {h1: 54, l2: 86, raise: 92, zap: 114, zapEnd: 136, fall: 142, ghost: 150, over: 164, run: 216, pick: 252, choice: 262, len: 430};
+const R = {h1: 90, l2: 122, raise: 128, zap: 150, zapEnd: 172, fall: 178, ghost: 186, over: 200, run: 252, pick: 288, choice: 298, len: 466};
 const refuseWiz: Line[] = [
-  {at: 2, text: 'You dare REFUSE me?!', x: 812, right: 1040, y: 770, size: 58, until: 50},
+  {at: 2, text: 'You dare REFUSE me?!', x: 812, right: 1040, y: 770, size: 58, until: 86},
   {at: R.l2, text: 'Then be GONE!', x: 812, right: 1040, y: 770, size: 66, until: R.zap + 4},
 ];
 const refuseHero: Line[] = [{at: R.h1, text: '...yes?', x: HERO_X, until: R.l2 - 2}];
@@ -602,7 +602,7 @@ const RefuseShot: React.FC<{r: number; f: number}> = ({r, f}) => {
   const xray = zapping && Math.floor(r / 3) % 2 === 0;
   const fall = ease(progress(r, R.fall, 12));
   const dark = 0.5 * ease(progress(r, 0, 30));
-  const lightning = Math.max(pulse(r, 60, 6), pulse(r, R.raise + 8, 6), zapping ? 0.6 : 0);
+  const lightning = Math.max(pulse(r, 96, 6), pulse(r, R.raise + 8, 6), zapping ? 0.6 : 0);
   const hop = r < R.h1 ? Math.abs(Math.sin(r / 2.5)) * 6 * angry : 0; // shaking with rage
   return (
     <AbsoluteFill>
@@ -643,7 +643,7 @@ const RefuseShot: React.FC<{r: number; f: number}> = ({r, f}) => {
       </svg>
       <Flash f={r} at={R.zap} col="#FF3B3B" max={0.6} />
       <Flash f={r} at={R.zap + 8} col="#FFFFFF" max={0.4} />
-      <Flash f={r} at={60} col="#E8E0FF" max={0.15} />
+      <Flash f={r} at={96} col="#E8E0FF" max={0.15} />
       <Floater f={r} at={R.zap + 6} text="-10 HP" x={HERO_X} y={700} col="#FF6B6B" />
       <Bubbles f={r} lines={refuseWiz} />
       <Bubbles f={r} lines={refuseHero} />
@@ -661,7 +661,7 @@ export const CQ04Refuse: React.FC = () => {
   };
   const cues: Cue[] = [
     [0, SFX('sting'), 0.4], ...babble(refuseWiz.slice(1).map((l) => l), 'wblip', 0.9), ...babble(refuseHero),
-    [60, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
+    [96, SFX('thunder'), 0.5], [R.raise, SFX('magic'), 0.5], [R.raise + 8, SFX('thunder'), 0.6],
     [R.zap, SFX('zap'), 0.9], [R.zap + 2, SFX('hurt'), 0.7], [R.zap + 10, SFX('zap'), 0.5], [R.fall + 10, SFX('thud'), 0.8],
     [R.ghost, TT('sparkle'), 0.3], [R.over + 2, SFX('gameover'), 0.9], [R.run, SFX('levelup'), 0.5], [R.run + 1, TT('pop'), 0.7],
     [R.run + 14, TT('pop'), 0.5], [R.pick, TT('pop'), 0.6],

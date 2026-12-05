@@ -9,9 +9,48 @@ import {Corridor} from './Ep02';
 
 export const INTRO = 62; // frames of card before the episode starts
 
+// the vote comments that land one by one before the result (handles blurred unless showNames)
+export type VoteComment = {user: string; text: string};
+const MAX_SHOWN = 5;
+export const voteAtFor = (n: number) => (n > 0 ? 14 + 9 * Math.min(n, MAX_SHOWN) : 0);
+const CommentStack: React.FC<{f: number; comments: VoteComment[]; choice: string; col: string; showNames: boolean}> = ({f, comments, choice, col, showNames}) => {
+  const shown = comments.slice(0, MAX_SHOWN), extra = comments.length - shown.length;
+  const out = voteAtFor(comments.length) - 2;
+  const re = new RegExp(`(${choice})`, 'i');
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: 1205, left: 70, width: 760, display: 'flex', flexDirection: 'column', gap: 12}}>
+        {shown.map((c, i) => {
+          const at = 2 + i * 9, gone = ease(clamp01((f - out - i * 2) / 10));
+          if (f < at || gone >= 1) return null;
+          const p = pop(f, at, 7);
+          const last = i === shown.length - 1 && extra > 0;
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, background: '#FFFFFF', border: `5px solid ${NAVY}`, borderRadius: 26, padding: '10px 22px',
+              boxShadow: `0 8px 0 ${NAVY}`, transform: `translateX(${-500 * (1 - Math.min(1, p))}px) translateY(${700 * gone}px) rotate(${(i % 2 ? 1 : -1) * 1.5}deg) scale(${0.85 + 0.15 * Math.min(1, p)})`,
+              opacity: Math.min(1, p * 2)}}>
+              <svg width={64} height={64} viewBox="0 0 24 24" style={{flexShrink: 0}}>
+                <circle cx={12} cy={12} r={11} fill={['#8FA3C8', '#C89F8F', '#9FC88F', '#B48FC8', '#C8C28F'][i % 5]} stroke={NAVY} strokeWidth={1.5} />
+                <circle cx={12} cy={9.5} r={4} fill="#FFFFFF" opacity={0.85} /><path d="M5 19.5 Q12 12.5 19 19.5" fill="#FFFFFF" opacity={0.85} />
+              </svg>
+              <div style={{display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0}}>
+                <span style={{fontFamily: 'Lilita One', fontSize: 30, color: '#7A8099', filter: showNames ? 'none' : 'blur(7px)'}}>@{c.user}</span>
+                <span style={{fontFamily: 'Lilita One', fontSize: 50, color: NAVY, lineHeight: 1.05, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>
+                  {c.text.split(re).map((part, k) => re.test(part) ? <span key={k} style={{color: col}}>{part}</span> : <span key={k}>{part}</span>)}
+                </span>
+              </div>
+              {last ? <span style={{marginLeft: 'auto', fontFamily: 'Lilita One', fontSize: 40, color: '#7A8099'}}>+{extra} more</span> : null}
+            </div>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, col}) => {
   const out = ease(clamp01((f - INTRO + 8) / 12)); // leaves as the episode starts
-  if (out >= 1) return null;
+  if (out >= 1 || f < 0) return null;
   const a = pop(f, 2, 7), b = pop(f, 7, 7);
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', pointerEvents: 'none'}}>
@@ -31,8 +70,10 @@ const Banner: React.FC<{f: number; label: string; col: string}> = ({f, label, co
 // choice: the winning option (its robot line is public/cyoa/vo/robot_<choice>.wav). bg/hud: the intro backdrop and HUD
 // (default: the two-door corridor, fresh hero), so later episodes open on where the last one ended.
 export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC; chapter: string; heroX?: number;
-  bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>; cold?: boolean; skip?: number}> = ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0}) => {
+  bg?: (f: number) => React.ReactNode; hud?: Partial<HudState>; cold?: boolean; skip?: number; comments?: VoteComment[]; showNames?: boolean}> =
+  ({choice, col: colIn, ep: Ep, chapter, heroX = 0, bg, hud, cold = false, skip = 0, comments = [], showNames = false}) => {
   const f = useCurrentFrame();
+  const v = voteAtFor(comments.length); // the result card waits for the comments to land
   const ready = useFont();
   const col = colIn ?? (choice === 'red' ? RED : BLUE);
   return (
@@ -46,11 +87,13 @@ export const WithYouChose: React.FC<{choice: string; col?: string; ep: React.FC;
         </AbsoluteFill>
       ) : null}
       <Sequence from={cold ? -skip : INTRO}><Ep /></Sequence>
-      {ready ? <Banner f={f} label={choice.toUpperCase()} col={col} /> : null}
-      <Sequence from={0}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
-      <Sequence from={7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>
-      <Sequence from={4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={1} /></Sequence>
-      <Sequence from={9}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.12} /></Sequence>
+      {ready && comments.length ? <CommentStack f={f} comments={comments} choice={choice} col={col} showNames={showNames} /> : null}
+      {comments.slice(0, MAX_SHOWN).map((_, i) => <Sequence key={i} from={2 + i * 9}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.5} /></Sequence>)}
+      {ready ? <Banner f={f - v} label={choice.toUpperCase()} col={col} /> : null}
+      <Sequence from={v}><Audio src={staticFile('toytown/sfx/whoosh.wav')} volume={0.25} /></Sequence>
+      <Sequence from={v + 7}><Audio src={staticFile('toytown/sfx/pop.wav')} volume={0.4} /></Sequence>
+      <Sequence from={v + 4}><Audio src={staticFile(`cyoa/vo/robot_${choice}.wav`)} volume={1} /></Sequence>
+      <Sequence from={v + 9}><Audio src={staticFile('toytown/sfx/sparkle.wav')} volume={0.12} /></Sequence>
     </AbsoluteFill>
   );
 };

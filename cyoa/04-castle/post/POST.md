@@ -21,7 +21,7 @@ Only post the winner. The other one is never posted.
 2. **Cover:** `cover-accept.png` (the TAKE KEY or KEEP AMULET screen).
 3. **Caption:**
    ```
-   You told him to ACCEPT the wizard's gift 🧙 It came with a catch... Watch to the end, then YOU decide what he does 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
+   You told him to ACCEPT the wizard's quest 🧙 Now he's in the castle... Watch to the end, then YOU decide what he does 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
 4. **Settings:** comments on, Duet/Stitch on, "AI-generated content" label off.
 5. Post, then add and **pin** this comment:
@@ -33,7 +33,7 @@ Only post the winner. The other one is never posted.
 1. **+** → **Upload a video** → `comment-quest-04-accept.mp4`. Thumbnail: pick the TAKE KEY or KEEP AMULET frame at the end.
 2. **Title:**
    ```
-   You control him: he said YES to a wizard 🧙 #shorts
+   You control him with comments. Wizard's quest accepted 🧙 #shorts
    ```
 3. **Description:**
    ```
@@ -54,7 +54,7 @@ Only post the winner. The other one is never posted.
   ```
 - **Unstable PEAK:**
   ```
-  ACCEPT it is 🧙 Episode 4 is up, see what the gift cost him
+  ACCEPT it is 🧙 Episode 4 is up, see where the quest took him
   ```
 - **caseoh:**
   ```
@@ -70,7 +70,7 @@ Only post the winner. The other one is never posted.
 2. **Cover:** `cover-refuse.png` (the COWBOY or OUTER SPACE screen).
 3. **Caption:**
    ```
-   You told him to REFUSE a wizard 🧙 Bold. Watch to the end, then YOU decide where he goes next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
+   You told him to REFUSE the wizard's quest 🧙 Bold. Watch to the end, then YOU decide where he goes next 👇 #commentquest #game #interactive #choices #adventure #gaming #fyp
    ```
 4. **Settings:** as above.
 5. Post, then add and **pin**:
@@ -82,7 +82,7 @@ Only post the winner. The other one is never posted.
 1. Upload `comment-quest-04-refuse.mp4`. Thumbnail: the COWBOY or OUTER SPACE frame at the end.
 2. **Title:**
    ```
-   You control him: he told a wizard NO 🧙 #shorts
+   You control him with comments. Wizard's quest refused 🧙 #shorts
    ```
 3. **Description:**
    ```

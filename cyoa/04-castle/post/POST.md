@@ -1,7 +1,7 @@
 # Comment Quest: episode 4 post pack. Post Sat 5 Dec 2026, 8pm UK
 
 **Episode 3 vote (ACCEPT or REFUSE) closes:** Sat 5 Dec 2026, 8pm UK. Most votes wins (TikTok + YouTube together). A tie goes to the first vote (Kole, ACCEPT).
-**Count at 7:55pm:** so far ACCEPT 2 (Kole, Unstable PEAK), REFUSE 1 (caseoh). Fill in the final score where you see `[A]-[R]`.
+**Count at 7:55pm:** so far ACCEPT 2 (Kole, Unstable PEAK), REFUSE 1 (caseoh). Fill in the final score where you see `2-1`.
 **New votes after these three?** Send Claude the screenshots (in posting order) before posting, so the board in the video shows them. If there are none, the files below are final.
 **Episode 4 vote closes:** Sun 6 Dec 2026, 8pm UK.
 
@@ -26,7 +26,7 @@ Only post the winner. The other one is never posted.
 4. **Settings:** comments on, Duet/Stitch on, "AI-generated content" label off.
 5. Post, then add and **pin** this comment:
    ```
-   📜 Ep 3: ACCEPT won [A]-[R]. Episode 4: comment TAKE KEY or KEEP AMULET. Most votes by Sunday 8pm UK decides, ties go to the first vote. YouTube votes count too. Follow so you see if he gets out of the castle alive 🏰
+   📜 Ep 3: ACCEPT won 2-1. Episode 4: comment TAKE KEY or KEEP AMULET. Most votes by Sunday 8pm UK decides, ties go to the first vote. YouTube votes count too. Follow so you see if he gets out of the castle alive 🏰
    ```
 
 ### YouTube Shorts
@@ -46,7 +46,7 @@ Only post the winner. The other one is never posted.
 ### Replies on episode 3 (one each, straight after posting)
 - **Episode 3 pinned comment:**
   ```
-  ACCEPT wins [A]-[R] 🧙 Episode 4 is up 👆
+  ACCEPT wins 2-1 🧙 Episode 4 is up 👆
   ```
 - **Kole:**
   ```
@@ -75,7 +75,7 @@ Only post the winner. The other one is never posted.
 4. **Settings:** as above.
 5. Post, then add and **pin**:
    ```
-   💀 Ep 3: REFUSE won [A]-[R]... the wizard did not take it well. Run #2 starts from zero: comment COWBOY or OUTER SPACE. Most votes by Sunday 8pm UK decides, ties go to the first vote. YouTube votes count too. Follow so you see where he lands 🤠🚀
+   💀 Ep 3: REFUSE won 2-1... the wizard did not take it well. Run #2 starts from zero: comment COWBOY or OUTER SPACE. Most votes by Sunday 8pm UK decides, ties go to the first vote. YouTube votes count too. Follow so you see where he lands 🤠🚀
    ```
 
 ### YouTube Shorts
@@ -95,7 +95,7 @@ Only post the winner. The other one is never posted.
 ### Replies on episode 3
 - **Episode 3 pinned comment:**
   ```
-  REFUSE wins [A]-[R] 💀 Episode 4 is up 👆
+  REFUSE wins 2-1 💀 Episode 4 is up 👆
   ```
 - **caseoh:**
   ```

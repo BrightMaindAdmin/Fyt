@@ -37,6 +37,13 @@ One 10–15 s shot built three ways, same voice line, same moment (dawn, your st
 - **C. 2D illustrated:** flat, stylised, closest to the Comment Quest reference.
 Pick on: does it look like history (not a game), can we make 12 minutes of it, does it hold up in 3 seconds as a thumbnail.
 
+## Style test A (3D) — first pass, 6 Dec 2026
+- `tests/style-A-3d.mp4` (12 s), code `remotion/src/hist01/StyleTest3D.tsx`, composition `h01-style-3d`.
+- Built in code: jettied timber-framed houses, mud street with central kennel, neighbours' stalls, trade signs, Old St Paul's spire in fog, your fish stall. Poly Haven CC0 textures, sky and props (`tools/ph_fetch.py`). Film finish: grade, vignette, grain.
+- Render cost: 6 min 22 s for 12 s of video with software WebGL (`--gl=swangle`, concurrency 4). A fully 3D 12-min episode is about 6–7 hours of rendering.
+- Honest read: atmospheric, but reads as a game engine, not film. Weakest parts: no people, procedural fish, uniform houses. Fixes would be people (hard without model sites), varied house types, smoke, light shafts.
+- Camera drifts up and loses the stall by the end; fix if A goes forward.
+
 ## Next
 1. User: confirm which "Comment Quest" (see chat) and react to the outline.
 2. Build the style test (A and B are Opus work: new geometry and composition).

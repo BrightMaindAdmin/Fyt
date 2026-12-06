@@ -84,3 +84,4 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 ## Ep5 riddle rule (Stefan, 6 Dec)
 - Winning question that logically works → princess door. Broken question (e.g. "which door is the princess?") → doom door, death, full restart.
 - Not stated in the pinned comment. Pinned line: "Most liked question wins. Choose wisely."
+- Winning comment that isn't a question (attack, kick door, etc.) → play it out literally; consequences follow the world (2 armoured guards vs hero at 30 HP).

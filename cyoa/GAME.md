@@ -85,3 +85,8 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Winning question that logically works → princess door. Broken question (e.g. "which door is the princess?") → doom door, death, full restart.
 - Not stated in the pinned comment. Pinned line: "Most liked question wins. Choose wisely."
 - Winning comment that isn't a question (attack, kick door, etc.) → play it out literally; consequences follow the world (2 armoured guards vs hero at 30 HP).
+
+## Ep4 result / Ep5 posted (Sun 6 Dec)
+- Ep4 vote: TAKE KEY won 2-0 (Kole, caseoh).
+- Ep5 posted Sun 6 Dec 8pm: troll fight, elixir, fire sword, riddle guards. 26.5 s. Test: cold open (rewind from the near-death smash).
+- Ep5 vote: open-ended, most liked question wins, closes Mon 7 Dec 8pm. Retention check Tue 8 Dec.

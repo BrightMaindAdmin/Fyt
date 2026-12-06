@@ -372,12 +372,12 @@ const cuesA = (at: number): Cue[] => [
 // scene B: the troll fight, the elixir, the chest and the fire sword (local b)
 // =====================================================================================================
 const TROLL_X = 2160 + 760;
-const heroB: [number, number][] = [[0, 2160 + 110], [12, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 440],
-  [B.s2, 2160 + 440], [B.s2 + 10, 2160 + 380], [B.stand, 2160 + 380], [B.h2 - 4, 2160 + 450], [B.jump, 2160 + 450], [B.land, 2160 + 560],
+const heroB: [number, number][] = [[0, 2160 + 110], [12, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 480],
+  [B.s2, 2160 + 480], [B.s2 + 10, 2160 + 450], [B.stand, 2160 + 450], [B.h2 - 4, 2160 + 450], [B.jump, 2160 + 450], [B.land, 2160 + 560],
   [B.big - 12, 2160 + 560], [B.big - 2, 2160 + 600], [B.ko + 6, 2160 + 540], [B.walk3, 2160 + 540], [B.chest, 3240 + 250], [B.walk4, 3240 + 250], [B.walkIn, 3240 + 820], [B.walkIn + 14, 3240 + 900]];
 const CHEST_X = 3240 + 420, DOOR2_X = 3240 + 860;
 const B_SLASH = [B.h1, B.h2];
-const heroLinesB: Line[] = [{at: B.up + 2, text: 'Not... yet.', x: 2160 + 380 - 2160, until: B.up + 30}];
+const heroLinesB: Line[] = [{at: B.up + 2, text: 'Not... yet.', x: 2160 + 450 - 2160, until: B.up + 30}];
 export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, noFx = false}) => {
   const cam = camB(b), hx = track(b, heroB), sx = hx - cam, tx = TROLL_X - cam;
   const sw = [...B_SLASH, B.big].map((s) => swing(b, s)).find(Boolean);

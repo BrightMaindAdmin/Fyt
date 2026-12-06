@@ -44,6 +44,15 @@ Pick on: does it look like history (not a game), can we make 12 minutes of it, d
 - Honest read: atmospheric, but reads as a game engine, not film. Weakest parts: no people, procedural fish, uniform houses. Fixes would be people (hard without model sites), varied house types, smoke, light shafts.
 - Camera drifts up and loses the stall by the end; fix if A goes forward.
 
+## Style test C (2D, Comment Quest staging, grown up) — 6 Dec 2026
+- `tests/style-C-2d.mp4` (12 s), code `remotion/src/hist01/StyleTest2D.tsx`, composition `h01-style-2d`.
+- Reference: Comment Quest (`cyoa/` on branch `ccr-5bc9c789-n1ix3s`): side-on stage, outlined characters. Changed: ~6.5-head proportions, muted period palette, thin warm outlines, one shade tone, dawn light, haze, paint texture, parallax.
+- Life in the shot: you laying out herring (a new one every ~1.3 s), an apprentice letting a shutter down, passers-by, smoke, birds, candlelit windows, swinging signs.
+- Render: 69 s for 12 s of video (about 5.5x faster than 3D). Every element is a reusable component (House, Person, Stall).
+
+## Style test B (painted plates) — blocked
+- `tools/gen_plate.py` written. Gemini returned HTTP 402 "prepayment credits are depleted" on both gemini-3-pro-image and gemini-3.1-flash-image. Needs a top-up at ai.studio/projects.
+
 ## Next
 1. User: confirm which "Comment Quest" (see chat) and react to the outline.
 2. Build the style test (A and B are Opus work: new geometry and composition).

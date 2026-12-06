@@ -389,7 +389,7 @@ const World: React.FC = () => {
 };
 
 // Film finish over the render: grade, vignette and grain that changes every frame.
-const Grain: React.FC = () => {
+export const Grain: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{mixBlendMode: 'overlay', opacity: 0.32, pointerEvents: 'none'}}>

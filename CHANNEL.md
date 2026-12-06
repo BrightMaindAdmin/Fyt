@@ -58,6 +58,7 @@ Measuring the angle test (YouTube Studio and TikTok analytics, at 48h and 7 days
 - **Shares and subscribers per 1,000 views:** whether the angle builds a channel, not just views.
 - After ep06, rank the angles and make the winner the default hook style; retire the worst.
 - **Results so far (1 Dec 2026):** YouTube public views at check time: ep02 145 (48 h), ep03 286 (24 h), ep04 121 (9 h), ep05 50 (9 h), ep06 94 (2 h). ep02 Studio at 25 h: 65.2% stayed, ~56% average viewed. TikTok: ep02 219 views / 10.0 s avg / 2% full; ep05 655 / 13.4 s / 4.9%; ep06 211 (2 h) / 10.3 s / 2.6%. Every TikTok loses most viewers at 0:01; YouTube keeps ~2× more past the first second. **ep02 on YouTube at 48 h: 65.2% stayed, 92% average viewed (1:17 of 1:23), rewatches above 100% at 0:30.** So on YouTube the story works and the hook is close to target; the gaps are TikTok's first second and reach on both. Details: `research/hooks/bank.md`. Instagram account disabled 1 Dec 2026 (final): post to YouTube, TikTok and X only.
+- **7-day public views (6 Dec 2026):** ep02 148 (flat since 48 h), ep03 352, ep04 138, ep05 211, ep06 1,376. The angle test can't compare ep02 with ep01 (ep01 never posted); the what-if video (ep06) is far ahead of every explainer.
 
 ## Topic backlog (after the AI run)
 Each topic has a packaging angle (see Packaging below; angles drafted in the parallel thumbnails conversation, 29 Nov 2026). ⚑ = check the claim at fact-check before using it.

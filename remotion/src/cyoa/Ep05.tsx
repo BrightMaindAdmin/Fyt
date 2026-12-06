@@ -38,7 +38,7 @@ const camB = (b: number) => 2160 + track(b, [[B.walk3 + 4, 0], [B.chest - 4, 108
 // props
 // =====================================================================================================
 // big wooden door in a stone arch. open: 0..1 swings toward the viewer (hinge at the right edge). lock: padlock state.
-const Door: React.FC<{x: number; f: number; open: number; rattle?: number; dark?: string; lock?: {y: number; r: number; off: number} | null; w?: number; h?: number}> =
+export const Door: React.FC<{x: number; f: number; open: number; rattle?: number; dark?: string; lock?: {y: number; r: number; off: number} | null; w?: number; h?: number}> =
   ({x, f, open, rattle = 0, dark = '#07060E', lock = null, w = 300, h = 520}) => {
     const L = x - w / 2, R = x + w / 2, T = GROUND - h;
     const sx = 1 - 0.88 * ease(open);
@@ -170,7 +170,7 @@ const Troll: React.FC<{f: number; x: number; s: TrollState}> = ({f, x, s}) => {
 };
 
 // a guard in a great helm with a halberd. faces left. col: tabard colour. talk: 0..1 bob; lower: 0..1 halberd lowered at the hero
-const Guard: React.FC<{f: number; x: number; col: string; trim: string; talk?: number; lower?: number; seed?: number}> = ({f, x, col, trim, talk = 0, lower = 0, seed = 0}) => {
+export const Guard: React.FC<{f: number; x: number; col: string; trim: string; talk?: number; lower?: number; seed?: number}> = ({f, x, col, trim, talk = 0, lower = 0, seed = 0}) => {
   const bob = Math.sin(f / 7 + seed) * 2 - talk * Math.abs(Math.sin(f / 2.2)) * 6;
   const glow = 0.6 + 0.4 * talk * Math.abs(Math.sin(f / 2.2));
   const blink = (f + seed * 31) % 89 > 86 ? 0.2 : 1;
@@ -256,7 +256,7 @@ const Elixir: React.FC<{x: number; y: number; r: number; s: number; f: number}> 
 );
 
 // iris wipe: black everywhere except a circle of radius r around (cx, cy)
-const Iris: React.FC<{r: number; cx: number; cy: number}> = ({r, cx, cy}) => r > 1500 ? null : (
+export const Iris: React.FC<{r: number; cx: number; cy: number}> = ({r, cx, cy}) => r > 1500 ? null : (
   <AbsoluteFill>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <path fillRule="evenodd" fill="#05040A" d={`M0 0 H1080 V1920 H0 Z M${cx - Math.max(0, r)} ${cy} a${Math.max(0, r)} ${Math.max(0, r)} 0 1 0 ${2 * Math.max(0, r)} 0 a${Math.max(0, r)} ${Math.max(0, r)} 0 1 0 ${-2 * Math.max(0, r)} 0 Z`} />
@@ -264,13 +264,13 @@ const Iris: React.FC<{r: number; cx: number; cy: number}> = ({r, cx, cy}) => r >
     </svg>
   </AbsoluteFill>
 );
-const irisR = (t: number, close: number, open: number | null) => {
+export const irisR = (t: number, close: number, open: number | null) => {
   if (open !== null && t < open + 14) return 1600 * ease(progress(t, open, 14));
   return 1600 * (1 - ease(progress(t, close, 14)));
 };
 
 // stone walls for a world segment at world x0
-const Wall: React.FC<{x0: number; f: number; dungeon?: boolean; warm?: boolean; torches?: number[]}> = ({x0, f, dungeon, warm, torches = []}) => (
+export const Wall: React.FC<{x0: number; f: number; dungeon?: boolean; warm?: boolean; torches?: number[]}> = ({x0, f, dungeon, warm, torches = []}) => (
   <g transform={`translate(${x0} 0)`}>
     <rect x={0} y={0} width={1081} height={1920} fill={dungeon ? '#10141C' : warm ? '#1E1626' : '#141A2C'} />
     <Bricks top={470} bottom={GROUND} cols={dungeon ? ['#2E3A3A', '#334040', '#2A3434'] : warm ? ['#4A3A48', '#52404E', '#44343F'] : ['#3A4560', '#414C68', '#36405A']} mortar={dungeon ? '#1A2222' : warm ? '#2A1E28' : '#222A40'} seed={dungeon ? 21 + x0 : 31 + x0} />

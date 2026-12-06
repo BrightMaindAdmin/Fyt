@@ -12,6 +12,7 @@ const EP4_OPTIONS: [string, string][] = [['take key', '#E0A92E'], ['keep amulet'
 const EP3_WINNERS = EP3_VOTES.filter((c) => c.vote === 'accept');
 import {CQ05Cold, CQ05TakeKey, CQ05_COLD_FRAMES, CQ05_MAIN_FRAMES} from './cyoa/Ep05';
 import {Sequence} from 'remotion';
+import {CQ06Question, CQ06_FRAMES} from './cyoa/Ep06';
 import {CQ04Accept, CQ04Refuse, CQ04_ACCEPT_FRAMES, CQ04_REFUSE_FRAMES} from './cyoa/Ep04';
 import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
 import {Doors2D, Doors2DMute, MUTE_FRAMES as CYOA01_MF} from './cyoa/Doors2D';
@@ -88,6 +89,7 @@ export const Root: React.FC = () => (
     <Sequence durationInFrames={CQ05_COLD_FRAMES}><CQ05Cold /></Sequence>
     <Sequence from={CQ05_COLD_FRAMES}><WithYouChose cold choice="take key" col="#E0A92E" options={EP4_OPTIONS} comments={EP4_VOTES} ep={CQ05TakeKey} chapter="CHAPTER 5 · THE KEY" /></Sequence>
   </>} durationInFrames={CQ05_COLD_FRAMES + CQ05_MAIN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq06-question" component={CQ06Question} durationInFrames={CQ06_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-accept" component={() => <WithYouChose cold choice="accept" col="#3FBF55" options={EP3_OPTIONS} comments={EP3_VOTES} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-accept-winners" component={() => <WithYouChose cold choice="accept" col="#3FBF55" options={EP3_OPTIONS} comments={EP3_WINNERS} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-refuse" component={() => <WithYouChose cold choice="refuse" col="#FF4A4A" options={EP3_OPTIONS} comments={EP3_VOTES} ep={CQ04Refuse} chapter="CHAPTER 4 · REFUSED" />} durationInFrames={CQ04_REFUSE_FRAMES} fps={30} width={1080} height={1920} />

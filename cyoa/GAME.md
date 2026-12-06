@@ -90,3 +90,8 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Ep4 vote: TAKE KEY won 2-0 (Kole, caseoh).
 - Ep5 posted Sun 6 Dec 8pm: troll fight, elixir, fire sword, riddle guards. 26.5 s. Test: cold open (rewind from the near-death smash).
 - Ep5 vote: open-ended, most liked question wins, closes Mon 7 Dec 8pm. Retention check Tue 8 Dec.
+
+## Riddle direction (Stefan, 6 Dec)
+- The game centres on riddles from ep 6 on. Shortlist: `cyoa/RIDDLES.md` [proposed].
+- Wrong-answer consequence is set per riddle by its context (Stefan). Before posting each riddle, log here: accepted answer(s), right outcome, wrong outcome.
+- Track comments per 100 views next to 2 s retention.

@@ -363,9 +363,9 @@ const cuesA = (at: number): Cue[] => [
   [at + A.walk0, TT('boing'), 0.2], [at + A.keyGrab, TT('whoosh'), 0.4], [at + A.keySlot, TT('pop'), 0.7], [at + A.keySlot + 1, TT('sparkle'), 0.4],
   [at + A.amOut, TT('sad'), 0.35], [at + A.amLand - 2, SFX('clink'), 0.6],
   [at + A.push, SFX('rattle'), 0.4], [at + A.push + 1, SFX('clank'), 0.5], [at + A.push + 3, SFX('denied'), 0.5],
-  [at + A.keyOut, TT('whoosh'), 0.4], [at + A.turn, SFX('unlock'), 0.9], [at + A.drop + 10, SFX('clank'), 0.6],
+  [at + A.keyOut, TT('whoosh'), 0.4], [at + A.turn, SFX('mk_unlock'), 0.9], [at + A.drop + 10, SFX('clank'), 0.6],
   [at + A.keyBack, TT('whoosh'), 0.3], [at + A.keyHome, TT('pop'), 0.4], [at + A.open, SFX('creak'), 0.7],
-  [at + A.iris, TT('whoosh'), 0.4], [at + A.iris + 6, SFX('trollroar'), 0.25],
+  [at + A.iris, TT('whoosh'), 0.4], [at + A.iris + 6, SFX('mk_roar'), 0.25],
 ];
 
 // =====================================================================================================
@@ -465,19 +465,19 @@ export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, 
   );
 };
 const cuesB = (at: number): Cue[] => [
-  [at, TT('whoosh'), 0.3], [at + 20, SFX('huh'), 0.4], [at + B.roar, SFX('trollroar'), 0.9],
-  ...[B.s1, B.s2, B.s3].map((s) => [at + s - 7, SFX('heavyswing'), 0.8] as Cue),
-  [at + B.s1, SFX('smash'), 0.8], [at + B.s1, SFX('crack'), 0.8], [at + B.s1 + 1, SFX('shieldhit'), 0.6], [at + B.s1 + 2, SFX('hurt'), 0.6],
-  [at + B.s2, SFX('smash'), 1], [at + B.s2 + 1, SFX('hurt'), 0.8], [at + B.s2 + 10, SFX('thud'), 0.6],
+  [at, TT('whoosh'), 0.3], [at + 20, SFX('huh'), 0.4], [at + B.roar, SFX('mk_roar'), 0.9],
+  ...[B.s1, B.s2, B.s3].map((s) => [at + s - 7, SFX('mk_swing'), 0.8] as Cue),
+  [at + B.s1, SFX('mk_smash'), 0.8], [at + B.s1, SFX('mk_shatter'), 0.45], [at + B.s1 + 1, SFX('shieldhit'), 0.6], [at + B.s1 + 2, SFX('hurt'), 0.6],
+  [at + B.s2, SFX('mk_smash'), 1], [at + B.s2 + 1, SFX('hurt'), 0.8], [at + B.s2 + 10, SFX('thud'), 0.6],
   ...babble(heroLinesB.map((l) => ({...l, at: l.at + at}))),
-  ...[...B_SLASH, B.big].flatMap((s) => [[at + s - 3, SFX('slash'), 0.7], [at + s + 3, SFX('hit'), s === B.big ? 0.9 : 0.6]] as Cue[]),
-  [at + B.jump, TT('boing'), 0.4], [at + B.s3, SFX('smash'), 0.5], [at + B.big - 12, TT('boing'), 0.3],
-  [at + B.ko, SFX('trollroar'), 0.5], [at + B.thud, SFX('thud'), 1], [at + B.thud + 1, SFX('smash'), 0.5],
+  ...[...B_SLASH, B.big].flatMap((s) => [[at + s - 3, SFX('mk_slash'), 0.45], [at + s + 3, SFX('hit'), s === B.big ? 0.9 : 0.6]] as Cue[]),
+  [at + B.jump, TT('boing'), 0.4], [at + B.s3, SFX('mk_smash'), 0.5], [at + B.big - 12, TT('boing'), 0.3],
+  [at + B.ko, SFX('mk_roar'), 0.5], [at + B.thud, SFX('mk_thud'), 1], [at + B.thud + 1, SFX('mk_smash'), 0.5],
   [at + B.thud + 10, SFX('levelup'), 0.4],
   [at + B.elix, TT('whoosh'), 0.4], [at + B.elixLand - 2, SFX('clink'), 0.8], [at + B.card, TT('pop'), 0.6], [at + B.card + 2, TT('sparkle'), 0.4],
   [at + B.elixFly, TT('whoosh'), 0.4], [at + B.elixSlot, TT('pop'), 0.7], [at + B.elixSlot + 2, TT('sad'), 0.25], [at + B.keyLand - 2, SFX('keydrop'), 0.4],
   [at + B.lid, SFX('creak'), 0.7], [at + B.lid + 6, TT('sparkle'), 0.6], [at + B.swordUp, SFX('fanfare'), 0.45], [at + B.swordCard, TT('pop'), 0.6],
-  [at + B.swordFly, TT('whoosh'), 0.5], [at + B.ignite, SFX('ignite'), 0.9], [at + B.ignite + 2, SFX('fire'), 0.4],
+  [at + B.swordFly, TT('whoosh'), 0.5], [at + B.ignite, SFX('mk_ignite'), 0.5], [at + B.ignite + 2, SFX('fire'), 0.4],
   [at + B.door2, SFX('creak'), 0.6], [at + B.iris, TT('whoosh'), 0.4],
 ];
 
@@ -591,7 +591,7 @@ export const CQ05Cold: React.FC = () => {
           </div>
         </AbsoluteFill>
       ) : null}
-      <Sounds cues={[[0, SFX('trollroar'), 0.7], [2, SFX('heavyswing'), 0.9], [10, SFX('smash'), 1], [11, SFX('hurt'), 0.9], [20, SFX('thud'), 0.6], [COLD.len, SFX('rewind'), 0.8]]} />
+      <Sounds cues={[[0, SFX('mk_roar'), 0.7], [2, SFX('mk_swing'), 0.9], [10, SFX('mk_smash'), 1], [11, SFX('hurt'), 0.9], [20, SFX('thud'), 0.6], [COLD.len, SFX('rewind'), 0.8]]} />
     </AbsoluteFill>
   );
 };

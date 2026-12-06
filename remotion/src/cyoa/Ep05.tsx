@@ -19,12 +19,12 @@ const FIRE = '#FF7A1A', WOOD = '#8B5A2B';
 // =====================================================================================================
 // timeline (episode frame m). Three scenes joined by iris wipes: A hall + locked door, B troll dungeon + chest, C guards.
 // =====================================================================================================
-const A = {walk0: 4, keyGrab: 14, keySlot: 28, amOut: 30, amLand: 46, walk1: 48, door: 78, push: 80, keyOut: 92, keyIn: 104, turn: 106,
-  drop: 112, keyBack: 114, keyHome: 126, open: 116, opened: 132, walkIn: 132, iris: 140, len: 154};
-const B = {in: 0, roar: 18, s1: 46, h1: 70, s2: 88, lie: 96, up: 110, stand: 120, h2: 132, s3: 146, jump: 138, land: 160,
-  big: 172, ko: 176, thud: 194, elix: 196, elixLand: 212, card: 208, elixFly: 236, elixSlot: 248, keyLand: 264,
-  walk3: 252, chest: 286, lid: 288, swordUp: 296, swordCard: 302, swordFly: 322, ignite: 334, walk4: 354, door2: 372, walkIn: 380, iris: 388, len: 402};
-const C = {walk: 0, halt: 14, l1: 24, l2: 94, l3: 158, think: 186, vote: 196, len: 310};
+const A = {walk0: 2, keyGrab: 8, keySlot: 18, amOut: 20, amLand: 32, walk1: 34, door: 54, push: 56, keyOut: 70, keyIn: 78, turn: 80,
+  drop: 86, keyBack: 88, keyHome: 98, open: 88, opened: 100, walkIn: 100, iris: 106, len: 118};
+const B = {in: 0, roar: 12, s1: 34, h1: 58, s2: 72, lie: 80, up: 92, stand: 104, h2: 116, s3: 126, jump: 120, land: 140,
+  big: 154, ko: 158, thud: 176, elix: 178, elixLand: 190, card: 188, elixFly: 218, elixSlot: 228, keyLand: 242,
+  walk3: 230, chest: 254, lid: 255, swordUp: 260, swordCard: 264, swordFly: 284, ignite: 294, walk4: 310, door2: 318, walkIn: 322, iris: 328, len: 340};
+const C = {walk: 0, halt: 8, l1: 16, l2: 82, l3: 144, think: 170, vote: 176, len: 290};
 const SB = A.len, SC = A.len + B.len;
 export const CQ05_MAIN_FRAMES = SC + C.len;
 const COLD = {len: 30, rew: 16}; // cold open: 34 frames of the big hit, then a 16-frame rewind
@@ -71,11 +71,11 @@ const Door: React.FC<{x: number; f: number; open: number; rattle?: number; dark?
 // the troll: faces left, origin at its feet. arm: front-arm angle (0 = hanging, 90 = straight at the hero, 200 = raised overhead)
 type TrollState = {arm?: number; roar?: number; hit?: number; ko?: number; look?: number; eyes?: number};
 const trollArm = (t: number, at: number, end = 70) => { // smash landing at `at`
-  if (t < at - 14 || t > at + 22) return undefined;
-  if (t < at - 4) return lerp(35, 205, ease((t - (at - 14)) / 10));
+  if (t < at - 10 || t > at + 18) return undefined;
+  if (t < at - 4) return lerp(35, 205, ease((t - (at - 10)) / 6));
   if (t < at) return lerp(205, end, easeOut((t - (at - 4)) / 4));
-  if (t < at + 8) return end;
-  return lerp(end, 35, ease((t - at - 8) / 14));
+  if (t < at + 6) return end;
+  return lerp(end, 35, ease((t - at - 6) / 12));
 };
 const Troll: React.FC<{f: number; x: number; s: TrollState}> = ({f, x, s}) => {
   const ko = ease(clamp01(s.ko ?? 0)), roar = clamp01(s.roar ?? 0), hit = s.hit ?? 0;
@@ -372,7 +372,7 @@ const cuesA = (at: number): Cue[] => [
 // scene B: the troll fight, the elixir, the chest and the fire sword (local b)
 // =====================================================================================================
 const TROLL_X = 2160 + 760;
-const heroB: [number, number][] = [[0, 2160 + 110], [18, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 440],
+const heroB: [number, number][] = [[0, 2160 + 110], [12, 2160 + 380], [B.s1, 2160 + 380], [B.s1 + 8, 2160 + 300], [B.h1 - 14, 2160 + 300], [B.h1 - 4, 2160 + 440],
   [B.s2, 2160 + 440], [B.s2 + 10, 2160 + 380], [B.stand, 2160 + 380], [B.h2 - 4, 2160 + 450], [B.jump, 2160 + 450], [B.land, 2160 + 560],
   [B.big - 12, 2160 + 560], [B.big - 2, 2160 + 600], [B.ko + 6, 2160 + 540], [B.walk3, 2160 + 540], [B.chest, 3240 + 250], [B.walk4, 3240 + 250], [B.walkIn, 3240 + 820], [B.walkIn + 14, 3240 + 900]];
 const CHEST_X = 3240 + 420, DOOR2_X = 3240 + 860;
@@ -382,7 +382,7 @@ export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, 
   const cam = camB(b), hx = track(b, heroB), sx = hx - cam, tx = TROLL_X - cam;
   const sw = [...B_SLASH, B.big].map((s) => swing(b, s)).find(Boolean);
   const tArm = trollArm(b, B.s1) ?? trollArm(b, B.s2) ?? trollArm(b, B.s3, 24);
-  const roar = b < B.roar ? 0 : b < B.roar + 22 ? Math.sin(Math.PI * clamp01((b - B.roar) / 22)) : Math.max(pulse(b, B.s1 - 6, 12), pulse(b, B.s2 - 6, 12)) * 0.7;
+  const roar = b < B.roar ? 0 : b < B.roar + 18 ? Math.sin(Math.PI * clamp01((b - B.roar) / 18)) : Math.max(pulse(b, B.s1 - 6, 12), pulse(b, B.s2 - 6, 12)) * 0.7;
   const recoil = (hits: number[]) => Math.max(0, ...hits.map((s) => Math.max(0, 1 - Math.abs(b - s - 4) / 8)));
   const fall = b < B.s2 ? 0 : b < B.up ? ease(progress(b, B.s2, 8)) : 1 - ease(progress(b, B.up, 12));
   const jumpOver = b >= B.jump && b < B.land ? 230 * Math.sin((Math.PI * (b - B.jump)) / (B.land - B.jump)) : 0;
@@ -466,7 +466,7 @@ export const SceneB: React.FC<{b: number; f: number; noFx?: boolean}> = ({b, f, 
 };
 const cuesB = (at: number): Cue[] => [
   [at, TT('whoosh'), 0.3], [at + 20, SFX('huh'), 0.4], [at + B.roar, SFX('trollroar'), 0.9],
-  ...[B.s1, B.s2, B.s3].map((s) => [at + s - 10, SFX('heavyswing'), 0.8] as Cue),
+  ...[B.s1, B.s2, B.s3].map((s) => [at + s - 7, SFX('heavyswing'), 0.8] as Cue),
   [at + B.s1, SFX('smash'), 0.8], [at + B.s1, SFX('crack'), 0.8], [at + B.s1 + 1, SFX('shieldhit'), 0.6], [at + B.s1 + 2, SFX('hurt'), 0.6],
   [at + B.s2, SFX('smash'), 1], [at + B.s2 + 1, SFX('hurt'), 0.8], [at + B.s2 + 10, SFX('thud'), 0.6],
   ...babble(heroLinesB.map((l) => ({...l, at: l.at + at}))),
@@ -490,7 +490,7 @@ const guardLines: Line[] = [
   {at: C.l2, text: 'One of us lies. One tells the truth.', x: GR, right: 1040, y: 690, size: 58, until: C.l3 - 2},
   {at: C.l3, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58},
 ];
-const heroC: [number, number][] = [[0, 60], [18, 200]];
+const heroC: [number, number][] = [[0, 60], [10, 200]];
 const SceneC: React.FC<{g: number; f: number}> = ({g, f}) => {
   const hx = track(g, heroC);
   const speaking = (x: number) => { const l = [...guardLines].reverse().find((k) => g >= k.at); return l && l.x === x && (l.until === undefined || g < l.until) ? typing(g, guardLines) > 0 ? 1 : 0.3 : 0; };

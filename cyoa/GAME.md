@@ -80,3 +80,7 @@ Stefan decides the story; Claude builds it. Resume point for any session.
 Read (5 Dec): weak opening on every episode so far (2 s: 43-58%, YT stayed ~30%). Ep2 at 14 s looped (103.5%); ep3 at 40 s did not, so length likely cost ep3 its reach after the first test.
 One change per episode (Stefan, 5 Dec): ep4 tests the opening only (comment board), length unchanged. Length test comes after.
 Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a cold open: frame 0 = the most dramatic moment of the episode, then rewind into the story.
+
+## Ep5 riddle rule (Stefan, 6 Dec)
+- Winning question that logically works → princess door. Broken question (e.g. "which door is the princess?") → doom door, death, full restart.
+- Not stated in the pinned comment. Pinned line: "Most liked question wins. Choose wisely."

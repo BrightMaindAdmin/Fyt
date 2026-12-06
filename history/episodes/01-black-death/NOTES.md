@@ -53,6 +53,12 @@ Pick on: does it look like history (not a game), can we make 12 minutes of it, d
 ## Style test B (painted plates) — blocked
 - `tools/gen_plate.py` written. Gemini returned HTTP 402 "prepayment credits are depleted" on both gemini-3-pro-image and gemini-3.1-flash-image. Needs a top-up at ai.studio/projects.
 
+## Style test D: Comment Quest 3D toy town (user's pick, 6 Dec 2026)
+- `tests/style-D-toytown.mp4` (12 s), composition `h01-style-toy`, scene `remotion/src/hist01/StyleTestToy.tsx`.
+- Reusable kit: `remotion/src/hist/toykit.tsx`: jettied timber-framed House (shop shutter that lets down as a counter, trade signs), BackHouse, Old St Paul's, Smoke, Cloud (ink outline), Folk (the Comment Quest hero in 1348 dress: hood / coif / cap, apron, emotions, arm poses, carried props), Fish, Barrel, Basket, Cart, Dog, dawn Lights + Sky.
+- Same approach as the Comment Quest toy-town kit (`toytown/kit.tsx` on `ccr-5bc9c789-n1ix3s`): soft rounded primitives, matte materials, no tone mapping, CSS grade. Tags in Lilita One like CQ's RUN / CHAPTER pills.
+- Render: 2 min 39 s for 12 s (swangle, concurrency 4), so a 12-min episode is about 2.5–3 h of rendering.
+
 ## Next
 1. User: confirm which "Comment Quest" (see chat) and react to the outline.
 2. Build the style test (A and B are Opus work: new geometry and composition).

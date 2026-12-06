@@ -30,8 +30,10 @@ import {Pilot as E4, PILOT_FRAMES as E4_F} from './ep04/Pilot';
 import {Ep01ThumbA, Ep01ThumbB} from './thumbs/Ep01Thumb';
 import {StyleTest3D, ST3D_FRAMES} from './hist01/StyleTest3D';
 import {StyleTest2D, ST2D_FRAMES} from './hist01/StyleTest2D';
+import {StyleTestToy, STT_FRAMES} from './hist01/StyleTestToy';
 export const Root: React.FC = () => (
   <>
+  <Composition id="h01-style-toy" component={StyleTestToy} durationInFrames={STT_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="h01-style-2d" component={StyleTest2D} durationInFrames={ST2D_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="h01-style-3d" component={StyleTest3D} durationInFrames={ST3D_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="ep01-tap-test" component={Tap} durationInFrames={300} fps={30} width={1080} height={1920} />

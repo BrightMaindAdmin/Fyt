@@ -13,6 +13,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/lilita-one": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.547",
     "@remotion/renderer": "^4.0.547",

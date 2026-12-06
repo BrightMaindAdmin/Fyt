@@ -18,7 +18,9 @@ import {Door, Guard, Iris, Wall, irisR} from './Ep05';
 // =====================================================================================================
 // timeline. Scene Q: the guards' room (local q). Scene P: the pit + game over (local p).
 // =====================================================================================================
-const Q = {card: 40, ask: 92, yes: 140, no: 168, still: 196, pick: 222, picked: 262, run: 268, door: 272, inDoor: 290, iris: 292, len: 306};
+// the riddle is built up in three readable steps (CAP), then the comment card drops in
+const CAP = {doors: 0, guards: 30, one: 62};
+const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 287, picked: 327, run: 333, door: 337, inDoor: 355, iris: 357, len: 371};
 const P = {land: 12, hang: 14, fall: 36, label: 44, over: 80, run: 132, pick: 166, choice: 176, len: 300};
 export const CQ06_FRAMES = Q.len + P.len;
 
@@ -36,18 +38,19 @@ const guardLines: Line[] = [
 // =====================================================================================================
 // overlays
 // =====================================================================================================
-// frame-1 riddle caption: on screen at full size from frame 0 (no blank first frame), wobbling
+// the riddle caption, built up line by line. Line 1 is on screen at full size from frame 0 (no blank first frame).
 const RiddleCap: React.FC<{q: number}> = ({q}) => {
   if (q >= Q.card + 10) return null;
   const out = progress(q, Q.card - 4, 12);
+  const inn = (at: number) => (q < at ? 0 : at === 0 ? 0.9 + 0.1 * easeOut(progress(q, 0, 6)) : pop(q, at, 8));
+  const row = (at: number, el: React.ReactNode, rot = 0) => <div style={{transform: `scale(${inn(at)}) rotate(${rot + Math.sin((q + at) / 8) * 1.2}deg)`, opacity: q >= at ? 1 : 0}}>{el}</div>;
+  const pill = (bg: string, t: string) => <div style={{background: bg, border: '7px solid #fff', borderRadius: 30, padding: '10px 32px', boxShadow: `0 10px 0 ${NAVY}`}}><span style={txt(60, '#FFFFFF', 10)}>{t}</span></div>;
   return (
-    <div style={{position: 'absolute', top: 1270, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22,
+    <div style={{position: 'absolute', top: 1255, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24,
       opacity: 1 - out, transform: `translateY(${-120 * out * out}px)`}}>
-      <div style={{transform: `scale(${(0.86 + 0.14 * easeOut(progress(q, 0, 6))) * (1 + 0.03 * Math.sin(q / 5))}) rotate(-2deg)`, background: RED, border: '8px solid #fff', borderRadius: 34, padding: '14px 40px', boxShadow: `0 12px 0 ${NAVY}`}}>
-        <span style={txt(74, '#FFFFFF', 11)}>1 ALWAYS LIES</span>
-      </div>
-      <span style={{...txt(58, '#FFFFFF', 9), transform: `scale(${0.8 + 0.2 * easeOut(progress(q, 3, 6))})`}}>1 always tells the truth</span>
-      <span style={{...txt(66, GOLD, 10), transform: `scale(${0.8 + 0.2 * easeOut(progress(q, 6, 6))}) rotate(${Math.sin(q / 7) * 2}deg)`}}>ONE QUESTION.</span>
+      {row(CAP.doors, <div style={{display: 'flex', gap: 18}}>{pill('#C99A1E', '1 DOOR: PRINCESS')}{pill(RED, '1 DOOR: DEATH')}</div>, -2)}
+      {row(CAP.guards, <span style={txt(54, '#FFFFFF', 9)}>1 guard always LIES · 1 tells the TRUTH</span>)}
+      {row(CAP.one, <span style={txt(84, GOLD, 12)}>YOU GET ONE QUESTION.</span>, -1)}
     </div>
   );
 };
@@ -132,12 +135,13 @@ const SceneQ: React.FC<{q: number; f: number}> = ({q, f}) => {
         {[DOOR_L, DOOR_R].map((dx) => <g key={dx}>
           <Door x={dx} f={f} open={dx === DOOR_L ? ease(progress(q, Q.door, 12)) : 0} w={230} h={460} />
           <circle cx={dx} cy={GROUND - 300} r={150} fill="#FFE07A" opacity={target === dx && q < Q.run ? 0.55 : 0} filter="url(#blur)" />
+          <circle cx={dx} cy={GROUND - 300} r={150} fill={dx === DOOR_L ? '#FFD24A' : '#FF4A3A'} opacity={q < CAP.guards ? 0.35 + 0.25 * Math.sin(f / 4 + (dx === DOOR_L ? 0 : Math.PI)) : 0} filter="url(#blur)" />
         </g>)}
         {/* cold air from the opened door */}
         {q >= Q.door ? [...Array(8)].map((_, i) => { const u = ((q - Q.door) * 1.6 + i * 9) % 40 / 40;
           return <path key={i} d={`M${DOOR_L - 60 + rnd(i, 5) * 120 - u * 260} ${GROUND - 380 + rnd(i, 6) * 340} h${60 + rnd(i, 7) * 50}`} stroke="#C8D4FF" strokeWidth={5} strokeLinecap="round" opacity={0.6 * Math.sin(Math.PI * u)} />; }) : null}
-        <Guard f={f} x={GL} col="#C8403A" trim={GOLD} talk={speaking(GL)} lower={lower} seed={1} />
-        <Guard f={f} x={GR} col="#3A6FC8" trim="#DDE6F2" talk={speaking(GR)} lower={lower} seed={4} />
+        <Guard f={f} x={GL} col="#C8403A" trim={GOLD} talk={Math.max(speaking(GL), q >= CAP.guards && q < CAP.one ? 0.5 : 0)} lower={lower} seed={1} />
+        <Guard f={f} x={GR} col="#3A6FC8" trim="#DDE6F2" talk={Math.max(speaking(GR), q >= CAP.guards && q < CAP.one ? 0.5 : 0)} lower={lower} seed={4} />
         <g opacity={1 - enter}>
           <Hero f={f} x={hx} look={look} emo={q < Q.card ? 'determined' : q < Q.ask ? 'think' : q < Q.yes ? 'determined' : q < Q.still ? 'wow' : q < Q.picked ? 'worried' : 'determined'}
             mouth={typing(q, heroLines)} sword={1} armour={1} fire={1} sweat={sweat} walk={q >= Q.run && q < Q.inDoor}
@@ -160,7 +164,7 @@ const SceneQ: React.FC<{q: number; f: number}> = ({q, f}) => {
   );
 };
 const cuesQ = (at: number): Cue[] => [
-  [at, TT('whoosh'), 0.4], [at + 2, TT('pop'), 0.6], [at + 6, TT('pop'), 0.5],
+  [at, TT('whoosh'), 0.4], [at + 2, TT('pop'), 0.6], [at + CAP.guards, TT('pop'), 0.6], [at + CAP.guards + 2, SFX('clank'), 0.4], [at + CAP.one, TT('pop'), 0.7], [at + CAP.one + 4, SFX('sting'), 0.35],
   [at + Q.card, TT('whoosh'), 0.5], [at + Q.card + 6, TT('pop'), 0.7], [at + Q.card + 10, SFX('clink'), 0.4],
   ...babble(heroLines.map((l) => ({...l, at: l.at + at}))),
   ...babble(guardLines.map((l) => ({...l, at: l.at + at})), 'wblip', 0.8),

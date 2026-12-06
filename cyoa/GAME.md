@@ -95,3 +95,4 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - The game centres on riddles from ep 6 on. Shortlist: `cyoa/RIDDLES.md` [proposed].
 - Wrong-answer consequence is set per riddle by its context (Stefan). Before posting each riddle, log here: accepted answer(s), right outcome, wrong outcome.
 - Track comments per 100 views next to 2 s retention.
+- Ep6 still ends on the theme vote (COWBOY or OUTER SPACE). The first riddle opens ep7, set in the winning theme (RIDDLES.md settings are dungeon-flavoured: re-skin to the theme).

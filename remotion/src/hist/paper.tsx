@@ -17,6 +17,15 @@ export type V3 = [number, number, number];
 export type Cam = {x: number; y: number; z: number; F: number; shift: number};
 
 const CamCtx = createContext<Cam>({x: 0, y: 3.7, z: 14.5, F: 1662, shift: -63});
+// two passes: the world (normal) and a light pass (only Glow draws, blended with 'screen' above the grade)
+export const LightCtx = createContext(false);
+export const useLight = () => useContext(LightCtx);
+// a camera that frames target t from `dist` metres in front and `h` metres above, putting t at screen y = sy
+export const frame = (t: V3, dist: number, h: number, F = 1400, sy = 560): Cam => ({x: t[0], y: t[1] + h, z: t[2] + dist, F, shift: sy - 540 - (h * F) / dist});
+export const camLerp = (a: Cam, b: Cam, t: number): Cam => {
+  const L = (p: number, q: number) => p + (q - p) * t;
+  return {x: L(a.x, b.x), y: L(a.y, b.y), z: L(a.z, b.z), F: L(a.F, b.F), shift: L(a.shift, b.shift)};
+};
 export const CamProvider = CamCtx.Provider;
 export const useCam = () => useContext(CamCtx);
 
@@ -44,6 +53,7 @@ const inkProps = (w: number) => ({stroke: INK, strokeWidth: w, strokeLinejoin: '
 
 export const Card: React.FC<G & {at: V3; s?: number; flip?: number; rot?: number; opacity?: number; ink?: number}> = ({at, s = 1, flip = 1, rot = 0, opacity, ink = 1, children}) => {
   const p = project(useCam(), at);
+  if (useLight()) return null;
   const sc = (p.k / 100) * s;
   return (
     <g transform={`translate(${p.x} ${p.y}) scale(${sc * flip} ${sc}) rotate(${rot})`} opacity={opacity} {...inkProps((inkPx(p.k) * ink) / sc)}>
@@ -54,6 +64,7 @@ export const Card: React.FC<G & {at: V3; s?: number; flip?: number; rot?: number
 
 export const Flat: React.FC<G & {at: V3; s?: number; rot?: number; opacity?: number}> = ({at, s = 1, rot = 0, opacity, children}) => {
   const c = useCam();
+  if (useLight()) return null;
   const e = 0.01 * s;
   const cs = Math.cos(rot);
   const sn = Math.sin(rot);
@@ -69,6 +80,7 @@ export const Flat: React.FC<G & {at: V3; s?: number; rot?: number; opacity?: num
 
 export const Poly: React.FC<{pts: V3[]; fill: string; ink?: number; opacity?: number; closed?: boolean}> = ({pts, fill, ink = 1, opacity, closed = true}) => {
   const c = useCam();
+  if (useLight()) return null;
   const q = pts.map((p) => project(c, p));
   const k = q.reduce((a, b) => a + b.k, 0) / q.length;
   const d = q.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') + (closed ? ' Z' : '');
@@ -107,3 +119,11 @@ export type Item = {z: number; el: React.ReactNode};
 export const Sorted: React.FC<{items: Item[]}> = ({items}) => (
   <>{[...items].sort((a, b) => a.z - b.z).map((it, i) => <React.Fragment key={i}>{it.el}</React.Fragment>)}</>
 );
+
+// a light source: a soft glow drawn only in the light pass (so night grades don't darken it)
+export const Glow: React.FC<{at: V3; r: number; color?: string; o?: number}> = ({at, r, color = '#FFC26A', o = 1}) => {
+  const c = useCam();
+  if (!useLight()) return null;
+  const p = project(c, at);
+  return <circle cx={p.x} cy={p.y} r={r * p.k} fill={color} opacity={o} style={{filter: `blur(${Math.max(4, r * p.k * 0.35)}px)`}} />;
+};

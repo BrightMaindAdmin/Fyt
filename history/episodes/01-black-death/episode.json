@@ -1,12 +1,53 @@
 {
-  "id": "h01",
-  "slug": "01-black-death",
-  "title": "The Black Death POV: The Market",
-  "status": "script locked 7 Dec 2026; SCRATCH voice (Whyre voice, for timing only)",
-  "format": {"width": 1920, "height": 1080, "fps": 30},
-  "voice": {
-    "voice_id": "B9Az3Pwxoz7W9XqHK8yD",
-    "model_id": "eleven_multilingual_v2",
-    "settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.1, "use_speaker_boost": true, "speed": 0.95}
+ "id": "h01",
+ "slug": "01-black-death",
+ "title": "The Black Death POV: The Market",
+ "status": "script locked 7 Dec 2026; voice Adam (Classic Scottish Storyteller)",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "voice": {
+  "voice_id": "U5UjeJMsOvyhYhXfZdvZ",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.55,
+   "similarity_boost": 0.75,
+   "style": 0.1,
+   "use_speaker_boost": true,
+   "speed": 0.95
   }
+ },
+ "gaps": {
+  "default": 0.45,
+  "after": {
+   "3": 0.9,
+   "4": 1.4,
+   "6": 4.0,
+   "45": 0.9,
+   "46": 1.6,
+   "51": 0.9,
+   "52": 1.6,
+   "54": 1.6,
+   "65": 1.0,
+   "68": 1.0,
+   "11": 1.2,
+   "16": 1.2,
+   "21": 1.2,
+   "26": 1.2,
+   "31": 1.2,
+   "36": 1.2,
+   "41": 1.2,
+   "47": 1.2,
+   "58": 1.2,
+   "61": 1.2,
+   "66": 1.2
+  }
+ },
+ "paths": {
+  "remotion_src": "remotion/src/hist01",
+  "remotion_public": "remotion/public/hist01"
+ },
+ "composition": "h01"
 }

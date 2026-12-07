@@ -1,3 +1,4 @@
+import {Episode01, H01_FRAMES} from './hist01/ep/Episode';
 import {STP_FRAMES, StyleTestPaper} from './hist01/StyleTestPaper';
 import React from 'react';
 import {Composition} from 'remotion';
@@ -34,6 +35,7 @@ import {StyleTest2D, ST2D_FRAMES} from './hist01/StyleTest2D';
 import {StyleTestToy, STT_FRAMES} from './hist01/StyleTestToy';
 export const Root: React.FC = () => (
   <>
+  <Composition id="h01" component={Episode01} durationInFrames={H01_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="h01-style-paper" component={StyleTestPaper} durationInFrames={STP_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="h01-style-toy" component={StyleTestToy} durationInFrames={STT_FRAMES} fps={30} width={1920} height={1080} />
   <Composition id="h01-style-2d" component={StyleTest2D} durationInFrames={ST2D_FRAMES} fps={30} width={1920} height={1080} />

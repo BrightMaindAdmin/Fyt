@@ -96,3 +96,11 @@ Build everything on `hist/paper.tsx`, `hist/paperfolk.tsx` and `hist/paperstreet
 - SOURCES.md pass 2: all draft-4 claims ✓ except S23 (Rochester image, user's call). Three post-lock fixes for accuracy: cut the looting line (S27, no evidence), "twice what Wat got" → "far more than", "Half of London comes out" → "Crowds come out".
 - Scratch take (Whyre voice B9Az3…, speed 0.95, for TIMING ONLY): 533.8 s raw = 8.9 min for 1,467 words. With title, end card and story pauses ≈ 9.5–10 min. Section starts (min): open 0.0, summer 0.8, talk 1.7, gap 2.5, rules 3.2, Lent 4.0, carts 4.7, funeral 5.2, Wat 5.8, Alice 6.3, doors 6.9, summer 7.5, whips 7.9, ending 8.4.
 - Needed: a voice for this channel (user to pick in ElevenLabs and give the voice ID).
+
+## 7 Dec 2026: voice Adam + full draft cut (h01)
+- Voice picked by the user: Adam (Classic Scottish Storyteller, `U5UjeJMsOvyhYhXfZdvZ`), settings in `episode.json`. Take: `voiceover/take_adam.*`. Built VO: 566.4 s; `remotion/src/hist01/vo.ts` (71 lines, VO_END 17020) and `remotion/public/hist01/vo.mp3`.
+- Full episode composition `h01` (`remotion/src/hist01/ep/`): `Episode.tsx` (59 shots keyed to VO lines; `L(n)`, `W(n, phrase)` for sync), `sets.tsx` (Market, River, MapTable, Home, Churchyard, Gate, Dig, cast dresses), `overlays.tsx` (tags, pills, notes, title, Week, Timeline, Rain, Fade, EndCard). New props in `hist/paperprops.tsx`. Light pass in `paper.tsx`: `Glow` draws in a screen-blended second pass; wrap raw screen-space rects in `Raw`.
+- Map: coastline drawn from real lat/lon (southern England + Wales, north France); rumour route Melcombe -> Bristol -> London.
+- QA: mid-line stills of all 71 lines checked by eye (renderStill script, copy into `remotion/` to resolve modules). Fixed: map, TwoCards layout, line-2 cart framing, dig barriers/camera.
+- Draft render: `h01-draft.mp4` (~9:37, voice only, NOT committed: regenerate with `npx remotion render src/index.ts h01 ...`).
+- Still to do: SFX + music bed, loudness pass; side-on walk cycle; back-view heads read as blank discs; line-64 flagellants partly off-frame. Open with user: runtime (~9.6 min vs 10–14 target), S23 handcart image.

@@ -1,4 +1,4 @@
-# The Black Death POV: You Survived. Script draft 5 (7 Dec 2026)
+# The Black Death POV: You Survived. Script draft 5, LOCKED (7 Dec 2026)
 
 **Brief (user, 7 Dec):** the whole episode is the consequences of the Black Death, seen by one average person. Draft 4 (the market) was rejected: too slow, and the plague barely featured. Replaced in full.
 

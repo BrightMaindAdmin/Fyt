@@ -30,6 +30,17 @@ SFX={
  'riser':      (1.4,"fast clean upward riser whoosh, tension building, ends abruptly"),
  'zip':        (1.0,"electric zip, a bright current racing along a wire, clear and present"),
  'reveal':     (0.7,"subtle low soft impact for a reveal, warm thud, short"),
+ # history channel (h_ prefix)
+ 'h_wind':     (20.0,"cold night wind blowing over an open field outside a medieval city, low steady gusts, distant, no music, no voices"),
+ 'h_spade':    (1.4,"a shovel cutting into wet heavy earth and tossing the soil aside, single scoop, close, dry"),
+ 'h_bell':     (5.0,"a single distant church bell tolling once, slow death knell, long reverberant decay"),
+ 'h_thud':     (1.0,"deep soft low muffled thud like a heavy heartbeat, cinematic, short, no reverb tail"),
+ 'h_cart':     (6.0,"a wooden handcart with creaking wooden wheels rolling slowly over a muddy dirt track"),
+ 'h_title':    (3.0,"deep dark cinematic impact boom with a low church bell hit, short ominous tail"),
+ 'h_pop':      (0.4,"soft bubbly cartoon pop, a game card popping onto the screen, light and clean"),
+ 'h_cross':    (0.6,"quick hard pen scratch crossing out a word on parchment, single stroke"),
+ 'h_ding':     (0.8,"bright small game level-up ding, single soft chime"),
+ 'h_scroll':   (1.0,"an old parchment scroll unrolling quickly, papery rustle"),
 }
 os.makedirs(OUT,exist_ok=True)
 names=sys.argv[1:] or [n for n in SFX if not os.path.exists(os.path.join(OUT,n+'.mp3'))]

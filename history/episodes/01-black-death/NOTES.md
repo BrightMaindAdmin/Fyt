@@ -110,3 +110,9 @@ Build everything on `hist/paper.tsx`, `hist/paperfolk.tsx` and `hist/paperstreet
 - New brief (user): the whole episode is the CONSEQUENCES of the Black Death for an average person. Proposed spine: survivor, 1349 pit -> family -> no priest -> pits -> labour shortage -> Ordinance/Statute of Labourers -> land, food, 1363 sumptuary law -> 1361 return -> 1381 revolt. Awaiting "go".
 - Voice: Adam on eleven_v4 (user pick; `episode.json` updated). Test clips in `voiceover/tests/`.
 - Animation: user points to Comment Quest (branch `ccr-5bc9c789-n1ix3s`, `remotion/src/cyoa/`). Frame study: an event every 1-2 s, big side-on characters, flat clean colour, popping numbers, a HUD that carries the stakes. Proposed: reuse that approach in 16:9 with a "life HUD" (family, wage, land, status) so each consequence is a visible stat change.
+
+## 7 Dec 2026: draft 5 LOCKED ("You Survived") + cold-open test
+- Script draft 5 locked by the user. `voiceover/script.json` rebuilt from it (73 lines; the family line is split in three for HUD beats). Take `take_v4a` (Adam, eleven_v4): 514.7 s raw, 534.4 s built (8:54). Paths now `remotion/src/hist01s` and `remotion/public/hist01s`; composition `h01s` (not built yet).
+- New kit `remotion/src/hist/cq.tsx`: Comment Quest look in 16:9. Person (hood/coif/cap/hair, emotions, tear), Digger (dig cycle and clods), Spade, Bundle (shrouded body, never more), Lantern, Rain, Face icons + Cross, LifeHud (year, age, family, stats), Tags, Floater, Stamp, Note, Flash, camera keys + shake.
+- Cold-open test: `h01s-cold` (`remotion/src/hist01s/ColdOpen.tsx`) -> `tests/survived-coldopen-test.mp4` (50.6 s). Mix: -16.7 LUFS integrated, music bed about 14 dB under the voice.
+- Sounds generated (ElevenLabs SFX, `tools/gen_sfx.py` h_*): wind, spade, bell, thud, cart, title hit, pop, cross, ding, scroll. Music bed: `music/bed_1.mp3` (55 s, ElevenLabs Music).

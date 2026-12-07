@@ -1,357 +1,446 @@
 [
  {
   "n": 0,
-  "text": "It's a Friday in Lent, 1349, and it's still dark. You're laying out herring by the light of a lantern.",
-  "src": "take_adam"
+  "text": "It's March, 1349. You're standing at the edge of a pit in Smithfield, for the third time in two weeks.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 1,
-  "text": "Somewhere behind you, a bell is ringing for the dead. It was ringing when you went to bed.",
-  "src": "take_adam"
+  "text": "More than two hundred bodies go into this ground almost every day. The gravediggers have stopped looking up.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 2,
-  "text": "A cart rolls past the end of the market. You don't look at what's in it any more.",
-  "src": "take_adam"
+  "text": "Your father is in there.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 3,
-  "text": "Old Joan always comes first on a Friday. Two herring, and a complaint about the price. You've put two aside for her.",
-  "src": "take_adam"
+  "text": "Your mother.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 4,
-  "text": "She doesn't come.",
-  "src": "take_adam"
+  "text": "Your little brother, Tom.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 5,
-  "text": "You're not a king or a priest. You're a fishmonger. Nobody wrote down what this winter was like for someone like you. So you're made up, and so are the people at your stall. But everything that happens to them happened to people in London that winter.",
-  "src": "take_adam"
+  "text": "You're twenty-three years old, and somehow, you're still alive.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 6,
-  "text": "This is the Black Death, from behind a fish stall.",
-  "src": "take_adam"
+  "text": "That's the strange part. Because for the people who survive the Black Death, everything is about to change: what you're paid, what you eat, what you wear, who you belong to.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 7,
-  "text": "Go back to the summer before.",
-  "src": "take_adam"
+  "text": "You're made up. Nobody wrote down the life of someone like you. But everything that happens to you happened to people like you. This is what the Black Death did to the ones it didn't kill.",
+  "sec": 0,
+  "src": "take_v4a"
  },
  {
   "n": 8,
-  "text": "You're up before the church bells. You walk down to the river with your apprentice, Wat, to buy from the boats. Wat is fourteen and eats more than he carries.",
-  "src": "take_adam"
+  "text": "Rewind two weeks. You've heard the stories since last summer. A sickness came off ships in Dorset, then reached Bristol. It got to London in the autumn. All winter you've watched it work its way down your street. Now it's at your door.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 9,
-  "text": "By sunrise you're at your stall in the Stocks Market, just off Cheapside, with the butchers on one side and the other fishmongers on the other. Your wife, Alice, does most of the selling. She's better at it than you. She knows who's expecting, whose husband drinks, and who still owes you for last week.",
-  "src": "take_adam"
+  "text": "Your father comes home from work with a headache. By night he's burning with fever. By morning there's a hard, swollen lump in his armpit. It hurts to touch.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 10,
-  "text": "Friday is your day. Wednesday and Saturday too, and all of Lent. The Church says no meat, so London eats fish, and it buys it from you.",
-  "src": "take_adam"
+  "text": "On the fourth day, he's gone.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 11,
-  "text": "It rains. It's rained all summer. The street is mud and fish scales, and the butchers next door throw their scraps in the gutter. You stopped noticing the smell years ago. Everybody has.",
-  "src": "take_adam"
+  "text": "Your mother nurses him, so she's next. Then Tom.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 12,
-  "text": "A stall is where you hear things. Carters bring news from the roads. Boatmen bring it up the river.",
-  "src": "take_adam"
+  "text": "You and Agnes get it too. Agnes is sick for nine days. You're sick for a week. And then, for no reason anyone can give you, the fever breaks.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 13,
-  "text": "This summer, the news is about a sickness. It came from over the sea. It's in France. Someone says it's reached a port down in Dorset. Someone else says a whole village there is dead.",
-  "src": "take_adam"
+  "text": "Some people live through it. Nobody knows why.",
+  "sec": 1,
+  "src": "take_v4a"
  },
  {
   "n": 14,
-  "text": "You hear it the way you hear everything at the stall: in pieces, between \"how much?\" and \"is that fresh?\". Alice says people always think the world's ending. Wat wants to know if it's true your skin goes black.",
-  "src": "take_adam"
+  "text": "When someone is dying, you fetch the priest. That's how it works. Confession, last rites, and your soul is safe.",
+  "sec": 2,
+  "src": "take_v4a"
  },
  {
   "n": 15,
-  "text": "Dorset is a long way off. You sell your herring.",
-  "src": "take_adam"
+  "text": "But the priests are dying too. They sit with the sick, they hear their confessions, and they catch it. Close to half the parish priests in England will be dead.",
+  "sec": 2,
+  "src": "take_v4a"
  },
  {
   "n": 16,
-  "text": "By autumn the stories are closer. A town in the west. Then a bigger one. Then a boatman says it's somewhere down the river.",
-  "src": "take_adam"
+  "text": "So nobody comes for Tom.",
+  "sec": 2,
+  "src": "take_v4a"
  },
  {
   "n": 17,
-  "text": "Around the start of November 1348, it's here.",
-  "src": "take_adam"
+  "text": "In the west of England, a bishop has written to his people. If no priest can come, he says, the dying may confess to anyone. To a neighbour. To a brother. \"Even to a woman.\"",
+  "sec": 2,
+  "src": "take_v4a"
  },
  {
   "n": 18,
-  "text": "You don't see it arrive. You notice a gap.",
-  "src": "take_adam"
+  "text": "So Tom confesses to you. He's eleven. He doesn't have much to say.",
+  "sec": 2,
+  "src": "take_v4a"
  },
  {
   "n": 19,
-  "text": "A woman who buys from you every Friday doesn't come. Then a maid from one of the big houses stops coming too. Alice asks after them. Nobody knows, or nobody says.",
-  "src": "take_adam"
+  "text": "A normal funeral has a bell, candles, a procession and a grave of your own. Not now.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 20,
-  "text": "Then it's someone you know. The cooper across the lane is fine on Sunday. By Tuesday he's in bed with a fever, and lumps under his arms the size of eggs. On Wednesday his wife comes to your stall for fish, because she doesn't know what else to do. By Friday he's dead.",
-  "src": "take_adam"
+  "text": "London's churchyards are full, so the city opens new burial grounds just outside the walls. One is here, at Smithfield.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 21,
-  "text": "You keep thinking about it. She stood right there at your board, and you took her money.",
-  "src": "take_adam"
+  "text": "The bodies go in rows, side by side, one row and then the next. No coffin. No headstone. Your family is somewhere in the line.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 22,
-  "text": "So you start making rules. Everybody does.",
-  "src": "take_adam"
+  "text": "Between February and Easter it's at its worst. Then, around the start of summer, it eases.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 23,
-  "text": "You don't go into a house where someone's sick. You step back from customers who cough. At night you burn rosemary, because people say the sickness travels in the air, a foul, poisoned air, and sweet smoke drives it off.",
-  "src": "take_adam"
+  "text": "By the time it's over, about half of London is dead.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 24,
-  "text": "That one scares you. You sell fish. Your hands stink of it. Your stall stinks of it. If bad air carries the sickness, you're standing in it all day.",
-  "src": "take_adam"
+  "text": "You have one sister left, and a city full of empty houses.",
+  "sec": 3,
+  "src": "take_v4a"
  },
  {
   "n": 25,
-  "text": "Other people say it's God's punishment. So you go to Mass more. Alice keeps a candle lit.",
-  "src": "take_adam"
+  "text": "Here's what nobody expected.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 26,
-  "text": "Nobody's talking about fleas. Nobody will for over five hundred years. So instead, you check yourself. Every headache is a death sentence until it goes away. Every morning, before you get up, you feel under your arms.",
-  "src": "take_adam"
+  "text": "In the countryside, the crops are ripe and there's no one to bring them in. A chronicler in Leicester saw it: sheep and cattle wandering through the fields, with no one left to drive them. Crops rotting where they stood.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 27,
-  "text": "By February, the bell for the dead hardly stops.",
-  "src": "take_adam"
+  "text": "Before the plague, a reaper might get two or three pence a day.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 28,
-  "text": "And it's Lent. Six weeks of no meat. Normally the best weeks of your year. You'd hire an extra boy. You'd be up even earlier.",
-  "src": "take_adam"
+  "text": "Now a landowner stands at the edge of his field and can't find anyone. Knighton says you couldn't get a reaper for less than eight pence a day, with food.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 29,
-  "text": "This year, Lent and the worst of the plague arrive together. From early February to Easter, London is dying faster than at any other time.",
-  "src": "take_adam"
+  "text": "So you walk out of London. You and Agnes, and anyone else who can walk. You're not a peasant tied to one lord's land. You're a pair of hands, and hands are suddenly rare.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 30,
-  "text": "The queue is still there, because people still have to eat. But every Friday the faces are different. You put fish aside for regulars who don't come. Then you stop putting fish aside.",
-  "src": "take_adam"
+  "text": "You take the best offer. And for the first time in your life, you're the one choosing.",
+  "sec": 4,
+  "src": "take_v4a"
  },
  {
   "n": 31,
-  "text": "People pay and step back. Nobody chats. Nobody wants to stand close.",
-  "src": "take_adam"
+  "text": "The people at the top notice.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 32,
-  "text": "The churchyards fill up. So the City opens new burial grounds out past the walls, at Smithfield.",
-  "src": "take_adam"
+  "text": "In June 1349, while the plague is still going, the King issues an order. Every able person under sixty without land of their own must work for whoever asks, at the old wages.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 33,
-  "text": "And the dead have to get there. Through the streets. Past your stall.",
-  "src": "take_adam"
+  "text": "You can't leave your master before your time is up. And anyone who pays you more can be punished too.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 34,
-  "text": "The carts come early, while you're setting up. You learn the sound of the wheels. You learn to step back without looking.",
-  "src": "take_adam"
+  "text": "Two years later Parliament makes it law, with the rates written down. It complains that servants won't work \"without taking outrageous wages\". For reaping: two pence, three pence at most, and no food or drink on top.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 35,
-  "text": "A London clerk wrote that from Candlemas to Easter, one of those new grounds took more than two hundred bodies almost every day.",
-  "src": "take_adam"
+  "text": "Here's the thing, though. The farmer still has wheat rotting in his field. He needs you more than he fears the law. So he pays you what you ask, quietly, and you both say nothing.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 36,
-  "text": "You don't know that number. You just know the carts keep coming.",
-  "src": "take_adam"
+  "text": "Some people do get caught and fined. But the complaints that nobody obeys the law go on for thirty years.",
+  "sec": 5,
+  "src": "take_v4a"
  },
  {
   "n": 37,
-  "text": "When your father died, there was a proper funeral. A priest, candles, the bell, neighbours walking behind him to the churchyard.",
-  "src": "take_adam"
+  "text": "There's land too. Whole families are gone, and their fields are empty. You take some. A lord with no tenants earns nothing, so he lowers the rent, or lets you off the work you owe. Knighton says some lords had to cancel rents altogether, so their tenants wouldn't leave.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 38,
-  "text": "The cooper got something like that, just about.",
-  "src": "take_adam"
+  "text": "It comes with strings. It's serf land: you owe the lord days of work, and fines he can charge whenever he likes, and your children can't marry without his permission.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 39,
-  "text": "By Lent, there isn't time. Priests are dying too, because they're the ones who sit with the sick. People die without a priest and go into the ground without prayers.",
-  "src": "take_adam"
+  "text": "But it's yours to farm, and the lord needs you more than you need him.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 40,
-  "text": "One morning you see a man pushing a handcart on his own. There's a small shape under a cloth. You know what it is.",
-  "src": "take_adam"
+  "text": "You marry Margery. You have a son, then a daughter.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 41,
-  "text": "On the way to the stall, you pass the churchyard. Everybody does. You hold your breath.",
-  "src": "take_adam"
+  "text": "And you eat differently. Before the plague, a harvest worker's meal was mostly bread. Over the next century it becomes meat and ale, and the bread is wheat, not barley.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 42,
-  "text": "In March, Wat doesn't get up.",
-  "src": "take_adam"
+  "text": "Some of the money goes on clothes. And that, it turns out, is a problem.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 43,
-  "text": "He's hot to the touch and talking nonsense. When Alice lifts his arm, there's the lump.",
-  "src": "take_adam"
+  "text": "In 1363 Parliament passes a law about what people like you are allowed to wear. Carters, ploughmen and labourers: plain blanket and russet wool, twelve pence's worth at most. Nothing finer.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 44,
-  "text": "This is the choice everyone in London is making this winter. Do you go in? He lives under your roof. His parents trusted you with him. Sitting with him might kill you. Leaving him alone feels worse.",
-  "src": "take_adam"
+  "text": "They can't stop you earning more, so they try to stop you looking like it. The law is withdrawn the next year.",
+  "sec": 6,
+  "src": "take_v4a"
  },
  {
   "n": 45,
-  "text": "Alice goes in. You bring water to the door.",
-  "src": "take_adam"
+  "text": "Then, twelve years after the first time, it comes back.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 46,
-  "text": "He dies on the third day.",
-  "src": "take_adam"
+  "text": "This time it's the young who die. Chroniclers call it the mortality of children.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 47,
-  "text": "The next morning you set up the stall on your own. It's Friday, and people need fish.",
-  "src": "take_adam"
+  "text": "Your son John is nine. Kate is seven.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 48,
-  "text": "Four days later, Alice sits down behind the stall and says she's tired.",
-  "src": "take_adam"
+  "text": "Kate lives. John doesn't.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 49,
-  "text": "You know what that means now. You take her home. She's burning up. There's a lump at her neck.",
-  "src": "take_adam"
+  "text": "You have buried a father, a mother, a brother and a son, and you're not yet forty.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 50,
-  "text": "There's nothing to do. You give her water. You burn the herbs. You pray. You sleep on the floor beside her because you can't think of anywhere else to be.",
-  "src": "take_adam"
+  "text": "And it keeps coming back, again and again, for the rest of your life.",
+  "sec": 7,
+  "src": "take_v4a"
  },
  {
   "n": 51,
-  "text": "Some people live through it. Nobody knows why.",
-  "src": "take_adam"
+  "text": "Thirty years on, you're fifty-four, and the people at the top are short of money for a war with France.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 52,
-  "text": "Alice lives.",
-  "src": "take_adam"
+  "text": "So they invent a new kind of tax: on every person over fifteen. This one works out at three groats, a whole shilling, a head. Three times the last one.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 53,
-  "text": "So you wait for your turn. Every morning you feel under your arms.",
-  "src": "take_adam"
+  "text": "For a lord, it's nothing. For you, it's days of work, for each of you.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 54,
-  "text": "It never comes.",
-  "src": "take_adam"
+  "text": "Lots of people lie about how many live in their house. So in 1381 the government sends men back to collect the rest.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 55,
-  "text": "By spring, you can walk to the stall and count the shut doors.",
-  "src": "take_adam"
+  "text": "On the 30th of May, a royal official, John Bampton, comes to Brentwood to collect, and the villagers from Fobbing drive him out.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 56,
-  "text": "No smoke from the roof. No noise inside. Sometimes a whole family is gone. Sometimes one child is left, and a neighbour takes them in, or the City finds someone who will.",
-  "src": "take_adam"
+  "text": "Within days, Essex and Kent are up.",
+  "sec": 8,
+  "src": "take_v4a"
  },
  {
   "n": 57,
-  "text": "In the market, stalls stay shut. The fishmonger two boards down hasn't come for a month. Nobody's taken his pitch. Nobody has the stock, or the hands.",
-  "src": "take_adam"
+  "text": "You march on London with thousands of others.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 58,
-  "text": "You need a new apprentice, and you can't find one. Every boy in London knows he can ask for more now, and walk off if he doesn't get it.",
-  "src": "take_adam"
+  "text": "On Blackheath, a radical priest called John Ball preaches to the rebels, and a chronicler wrote down the line he took. \"When Adam delved and Eve span, who was then the gentleman?\"",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 59,
-  "text": "By the start of summer, the bell rings less. Then you notice you haven't heard it all day.",
-  "src": "take_adam"
+  "text": "Who was the lord, when the first people dug and spun?",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 60,
-  "text": "You go back to your old routine, because what else is there? Down to the river before the bells. Back to the stall by sunrise. Alice selling. A new boy who wants far more than Wat ever got.",
-  "src": "take_adam"
+  "text": "The rebels break into the city. At Mile End, the King himself, fourteen years old, meets them and promises what they came for: an end to serfdom, and land at a fair rent.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 61,
-  "text": "The market fills up again, slowly, with faces you don't know. Somewhere around half of London is gone.",
-  "src": "take_adam"
+  "text": "The next day, the 15th of June 1381, the King meets the rebels again.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 62,
-  "text": "At the end of September, something walks into the City you've never seen before.",
-  "src": "take_adam"
+  "text": "At Smithfield.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 63,
-  "text": "A band of men from Flanders, stripped to the waist, march through the streets whipping themselves until they bleed, for the sins of the world. Twice a day. Sometimes outside St Paul's, a few minutes from your stall.",
-  "src": "take_adam"
+  "text": "You're standing almost where you stood in 1349. Your family is under this ground somewhere.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 64,
-  "text": "Crowds come out to watch. You watch too.",
-  "src": "take_adam"
+  "text": "The Mayor of London pulls a sword and cuts down the rebels' leader, Wat Tyler.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 65,
-  "text": "Hardly anyone joins them.",
-  "src": "take_adam"
+  "text": "The King rides forward and tells the crowd to follow him. And it's over.",
+  "sec": 9,
+  "src": "take_v4a"
  },
  {
   "n": 66,
-  "text": "You've buried your apprentice. You've nursed your wife. You've got rent to pay. And it's Friday.",
-  "src": "take_adam"
+  "text": "The promises are taken back. John Ball is executed. Rebels are hunted down and hanged.",
+  "sec": 10,
+  "src": "take_v4a"
  },
  {
   "n": 67,
-  "text": "In 2013, workers digging a new railway under Smithfield found some of the people who went past your stall on those carts. They weren't thrown in a heap. They were laid out in rows.",
-  "src": "take_adam"
+  "text": "But look at your HUD.",
+  "sec": 10,
+  "src": "take_v4a"
  },
  {
   "n": 68,
-  "text": "So even in the worst winter London ever had, somebody took that care.",
-  "src": "take_adam"
+  "text": "Your pay never goes back to two pence. Your land stays yours, at a rent you can live with. There's meat on the table. And no government tries a poll tax like that again for a very long time.",
+  "sec": 10,
+  "src": "take_v4a"
  },
  {
   "n": 69,
-  "text": "That clerk wrote down two hundred a day. He didn't write down Wat, or the cooper, or old Joan, who never came for her herring.",
-  "src": "take_adam"
+  "text": "The lords won the fight at Smithfield, but they never got their old world back. Over the next century serfdom in England just withers away.",
+  "sec": 10,
+  "src": "take_v4a"
  },
  {
   "n": 70,
-  "text": "Nobody did. That's who this was about.",
-  "src": "take_adam"
+  "text": "You won't live to see it. You're one of millions nobody wrote down.",
+  "sec": 10,
+  "src": "take_v4a"
+ },
+ {
+  "n": 71,
+  "text": "In 2013, people digging a new railway under Charterhouse Square, right next to Smithfield, found the old burial ground: skeletons laid in two neat rows.",
+  "sec": 10,
+  "src": "take_v4a"
+ },
+ {
+  "n": 72,
+  "text": "Nobody knows their names. But they're the reason the people who came after them were paid more, ate better and lived freer.",
+  "sec": 10,
+  "src": "take_v4a"
+ },
+ {
+  "n": 73,
+  "text": "You lived. They didn't. And between you, you changed everything.",
+  "sec": 10,
+  "src": "take_v4a"
  }
 ]

@@ -104,3 +104,9 @@ Build everything on `hist/paper.tsx`, `hist/paperfolk.tsx` and `hist/paperstreet
 - QA: mid-line stills of all 71 lines checked by eye (renderStill script, copy into `remotion/` to resolve modules). Fixed: map, TwoCards layout, line-2 cart framing, dig barriers/camera.
 - Draft render: `h01-draft.mp4` (~9:37, voice only, NOT committed: regenerate with `npx remotion render src/index.ts h01 ...`).
 - Still to do: SFX + music bed, loudness pass; side-on walk cycle; back-view heads read as blank discs; line-64 flagellants partly off-frame. Open with user: runtime (~9.6 min vs 10–14 target), S23 handcart image.
+
+## 7 Dec 2026: draft h01 REJECTED by user
+- User watched 1:47: "animation terrible, script worse, boring, barely mentions the Black Death". Correct diagnosis: draft 4 overcorrected into slice-of-life; plague arrives ~2:30. Same stall shot ~6 times, tiny static puppets, murky grade, no SFX.
+- New brief (user): the whole episode is the CONSEQUENCES of the Black Death for an average person. Proposed spine: survivor, 1349 pit -> family -> no priest -> pits -> labour shortage -> Ordinance/Statute of Labourers -> land, food, 1363 sumptuary law -> 1361 return -> 1381 revolt. Awaiting "go".
+- Voice: Adam on eleven_v4 (user pick; `episode.json` updated). Test clips in `voiceover/tests/`.
+- Animation: user points to Comment Quest (branch `ccr-5bc9c789-n1ix3s`, `remotion/src/cyoa/`). Frame study: an event every 1-2 s, big side-on characters, flat clean colour, popping numbers, a HUD that carries the stakes. Proposed: reuse that approach in 16:9 with a "life HUD" (family, wage, land, status) so each consequence is a visible stat change.

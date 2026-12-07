@@ -31,6 +31,11 @@ Status (7 Dec 2026): first pass from web research. ✓ = supported by the source
 | S25 | Deeds referring to former rather than current holders rise sharply in 1349; Norwich 1357: 27 of 91 shops, stalls and tenements still vacant | Urban property study as found via search (Wikipedia: [Consequences of the Black Death](https://en.wikipedia.org/wiki/Consequences_of_the_Black_Death) and its cited source) | ⚑ identify the study and confirm both figures; check whether the deeds evidence covers London |
 | S26 | A third of London property unused in 1357 | [Wikipedia: Black Death in England](https://en.wikipedia.org/wiki/Black_Death_in_England) | ⚑ trace to the underlying scholarship before using; drop if it doesn't hold |
 | S27 | People moving into abandoned houses / taking goods | Popular history only ([History Collection](https://historycollection.com/10-ways-the-black-death-turned-medieval-society-upside-down/6/)) | ⚑ weak: keep hedged ("stories… nobody knows how common") or cut |
+| S28 | London fishmongers bought from boats at the riverside landings (Billingsgate, Queenhithe) | ⚑ add source (e.g. Kowaleski on the medieval fish trade; Map of Early Modern London: Billingsgate) | ⚑ |
+| S29 | Very wet weather in 1348: rain almost continuously from Midsummer to Christmas | Chronicle report (Eulogium / Grey Friars), as translated in Horrox (1994) | ⚑ confirm which chronicle and the wording |
+| S30 | Clergy died at high rates because they attended the sick and dying | ⚑ add source (Horrox 1994; diocesan institution studies) | ⚑ |
+
+Draft 4 (user, 7 Dec: experience over facts): S7, S10, S17, S24, S25, S26 are no longer used in the script. S23 (Dene, Rochester) now only grounds a dramatised image (a parent alone with a handcart); keep it only if a London parallel or a clearly general framing holds.
 
 Draft 2 cut (user, 7 Dec): S1, S2 (labour law and price clause), S13 (debts), S16 (wages after). Kept on file for a possible later episode.
 

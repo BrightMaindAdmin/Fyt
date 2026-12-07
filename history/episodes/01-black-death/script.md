@@ -1,170 +1,208 @@
-# The Black Death POV: The Market. Script draft 3 (7 Dec 2026)
+# The Black Death POV: The Market. Script draft 4 (7 Dec 2026)
 
-Draft 3 adds Funerals and the empty houses (user's picks). Draft 2 refocus (user): everyday life at the market *because of the plague*. Wages, price law and debt are cut.
-Second person. `[S#]` = SOURCES.md; ⚑ = not yet locked. *Italics* = visual pointers for the shot list.
+Draft 4 (user): less about facts, more about one ordinary person's experience. Rewritten as a lived story: you, your wife Alice, your apprentice Wat, your regulars. The history sits underneath and comes through what you see, hear and smell. Cut as fact-dumps: the will statistics, Melcombe detail, the Mayor/Lovekyn, the bakers' ruling, the Rochester and Somerset quotes, the deeds/Norwich figures, the 2011 DNA.
+
+**Rule for this series:** the people are made up (composites). Everything that happens to them happened to Londoners that winter. Anything that's a historical fact still needs a source. `[S#]` = SOURCES.md; ⚑ = not yet locked. *Italics* = visual pointers.
 
 ---
 
 ## Cold open
 
-*Frame 0: the market at dawn, mid-action: fish slapped onto your board, a crowd, noise. Tags: 1349 · STOCKS MARKET, LONDON.*
+*Dark. A horn lantern on the stall. Herring being laid out. Tags: 1349 · STOCKS MARKET, LONDON.*
 
-This Lent, every family in London needs your fish.
+It's a Friday in Lent, 1349, and it's still dark. You're laying out herring by the light of a lantern.
 
-A lot of them won't live to Easter.
+Somewhere behind you, a bell is ringing for the dead. It was ringing when you went to bed.
 
-You're not a king, a doctor or a priest. You're a fishmonger. You stand at the same stall every day, and over one winter you're going to watch the Black Death happen from behind it: who stops coming, what people say, what the street smells like, and where the carts are going.
+A cart rolls past the end of the market. You don't look at what's in it any more.
 
-This is the Black Death, from the market.
+Old Joan always comes first on a Friday. Two herring, and a complaint about the price. You've put two aside for her.
+
+She doesn't come.
+
+You're not a king or a priest. You're a fishmonger. Nobody wrote down what this winter was like for someone like you. So you're made up, and so are the people at your stall. But everything that happens to them happened to people in London that winter.
+
+This is the Black Death, from behind a fish stall.
 
 *Title: THE BLACK DEATH POV: THE MARKET*
 
-## 1. Your market (summer 1348)
+## 1. An ordinary Friday (summer 1348)
 
-You sell at the Stocks Market, at the east end of Cheapside. A few years ago the City got sick of fish and meat stalls blocking the main road and moved you all in here, alongside the butchers. [S6]
+Go back to the summer before.
 
-And business is good, because the Church does your selling for you. No meat on Wednesdays, Fridays or Saturdays, and none at all in Lent. [S5] On those days, all of London eats fish.
+You're up before the church bells. You walk down to the river with your apprentice, Wat, to buy from the boats. [S28 ⚑] Wat is fourteen and eats more than he carries.
 
-*Calendar wheel: meat days and fish days.*
+By sunrise you're at your stall in the Stocks Market, just off Cheapside, with the butchers on one side and the other fishmongers on the other. [S6] Your wife, Alice, does most of the selling. She's better at it than you. She knows who's expecting, whose husband drinks, and who still owes you for last week.
 
-A market isn't just a place to buy things. It's where news travels. Every carter, boatman, maid and neighbour stops at a stall like yours, and they talk.
+Friday is your day. Wednesday and Saturday too, and all of Lent. The Church says no meat, so London eats fish, and it buys it from you. [S5]
 
-So that's where you first hear about it.
+It rains. It's rained all summer. [S29 ⚑] The street is mud and fish scales, and the butchers next door throw their scraps in the gutter. You stopped noticing the smell years ago. Everybody has.
 
-## 2. The rumour
+*Toy-town street, rain, mud, the gutter, Wat staggering under a basket.*
 
-Around Midsummer, 1348, two ships put in at Melcombe, a small port in Dorset. The sailors are sick. According to one chronicle, the people of Melcombe are the first in England to catch it. [S8]
+## 2. Talk at the stall
 
-*Map: Melcombe to London, the rumour moving along roads and rivers as little speech bubbles.*
+A stall is where you hear things. Carters bring news from the roads. Boatmen bring it up the river.
 
-You hear it in pieces, over months. A sickness from over the sea. It's been working its way across Europe since the year before. [S17 ⚑] A town in the west. Then a bigger one. Then closer.
+This summer, the news is about a sickness. It came from over the sea. It's in France. Someone says it's reached a port down in Dorset. [S8] Someone else says a whole village there is dead.
 
-But Dorset is a long way off, and people still need to eat on Friday.
+You hear it the way you hear everything at the stall: in pieces, between "how much?" and "is that fresh?". Alice says people always think the world's ending. Wat wants to know if it's true your skin goes black.
 
-So you keep selling.
+Dorset is a long way off. You sell your herring.
 
-## 3. November: it arrives
+By autumn the stories are closer. A town in the west. Then a bigger one. Then a boatman says it's somewhere down the river.
 
-Around the first of November, 1348, it reaches London. [S3]
+*Speech bubbles drifting across a map toward London, getting closer each time.*
 
-The first thing you notice isn't death. It's a gap. A regular who comes every Friday doesn't come. Then the maid from the big house on the corner stops coming too.
+## 3. The first gap
 
-Then you see it up close. A neighbour who's fine one day and feverish the next, with hard, painful swellings in the armpit or the groin. Many are dead within days. [S9 ⚑]
+Around the start of November 1348, it's here. [S3]
 
-It's fast enough to scare people into making wills. Historians who compared London wills with deaths found that three in five of the people who stopped to make one were dead within three weeks. One in five, within five days. [S10 ⚑]
+You don't see it arrive. You notice a gap.
 
-## 4. The smell
+A woman who buys from you every Friday doesn't come. Then a maid from one of the big houses stops coming too. Alice asks after them. Nobody knows, or nobody says.
 
-So what's causing it? Ask around the market and you'll get two answers. It's God's punishment for our sins. Or it's the air: a poisoned, rotten air that gets into the body. [S18 ⚑]
+Then it's someone you know. The cooper across the lane is fine on Sunday. By Tuesday he's in bed with a fever, and lumps under his arms the size of eggs. [S9 ⚑] On Wednesday his wife comes to your stall for fish, because she doesn't know what else to do. By Friday he's dead.
 
-That second answer should worry you. Because if bad smells spread the sickness, you sell the smelliest thing in London.
+You keep thinking about it. She stood right there at your board, and you took her money.
 
-*Your stall: flies, fish guts in a bucket, a customer holding her nose.*
+## 4. Rules
 
-So people do what they can. They burn sweet-smelling herbs, they avoid foul air, and they pray. [S18 ⚑] Nobody at your stall is talking about fleas. Nobody will for another five hundred years. [S18 ⚑]
+So you start making rules. Everybody does.
 
-And then it's Lent.
+You don't go into a house where someone's sick. You step back from customers who cough. At night you burn rosemary, because people say the sickness travels in the air, a foul, poisoned air, and sweet smoke drives it off. [S18 ⚑]
+
+That one scares you. You sell fish. Your hands stink of it. Your stall stinks of it. If bad air carries the sickness, you're standing in it all day.
+
+Other people say it's God's punishment. So you go to Mass more. Alice keeps a candle lit. [S18 ⚑]
+
+Nobody's talking about fleas. Nobody will for over five hundred years. [S18 ⚑] So instead, you check yourself. Every headache is a death sentence until it goes away. Every morning, before you get up, you feel under your arms.
+
+*Close on your hand going to your armpit; your face, eyes open in the dark.*
 
 ## 5. Lent
 
-In 1349, Easter falls on the twelfth of April. [S3] Count back forty days of fasting, and Lent starts in late February. [S19]
+By February, the bell for the dead hardly stops. [S21 ⚑]
 
-That's your busiest season of the year. Six weeks when nobody in London is allowed meat.
+And it's Lent. Six weeks of no meat. [S19 ⚑] Normally the best weeks of your year. You'd hire an extra boy. You'd be up even earlier.
 
-It's also exactly when the plague is at its worst. From early February until Easter, London is dying faster than at any other time. [S3]
+This year, Lent and the worst of the plague arrive together. From early February to Easter, London is dying faster than at any other time. [S3]
 
-*Split: the queue at your stall last Lent vs this Lent.*
+The queue is still there, because people still have to eat. But every Friday the faces are different. You put fish aside for regulars who don't come. Then you stop putting fish aside.
 
-So the fish still sells. You just notice who isn't in the queue. And every day you see the carts.
+People pay and step back. Nobody chats. Nobody wants to stand close.
+
+*Split: the queue last Lent vs this Lent.*
 
 ## 6. The carts
 
-The churchyards are full. So London opens new burial grounds, out past the city walls.
+The churchyards fill up. So the City opens new burial grounds out past the walls, at Smithfield. [S11][S12]
 
-One is at East Smithfield, near the Tower. [S11] Another is at West Smithfield, on land linked to a knight called Walter de Manny. [S12]
+And the dead have to get there. Through the streets. Past your stall.
 
-A London clerk named Robert of Avesbury counted what went into the one at Smithfield. Between Candlemas and Easter, the weeks you're selling your Lent fish, it took more than two hundred bodies almost every day. On top of everyone buried in the normal churchyards. [S3]
+The carts come early, while you're setting up. You learn the sound of the wheels. You learn to step back without looking.
 
-*Carts through the market street at first light; people stepping aside.*
+A London clerk wrote that from Candlemas to Easter, one of those new grounds took more than two hundred bodies almost every day. [S3]
 
-Two hundred a day, through streets like yours.
+You don't know that number. You just know the carts keep coming.
 
-## 7. Funerals
+*Carts through the market at first light; you stepping back, eyes down.*
 
-Think about what a funeral used to be. A priest, candles, a bell, neighbours walking behind the body to the churchyard. [S21 ⚑]
+## 7. No funeral
 
-Now there isn't time, and there aren't enough priests. In London, people died without the last rites and were buried without prayers. [S22 ⚑]
+When your father died, there was a proper funeral. A priest, candles, the bell, neighbours walking behind him to the churchyard. [S21 ⚑]
 
-Thirty miles away in Rochester, a monk named William Dene wrote that nobody could be found to carry the dead. So mothers and fathers carried their own children to the churchyard and put them in the common grave themselves. He wrote that the graves stank so badly you could barely walk past a churchyard. [S23 ⚑]
+The cooper got something like that, just about.
 
-*A churchyard on the way to the market; people crossing the street to avoid it.*
+By Lent, there isn't time. Priests are dying too, because they're the ones who sit with the sick. [S30 ⚑] People die without a priest and go into the ground without prayers. [S22 ⚑]
 
-In Somerset, the bishop told his people that if they were dying and couldn't find a priest, they could confess to each other. Even to a woman. [S24] For the Church to say that, things had to be very bad.
+One morning you see a man pushing a handcart on his own. There's a small shape under a cloth. You know what it is. [S23 ⚑]
 
-And every morning, your customers walk past those churchyards on their way to your stall.
+On the way to the stall, you pass the churchyard. Everybody does. You hold your breath.
 
-## 8. In rows
+## 8. Wat
 
-Here's the part most people get wrong. You picture bodies flung into a pit.
+In March, Wat doesn't get up.
 
-But when archaeologists dug these sites, East Smithfield in the 1980s and a corner of West Smithfield during the Crossrail works in 2013, they found the dead laid out in rows. [S11][S12 ⚑]
+He's hot to the touch and talking nonsense. When Alice lifts his arm, there's the lump.
 
-*Cutaway: the Crossrail dig under Charterhouse Square, two neat rows.*
+This is the choice everyone in London is making this winter. Do you go in? He lives under your roof. His parents trusted you with him. Sitting with him might kill you. Leaving him alone feels worse.
 
-In 2011, scientists took DNA from the teeth of the East Smithfield dead and found the plague bacterium itself. [S11] Six hundred and sixty years later, the people who never knew what killed them finally got an answer.
+Alice goes in. You bring water to the door.
 
-Even at the worst of it, somebody in London was taking care. Somebody dug those rows. Somebody carried those carts.
+He dies on the third day.
 
-## 9. Who's missing
+The next morning you set up the stall on your own. It's Friday, and people need fish.
 
-By spring, the gaps aren't just in the queue. They're behind the stalls.
+## 9. Alice
 
-Your apprentice is sick. The porter who carries fish up from the river hasn't come back. The boy who guts for you has worked out that every fishmonger in London needs him, and he's walked off to whoever pays most.
+Four days later, Alice sits down behind the stall and says she's tired.
 
-It's happening everywhere. In May 1349, London's bakers go to the Mayor because their servants keep leaving, and the City rules that servants must be hired for at least a quarter of a year. [S14]
+You know what that means now. You take her home. She's burning up. There's a lump at her neck.
 
-And the Mayor they go to? A fishmonger called John Lovekyn. [S7] One of yours. All through that year, his court keeps sitting. [S7]
+There's nothing to do. You give her water. You burn the herbs. You pray. You sleep on the floor beside her because you can't think of anywhere else to be.
 
-Some stalls never open again. Somebody's shutters stay down for a week, then a month. The children who used to run errands around the market are suddenly somebody else's problem. The aldermen spend 1349 appointing guardians for children whose parents are gone. [S20 ⚑]
+Some people live through it. Nobody knows why. [S9 ⚑]
 
-Then there are the houses. On every street around the market, doors that stay shut. A whole family gone, or one child left. *Doors with no smoke from the roof; a cat on a step.*
+Alice lives.
 
-You can see it in the paperwork. In English towns in 1349, property deeds suddenly start describing houses by who *used to* hold them. [S25 ⚑] Eight years later, a third of London's property was reportedly still standing empty. [S26 ⚑]
+So you wait for your turn. Every morning you feel under your arms.
 
-And it isn't only houses. In Norwich in 1357, twenty-seven of ninety-one shops, stalls and houses in one record were still empty. [S25 ⚑] Stalls like yours. Somebody's pitch, with nobody to stand at it.
+It never comes.
 
-Not every empty house stayed untouched. There are stories of people moving into dead neighbours' homes and helping themselves to what was left, though nobody knows how common it was. [S27 ⚑]
+*Morning light through the shutter; Alice asleep, breathing. Hold.*
 
-## 10. The whips
+## 10. Shut doors
 
-By Michaelmas, the end of September 1349, the worst has passed. Then the strangest thing you'll see all year walks into town.
+By spring, you can walk to the stall and count the shut doors.
 
-A band of men from Flanders. Twice a day they march through the streets stripped to the waist, whipping themselves bloody for the sins of the world. Sometimes at St Paul's, a few minutes' walk from your stall. [S15]
+No smoke from the roof. No noise inside. Sometimes a whole family is gone. Sometimes one child is left, and a neighbour takes them in, or the City finds someone who will. [S20 ⚑]
 
-*Toy-town flagellants, the market crowd watching, nobody joining.*
+In the market, stalls stay shut. The fishmonger two boards down hasn't come for a month. Nobody's taken his pitch. Nobody has the stock, or the hands.
 
-Londoners watched. Hardly anyone joined. The movement never took hold in England. [S15]
+You need a new apprentice, and you can't find one. Every boy in London knows he can ask for more now, and walk off if he doesn't get it. [S14]
 
-People had buried their families. They had rents to pay. And on Friday, they still needed fish.
+Not every empty house stays empty. People move into a dead neighbour's place, or help themselves to what's inside. [S27 ⚑] You can't quite blame them.
 
-## 11. After
+*The street: doors with no smoke from the roof; a cat on a step; one shutter swinging.*
 
-By around Pentecost, the end of May 1349, the dying in London slows. [S3]
+## 11. Summer
 
-Count what's gone. The best estimates say London lost about half its people. Tens of thousands, in little more than a year. [S4]
+By the start of summer, the bell rings less. Then you notice you haven't heard it all day. [S3]
 
-*The market on a Friday, summer 1349: fewer stalls, fewer faces. The herring look exactly the same.*
+You go back to your old routine, because what else is there? Down to the river before the bells. Back to the stall by sunrise. Alice selling. A new boy who wants twice what Wat got.
 
-You're back at your stall. Fewer neighbours. New faces behind the counters that used to belong to friends. The same fish, from the same river.
+The market fills up again, slowly, with faces you don't know. Somewhere around half of London is gone. [S4]
 
-Two hundred a day, the clerk wrote.
+## 12. The whips
 
-He never wrote down what it was like to sell them their Friday herring. Now you know.
+At the end of September, something walks into the City you've never seen before.
+
+A band of men from Flanders, stripped to the waist, march through the streets whipping themselves until they bleed, for the sins of the world. Twice a day. Sometimes outside St Paul's, a few minutes from your stall. [S15]
+
+Half of London comes out to watch. You watch too.
+
+Hardly anyone joins them. [S15]
+
+You've buried your apprentice. You've nursed your wife. You've got rent to pay. And it's Friday.
+
+*Toy-town flagellants, the crowd watching, then the crowd turning back to the stalls.*
+
+## Ending
+
+In 2013, workers digging a new railway under Smithfield found some of the people who went past your stall on those carts. [S12] They weren't thrown in a heap. They were laid out in rows. [S12 ⚑]
+
+So even in the worst winter London ever had, somebody took that care.
+
+That clerk wrote down two hundred a day. He didn't write down Wat, or the cooper, or old Joan, who never came for her herring.
+
+Nobody did. That's who this was about.
 
 *End card: next-episode vote (packaging.md).*
 
 ---
 
 ## Open items before the script locks
-- Resolve every ⚑ in SOURCES.md (S6, S9, S10, S12 rows wording, S17, S18, S20).
-- Time it with a scratch voice. ~1,350 words, so ~9.5–10 min; add visual breathing room or one more everyday beat if it comes in under 10.
+- Resolve every ⚑ in SOURCES.md, including the new S28–S30.
+- Read it aloud with a scratch voice. ~1,490 spoken words, so ~10–11 min with pauses on the visual beats.
+- The "made up / everything happened" line must stay true: every event in the story has to have a sourced London (or clearly general) basis.

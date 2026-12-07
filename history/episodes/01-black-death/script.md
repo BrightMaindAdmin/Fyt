@@ -1,208 +1,229 @@
-# The Black Death POV: The Market. Script draft 4, LOCKED (7 Dec 2026)
+# The Black Death POV: You Survived. Script draft 5 (7 Dec 2026)
 
-Source-check fixes after lock (7 Dec): cut the looting/squatting line (no evidence found, S27); "twice what Wat got" → "far more than" ("wages doubled" is unsupported); "Half of London comes out to watch" → "Crowds come out" (no basis for the number).
+**Brief (user, 7 Dec):** the whole episode is the consequences of the Black Death, seen by one average person. Draft 4 (the market) was rejected: too slow, and the plague barely featured. Replaced in full.
 
-Draft 4 (user): less about facts, more about one ordinary person's experience. Rewritten as a lived story: you, your wife Alice, your apprentice Wat, your regulars. The history sits underneath and comes through what you see, hear and smell. Cut as fact-dumps: the will statistics, Melcombe detail, the Mayor/Lovekyn, the bakers' ruling, the Rochester and Somerset quotes, the deeds/Norwich figures, the 2011 DNA.
+**Format:** Comment Quest staging in 16:9. Flat side-on rooms, big characters, and something happening every 1–2 seconds. A **life HUD** (top left) turns each consequence into a visible change:
+- **YEAR · AGE**
+- **FAMILY**: one face icon per person. A dead person's icon greys out and gets a cross.
+- **PAY**: pence a day.
+- **LAND**: acres.
+- **STATUS**: SERF, LABOURER, FREE?
 
-**Rule for this series:** the people are made up (composites). Everything that happens to them happened to Londoners that winter. Anything that's a historical fact still needs a source. `[S#]` = SOURCES.md; ⚑ = not yet locked. *Italics* = visual pointers.
+`[HUD …]` marks a stat change, and it lands on the word it follows. `[FX …]` is an effect, `*italics*` is staging, and `[S#]` points to SOURCES.md.
+
+**Rule for the series:** "you" are made up, a composite. Everything that happens to you happened to people like you. Every fact carries a source.
+
+**Tone rule:** no cartoon gore. A death is shown as a greyed icon, an empty place at the table, a name crossed out. The plague sections use dark, cold room palettes, and colour comes back as the survivors' world changes.
+
+Voice: Adam, eleven_v4. Target: about 1,700 words, roughly 11 minutes.
 
 ---
 
-## Cold open
+## Cold open: the pit (0:00)
 
-*Dark. A horn lantern on the stall. Herring being laid out. Tags: 1349 · STOCKS MARKET, LONDON.*
+*Night. The edge of a long trench, side-on. Gravediggers swing spades in rhythm. Tag: MARCH 1349 · SMITHFIELD, LONDON. The HUD boots up: FAMILY 5 (you, Mother, Father, brother Tom, sister Agnes).*
 
-It's a Friday in Lent, 1349, and it's still dark. You're laying out herring by the light of a lantern.
+It's March, 1349. You're standing at the edge of a pit in Smithfield, for the third time in two weeks. [S3]
 
-Somewhere behind you, a bell is ringing for the dead. It was ringing when you went to bed.
+More than two hundred bodies go into this ground almost every day. [FX counter ticks up: 200+ A DAY] [S3] The gravediggers have stopped looking up.
 
-A cart rolls past the end of the market. You don't look at what's in it any more.
+Your father is in there. [HUD FAMILY: Father greys out] Your mother. [HUD: Mother greys out] Your little brother, Tom. [HUD: Tom greys out]
 
-Old Joan always comes first on a Friday. Two herring, and a complaint about the price. You've put two aside for her.
+You're twenty-three years old, and somehow, you're still alive.
 
-She doesn't come.
+That's the strange part. Because for the people who survive the Black Death, everything is about to change: what you're paid, what you eat, what you wear, who you belong to. [FX the HUD stats flash in turn: PAY, LAND, STATUS ?]
 
-You're not a king or a priest. You're a fishmonger. Nobody wrote down what this winter was like for someone like you. So you're made up, and so are the people at your stall. But everything that happens to them happened to people in London that winter.
+You're made up. Nobody wrote down the life of someone like you. But everything that happens to you happened to people like you. This is what the Black Death did to the ones it didn't kill.
 
-This is the Black Death, from behind a fish stall.
+*Title: THE BLACK DEATH. Pill: POV: YOU SURVIVED.*
 
-*Title: THE BLACK DEATH POV: THE MARKET*
+## 1. It comes into the house (0:55)
 
-## 1. An ordinary Friday (summer 1348)
+*Two weeks earlier. A one-room house, side-on: a hearth, a bed, five people at the table. The HUD resets to FAMILY 5. Tag: MARCH 1349.*
 
-Go back to the summer before.
+Rewind two weeks. You've heard the stories since last summer. A sickness came off ships in Dorset, then reached Bristol. [S8] It got to London in the autumn. [S3] [FX map pill: MELCOMBE → BRISTOL → LONDON] All winter you've watched it work its way down your street. Now it's at your door.
 
-You're up before the church bells. You walk down to the river with your apprentice, Wat, to buy from the boats. [S28] Wat is fourteen and eats more than he carries.
+Your father comes home from work with a headache. By night he's burning with fever. By morning there's a hard, swollen lump in his armpit. It hurts to touch. [S9]
 
-By sunrise you're at your stall in the Stocks Market, just off Cheapside, with the butchers on one side and the other fishmongers on the other. [S6] Your wife, Alice, does most of the selling. She's better at it than you. She knows who's expecting, whose husband drinks, and who still owes you for last week.
+*A day counter: DAY 1, DAY 2, DAY 3.*
 
-Friday is your day. Wednesday and Saturday too, and all of Lent. The Church says no meat, so London eats fish, and it buys it from you. [S5]
+On the fourth day, he's gone. [HUD: Father greys out]
 
-It rains. It's rained all summer. [S29] The street is mud and fish scales, and the butchers next door throw their scraps in the gutter. You stopped noticing the smell years ago. Everybody has.
+Your mother nurses him, so she's next. [HUD: Mother coughs, flickers] Then Tom. [HUD: Tom flickers]
 
-*Toy-town street, rain, mud, the gutter, Wat staggering under a basket.*
+You and Agnes get it too. Agnes is sick for nine days. You're sick for a week. And then, for no reason anyone can give you, the fever breaks.
 
-## 2. Talk at the stall
+Some people live through it. Nobody knows why. [S9] [FX pill: SOME SURVIVE]
 
-A stall is where you hear things. Carters bring news from the roads. Boatmen bring it up the river.
+## 2. No priest (2:00)
 
-This summer, the news is about a sickness. It came from over the sea. It's in France. Someone says it's reached a port down in Dorset. [S8] Someone else says a whole village there is dead.
+*The same room, dimmer. Tom in the bed. An empty doorway.*
 
-You hear it the way you hear everything at the stall: in pieces, between "how much?" and "is that fresh?". Alice says people always think the world's ending. Wat wants to know if it's true your skin goes black.
+When someone is dying, you fetch the priest. That's how it works. Confession, last rites, and your soul is safe.
 
-Dorset is a long way off. You sell your herring.
+But the priests are dying too. They sit with the sick, they hear their confessions, and they catch it. Close to half the parish priests in England will be dead. [S30] [FX pill: 40–50% OF PRIESTS DEAD]
 
-By autumn the stories are closer. A town in the west. Then a bigger one. Then a boatman says it's somewhere down the river.
+So nobody comes for Tom.
 
-*Speech bubbles drifting across a map toward London, getting closer each time.*
+In the west of England, a bishop has written to his people. If no priest can come, he says, the dying may confess to anyone. [S24] To a neighbour. To a brother. [FX parchment slides in, words highlighted] "Even to a woman." [S24]
 
-## 3. The first gap
+So Tom confesses to you. He's eleven. He doesn't have much to say. [HUD: Tom greys out]
 
-Around the start of November 1348, it's here. [S3]
+## 3. The pit (2:45)
 
-You don't see it arrive. You notice a gap.
+*Back to the cold open's Smithfield, in daylight. A hand-pulled cart, a long queue, the trench in rows.*
 
-A woman who buys from you every Friday doesn't come. Then a maid from one of the big houses stops coming too. Alice asks after them. Nobody knows, or nobody says.
+A normal funeral has a bell, candles, a procession and a grave of your own. [S21] Not now. [S22]
 
-Then it's someone you know. The cooper across the lane is fine on Sunday. By Tuesday he's in bed with a fever, and lumps under his arms the size of eggs. [S9] On Wednesday his wife comes to your stall for fish, because she doesn't know what else to do. By Friday he's dead.
+London's churchyards are full, so the city opens new burial grounds just outside the walls. One is here, at Smithfield. [S3] [S12] [FX map pin: SMITHFIELD]
 
-You keep thinking about it. She stood right there at your board, and you took her money.
+The bodies go in rows, side by side, one row and then the next. [S12] No coffin. No headstone. Your family is somewhere in the line.
 
-## 4. Rules
+Between February and Easter it's at its worst. Then, around the start of summer, it eases. [S3] [FX the 200+ counter slows and stops]
 
-So you start making rules. Everybody does.
+By the time it's over, about half of London is dead. [S4] [FX half the city skyline's windows go dark]
 
-You don't go into a house where someone's sick. You step back from customers who cough. At night you burn rosemary, because people say the sickness travels in the air, a foul, poisoned air, and sweet smoke drives it off. [S18]
+You have one sister left, and a city full of empty houses.
 
-That one scares you. You sell fish. Your hands stink of it. Your stall stinks of it. If bad air carries the sickness, you're standing in it all day.
+## 4. Suddenly, you're worth something (3:40)
 
-Other people say it's God's punishment. So you go to Mass more. Alice keeps a candle lit. [S18]
+*Summer 1349. A cornfield, side-on. Wheat stands overripe. A cow wanders through it. Tag: SUMMER 1349 · THE COUNTRYSIDE.*
 
-Nobody's talking about fleas. Nobody will for over five hundred years. [S18] So instead, you check yourself. Every headache is a death sentence until it goes away. Every morning, before you get up, you feel under your arms.
+Here's what nobody expected.
 
-*Close on your hand going to your armpit; your face, eyes open in the dark.*
+In the countryside, the crops are ripe and there's no one to bring them in. A chronicler in Leicester saw it: sheep and cattle wandering through the fields, with no one left to drive them. Crops rotting where they stood. [S31] [FX cow walks into frame, munching]
 
-## 5. Lent
+Before the plague, a reaper might get two or three pence a day. [S2] [HUD PAY: 2d]
 
-By February, the bell for the dead hardly stops. [S21]
+Now a landowner stands at the edge of his field and can't find anyone. Knighton says you couldn't get a reaper for less than eight pence a day, with food. [S31] [HUD PAY: 2d → 8d + FOOD, gold burst]
 
-And it's Lent. Six weeks of no meat. [S19] Normally the best weeks of your year. You'd hire an extra boy. You'd be up even earlier.
+So you walk out of London. You and Agnes, and anyone else who can walk. [FX road map: LONDON → ESSEX] You're not a peasant tied to one lord's land. You're a pair of hands, and hands are suddenly rare.
 
-This year, Lent and the worst of the plague arrive together. From early February to Easter, London is dying faster than at any other time. [S3]
+You take the best offer. [FX three farmers wave coins; you pick the highest] And for the first time in your life, you're the one choosing.
 
-The queue is still there, because people still have to eat. But every Friday the faces are different. You put fish aside for regulars who don't come. Then you stop putting fish aside.
+## 5. The law strikes back (4:45)
 
-People pay and step back. Nobody chats. Nobody wants to stand close.
+*A market cross in an Essex village. A royal official reads from a scroll. Tag: JUNE 1349.*
 
-*Split: the queue last Lent vs this Lent.*
+The people at the top notice.
 
-## 6. The carts
+In June 1349, while the plague is still going, the King issues an order. [S1] Every able person under sixty without land of their own must work for whoever asks, at the old wages. [S1] [FX stamp: WAGES FROZEN, HUD PAY flashes red]
 
-The churchyards fill up. So the City opens new burial grounds out past the walls, at Smithfield. [S11][S12]
+You can't leave your master before your time is up. And anyone who pays you more can be punished too. [S1]
 
-And the dead have to get there. Through the streets. Past your stall.
+Two years later Parliament makes it law, with the rates written down. It complains that servants won't work "without taking outrageous wages". [S2] [FX quote card] For reaping: two pence, three pence at most, and no food or drink on top. [S2] [HUD PAY: 8d → 3d? with a question mark]
 
-The carts come early, while you're setting up. You learn the sound of the wheels. You learn to step back without looking.
+Here's the thing, though. The farmer still has wheat rotting in his field. He needs you more than he fears the law. So he pays you what you ask, quietly, and you both say nothing. [S2] [S16] [FX coins pass under a table]
 
-A London clerk wrote that from Candlemas to Easter, one of those new grounds took more than two hundred bodies almost every day. [S3]
+Some people do get caught and fined. [S32] But the complaints that nobody obeys the law go on for thirty years. [S32] [HUD PAY: holds at 6d. FX pill: THE LAW LARGELY FAILS]
 
-You don't know that number. You just know the carts keep coming.
+## 6. Land, meat and a law about your clothes (5:50)
 
-*Carts through the market at first light; you stepping back, eyes down.*
+*Your own plot. A small house, a pig, a wife (Margery), and over the years two children. Time-lapse seasons. Tag: 1350s.*
 
-## 7. No funeral
+There's land too. Whole families are gone, and their fields are empty. You take some. A lord with no tenants earns nothing, so he lowers the rent, or lets you off the work you owe. [S33] Knighton says some lords had to cancel rents altogether, so their tenants wouldn't leave. [S33] [HUD LAND: 0 → 6 acres]
 
-When your father died, there was a proper funeral. A priest, candles, the bell, neighbours walking behind him to the churchyard. [S21]
+It comes with strings. It's serf land: you owe the lord days of work, and fines he can charge whenever he likes, and your children can't marry without his permission. [S33] [HUD STATUS: LABOURER → SERF LAND, chain icon]
 
-The cooper got something like that, just about.
+But it's yours to farm, and the lord needs you more than you need him.
 
-By Lent, there isn't time. Priests are dying too, because they're the ones who sit with the sick. [S30] People die without a priest and go into the ground without prayers. [S22]
+You marry Margery. [HUD FAMILY: + Margery] You have a son, then a daughter. [HUD FAMILY: + John, + Kate]
 
-One morning you see a man pushing a handcart on his own. There's a small shape under a cloth. You know what it is. [S23 ⚑]
+And you eat differently. Before the plague, a harvest worker's meal was mostly bread. Over the next century it becomes meat and ale, and the bread is wheat, not barley. [S34] [FX table fills: a joint of meat, a jug of ale]
 
-On the way to the stall, you pass the churchyard. Everybody does. You hold your breath.
+Some of the money goes on clothes. And that, it turns out, is a problem.
 
-## 8. Wat
+In 1363 Parliament passes a law about what people like you are allowed to wear. [S35] Carters, ploughmen and labourers: plain blanket and russet wool, twelve pence's worth at most. [S35] Nothing finer. [FX your new dyed coat gets stamped: NOT YOUR RANK]
 
-In March, Wat doesn't get up.
+They can't stop you earning more, so they try to stop you looking like it. The law is withdrawn the next year. [S35]
 
-He's hot to the touch and talking nonsense. When Alice lifts his arm, there's the lump.
+## 7. It comes back (7:00)
 
-This is the choice everyone in London is making this winter. Do you go in? He lives under your roof. His parents trusted you with him. Sitting with him might kill you. Leaving him alone feels worse.
+*The same house, autumn. The palette drains back to cold. Tag: 1361.*
 
-Alice goes in. You bring water to the door.
+Then, twelve years after the first time, it comes back. [S36]
 
-He dies on the third day.
+This time it's the young who die. Chroniclers call it the mortality of children. [S36] [FX pill: "THE CHILDREN'S PLAGUE"]
 
-The next morning you set up the stall on your own. It's Friday, and people need fish.
+Your son John is nine. [HUD: John flickers] Kate is seven. [HUD: Kate flickers]
 
-## 9. Alice
+*A long hold on the table: two small stools.*
 
-Four days later, Alice sits down behind the stall and says she's tired.
+Kate lives. [HUD: Kate steadies] John doesn't. [HUD: John greys out]
 
-You know what that means now. You take her home. She's burning up. There's a lump at her neck.
+You have buried a father, a mother, a brother and a son, and you're not yet forty.
 
-There's nothing to do. You give her water. You burn the herbs. You pray. You sleep on the floor beside her because you can't think of anywhere else to be.
+And it keeps coming back, again and again, for the rest of your life. [S36] [FX small 1369 and 1375 pills flash past ⚑]
 
-Some people live through it. Nobody knows why. [S9]
+## 8. The bill (8:00)
 
-Alice lives.
+*1380. A tax collector at your door with a tally stick. Tag: 1380 · ESSEX.*
 
-So you wait for your turn. Every morning you feel under your arms.
+Thirty years on, you're fifty-four, and the people at the top are short of money for a war with France.
 
-It never comes.
+So they invent a new kind of tax: on every person over fifteen. [S37] This one works out at three groats, a whole shilling, a head. Three times the last one. [S37] [FX tally stick: 12d × YOU, MARGERY, KATE = 36d]
 
-*Morning light through the shutter; Alice asleep, breathing. Hold.*
+For a lord, it's nothing. For you, it's days of work, for each of you. [S37] [HUD PAY: −36d, red]
 
-## 10. Shut doors
+Lots of people lie about how many live in their house. So in 1381 the government sends men back to collect the rest. [S37]
 
-By spring, you can walk to the stall and count the shut doors.
+On the 30th of May, a royal official, John Bampton, comes to Brentwood to collect, and the villagers from Fobbing drive him out. [S37] [FX a crowd swells from 3 to 30 to 300]
 
-No smoke from the roof. No noise inside. Sometimes a whole family is gone. Sometimes one child is left, and a neighbour takes them in, or the City finds someone who will. [S20]
+Within days, Essex and Kent are up.
 
-In the market, stalls stay shut. The fishmonger two boards down hasn't come for a month. Nobody's taken his pitch. Nobody has the stock, or the hands.
+## 9. The revolt (8:45)
 
-You need a new apprentice, and you can't find one. Every boy in London knows he can ask for more now, and walk off if he doesn't get it. [S14]
+*A road crowded with marchers carrying tools. Tag: JUNE 1381.*
 
-*The street: doors with no smoke from the roof; a cat on a step; one shutter swinging.*
+You march on London with thousands of others. [S38]
 
-## 11. Summer
+On Blackheath, a radical priest called John Ball preaches to the rebels, and a chronicler wrote down the line he took. [S38] [FX speech bubble types out:] "When Adam delved and Eve span, who was then the gentleman?" [S38]
 
-By the start of summer, the bell rings less. Then you notice you haven't heard it all day. [S3]
+Who was the lord, when the first people dug and spun?
 
-You go back to your old routine, because what else is there? Down to the river before the bells. Back to the stall by sunrise. Alice selling. A new boy who wants far more than Wat ever got. [S14]
+The rebels break into the city. [S38] At Mile End, the King himself, fourteen years old, meets them and promises what they came for: an end to serfdom, and land at a fair rent. [S38] [HUD STATUS: FREE? pulses gold]
 
-The market fills up again, slowly, with faces you don't know. Somewhere around half of London is gone. [S4]
+The next day, the 15th of June 1381, the King meets the rebels again. [S38]
 
-## 12. The whips
+At Smithfield. [FX map pin: SMITHFIELD, the same pin as in the cold open]
 
-At the end of September, something walks into the City you've never seen before.
+*The same place as the pit: open ground now, a livestock market.*
 
-A band of men from Flanders, stripped to the waist, march through the streets whipping themselves until they bleed, for the sins of the world. Twice a day. Sometimes outside St Paul's, a few minutes from your stall. [S15]
+You're standing almost where you stood in 1349. Your family is under this ground somewhere.
 
-Crowds come out to watch. You watch too.
+The Mayor of London pulls a sword and cuts down the rebels' leader, Wat Tyler. [S38] [FX a flash, then silence]
 
-Hardly anyone joins them. [S15]
+The King rides forward and tells the crowd to follow him. And it's over. [S38]
 
-You've buried your apprentice. You've nursed your wife. You've got rent to pay. And it's Friday.
+## Ending: what the survivors won (9:50)
 
-*Toy-town flagellants, the crowd watching, then the crowd turning back to the stalls.*
+*Back in the village. Autumn. Lords' men on horseback.*
 
-## Ending
+The promises are taken back. [S38] John Ball is executed. [S38] Rebels are hunted down and hanged. [S38] [HUD STATUS: FREE? greys out]
 
-In 2013, workers digging a new railway under Smithfield found some of the people who went past your stall on those carts. [S12] They weren't thrown in a heap. They were laid out in rows. [S12]
+But look at your HUD. [FX it zooms in]
 
-So even in the worst winter London ever had, somebody took that care.
+Your pay never goes back to two pence. [S16] Your land stays yours, at a rent you can live with. [S33] There's meat on the table. [S34] And no government tries a poll tax like that again for a very long time. [S38]
 
-That clerk wrote down two hundred a day. He didn't write down Wat, or the cooper, or old Joan, who never came for her herring.
+The lords won the fight at Smithfield, but they never got their old world back. Over the next century serfdom in England just withers away. [S33] [HUD STATUS: the chain on SERF LAND rusts and falls away, slowly, as years tick 1400 … 1450 … 1500]
 
-Nobody did. That's who this was about.
+You won't live to see it. You're one of millions nobody wrote down.
 
-*End card: next-episode vote (packaging.md).*
+*Final shot: Charterhouse Square, 2013. Rail workers in hi-vis at a shaft.*
+
+In 2013, people digging a new railway under Charterhouse Square, right next to Smithfield, found the old burial ground: skeletons laid in two neat rows. [S12]
+
+Nobody knows their names. But they're the reason the people who came after them were paid more, ate better and lived freer. [S16] [S33] [S34]
+
+You lived. They didn't. And between you, you changed everything.
+
+## End card
+
+*WHO SHOULD YOU BE NEXT? BAKER (the Great Fire of London, 1666) · TITANIC (steerage, 1912). COMMENT YOUR VOTE.*
 
 ---
 
-## Open items before the script locks
-- Resolve every ⚑ in SOURCES.md, including the new S28–S30.
-- Read it aloud with a scratch voice. ~1,490 spoken words, so ~10–11 min with pauses on the visual beats.
-- The "made up / everything happened" line must stay true: every event in the story has to have a sourced London (or clearly general) basis.
+## Notes for the build
+- **Bookend:** Smithfield is the pit in 1349, Wat Tyler's death in 1381 and the dig in 2013. Use the same pin and the same horizon in all three.
+- **Pacing:** each section is at most about 70 s, with a HUD event at least every 4–6 s. The pills and stamps carry the numbers so the voice doesn't have to.
+- **Shorts:** sections 4, 5, 6 and 9 each cut down to a 45–60 s vertical.

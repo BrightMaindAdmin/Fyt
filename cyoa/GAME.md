@@ -100,3 +100,7 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 ## Episode structure (Stefan, 7 Dec: the rule from now on)
 - Open by replaying the end of the last episode, so viewers meet the riddle fresh as it was presented.
 - The top comment answers it ("THE COMMENTS CHOSE:"), the episode plays out, then it ends on a new riddle, or sometimes a death and a theme choice.
+
+## Ep5 result / Ep6 posted (Mon 7 Dec)
+- Ep5 vote: Kole "Ask them to open there door" (only comment) → asked "Can you open your doors?", guards said Yes/No, random pick, bottomless pit, RUN #1 GAME OVER → RUN #2.
+- Ep6 test: opening replays ep5's riddle scene (the new structure rule). 24.9 s. Vote COWBOY or OUTER SPACE, closes Tue 8 Dec 8pm.

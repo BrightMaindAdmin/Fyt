@@ -6,7 +6,7 @@
 // Stefan: don't mock the commenter (no "that was my question"); the hero just sweats and picks.
 // Rule from Stefan: something must always be moving on screen; movement fast, reading time only for text.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {NAVY, RED, easeOut, ease, pop, useFont} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
 import {Bubbles, Choice, Cue, Flash, GOLD, Hero, Hud, HudState, Line, Sounds, babble, progress, track, txt, typing} from './kit';
@@ -36,7 +36,7 @@ const heroLines: Line[] = [{at: Q.ask, text: 'Can you open your doors?', x: HERO
 const guardLines: Line[] = [
   {at: 0, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58, until: Q.card + 24}, // carried over from the replayed opening
   {at: Q.yes, text: 'Yes.', x: GL, y: 690, size: 76, until: Q.no - 2},
-  {at: Q.no, text: 'No.', x: GR, right: 1040, y: 690, size: 76, until: Q.still + 4},
+  {at: Q.no, text: 'No.', x: GR, y: 690, size: 76, until: Q.still + 4},
 ];
 
 // =====================================================================================================
@@ -60,7 +60,7 @@ const RiddleCap: React.FC<{q: number}> = ({q}) => {
 };
 
 // the winning comment drops in under the floor line
-const CommentCard: React.FC<{q: number; text: string}> = ({q, text}) => {
+const CommentCard: React.FC<{q: number; img: string}> = ({q, img}) => {
   if (q < Q.card || q > Q.yes + 10) return null;
   const drop = easeOut(progress(q, Q.card, 10)), out = ease(progress(q, Q.yes, 10));
   return (
@@ -69,13 +69,8 @@ const CommentCard: React.FC<{q: number; text: string}> = ({q, text}) => {
       <div style={{transform: `scale(${pop(q, Q.card + 4, 8)}) rotate(-2deg)`, background: GOLD, border: '7px solid #fff', borderRadius: 30, padding: '10px 34px', boxShadow: `0 10px 0 ${NAVY}`}}>
         <span style={txt(56, '#FFFFFF', 9)}>THE COMMENTS CHOSE:</span>
       </div>
-      <div style={{transform: `rotate(${1 + Math.sin(q / 9)}deg)`, background: '#fff', border: `7px solid ${NAVY}`, borderRadius: 30, padding: '24px 34px', width: 860, boxSizing: 'border-box',
-        display: 'flex', gap: 26, alignItems: 'center', boxShadow: `0 12px 0 ${NAVY}`}}>
-        <div style={{width: 96, height: 96, borderRadius: 48, background: 'linear-gradient(135deg,#7A8BA8,#C9A27A)', filter: 'blur(5px)', flexShrink: 0}} />
-        <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
-          <div style={{width: 190, height: 22, borderRadius: 11, background: '#B8BFCC', filter: 'blur(3px)'}} />
-          <span style={{fontFamily: 'Lilita One', fontSize: 60, color: NAVY, lineHeight: 1.05}}>{text}</span>
-        </div>
+      <div style={{transform: `rotate(${1 + Math.sin(q / 9)}deg)`, background: '#fff', border: `7px solid ${NAVY}`, borderRadius: 30, padding: '10px 14px', boxShadow: `0 12px 0 ${NAVY}`}}>
+        <Img src={staticFile(img)} style={{width: 860, display: 'block'}} />
       </div>
     </div>
   );
@@ -166,7 +161,7 @@ const SceneQ: React.FC<{q: number; f: number}> = ({q, f}) => {
       </svg>
       <Bubbles f={q} lines={heroLines} />
       <Bubbles f={q} lines={guardLines} />
-      <CommentCard q={q} text="Ask them to open there door" />
+      <CommentCard q={q} img="cyoa/votes/ep5_kole.png" />
       <Iris r={irisR(q, Q.iris, null)} cx={DOOR_L} cy={GROUND - 240} />
     </AbsoluteFill>
   );

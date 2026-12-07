@@ -1,4 +1,15 @@
-# Ep01 packaging: titles, thumbnails, hooks (draft 1, 7 Dec 2026)
+# Ep01 packaging: titles, thumbnails, hooks
+
+## Decided (user, 7 Dec 2026)
+- **Title: The Black Death POV: The Market.** Series format: **[Event] POV: [Place]** (e.g. The Great Fire POV: The Bakery; The Titanic POV: Steerage).
+- Focus: everyday life because of the plague. The wages/price-law angle is cut, so the title and thumbnail ideas below that rely on it (titles 2, 5; thumbnail "PRICE: FIXED"; hook 4) are retired.
+
+## Thumbnails for the decided title (ranked)
+1. **"EMPTY"**: you at the stall, full board of fish, a forced smile, the market behind you empty; one cart heading out at the edge.
+2. **"200 A DAY"**: you looking off-frame at a line of carts passing the stall; worried face.
+3. **Before/after split, "LENT 1348 / LENT 1349"**: a packed queue vs two customers.
+
+## Earlier draft (superseded where it conflicts with the above)
 
 ## Series format (decide this first)
 **"[Event], But You're [Ordinary Job]"**, e.g. *The Black Death, But You're a London Fishmonger*.

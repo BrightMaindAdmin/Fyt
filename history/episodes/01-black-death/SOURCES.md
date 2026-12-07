@@ -22,6 +22,10 @@ Status (7 Dec 2026): first pass from web research. ✓ = supported by the source
 | S16 | Wages rose after the plague, but inflation ran to the late 1370s; real gains were modest at first and came mainly later; "golden age" is contested | [LSE: It's not just about the money](https://www.lse.ac.uk/research/research-for-the-world/economics/its-not-just-about-the-money-a-reappraisal-of-medieval-english-agricultural-wages); [Munro, Toronto WP 00-03](https://www.economics.utoronto.ca/public/workingPapers/UT-ECIPA-MUNRO-00-03.pdf) | ✓ keep it hedged |
 | S17 | Plague had been spreading through Europe since late 1347 (Sicily, Oct 1347) | ⚑ add source (e.g. Wikipedia: Black Death, citing Benedictow) | ⚑ |
 | S18 | Contemporary explanations: divine punishment and corrupted air (miasma); the flea/rat mechanism was not identified until the 1890s (Yersin 1894, Simond 1898) | ⚑ add sources: Horrox 1994 for contemporary views; a history-of-medicine source for Yersin/Simond. Keep "five hundred years" approximate (1349 to 1890s ≈ 550) | ⚑ |
+| S19 | Lent 1349 began Ash Wednesday 25 February (Easter 12 April 1349, minus 46 days) | Easter date from Avesbury as cited in S3; ⚑ confirm with C. R. Cheney, *Handbook of Dates* (Easter table) | ⚑ |
+| S20 | 1349: aldermen appointing guardians for orphaned children (the City's orphan wardship) | Calendar of Letter-Books F, 1349 entries: [BHO archive node 26654](https://archive.british-history.ac.uk/node/26654) | ⚑ read the entries and count/describe accurately |
+
+Draft 2 cut (user, 7 Dec): S1, S2 (labour law and price clause), S13 (debts), S16 (wages after). Kept on file for a possible later episode.
 
 ## Dropped (not supported)
 - "Edward III wrote to the Mayor in 1349 ordering the streets cleaned because the air was infected": only secondary/school sources; the documented royal cleansing orders are 1357 and later. Not used.

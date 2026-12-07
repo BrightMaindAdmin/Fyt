@@ -1,170 +1,148 @@
-# Ep01 script, draft 1 (7 Dec 2026)
+# The Black Death POV: The Market. Script draft 2 (7 Dec 2026)
 
-Second person. Target 10–12 min at ~150 words/min. `[S#]` = SOURCES.md; ⚑ = claim not yet locked. Visual notes in *italics* are pointers for the shot list, not final.
+Draft 2 refocus (user): everyday life at the market *because of the plague*. Wages, price law and debt are cut.
+Second person. `[S#]` = SOURCES.md; ⚑ = not yet locked. *Italics* = visual pointers for the shot list.
 
 ---
 
-## Cold open (0:00–0:40)
+## Cold open
 
-*Frame 0: the burial ground at West Smithfield, toy-town style, two neat rows. A tally on screen counting up. Tag: "Robert of Avesbury, London clerk, 1349".*
+*Frame 0: the market at dawn, mid-action: fish slapped onto your board, a crowd, noise. Tags: 1349 · STOCKS MARKET, LONDON.*
 
-Two hundred a day.
+This Lent, every family in London needs your fish.
 
-That's how many bodies one London clerk counted going into a single new burial ground, almost every day, a short walk from where you sell fish. [S3]
+A lot of them won't live to Easter.
 
-History remembers the kings, the doctors and the priests of the Black Death. This isn't about them. You're nobody important. You sell herring.
+You're not a king, a doctor or a priest. You're a fishmonger. You stand at the same stall every day, and over one winter you're going to watch the Black Death happen from behind it: who stops coming, what people say, what the street smells like, and where the carts are going.
 
-But over the next year, the plague is going to teach you things about money, work and the law that never made it into the history lessons.
+This is the Black Death, from the market.
 
-It's 1348. You're a fishmonger in London. Let's see how you do.
+*Title: THE BLACK DEATH POV: THE MARKET*
 
-*Title card. Tags: 1348 · STOCKS MARKET, LONDON.*
+## 1. Your market (summer 1348)
 
-## 1. A good trade (0:40–2:00)
+You sell at the Stocks Market, at the east end of Cheapside. A few years ago the City got sick of fish and meat stalls blocking the main road and moved you all in here, alongside the butchers. [S6]
 
-First, the good news. You picked a solid trade.
+And business is good, because the Church does your selling for you. No meat on Wednesdays, Fridays or Saturdays, and none at all in Lent. [S5] On those days, all of London eats fish.
 
-The Church says no meat on Wednesdays, Fridays or Saturdays, and none for the whole of Lent. [S5] On those days the whole city eats what you sell. Your customers aren't choosing fish. God is choosing it for them.
+*Calendar wheel: meat days and fish days.*
 
-*Calendar wheel: meat days vs fish days.*
+A market isn't just a place to buy things. It's where news travels. Every carter, boatman, maid and neighbour stops at a stall like yours, and they talk.
 
-You don't sell on Cheapside any more, the big market street. Three years ago the City got fed up with fish and meat stalls blocking the road and moved you all to the Stocks Market, at its east end. [S6] You share it with the butchers, and on fish days, the best spots are yours. [S6 ⚑]
+So that's where you first hear about it.
 
-And your trade has friends in high places. This autumn London chooses a new mayor, John Lovekyn. He's a fishmonger. [S7] One of yours.
+## 2. The rumour
 
-So life is loud, smelly, and fine.
+Around Midsummer, 1348, two ships put in at Melcombe, a small port in Dorset. The sailors are sick. According to one chronicle, the people of Melcombe are the first in England to catch it. [S8]
 
-But fine is about to end, and it's going to start as gossip.
+*Map: Melcombe to London, the rumour moving along roads and rivers as little speech bubbles.*
 
-## 2. The rumour (2:00–3:00)
+You hear it in pieces, over months. A sickness from over the sea. It's been working its way across Europe since the year before. [S17 ⚑] A town in the west. Then a bigger one. Then closer.
 
-Around Midsummer, two ships put in at Melcombe, a little port in Dorset. Their sailors are sick. According to one chronicle, the people of Melcombe are the first in England to catch it. [S8]
+But Dorset is a long way off, and people still need to eat on Friday.
 
-*Map: Melcombe to London, the rumour travelling along roads and rivers as little speech bubbles.*
+So you keep selling.
 
-You don't read chronicles. You hear things the way you hear everything: from carters, boatmen, and the woman who buys two herring every Friday. A pestilence, come over the sea. It's been moving across Europe since the year before. [S17 ⚑]
-
-But Dorset is a long way off, and somebody still has to sell the fish.
-
-So you keep selling. Summer passes. Then autumn.
-
-## 3. It arrives (3:00–4:30)
+## 3. November: it arrives
 
 Around the first of November, 1348, it reaches London. [S3]
 
-Here's what you'd actually see. Not a black cloud. Not a monster. A neighbour who's fine on Monday and feverish on Tuesday, with hard, painful swellings in the armpit or the groin. Many are dead within days. [S9 ⚑]
+The first thing you notice isn't death. It's a gap. A regular who comes every Friday doesn't come. Then the maid from the big house on the corner stops coming too.
 
-Historians who matched London wills to deaths found that of the people who stopped to make a will, three in five were dead within three weeks. One in five, within five days. [S10 ⚑]
+Then you see it up close. A neighbour who's fine one day and feverish the next, with hard, painful swellings in the armpit or the groin. Many are dead within days. [S9 ⚑]
 
-*Your stall: the regulars, then gaps where regulars used to stand.*
+It's fast enough to scare people into making wills. Historians who compared London wills with deaths found that three in five of the people who stopped to make one were dead within three weeks. One in five, within five days. [S10 ⚑]
 
-Your customers start to thin out. Not all at once. One regular stops coming, then another. You don't know if they've fled, if they're sick, or if they're already gone.
+## 4. The smell
 
-What's causing it? Ask around the market and you'll get two answers. It's God's punishment. Or it's the air: a foul, poisoned air, so people burn sweet herbs and avoid bad smells. [S18 ⚑] Nobody at your stall is talking about fleas. Nobody will for another five hundred years. [S18 ⚑]
+So what's causing it? Ask around the market and you'll get two answers. It's God's punishment for our sins. Or it's the air: a poisoned, rotten air that gets into the body. [S18 ⚑]
 
-So you do what everyone does. You keep the stall clean, you say your prayers, and you open up again in the morning.
+That second answer should worry you. Because if bad smells spread the sickness, you sell the smelliest thing in London.
 
-Then winter turns to spring, and it gets worse. From early February to Easter, 1349, the plague is at its height. [S3]
+*Your stall: flies, fish guts in a bucket, a customer holding her nose.*
 
-## 4. Smithfield (4:30–6:00)
+So people do what they can. They burn sweet-smelling herbs, they avoid foul air, and they pray. [S18 ⚑] Nobody at your stall is talking about fleas. Nobody will for another five hundred years. [S18 ⚑]
 
-The churchyards fill. So London does something new: it opens emergency burial grounds outside the walls.
+And then it's Lent.
 
-One is at East Smithfield, near the Tower. [S11] Another is at West Smithfield, on land linked to a knight called Walter de Manny. [S12] That's where our clerk is counting: more than two hundred burials almost every day between Candlemas and Easter, on top of everyone buried in the ordinary churchyards. [S3]
+## 5. Lent
+
+In 1349, Easter falls on the twelfth of April. [S3] Count back forty days of fasting, and Lent starts in late February. [S19]
+
+That's your busiest season of the year. Six weeks when nobody in London is allowed meat.
+
+It's also exactly when the plague is at its worst. From early February until Easter, London is dying faster than at any other time. [S3]
+
+*Split: the queue at your stall last Lent vs this Lent.*
+
+So the fish still sells. You just notice who isn't in the queue. And every day you see the carts.
+
+## 6. The carts
+
+The churchyards are full. So London opens new burial grounds, out past the city walls.
+
+One is at East Smithfield, near the Tower. [S11] Another is at West Smithfield, on land linked to a knight called Walter de Manny. [S12]
+
+A London clerk named Robert of Avesbury counted what went into the one at Smithfield. Between Candlemas and Easter, the weeks you're selling your Lent fish, it took more than two hundred bodies almost every day. On top of everyone buried in the normal churchyards. [S3]
+
+*Carts through the market street at first light; people stepping aside.*
+
+Two hundred a day, through streets like yours.
+
+## 7. In rows
 
 Here's the part most people get wrong. You picture bodies flung into a pit.
 
 But when archaeologists dug these sites, East Smithfield in the 1980s and a corner of West Smithfield during the Crossrail works in 2013, they found the dead laid out in rows. [S11][S12 ⚑]
 
-*Cutaway: the 2013 Crossrail dig under Charterhouse Square, two neat rows.*
+*Cutaway: the Crossrail dig under Charterhouse Square, two neat rows.*
 
-And those bones finally settled an old argument. In 2011, scientists pulled DNA from the teeth of the East Smithfield dead and found the plague bacterium itself. [S11] Six hundred and sixty years later, the people who never knew what killed them finally got an answer.
+In 2011, scientists took DNA from the teeth of the East Smithfield dead and found the plague bacterium itself. [S11] Six hundred and sixty years later, the people who never knew what killed them finally got an answer.
 
-Even at the worst of it, somebody was taking care. Somebody had to dig. Somebody had to carry.
+Even at the worst of it, somebody in London was taking care. Somebody dug those rows. Somebody carried those carts.
 
-Remember that. Because it's about to matter for your business.
+## 8. Who's missing
 
-## 5. The ledger (6:00–7:00)
+By spring, the gaps aren't just in the queue. They're behind the stalls.
 
-By spring, your problem isn't only the sickness. It's money.
+Your apprentice is sick. The porter who carries fish up from the river hasn't come back. The boy who guts for you has worked out that every fishmonger in London needs him, and he's walked off to whoever pays most.
 
-Your trade runs on trust. The innkeeper takes a barrel of herring now and pays you later. Your supplier at the river lets you have fish on credit. [S13 ⚑] That works when everyone's alive.
+It's happening everywhere. In May 1349, London's bakers go to the Mayor because their servants keep leaving, and the City rules that servants must be hired for at least a quarter of a year. [S14]
 
-Now the man who owes you is dead. Who pays? His executors. If they're alive. And the people you owe have executors too, and they would like their money, thank you.
+And the Mayor they go to? A fishmonger called John Lovekyn. [S7] One of yours. All through that year, his court keeps sitting. [S7]
 
-Even the courts are running behind the dying. One Londoner's will was formally enrolled in March 1349. A note on it says he'd died the December before. [S10 ⚑]
+Some stalls never open again. Somebody's shutters stay down for a week, then a month. The children who used to run errands around the market are suddenly somebody else's problem. The aldermen spend 1349 appointing guardians for children whose parents are gone. [S20 ⚑]
 
-So you're not just selling fish. You're chasing the dead for money, and the dead are chasing you.
+## 9. The whips
 
-The strange thing is that London never stopped running. All through 1349, the Mayor's court kept sitting, hearing cases "before John Lovekyn, Mayor." [S7] Your fellow fishmonger spent the worst year in the city's history hearing his neighbours' disputes. Somebody had to.
+By Michaelmas, the end of September 1349, the worst has passed. Then the strangest thing you'll see all year walks into town.
 
-## 6. Nobody to gut the fish (7:00–8:15)
+A band of men from Flanders. Twice a day they march through the streets stripped to the waist, whipping themselves bloody for the sins of the world. Sometimes at St Paul's, a few minutes' walk from your stall. [S15]
 
-Then there's the work.
+*Toy-town flagellants, the market crowd watching, nobody joining.*
 
-Fish has to be carried up from the river, gutted, salted and sold before it turns. That needs hands. And the hands are going.
+Londoners watched. Hardly anyone joined. The movement never took hold in England. [S15]
 
-Your apprentice is sick. The porter hasn't come back. And the lad who used to gut for you for pennies has worked out that every fishmonger in London needs him.
+People had buried their families. They had rents to pay. And on Friday, they still needed fish.
 
-So he asks for more. A lot more.
+## 10. After
 
-*The lad holds up fingers; you hold up fewer; he walks to the next stall.*
+By around Pentecost, the end of May 1349, the dying in London slows. [S3]
 
-You're not the only one panicking. In May 1349, London's bakers go to the Mayor and aldermen with the same complaint: servants keep walking off for better pay. The City's fix: hire them for at least a quarter of a year, and only pay them at the end. [S14]
+Count what's gone. The best estimates say London lost about half its people. Tens of thousands, in little more than a year. [S4]
 
-But London can't fix it on its own. So in June, the King steps in.
+*The market on a Friday, summer 1349: fewer stalls, fewer faces. The herring look exactly the same.*
 
-## 7. The King's answer (8:15–9:45)
-
-It's called the Ordinance of Labourers, and it's one of the strangest laws in English history. [S1]
-
-Wages are frozen at what they were before the plague. Anyone under sixty with no land of their own has to work for whoever asks them. [S1] Refuse, and you can end up in prison. [S1 ⚑][S2]
-
-As an employer, you like the sound of that.
-
-But keep reading. The same law names you. Butchers, fishmongers, brewers, bakers, innkeepers. You must sell your food at a reasonable price, judged against prices nearby, so that you make, and this is the actual wording, "moderate gains, and not excessive." [S1]
-
-*The law as a royal proclamation unrolling; the word "fishmongers" highlighted.*
-
-So the law squeezes you from both ends. Your workers want more. Half your customers are gone. And the King says your prices stay reasonable.
-
-Did it work? Not really. Two years later, Parliament passed it all again as the Statute of Labourers, complaining that servants still refused to work without, in its words, "outrageous wages." [S2] Most historians think it largely failed. [S2]
-
-## 8. The whips (9:45–10:30)
-
-By Michaelmas, the end of September 1349, the worst has passed. And then the flagellants arrive.
-
-They're a band of men from Flanders. Twice a day they march through the streets, stripped to the waist, whipping themselves bloody for the sins of the world. Sometimes at St Paul's, a few minutes' walk from your stall. [S15]
-
-Londoners watched. Hardly any joined. The movement never took hold in England. [S15]
-
-It's the city's mood in one picture. People had buried their families. They still had rent to pay. And on Friday, they still needed fish.
-
-## 9. What's left (10:30–11:30)
-
-Count what's gone. The best estimates say London lost around half its people. Tens of thousands, dead in little more than a year. [S4]
-
-But if you're standing at your stall in the summer of 1349, you made it. And survivors inherit a strange world: fewer people, the same houses, the same land, the same fish in the river.
-
-That's why textbooks call what came next a golden age for working people. Wages went up. [S16]
-
-Here's the bit they skip. Prices went up too, and kept going up for most of the next thirty years. [S16] The real gains came slowly, and later. [S16]
-
-So did the plague make you rich? Probably not. It made your apprentice's grandchildren a bit better off.
-
-## Ending (11:30–12:00)
-
-*Back to the Stocks Market on a Friday. Fewer stalls. The herring look exactly the same.*
+You're back at your stall. Fewer neighbours. New faces behind the counters that used to belong to friends. The same fish, from the same river.
 
 Two hundred a day, the clerk wrote.
 
-He never wrote down what happened to the fishmongers. Now you know.
+He never wrote down what it was like to sell them their Friday herring. Now you know.
 
-*End card: "Next: the Great Fire of London, but you're a baker's apprentice?" + comment prompt (see packaging.md).*
+*End card: next-episode vote (packaging.md).*
 
 ---
 
 ## Open items before the script locks
-- Resolve every ⚑ in SOURCES.md (S6 swap rule, S9, S10, S12 rows wording, S13, S17, S1 penalty and prison clauses).
-- Timing: read aloud / voice a scratch take; the draft is ~1,650 words, so expect ~11 min at a measured pace.
-- Decide the end-card question (packaging.md).
+- Resolve every ⚑ in SOURCES.md (S6, S9, S10, S12 rows wording, S17, S18, S20).
+- Time it with a scratch voice. ~1,350 words, so ~9.5–10 min; add visual breathing room or one more everyday beat if it comes in under 10.

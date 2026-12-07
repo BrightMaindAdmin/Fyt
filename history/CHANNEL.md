@@ -8,17 +8,17 @@ Started 6 Dec 2026 on branch `claude/history-channel`. Separate channel from Why
 - **Animated**, using the Whyre motion-graphics skills (isometric scenes, diagrams, maps, flows), not stock footage or AI-generated photoreal imagery.
 
 ## Decided (6 Dec 2026)
-- **Narration: second person.** "You sell fish on Cheapside." The viewer is the ordinary person.
+- **Narration: second person, a lived story.** "You sell fish at the Stocks Market." Experience over facts: the history comes through what you see, hear and smell. The viewer is the ordinary person.
 - **Runtime: 10–14 min**, 16:9. About 1,500–2,000 words voiced.
 - **Sourcing:** every claim has a source in `history/episodes/<NN>/SOURCES.md` before the script locks. Composite people ("you") are clearly a device; every event, law, price and place they meet is real and cited.
-- **Look: NOT the Whyre style.** Reference: "Comment Quest" (which channel to confirm), but more realistic, possibly trialling 3D. Settled by a style test (ep01 NOTES.md).
+- **Look (locked 7 Dec 2026): style E, 2.5D paper diorama.** Flat SVG art (Comment Quest toy proportions, ink outlines, Lilita One tag pills) placed in a real 3D scene with a moving camera. Kit: `remotion/src/hist/paper.tsx`, `paperfolk.tsx`, `paperstreet.tsx`. Chosen over full 3D (style D) for render speed (~4x faster) and ease of change. Reference test: `episodes/01-black-death/tests/style-E-paper25d.mp4`.
+- **Format:** title "[Event] POV: [Place]". The people are made-up composites; everything that happens to them happened (said on screen in the cold open).
 - **Episode 1: the Black Death, as a London market trader.**
 
 ## Still open
 1. Channel name and handle.
-2. Which look wins the style test.
-3. Era/region scope for episodes 2–5.
-4. Shorts strategy: 2–3 vertical cuts per long video, as on Whyre.
+2. Era/region scope for episodes 2–5.
+3. Shorts strategy: 2–3 vertical cuts per long video, as on Whyre.
 
 ## Tools available (checked 6 Dec 2026)
 - Remotion (existing), `@remotion/three` 4.0.548 on npm (React Three Fiber inside Remotion) for real 3D.

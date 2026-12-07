@@ -87,3 +87,7 @@ Polish list before the real build:
   - `remotion/src/hist/paperstreet.tsx`: jettied houses (gable or eaves roofs, 2 or 3 storeys, studded or braced), hinged shop shutters that open/close in 3D, perpendicular hanging signs, back roofs, St Paul's.
 - Render: 54 s per 12 s at concurrency 4 (vs 2m39s for the 3D toy town). ~11 min episode ≈ 50 min render.
 - Output: `tests/style-E-paper25d.mp4`.
+
+## LOOK LOCKED: style E, 2.5D paper diorama (user, 7 Dec 2026)
+Supersedes "Look locked: D". The 3D toy-town kit (`remotion/src/hist/toykit.tsx`) is retired for this channel; keep it only for its helpers (`ease`, `pop`, `NAVY`).
+Build everything on `hist/paper.tsx`, `hist/paperfolk.tsx` and `hist/paperstreet.tsx`. Carry-over polish items still apply: side-on walk cycle, 1348 clothing check, framed camera moves, dirtier street, frame checks by eye.

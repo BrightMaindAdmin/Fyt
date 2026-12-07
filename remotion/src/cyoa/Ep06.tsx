@@ -13,6 +13,7 @@ import {Bubbles, Choice, Cue, Flash, GOLD, Hero, Hud, HudState, Line, Sounds, ba
 import {Bricks} from './rooms';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {Track} from './Ep04';
+import {Score, Scoreboard, scoreCues} from './Scoreboard';
 import {C, Door, Guard, Iris, SceneC, Wall, cuesC, irisR} from './Ep05';
 
 // =====================================================================================================
@@ -21,7 +22,9 @@ import {C, Door, Guard, Iris, SceneC, Wall, cuesC, irisR} from './Ep05';
 // the riddle is built up in three readable steps (CAP), then the comment card drops in
 const CAP = {doors: 0, guards: 30, one: 62};
 const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 277, picked: 307, run: 311, door: 314, inDoor: 327, iris: 329, len: 341};
-const P = {land: 10, hang: 11, fall: 26, label: 32, over: 56, run: 126, pick: 160, choice: 170, len: 294};
+const P = {land: 10, hang: 11, fall: 26, label: 32, over: 56, board: 96, run: 196, pick: 230, choice: 240, len: 364};
+const RUN1: Score = {run: 1, level: 3, chapter: 6, gold: 75, death: 'BOTTOMLESS PIT', items: [
+  {kind: 'firesword', label: 'FIRE SWORD', col: '#FF8A3A'}, {kind: 'armour', label: 'ARMOUR'}, {kind: 'elixir', label: 'ELIXIR', col: '#FF4F7B'}]};
 // opening (Stefan, 7 Dec; the rule from now on): replay the end of the last episode so viewers meet the riddle fresh.
 // Episode 5's guard scene from frame OPEN_FROM (iris already open), cut just before its vote card, then the comment card.
 const OPEN_FROM = 12, OPEN = C.think + 2 - OPEN_FROM, Q0 = Q.card - 4;
@@ -97,6 +100,7 @@ const GameOver: React.FC<{p: number}> = ({p}) => {
         })}
         </div>
       </div> : null}
+      <Scoreboard f={p} at={P.board} s={RUN1} opacity={1 - progress(p, P.run - 4, 10)} />
       {p >= P.run - 2 && p < P.run + 8 ? <AbsoluteFill style={{background: '#fff', opacity: 0.7 * (1 - progress(p, P.run - 2, 10))}} /> : null}
       {p >= P.run ? (
         <div style={{position: 'absolute', top: 560, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
@@ -232,7 +236,7 @@ const ScenePit: React.FC<{p: number; f: number}> = ({p, f}) => {
 const cuesP = (at: number): Cue[] => [
   [at, TT('whoosh'), 0.5], [at + P.hang + 4, SFX('huh'), 0.6], [at + P.hang + 12, SFX('gulp'), 0.8],
   [at + P.fall, SFX('fallwhistle'), 0.55], [at + P.fall + 2, SFX('fallscream'), 0.6], [at + P.label, TT('pop'), 0.6],
-  [at + P.over + 2, SFX('gameover'), 0.9], [at + P.run, SFX('levelup'), 0.5], [at + P.run + 6, SFX('heal'), 0.5], [at + P.run + 1, TT('pop'), 0.7],
+  [at + P.over + 2, SFX('gameover'), 0.9], ...scoreCues(at + P.board, RUN1), [at + P.run, SFX('levelup'), 0.5], [at + P.run + 6, SFX('heal'), 0.5], [at + P.run + 1, TT('pop'), 0.7],
   [at + P.run + 14, TT('pop'), 0.5], [at + P.pick, TT('pop'), 0.6],
   [at + P.choice, TT('whoosh'), 0.5], [at + P.choice + 1, TT('pop'), 0.7], [at + P.choice + 5, TT('pop'), 0.7], [at + P.choice + 12, TT('sparkle'), 0.4],
 ];

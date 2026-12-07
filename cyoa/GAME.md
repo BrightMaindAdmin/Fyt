@@ -105,3 +105,4 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Ep5 vote: Kole "Ask them to open there door" (only comment) → asked "Can you open your doors?", guards said Yes/No, random pick, bottomless pit, RUN #1 GAME OVER → RUN #2.
 - Ep6 test: opening replays ep5's riddle scene (the new structure rule). 24.9 s. Vote COWBOY or OUTER SPACE, closes Tue 8 Dec 8pm.
 - Pace rule (Stefan, 7 Dec): anything without speech or important text moves fast (pauses, picks, walks, falls). Ep6 tightened to ~23 s.
+- Death screen (Stefan, 7 Dec): RUN #N / GAME OVER, then the run's final score (level, chapter, gold, items he died with, killed by). Component: remotion/src/cyoa/Scoreboard.tsx.

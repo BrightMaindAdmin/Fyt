@@ -21,7 +21,7 @@ import {C, Door, Guard, Iris, SceneC, Wall, cuesC, irisR} from './Ep05';
 // the riddle is built up in three readable steps (CAP), then the comment card drops in
 const CAP = {doors: 0, guards: 30, one: 62};
 const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 287, picked: 327, run: 333, door: 337, inDoor: 355, iris: 357, len: 371};
-const P = {land: 12, hang: 14, fall: 36, label: 44, over: 80, run: 132, pick: 166, choice: 176, len: 300};
+const P = {land: 12, hang: 14, fall: 36, label: 44, over: 80, run: 150, pick: 184, choice: 194, len: 318};
 // opening (Stefan, 7 Dec; the rule from now on): replay the end of the last episode so viewers meet the riddle fresh.
 // Episode 5's guard scene from frame OPEN_FROM (iris already open), cut just before its vote card, then the comment card.
 const OPEN_FROM = 12, OPEN = C.think + 2 - OPEN_FROM, Q0 = Q.card - 4;
@@ -88,14 +88,19 @@ const GameOver: React.FC<{p: number}> = ({p}) => {
   return (
     <>
       <AbsoluteFill style={{background: '#0A0614', opacity: 0.62 * ease(progress(p, P.over, 14)) + 0.3 * ease(progress(p, P.run - 6, 12))}} />
-      {p < P.run + 10 ? <div style={{position: 'absolute', top: 540, width: '100%', display: 'flex', justifyContent: 'center', gap: 4,
+      {p < P.run + 10 ? <div style={{position: 'absolute', top: 420, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18,
         opacity: 1 - progress(p, P.run - 4, 10), transform: `translateY(${-260 * progress(p, P.run - 4, 12) ** 2}px)`}}>
+        <div style={{transform: `scale(${pop(p, P.over, 8)}) rotate(-3deg)`, background: '#5A6280', border: '8px solid #fff', borderRadius: 36, padding: '10px 46px', boxShadow: `0 10px 0 ${NAVY}`}}>
+          <span style={txt(96, '#FFFFFF', 12)}>RUN #1</span>
+        </div>
+        <div style={{display: 'flex', justifyContent: 'center', gap: 4}}>
         {letters.map((ch, i) => {
           const at = P.over + 4 + i * 3, u = progress(p, at, 10);
           const y = -500 * (1 - easeOut(u)) + (u >= 1 ? Math.sin((p - at) / 6 + i) * 6 : 0);
           return <span key={i} style={{...txt(150, RED, 16), display: 'inline-block', width: ch === ' ' ? 44 : undefined, opacity: p >= at ? 1 : 0,
             transform: `translateY(${y}px) rotate(${Math.sin(p / 9 + i) * 4}deg)`}}>{ch}</span>;
         })}
+        </div>
       </div> : null}
       {p >= P.run - 2 && p < P.run + 8 ? <AbsoluteFill style={{background: '#fff', opacity: 0.7 * (1 - progress(p, P.run - 2, 10))}} /> : null}
       {p >= P.run ? (

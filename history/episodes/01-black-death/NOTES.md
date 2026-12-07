@@ -59,6 +59,20 @@ Pick on: does it look like history (not a game), can we make 12 minutes of it, d
 - Same approach as the Comment Quest toy-town kit (`toytown/kit.tsx` on `ccr-5bc9c789-n1ix3s`): soft rounded primitives, matte materials, no tone mapping, CSS grade. Tags in Lilita One like CQ's RUN / CHAPTER pills.
 - Render: 2 min 39 s for 12 s (swangle, concurrency 4), so a 12-min episode is about 2.5–3 h of rendering.
 
+## Look locked: D, toy town (7 Dec 2026). Final cut needs much more polish (user)
+Polish list before the real build:
+- Cart wheels were lying flat and spinning like plates: fixed in toykit (torus no longer rotated); also check the roll speed matches the ground speed (roll = distance / radius).
+- Setting is the **Stocks Market** (fishmongers moved off Cheapside in 1345, SOURCES S6), not Cheapside: rebuild the stage as a market house with stalls, Cheapside visible beyond.
+- People: better hood and coif shapes, 1348 clothing check, walk cycles with weight (heel-toe, arm swing in step), hands that grip what they carry.
+- Street: dirt, straw, more house variety, a second stall row, more background people.
+- Camera: framed moves that end on composition, no drift off the subject.
+- Every visual step: frames checked by eye before it's called done.
+
+## Script, sources, packaging (7 Dec 2026)
+- `script.md` draft 1: ~1,430 words (~10 min at a measured pace). Cold open "Two hundred a day" (Avesbury), ending callback.
+- `SOURCES.md`: 18 claims, each with a source; ⚑ items still to verify before locking.
+- `packaging.md`: series format "[Event], But You're [Job]", ranked titles, thumbnails, hooks, Shorts cuts, end-card vote.
+
 ## Next
 1. User: confirm which "Comment Quest" (see chat) and react to the outline.
 2. Build the style test (A and B are Opus work: new geometry and composition).

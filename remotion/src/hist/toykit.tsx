@@ -355,7 +355,7 @@ export const Cart: React.FC<{f: number; x: number; z: number; ry?: number; roll?
     ))}
     {[-1, 1].map((k) => (
       <group key={k} position={[0.2, 0.42, k * 0.58]} rotation-z={roll}>
-        <mesh rotation-x={Math.PI / 2} castShadow material={soft('#5A4030')}><torusGeometry args={[0.36, 0.06, 8, 20]} /></mesh>
+        <mesh castShadow material={soft('#5A4030')}><torusGeometry args={[0.36, 0.06, 8, 20]} /></mesh>
         {[0, 1, 2].map((i) => <mesh key={i} rotation-z={(i * Math.PI) / 3} material={soft('#5A4030')}><boxGeometry args={[0.7, 0.05, 0.05]} /></mesh>)}
       </group>
     ))}

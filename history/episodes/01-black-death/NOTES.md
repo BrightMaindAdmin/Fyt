@@ -91,3 +91,8 @@ Polish list before the real build:
 ## LOOK LOCKED: style E, 2.5D paper diorama (user, 7 Dec 2026)
 Supersedes "Look locked: D". The 3D toy-town kit (`remotion/src/hist/toykit.tsx`) is retired for this channel; keep it only for its helpers (`ease`, `pop`, `NAVY`).
 Build everything on `hist/paper.tsx`, `hist/paperfolk.tsx` and `hist/paperstreet.tsx`. Carry-over polish items still apply: side-on walk cycle, 1348 clothing check, framed camera moves, dirtier street, frame checks by eye.
+
+## 7 Dec 2026: sources pass 2 + scratch voice
+- SOURCES.md pass 2: all draft-4 claims ✓ except S23 (Rochester image, user's call). Three post-lock fixes for accuracy: cut the looting line (S27, no evidence), "twice what Wat got" → "far more than", "Half of London comes out" → "Crowds come out".
+- Scratch take (Whyre voice B9Az3…, speed 0.95, for TIMING ONLY): 533.8 s raw = 8.9 min for 1,467 words. With title, end card and story pauses ≈ 9.5–10 min. Section starts (min): open 0.0, summer 0.8, talk 1.7, gap 2.5, rules 3.2, Lent 4.0, carts 4.7, funeral 5.2, Wat 5.8, Alice 6.3, doors 6.9, summer 7.5, whips 7.9, ending 8.4.
+- Needed: a voice for this channel (user to pick in ElevenLabs and give the voice ID).

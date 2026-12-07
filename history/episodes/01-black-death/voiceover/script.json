@@ -1,0 +1,357 @@
+[
+ {
+  "n": 0,
+  "text": "It's a Friday in Lent, 1349, and it's still dark. You're laying out herring by the light of a lantern.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 1,
+  "text": "Somewhere behind you, a bell is ringing for the dead. It was ringing when you went to bed.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 2,
+  "text": "A cart rolls past the end of the market. You don't look at what's in it any more.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 3,
+  "text": "Old Joan always comes first on a Friday. Two herring, and a complaint about the price. You've put two aside for her.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 4,
+  "text": "She doesn't come.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 5,
+  "text": "You're not a king or a priest. You're a fishmonger. Nobody wrote down what this winter was like for someone like you. So you're made up, and so are the people at your stall. But everything that happens to them happened to people in London that winter.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 6,
+  "text": "This is the Black Death, from behind a fish stall.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 7,
+  "text": "Go back to the summer before.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 8,
+  "text": "You're up before the church bells. You walk down to the river with your apprentice, Wat, to buy from the boats. Wat is fourteen and eats more than he carries.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 9,
+  "text": "By sunrise you're at your stall in the Stocks Market, just off Cheapside, with the butchers on one side and the other fishmongers on the other. Your wife, Alice, does most of the selling. She's better at it than you. She knows who's expecting, whose husband drinks, and who still owes you for last week.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 10,
+  "text": "Friday is your day. Wednesday and Saturday too, and all of Lent. The Church says no meat, so London eats fish, and it buys it from you.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 11,
+  "text": "It rains. It's rained all summer. The street is mud and fish scales, and the butchers next door throw their scraps in the gutter. You stopped noticing the smell years ago. Everybody has.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 12,
+  "text": "A stall is where you hear things. Carters bring news from the roads. Boatmen bring it up the river.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 13,
+  "text": "This summer, the news is about a sickness. It came from over the sea. It's in France. Someone says it's reached a port down in Dorset. Someone else says a whole village there is dead.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 14,
+  "text": "You hear it the way you hear everything at the stall: in pieces, between \"how much?\" and \"is that fresh?\". Alice says people always think the world's ending. Wat wants to know if it's true your skin goes black.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 15,
+  "text": "Dorset is a long way off. You sell your herring.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 16,
+  "text": "By autumn the stories are closer. A town in the west. Then a bigger one. Then a boatman says it's somewhere down the river.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 17,
+  "text": "Around the start of November 1348, it's here.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 18,
+  "text": "You don't see it arrive. You notice a gap.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 19,
+  "text": "A woman who buys from you every Friday doesn't come. Then a maid from one of the big houses stops coming too. Alice asks after them. Nobody knows, or nobody says.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 20,
+  "text": "Then it's someone you know. The cooper across the lane is fine on Sunday. By Tuesday he's in bed with a fever, and lumps under his arms the size of eggs. On Wednesday his wife comes to your stall for fish, because she doesn't know what else to do. By Friday he's dead.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 21,
+  "text": "You keep thinking about it. She stood right there at your board, and you took her money.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 22,
+  "text": "So you start making rules. Everybody does.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 23,
+  "text": "You don't go into a house where someone's sick. You step back from customers who cough. At night you burn rosemary, because people say the sickness travels in the air, a foul, poisoned air, and sweet smoke drives it off.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 24,
+  "text": "That one scares you. You sell fish. Your hands stink of it. Your stall stinks of it. If bad air carries the sickness, you're standing in it all day.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 25,
+  "text": "Other people say it's God's punishment. So you go to Mass more. Alice keeps a candle lit.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 26,
+  "text": "Nobody's talking about fleas. Nobody will for over five hundred years. So instead, you check yourself. Every headache is a death sentence until it goes away. Every morning, before you get up, you feel under your arms.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 27,
+  "text": "By February, the bell for the dead hardly stops.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 28,
+  "text": "And it's Lent. Six weeks of no meat. Normally the best weeks of your year. You'd hire an extra boy. You'd be up even earlier.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 29,
+  "text": "This year, Lent and the worst of the plague arrive together. From early February to Easter, London is dying faster than at any other time.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 30,
+  "text": "The queue is still there, because people still have to eat. But every Friday the faces are different. You put fish aside for regulars who don't come. Then you stop putting fish aside.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 31,
+  "text": "People pay and step back. Nobody chats. Nobody wants to stand close.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 32,
+  "text": "The churchyards fill up. So the City opens new burial grounds out past the walls, at Smithfield.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 33,
+  "text": "And the dead have to get there. Through the streets. Past your stall.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 34,
+  "text": "The carts come early, while you're setting up. You learn the sound of the wheels. You learn to step back without looking.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 35,
+  "text": "A London clerk wrote that from Candlemas to Easter, one of those new grounds took more than two hundred bodies almost every day.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 36,
+  "text": "You don't know that number. You just know the carts keep coming.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 37,
+  "text": "When your father died, there was a proper funeral. A priest, candles, the bell, neighbours walking behind him to the churchyard.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 38,
+  "text": "The cooper got something like that, just about.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 39,
+  "text": "By Lent, there isn't time. Priests are dying too, because they're the ones who sit with the sick. People die without a priest and go into the ground without prayers.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 40,
+  "text": "One morning you see a man pushing a handcart on his own. There's a small shape under a cloth. You know what it is.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 41,
+  "text": "On the way to the stall, you pass the churchyard. Everybody does. You hold your breath.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 42,
+  "text": "In March, Wat doesn't get up.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 43,
+  "text": "He's hot to the touch and talking nonsense. When Alice lifts his arm, there's the lump.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 44,
+  "text": "This is the choice everyone in London is making this winter. Do you go in? He lives under your roof. His parents trusted you with him. Sitting with him might kill you. Leaving him alone feels worse.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 45,
+  "text": "Alice goes in. You bring water to the door.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 46,
+  "text": "He dies on the third day.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 47,
+  "text": "The next morning you set up the stall on your own. It's Friday, and people need fish.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 48,
+  "text": "Four days later, Alice sits down behind the stall and says she's tired.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 49,
+  "text": "You know what that means now. You take her home. She's burning up. There's a lump at her neck.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 50,
+  "text": "There's nothing to do. You give her water. You burn the herbs. You pray. You sleep on the floor beside her because you can't think of anywhere else to be.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 51,
+  "text": "Some people live through it. Nobody knows why.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 52,
+  "text": "Alice lives.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 53,
+  "text": "So you wait for your turn. Every morning you feel under your arms.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 54,
+  "text": "It never comes.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 55,
+  "text": "By spring, you can walk to the stall and count the shut doors.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 56,
+  "text": "No smoke from the roof. No noise inside. Sometimes a whole family is gone. Sometimes one child is left, and a neighbour takes them in, or the City finds someone who will.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 57,
+  "text": "In the market, stalls stay shut. The fishmonger two boards down hasn't come for a month. Nobody's taken his pitch. Nobody has the stock, or the hands.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 58,
+  "text": "You need a new apprentice, and you can't find one. Every boy in London knows he can ask for more now, and walk off if he doesn't get it.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 59,
+  "text": "By the start of summer, the bell rings less. Then you notice you haven't heard it all day.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 60,
+  "text": "You go back to your old routine, because what else is there? Down to the river before the bells. Back to the stall by sunrise. Alice selling. A new boy who wants far more than Wat ever got.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 61,
+  "text": "The market fills up again, slowly, with faces you don't know. Somewhere around half of London is gone.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 62,
+  "text": "At the end of September, something walks into the City you've never seen before.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 63,
+  "text": "A band of men from Flanders, stripped to the waist, march through the streets whipping themselves until they bleed, for the sins of the world. Twice a day. Sometimes outside St Paul's, a few minutes from your stall.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 64,
+  "text": "Crowds come out to watch. You watch too.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 65,
+  "text": "Hardly anyone joins them.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 66,
+  "text": "You've buried your apprentice. You've nursed your wife. You've got rent to pay. And it's Friday.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 67,
+  "text": "In 2013, workers digging a new railway under Smithfield found some of the people who went past your stall on those carts. They weren't thrown in a heap. They were laid out in rows.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 68,
+  "text": "So even in the worst winter London ever had, somebody took that care.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 69,
+  "text": "That clerk wrote down two hundred a day. He didn't write down Wat, or the cooper, or old Joan, who never came for her herring.",
+  "src": "take_scratch"
+ },
+ {
+  "n": 70,
+  "text": "Nobody did. That's who this was about.",
+  "src": "take_scratch"
+ }
+]

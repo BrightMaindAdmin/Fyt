@@ -108,3 +108,4 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Death screen (Stefan, 7 Dec): RUN #N / GAME OVER, then the run's final score (level, chapter, gold, items he died with, killed by). Component: remotion/src/cyoa/Scoreboard.tsx.
 - Ep6 result (Stefan, 9 Dec): TikTok 2 s retention 37% (worst so far; ep1-5: 43, 43, 58, 54, 59). YouTube "slightly better". Opening = replay of ep5's riddle (talking + typewriter text from frame 4).
   Pattern so far: action-first openings (ep3 dragon fight 58%, ep5 troll-smash cold open 59%) beat read-first openings (ep1/2 43%, ep6 37%). Small samples.
+  Ep6 detail: TikTok 73 views, avg 4.73 s of 25.5 s, 4.5% full, 2 comments, 0 followers, cliff at 0:01 then a flat curve. YouTube (~1 h after posting): 305 views (290 Shorts feed), 40.0% stayed to watch (best YT since ep1's 40.6%; ep2 31.9, ep3 29.7), 0.7 h watch time (~8 s avg), 3 likes, +1 sub.

@@ -78,3 +78,12 @@ Polish list before the real build:
 2. Build the style test (A and B are Opus work: new geometry and composition).
 3. Research pass: fill SOURCES.md; kill or hedge any ⚑ that doesn't hold.
 4. Full script (1,700 words), then fact-check gate, then voice.
+
+## 7 Dec 2026: script locked (draft 4); style test E, 2.5D paper diorama
+- Script draft 4 locked by the user. Next on it: resolve ⚑ sources, scratch-voice timing.
+- User asked: switch to 2D for speed and easy changes, ideally "2.5D". Built test E (`h01-style-paper`, `remotion/src/hist01/StyleTestPaper.tsx`) on a new kit:
+  - `remotion/src/hist/paper.tsx`: pinhole camera (no rotation, lens shift), `Card` (upright flat SVG), `Flat` (SVG lying on a surface), `Poly` (3D polygon), `Box` (solid with shaded visible sides), `Shadow`, `Sorted` (depth sort).
+  - `remotion/src/hist/paperfolk.tsx`: big-head toy puppets (walk, arms, faces, hood/coif/cap), fish, basket, barrel, dog, handcart (wheels roll by distance), smoke, clouds, litter.
+  - `remotion/src/hist/paperstreet.tsx`: jettied houses (gable or eaves roofs, 2 or 3 storeys, studded or braced), hinged shop shutters that open/close in 3D, perpendicular hanging signs, back roofs, St Paul's.
+- Render: 54 s per 12 s at concurrency 4 (vs 2m39s for the 3D toy town). ~11 min episode ≈ 50 min render.
+- Output: `tests/style-E-paper25d.mp4`.

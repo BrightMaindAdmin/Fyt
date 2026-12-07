@@ -1,4 +1,4 @@
-# The Black Death POV: The Market. Script draft 4 (7 Dec 2026)
+# The Black Death POV: The Market. Script draft 4, LOCKED (7 Dec 2026)
 
 Draft 4 (user): less about facts, more about one ordinary person's experience. Rewritten as a lived story: you, your wife Alice, your apprentice Wat, your regulars. The history sits underneath and comes through what you see, hear and smell. Cut as fact-dumps: the will statistics, Melcombe detail, the Mayor/Lovekyn, the bakers' ruling, the Rochester and Somerset quotes, the deeds/Norwich figures, the 2011 DNA.
 

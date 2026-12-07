@@ -5,7 +5,7 @@
 
 | Video | Cover |
 |---|---|
-| `comment-quest-06.mp4` (24.9 s) | `cover.png` (the guards' riddle: "One of us lies. One tells the truth.") |
+| `comment-quest-06.mp4` (23.2 s) | `cover.png` (the guards' riddle: "One of us lies. One tells the truth.") |
 
 The cover is the riddle, not the ending, so it gives nothing away.
 

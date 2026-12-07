@@ -20,8 +20,8 @@ import {C, Door, Guard, Iris, SceneC, Wall, cuesC, irisR} from './Ep05';
 // =====================================================================================================
 // the riddle is built up in three readable steps (CAP), then the comment card drops in
 const CAP = {doors: 0, guards: 30, one: 62};
-const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 287, picked: 327, run: 333, door: 337, inDoor: 355, iris: 357, len: 371};
-const P = {land: 12, hang: 14, fall: 36, label: 44, over: 80, run: 150, pick: 184, choice: 194, len: 318};
+const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 277, picked: 307, run: 311, door: 314, inDoor: 327, iris: 329, len: 341};
+const P = {land: 10, hang: 11, fall: 26, label: 32, over: 56, run: 126, pick: 160, choice: 170, len: 294};
 // opening (Stefan, 7 Dec; the rule from now on): replay the end of the last episode so viewers meet the riddle fresh.
 // Episode 5's guard scene from frame OPEN_FROM (iris already open), cut just before its vote card, then the comment card.
 const OPEN_FROM = 12, OPEN = C.think + 2 - OPEN_FROM, Q0 = Q.card - 4;
@@ -29,7 +29,7 @@ export const CQ06_FRAMES = OPEN + Q.len - Q0 + P.len;
 
 const GL = 470, GR = 840, DOOR_L = 580, DOOR_R = 960, HERO_X = 200;
 // the random pick: the arrow hops between the doors, slowing down, and stops on the left door
-const HOPS = [Q.pick, Q.pick + 5, Q.pick + 10, Q.pick + 16, Q.pick + 23, Q.pick + 31, Q.pick + 40];
+const HOPS = [Q.pick, Q.pick + 4, Q.pick + 8, Q.pick + 12, Q.pick + 17, Q.pick + 23, Q.pick + 30];
 const pickDoor = (q: number) => { let k = -1; HOPS.forEach((h, i) => { if (q >= h) k = i; }); return k < 0 ? -1 : k % 2 === 0 ? DOOR_L : DOOR_R; };
 
 const heroLines: Line[] = [{at: Q.ask, text: 'Can you open your doors?', x: HERO_X, bx: 430, y: 690, size: 62, until: Q.yes - 2}];
@@ -184,12 +184,12 @@ const EDGE = 400, FALL_X = 560;
 const heroP: [number, number][] = [[0, 60], [P.land, FALL_X]];
 const ScenePit: React.FC<{p: number; f: number}> = ({p, f}) => {
   const hx = track(p, heroP);
-  const u = progress(p, P.fall, 34);
+  const u = progress(p, P.fall, 24);
   const fy = GROUND + 1300 * u * u, fs = 1 - 0.75 * u;
   const hang = p >= P.hang && p < P.fall;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `scale(${1 + 0.05 * progress(p, P.hang, 20)}) translateY(${-90 * ease(progress(p, P.fall, 30))}px)`, transformOrigin: '560px 1100px'}}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `scale(${1 + 0.05 * progress(p, P.hang, 20)}) translateY(${-90 * ease(progress(p, P.fall, 22))}px)`, transformOrigin: '560px 1100px'}}>
         <defs>
           <linearGradient id="pitFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.15" /><stop offset="0.45" stopColor="#000" stopOpacity="0.85" /><stop offset="1" stopColor="#000" stopOpacity="1" /></linearGradient>
           <linearGradient id="pitG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C1626" /><stop offset="0.35" stopColor="#07050C" /><stop offset="1" stopColor="#000" /></linearGradient>
@@ -247,7 +247,7 @@ export const CQ06Question: React.FC = () => {
   const p = m - Q.len;
   const pit = m >= Q.len;
   const hud: HudState = {
-    hp: pit ? 30 - 30 * progress(p, P.fall + 4, 26) : 30, coins: 75, weapon: 1, armour: 1, level: 3, weaponFire: 1, gadget: 1, gadgetIcon: 'elixir',
+    hp: pit ? 30 - 30 * progress(p, P.fall + 2, 20) : 30, coins: 75, weapon: 1, armour: 1, level: 3, weaponFire: 1, gadget: 1, gadgetIcon: 'elixir',
     danger: (m >= Q.still && m < Q.run) || (pit && p >= P.fall && p < P.over) ? 1 : 0,
     chapter: pit && p >= P.over ? 'GAME OVER' : 'CHAPTER 6 · THE QUESTION',
   };

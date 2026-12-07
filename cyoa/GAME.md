@@ -114,3 +114,9 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - 0-1.5 s: action flash from this episode's most dramatic moment, then a fast rewind.
 - Then the last episode's riddle replays, the top comment answers it, the episode plays out, and it ends on a new riddle (or death + scoreboard + theme choice).
 - Ep6 YouTube was the best-performing video so far (Stefan). YouTube "Stayed to watch" is the main metric for each test; TikTok 2 s is the second opinion.
+- YouTube (Stefan, 8 Dec): ep5 at 48 h 1,072 views (1.0k Shorts feed, 36 search), 41.5% stayed, 2.7 h watch, 6 likes, +2 subs. Ep6 at ~2.5 h 1.1k views, 42.6% stayed, 3.2 h watch, 6 likes, +1 sub. YouTube now ~10x TikTok reach.
+
+## Ep7 direction (Stefan, 8 Dec)
+- OUTER SPACE won (about 4 votes). Ep7 opens with the hero teleported into the middle of an ongoing space battle (no riddle to replay: ep6 ended on the theme vote).
+- Viewer ideas to include: an epic battle with the alien king; a tripod walker (our own design: no film designs, names or music); an alien monster that swallows him and he gets out.
+- New comment rule: viewers comment the riddle answer AND what they want to see next. The answer decides the outcome; Stefan picks some ideas to use, and they are credited on screen.

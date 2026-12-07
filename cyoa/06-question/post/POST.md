@@ -1,6 +1,6 @@
 # Comment Quest: episode 6 post pack. Post Mon 7 Dec 2026, 8pm UK
 
-**Episode 5 result:** Kole's question was the only comment, so it won ("First comment" rule).
+**Episode 5 result:** Kole's question won: it was the first comment and no question had more likes (tie rule).
 **Episode 6 vote closes:** Tue 8 Dec 2026, 8pm UK. COWBOY or OUTER SPACE: most votes wins (TikTok + YouTube together). A tie goes to the first vote.
 
 | Video | Cover |
@@ -49,6 +49,17 @@ The cover is the riddle, not the ending, so it gives nothing away.
   ```
   Your question made it into episode 6 👀 Go see what the guards said
   ```
+- **Everyone else who commented a question on episode 5** (one reply each, vary the wording so they don't look copy-pasted):
+  ```
+  Kole got in first this time 👀 Episode 6 is up, see what the guards said
+  ```
+  ```
+  So close, first comment took it 🗝️ Episode 6 is live, and there's a new vote
+  ```
+  ```
+  The guards heard Kole's question first 👀 Episode 6 is up, your vote counts on the next one
+  ```
+  Don't say whether their question would have worked.
 
 ---
 

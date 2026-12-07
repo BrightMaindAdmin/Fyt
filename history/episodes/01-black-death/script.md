@@ -1,6 +1,6 @@
-# The Black Death POV: The Market. Script draft 2 (7 Dec 2026)
+# The Black Death POV: The Market. Script draft 3 (7 Dec 2026)
 
-Draft 2 refocus (user): everyday life at the market *because of the plague*. Wages, price law and debt are cut.
+Draft 3 adds Funerals and the empty houses (user's picks). Draft 2 refocus (user): everyday life at the market *because of the plague*. Wages, price law and debt are cut.
 Second person. `[S#]` = SOURCES.md; ⚑ = not yet locked. *Italics* = visual pointers for the shot list.
 
 ---
@@ -89,7 +89,21 @@ A London clerk named Robert of Avesbury counted what went into the one at Smithf
 
 Two hundred a day, through streets like yours.
 
-## 7. In rows
+## 7. Funerals
+
+Think about what a funeral used to be. A priest, candles, a bell, neighbours walking behind the body to the churchyard. [S21 ⚑]
+
+Now there isn't time, and there aren't enough priests. In London, people died without the last rites and were buried without prayers. [S22 ⚑]
+
+Thirty miles away in Rochester, a monk named William Dene wrote that nobody could be found to carry the dead. So mothers and fathers carried their own children to the churchyard and put them in the common grave themselves. He wrote that the graves stank so badly you could barely walk past a churchyard. [S23 ⚑]
+
+*A churchyard on the way to the market; people crossing the street to avoid it.*
+
+In Somerset, the bishop told his people that if they were dying and couldn't find a priest, they could confess to each other. Even to a woman. [S24] For the Church to say that, things had to be very bad.
+
+And every morning, your customers walk past those churchyards on their way to your stall.
+
+## 8. In rows
 
 Here's the part most people get wrong. You picture bodies flung into a pit.
 
@@ -101,7 +115,7 @@ In 2011, scientists took DNA from the teeth of the East Smithfield dead and foun
 
 Even at the worst of it, somebody in London was taking care. Somebody dug those rows. Somebody carried those carts.
 
-## 8. Who's missing
+## 9. Who's missing
 
 By spring, the gaps aren't just in the queue. They're behind the stalls.
 
@@ -113,7 +127,15 @@ And the Mayor they go to? A fishmonger called John Lovekyn. [S7] One of yours. A
 
 Some stalls never open again. Somebody's shutters stay down for a week, then a month. The children who used to run errands around the market are suddenly somebody else's problem. The aldermen spend 1349 appointing guardians for children whose parents are gone. [S20 ⚑]
 
-## 9. The whips
+Then there are the houses. On every street around the market, doors that stay shut. A whole family gone, or one child left. *Doors with no smoke from the roof; a cat on a step.*
+
+You can see it in the paperwork. In English towns in 1349, property deeds suddenly start describing houses by who *used to* hold them. [S25 ⚑] Eight years later, a third of London's property was reportedly still standing empty. [S26 ⚑]
+
+And it isn't only houses. In Norwich in 1357, twenty-seven of ninety-one shops, stalls and houses in one record were still empty. [S25 ⚑] Stalls like yours. Somebody's pitch, with nobody to stand at it.
+
+Not every empty house stayed untouched. There are stories of people moving into dead neighbours' homes and helping themselves to what was left, though nobody knows how common it was. [S27 ⚑]
+
+## 10. The whips
 
 By Michaelmas, the end of September 1349, the worst has passed. Then the strangest thing you'll see all year walks into town.
 
@@ -125,7 +147,7 @@ Londoners watched. Hardly anyone joined. The movement never took hold in England
 
 People had buried their families. They had rents to pay. And on Friday, they still needed fish.
 
-## 10. After
+## 11. After
 
 By around Pentecost, the end of May 1349, the dying in London slows. [S3]
 

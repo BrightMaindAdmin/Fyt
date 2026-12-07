@@ -13,7 +13,7 @@ import {Bubbles, Choice, Cue, Flash, GOLD, Hero, Hud, HudState, Line, Sounds, ba
 import {Bricks} from './rooms';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {Track} from './Ep04';
-import {Door, Guard, Iris, Wall, irisR} from './Ep05';
+import {C, Door, Guard, Iris, SceneC, Wall, cuesC, irisR} from './Ep05';
 
 // =====================================================================================================
 // timeline. Scene Q: the guards' room (local q). Scene P: the pit + game over (local p).
@@ -22,7 +22,10 @@ import {Door, Guard, Iris, Wall, irisR} from './Ep05';
 const CAP = {doors: 0, guards: 30, one: 62};
 const Q = {card: 105, ask: 157, yes: 205, no: 233, still: 261, pick: 287, picked: 327, run: 333, door: 337, inDoor: 355, iris: 357, len: 371};
 const P = {land: 12, hang: 14, fall: 36, label: 44, over: 80, run: 132, pick: 166, choice: 176, len: 300};
-export const CQ06_FRAMES = Q.len + P.len;
+// opening (Stefan, 7 Dec; the rule from now on): replay the end of the last episode so viewers meet the riddle fresh.
+// Episode 5's guard scene from frame OPEN_FROM (iris already open), cut just before its vote card, then the comment card.
+const OPEN_FROM = 12, OPEN = C.think + 2 - OPEN_FROM, Q0 = Q.card - 4;
+export const CQ06_FRAMES = OPEN + Q.len - Q0 + P.len;
 
 const GL = 470, GR = 840, DOOR_L = 580, DOOR_R = 960, HERO_X = 200;
 // the random pick: the arrow hops between the doors, slowing down, and stops on the left door
@@ -31,6 +34,7 @@ const pickDoor = (q: number) => { let k = -1; HOPS.forEach((h, i) => { if (q >= 
 
 const heroLines: Line[] = [{at: Q.ask, text: 'Can you open your doors?', x: HERO_X, bx: 430, y: 690, size: 62, until: Q.yes - 2}];
 const guardLines: Line[] = [
+  {at: 0, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58, until: Q.card + 24}, // carried over from the replayed opening
   {at: Q.yes, text: 'Yes.', x: GL, y: 690, size: 76, until: Q.no - 2},
   {at: Q.no, text: 'No.', x: GR, right: 1040, y: 690, size: 76, until: Q.still + 4},
 ];
@@ -157,7 +161,6 @@ const SceneQ: React.FC<{q: number; f: number}> = ({q, f}) => {
       </svg>
       <Bubbles f={q} lines={heroLines} />
       <Bubbles f={q} lines={guardLines} />
-      <RiddleCap q={q} />
       <CommentCard q={q} text="Ask them to open there door" />
       <Iris r={irisR(q, Q.iris, null)} cx={DOOR_L} cy={GROUND - 240} />
     </AbsoluteFill>
@@ -238,8 +241,9 @@ const cuesP = (at: number): Cue[] => [
 // the episode
 // =====================================================================================================
 export const CQ06Question: React.FC = () => {
-  const m = useCurrentFrame();
+  const f = useCurrentFrame();
   const ready = useFont();
+  const m = f - OPEN + Q0; // frame on the original question-scene timeline
   const p = m - Q.len;
   const pit = m >= Q.len;
   const hud: HudState = {
@@ -247,15 +251,20 @@ export const CQ06Question: React.FC = () => {
     danger: (m >= Q.still && m < Q.run) || (pit && p >= P.fall && p < P.over) ? 1 : 0,
     chapter: pit && p >= P.over ? 'GAME OVER' : 'CHAPTER 6 · THE QUESTION',
   };
+  const sh = OPEN - Q0; // shift from the question timeline to episode frames
+  const cues: Cue[] = [
+    ...cuesC(-OPEN_FROM).filter((c) => c[0] >= 0 && c[0] < OPEN),
+    ...cuesQ(sh).filter((c) => c[0] >= OPEN), ...cuesP(Q.len + sh),
+  ];
   return (
     <AbsoluteFill style={{background: NAVY}}>
-      {pit ? <ScenePit p={p} f={m} /> : <SceneQ q={m} f={m} />}
-      {ready && (!pit || p < P.over + 10) ? <div style={{opacity: pit ? 1 - progress(p, P.over, 10) : 1}}><Hud f={m} s={hud} /></div> : null}
-      {ready && pit && p >= P.run ? <div style={{opacity: progress(p, P.run, 8)}}><Hud f={m} s={{hp: 100 * ease(progress(p, P.run + 6, 18)), coins: 0, weapon: 0, armour: 0, level: 1, run: 2, chapter: 'NEW ADVENTURE'}} /></div> : null}
-      <Sounds cues={[...cuesQ(0), ...cuesP(Q.len)]} />
-      <Track src="cyoa/wizard.wav" from={0} to={Q.picked + 6} vol={0.4} />
-      <Track src="cyoa/danger.wav" from={Q.picked} to={Q.len + P.over} vol={0.25} />
-      <Track src="cyoa/wizard.wav" from={Q.len + P.over - 4} to={CQ06_FRAMES} vol={0.55} />
+      {f < OPEN ? <SceneC g={f + OPEN_FROM} f={f + OPEN_FROM} /> : pit ? <ScenePit p={p} f={f} /> : <SceneQ q={m} f={f} />}
+      {ready && (!pit || p < P.over + 10) ? <div style={{opacity: pit ? 1 - progress(p, P.over, 10) : 1}}><Hud f={f} s={hud} /></div> : null}
+      {ready && pit && p >= P.run ? <div style={{opacity: progress(p, P.run, 8)}}><Hud f={f} s={{hp: 100 * ease(progress(p, P.run + 6, 18)), coins: 0, weapon: 0, armour: 0, level: 1, run: 2, chapter: 'NEW ADVENTURE'}} /></div> : null}
+      <Sounds cues={cues} />
+      <Track src="cyoa/wizard.wav" from={0} to={Q.picked + 6 + sh} vol={0.4} />
+      <Track src="cyoa/danger.wav" from={Q.picked + sh} to={Q.len + P.over + sh} vol={0.25} />
+      <Track src="cyoa/wizard.wav" from={Q.len + P.over - 4 + sh} to={CQ06_FRAMES} vol={0.55} />
     </AbsoluteFill>
   );
 };

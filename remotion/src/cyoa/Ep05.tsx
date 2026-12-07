@@ -24,7 +24,7 @@ const A = {walk0: 2, keyGrab: 8, keySlot: 18, amOut: 20, amLand: 32, walk1: 34, 
 const B = {in: 0, roar: 12, s1: 34, h1: 58, s2: 72, lie: 80, up: 92, stand: 104, h2: 116, s3: 126, jump: 120, land: 140,
   big: 154, ko: 158, thud: 176, elix: 178, elixLand: 190, card: 188, elixFly: 218, elixSlot: 228, keyLand: 242,
   walk3: 230, chest: 254, lid: 255, swordUp: 260, swordCard: 264, swordFly: 284, ignite: 294, walk4: 310, door2: 318, walkIn: 322, iris: 328, len: 340};
-const C = {walk: 0, halt: 8, l1: 16, l2: 82, l3: 144, think: 170, vote: 176, len: 290};
+export const C = {walk: 0, halt: 8, l1: 16, l2: 82, l3: 144, think: 170, vote: 176, len: 290};
 const SB = A.len, SC = A.len + B.len;
 export const CQ05_MAIN_FRAMES = SC + C.len;
 const COLD = {len: 30, rew: 16}; // cold open: 34 frames of the big hit, then a 16-frame rewind
@@ -491,7 +491,7 @@ const guardLines: Line[] = [
   {at: C.l3, text: 'Ask us ONE question.', x: GL, bx: 470, y: 690, size: 58},
 ];
 const heroC: [number, number][] = [[0, 60], [10, 200]];
-const SceneC: React.FC<{g: number; f: number}> = ({g, f}) => {
+export const SceneC: React.FC<{g: number; f: number}> = ({g, f}) => {
   const hx = track(g, heroC);
   const speaking = (x: number) => { const l = [...guardLines].reverse().find((k) => g >= k.at); return l && l.x === x && (l.until === undefined || g < l.until) ? typing(g, guardLines) > 0 ? 1 : 0.3 : 0; };
   const lower = progress(g, C.halt, 8);
@@ -533,7 +533,7 @@ const OpenVote: React.FC<{f: number; at: number}> = ({f, at}) => {
     </div>
   );
 };
-const cuesC = (at: number): Cue[] => [
+export const cuesC = (at: number): Cue[] => [
   [at, TT('whoosh'), 0.3], [at + C.halt, SFX('clank'), 0.8], [at + C.halt + 2, SFX('huh'), 0.5],
   ...babble(guardLines.map((l) => ({...l, at: l.at + at})), 'wblip', 0.7),
   [at + C.l1 + 30, SFX('sting'), 0.4], [at + C.think, SFX('hmm'), 0.6],

@@ -96,3 +96,7 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Wrong-answer consequence is set per riddle by its context (Stefan). Before posting each riddle, log here: accepted answer(s), right outcome, wrong outcome.
 - Track comments per 100 views next to 2 s retention.
 - Ep6 still ends on the theme vote (COWBOY or OUTER SPACE). The first riddle opens ep7, set in the winning theme (RIDDLES.md settings are dungeon-flavoured: re-skin to the theme).
+
+## Episode structure (Stefan, 7 Dec: the rule from now on)
+- Open by replaying the end of the last episode, so viewers meet the riddle fresh as it was presented.
+- The top comment answers it ("THE COMMENTS CHOSE:"), the episode plays out, then it ends on a new riddle, or sometimes a death and a theme choice.

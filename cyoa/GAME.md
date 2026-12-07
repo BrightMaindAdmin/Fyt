@@ -106,3 +106,5 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Ep6 test: opening replays ep5's riddle scene (the new structure rule). 24.9 s. Vote COWBOY or OUTER SPACE, closes Tue 8 Dec 8pm.
 - Pace rule (Stefan, 7 Dec): anything without speech or important text moves fast (pauses, picks, walks, falls). Ep6 tightened to ~23 s.
 - Death screen (Stefan, 7 Dec): RUN #N / GAME OVER, then the run's final score (level, chapter, gold, items he died with, killed by). Component: remotion/src/cyoa/Scoreboard.tsx.
+- Ep6 result (Stefan, 9 Dec): TikTok 2 s retention 37% (worst so far; ep1-5: 43, 43, 58, 54, 59). YouTube "slightly better". Opening = replay of ep5's riddle (talking + typewriter text from frame 4).
+  Pattern so far: action-first openings (ep3 dragon fight 58%, ep5 troll-smash cold open 59%) beat read-first openings (ep1/2 43%, ep6 37%). Small samples.

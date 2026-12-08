@@ -13,7 +13,7 @@ import {GROUND, OL, rnd} from './Doors2D';
 import {Bubbles, Cue, Flash, GOLD, Hero, gunTip, Hud, HudState, LASER, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {ItemCard, Track} from './Ep04';
-import {AlienKing, Art7Defs, BigAlien, Belly, BlasterProp, Boom, CONSOLE_X, EVIL, Fleet, Grunt, HULL, KingRoom, LAIR_X, LaserBolt, Planet, SLIME, Ship, ShipInterior} from './Ep07Art';
+import {AlienKing, Art7Defs, BigAlien, Belly, BlasterProp, Boom, CONSOLE_X, EVIL, Fleet, Grunt, HULL, KingRoom, LAIR_X, LaserBolt, Planet, SLIME, Cloud, Ship, ShipInterior} from './Ep07Art';
 
 // =====================================================================================================
 // timeline (episode frame m)
@@ -188,7 +188,9 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
             <clipPath id="a7maw"><path d={maw} transform={`translate(${mouthX} ${mouthY + dropY})`} /><rect x={mouthX - 4000} y={0} width={4000 + 6} height={1920} /></clipPath>
             <g clipPath="url(#a7maw)"><g transform={`rotate(${prot} ${pfx} ${pfy})`}><Hero f={f * 3} x={pfx} y={pfy} scale={psc} look={1} emo="shock" walk armF={-170 + 30 * Math.sin(f)} sweat /></g></g>
           </g> : null}
-          {tongueOn ? (() => { const tx = lerp(mouthX + 20, tongueTo[0], tongueReach), ty = lerp(mouthY, tongueTo[1], tongueReach), d = `M${mouthX + 20} ${mouthY} Q${(mouthX + tx) / 2} ${Math.min(mouthY, ty) - 60} ${tx} ${ty}`;
+          {tongueOn ? (() => { const rx0 = mouthX + 150, ry0 = mouthY + 14 + dropY, lx0 = mouthX + 10, ly0 = mouthY + dropY; // root on the tongue bed, out between the lips
+            const tx = lerp(lx0, tongueTo[0], tongueReach), ty = lerp(ly0, tongueTo[1], tongueReach);
+            const d = `M${rx0} ${ry0} C${mouthX + 60} ${ry0} ${lx0 + 10} ${ly0} ${lx0 - 10} ${ly0} S${(lx0 + tx) / 2} ${Math.min(ly0, ty) - 50} ${tx} ${ty}`;
             return <g><path d={d} stroke={NAVY} strokeWidth={40} strokeLinecap="round" fill="none" /><path d={d} stroke="#E0457A" strokeWidth={30} strokeLinecap="round" fill="none" />
               <path d={d} stroke="#FF8AB0" strokeWidth={8} strokeLinecap="round" fill="none" transform="translate(0 -6)" />
               {tongueReach >= 1 && pu < 0.8 ? <ellipse cx={tx} cy={ty} rx={50} ry={24} fill="#E0457A" stroke={NAVY} strokeWidth={6} transform={`rotate(${prot} ${tx} ${ty})`} /> : null}</g>; })() : null}
@@ -265,8 +267,14 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
     const speed = (n: number, o: number) => [...Array(n)].map((_, k) => { const y = ((m * 90 + k * 260) % 2400) - 300; return <path key={k} d={`M${1180 - ((k * 137) % 1300)} ${y} l-260 -150`} stroke="#FFFFFF" strokeWidth={5} opacity={o} strokeLinecap="round" />; });
     // clouds rushing past (screen space), densest at the cut A→C
     const cloud = 1 - Math.abs(m - cA - DB / 2) / (DB / 2 + 4);
-    const clouds = cloud > 0 ? [...Array(14)].map((_, i) => { const a = rnd(i, 91) * Math.PI * 2, d = ((m * 0.09 + rnd(i, 92)) % 1); const r = 120 + d * 900;
-      return <ellipse key={i} cx={540 + Math.cos(a) * d * 900} cy={900 + Math.sin(a) * d * 1300} rx={r} ry={r * 0.55} fill="#FFFFFF" opacity={Math.min(0.95, cloud * 1.6) * (0.5 + 0.5 * (1 - d))} />; }) : null;
+    // fluffy clouds rushing past the camera: far ones behind the ship, near ones in front; each pops in small and grows out of frame
+    const cloudLayer = (front: boolean) => cloud > 0 ? <g>
+      {!front ? <rect width={1080} height={1920} fill="#E4DEF4" opacity={clamp01(cloud * 1.5 - 0.7)} /> : null}
+      {[...Array(18)].map((_, i) => { const a = rnd(i, 91) * Math.PI * 2, d = ((m * 0.06 + rnd(i, 92)) % 1);
+        if ((d > 0.55) !== front || rnd(i, 93) > cloud * 1.3) return null;
+        return {d, el: <Cloud key={i} x={540 + Math.cos(a) * (0.15 + d) * 760} y={940 + Math.sin(a) * (0.15 + d) * 1100} s={0.5 + d * d * 3.2} seed={i * 7} o={clamp01(d * 8)} />}; })
+        .filter((c): c is {d: number; el: React.ReactElement} => !!c).sort((p, q) => p.d - q.d).map((c) => c.el)}
+    </g> : null;
     if (m < cA + DB / 2) {
       // A: in the fleet view, the camera locks on the ship and dives with it at the planet
       const u = progress(m, T.dive, DA + DB / 2), e = ease(clamp01(u * 1.1));
@@ -279,8 +287,9 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
             <g transform={`translate(${C[0]} ${C[1]}) scale(${z}) translate(${-W[0]} ${-W[1]})`}><Fleet f={f} t={240 + m - T.dive} beamAt={0} hero={false} /></g>
             <circle cx={C[0]} cy={C[1]} r={260 + 160 * heat} fill="url(#a7gO)" opacity={0.6 * heat} />
             {speed(10, 0.12 + 0.25 * heat)}
+            {cloudLayer(false)}
             <g transform={`translate(${C[0]} ${C[1]}) rotate(${lerp(10, 62, e)}) scale(${lerp(0.75, 1.15, e)})`}>{craft(heat)}</g>
-            {clouds}
+            {cloudLayer(true)}
           </svg>
         </AbsoluteFill>
       );
@@ -305,7 +314,7 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
             {dust > 0 && dust < 0.6 ? [...Array(10)].map((_, i) => { const a = -Math.PI * rnd(i, 7); return <circle key={`r${i}`} cx={160 + Math.cos(a) * 300 * easeOut(dust)} cy={GROUND - 20 + Math.sin(a) * 260 * easeOut(dust) + 400 * dust * dust} r={10 + rnd(i, 8) * 10} fill="#6A3A6E" stroke={NAVY} strokeWidth={4} />; }) : null}
           </g>
           {!landed ? speed(8, 0.25 * (1 - u)) : null}
-          {clouds}
+          {cloudLayer(false)}{cloudLayer(true)}
         </svg>
       </AbsoluteFill>
     );

@@ -21,6 +21,8 @@ const LG: React.FC<{id: string; stops: [number, string][]; x2?: number; y2?: num
 export const Art7Defs: React.FC = () => (
   <defs>
     <filter id="a7soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+    <radialGradient id="a7puff" cx="0.4" cy="0.3" r="0.75"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.55" stopColor="#F6F3FC" /><stop offset="1" stopColor="#CFC6E4" /></radialGradient>
+    <radialGradient id="a7puffD" cx="0.5" cy="0.3" r="0.7"><stop offset="0" stopColor="#D9D1EC" /><stop offset="1" stopColor="#A89CC8" /></radialGradient>
     <RG id="a7gC" c={LASER} /><RG id="a7gR" c="#FF4A4A" /><RG id="a7gO" c="#FF9A2A" c0="#FFF6B0" /><RG id="a7gP" c={EVIL} />
     <RG id="a7gG" c="#9BFF5A" /><RG id="a7gY" c="#FFD84A" c0="#FFFFFF" /><RG id="a7smoke" c="#4A4660" c0="#6A6680" o0={0.9} />
     <RG id="a7neb1" c="#6A2AB8" c0="#9A5AE8" o0={0.5} /><RG id="a7neb2" c="#1E8A9A" c0="#3FC8C8" o0={0.4} /><RG id="a7neb3" c="#B83A8A" c0="#E86AB0" o0={0.4} />
@@ -1147,3 +1149,20 @@ export const Planet: React.FC<{f: number; cam: number; door: number; showShip?: 
     </g>
   </g>
 );
+
+// a fluffy cumulus: a dark underside, a cluster of shaded puffs with a bumpy top, and soft highlights. Origin at its base centre.
+export const Cloud: React.FC<{x: number; y: number; s: number; seed?: number; o?: number}> = ({x, y, s, seed = 0, o = 1}) => {
+  const n = 7;
+  const puffs = [...Array(n)].map((_, i) => { const t = i / (n - 1), px = (t - 0.5) * 300 + (rnd(i, seed + 40) - 0.5) * 30;
+    const r = 52 + 70 * Math.sin(Math.PI * t) + rnd(i, seed + 41) * 24; return [px, -r * 0.55 - 10 * Math.sin(Math.PI * t), r] as const; });
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      <ellipse cx={0} cy={6} rx={200} ry={46} fill="url(#a7puffD)" />
+      {puffs.map(([px, py, r], i) => <circle key={`d${i}`} cx={px + 8} cy={py + 12} r={r} fill="url(#a7puffD)" />)}
+      {puffs.map(([px, py, r], i) => <circle key={i} cx={px} cy={py} r={r} fill="url(#a7puff)" />)}
+      {[...Array(4)].map((_, i) => { const t = (i + 0.5) / 4, px = (t - 0.5) * 220; return <circle key={`m${i}`} cx={px} cy={-40 - 60 * Math.sin(Math.PI * t)} r={46 + 20 * Math.sin(Math.PI * t)} fill="url(#a7puff)" />; })}
+      <ellipse cx={0} cy={-6} rx={190} ry={26} fill="#B9AED6" opacity={0.55} />
+      {puffs.filter((_, i) => i % 2 === 1).map(([px, py, r], i) => <ellipse key={`h${i}`} cx={px - r * 0.3} cy={py - r * 0.4} rx={r * 0.35} ry={r * 0.22} fill="#FFFFFF" opacity={0.9} />)}
+    </g>
+  );
+};

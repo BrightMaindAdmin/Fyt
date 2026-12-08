@@ -7,7 +7,7 @@
 // Opening rule v2 (Stefan, 8 Dec): 1.5 s action flash + rewind, then the last vote, then the episode.
 // Pace rule: fast whenever nothing is said or read.
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {NAVY, RED, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
 import {Bubbles, Cue, Flash, GOLD, Hero, Hud, HudState, LASER, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
@@ -97,13 +97,17 @@ const EndAsk: React.FC<{q: number}> = ({q}) => q < Q.card ? null : (
     <span style={{...txt(40, '#FFFFFF', 7), transform: `scale(${pop(q, Q.card + 8, 8)})`}}>+ what should happen next</span>
   </div>
 );
-const Credit: React.FC<{f: number; at: number; until: number; text: string}> = ({f, at, until, text}) => {
+// a viewer's idea, credited on screen: pill + their comment (name half-blurred by vote_card.py)
+const Credit: React.FC<{f: number; at: number; until: number; text: string; img?: string; w?: number; top?: number}> = ({f, at, until, text, img, w = 640, top = 1260}) => {
   if (f < at || f > until + 8) return null;
   return (
-    <div style={{position: 'absolute', top: 1260, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(f, until, 8)}}>
-      <div style={{transform: `scale(${pop(f, at, 8)}) rotate(-2deg)`, background: PURPLE, border: '6px solid #fff', borderRadius: 24, padding: '8px 26px', boxShadow: `0 8px 0 ${NAVY}`}}>
+    <div style={{position: 'absolute', top, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0, opacity: 1 - progress(f, until, 8)}}>
+      <div style={{transform: `scale(${pop(f, at, 8)}) rotate(-2deg)`, background: PURPLE, border: '6px solid #fff', borderRadius: 24, padding: '8px 26px', boxShadow: `0 8px 0 ${NAVY}`, zIndex: 2}}>
         <span style={txt(40, '#FFFFFF', 7)}>💡 {text}</span>
       </div>
+      {img ? <div style={{marginTop: -6, transform: `scale(${pop(f, at + 4, 8)}) rotate(1.5deg)`, border: `6px solid ${PURPLE}`, borderRadius: 22, overflow: 'hidden', boxShadow: `0 10px 0 ${NAVY}`, background: '#fff'}}>
+        <Img src={staticFile(img)} style={{width: w, display: 'block'}} />
+      </div> : null}
     </div>
   );
 };
@@ -339,8 +343,9 @@ export const CQ07Space: React.FC = () => {
       {ready ? <>
         <Quest f={m} at={T.quest} text="GET TO THE BRIDGE" done={T.done} until={T.dive - 4} />
         <Quest f={m} at={T.planet + 4} text="REACH THE KING'S LAIR" done={T.planet + Q.door} until={T.planet + Q.screen + 4} />
-        <Credit f={m} at={T.alien} until={T.swallow + 4} text="IDEA FROM THE COMMENTS" />
-        <Credit f={m} at={T.planet + 10} until={T.planet + 50} text="TRIPODS: IDEA FROM THE COMMENTS" />
+        <Credit f={m} at={T.kLine} until={T.kEnd - 6} text="THE ALIEN KING: YOUR IDEA" img="cyoa/votes/ep6_idea_explorer.png" w={560} top={1270} />
+        <Credit f={m} at={T.alien} until={T.swallow + 4} text="IDEA FROM THE COMMENTS" img="cyoa/votes/ep6_idea_zom.png" w={760} />
+        <Credit f={m} at={T.planet + 10} until={T.planet + 56} text="TRIPODS: YOUR IDEA" img="cyoa/votes/ep6_idea_eggman.png" w={640} />
       </> : null}
       <Sounds cues={cues()} />
       <Track src="cyoa/danger.wav" from={0} to={T.planet + Q.door} vol={0.28} />

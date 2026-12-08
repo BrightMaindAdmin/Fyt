@@ -95,7 +95,7 @@ export const Root: React.FC = () => (
   <Composition id="cq07-art" component={Ep07ArtTest} durationInFrames={400} fps={30} width={1080} height={1920} />
   <Composition id="cq07-space" component={() => <>
     <Sequence durationInFrames={CQ07_COLD_FRAMES}><CQ07Cold /></Sequence>
-    <Sequence from={CQ07_COLD_FRAMES}><WithYouChose cold choice="outer space" col="#6A3FB8" options={[['cowboy', '#D9822B'], ['outer space', '#6A3FB8']]} ep={CQ07Space} chapter="CHAPTER 1 · OUTER SPACE" hud={{run: 2, level: 1, coins: 0}} /></Sequence>
+    <Sequence from={CQ07_COLD_FRAMES}><WithYouChose cold choice="outer space" col="#6A3FB8" options={[['cowboy', '#D9822B'], ['outer space', '#6A3FB8']]} comments={[{img: 'cyoa/votes/ep6_explorer.png', vote: 'outer space'}, {img: 'cyoa/votes/ep6_zom.png', vote: 'outer space'}, {img: 'cyoa/votes/ep6_ahsan.png', vote: 'outer space'}]} ep={CQ07Space} chapter="CHAPTER 1 · OUTER SPACE" hud={{run: 2, level: 1, coins: 0}} /></Sequence>
   </>} durationInFrames={CQ07_COLD_FRAMES + CQ07_MAIN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-accept" component={() => <WithYouChose cold choice="accept" col="#3FBF55" options={EP3_OPTIONS} comments={EP3_VOTES} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq04-accept-winners" component={() => <WithYouChose cold choice="accept" col="#3FBF55" options={EP3_OPTIONS} comments={EP3_WINNERS} ep={CQ04Accept} chapter="CHAPTER 4 · THE GIFTS" />} durationInFrames={CQ04_ACCEPT_FRAMES} fps={30} width={1080} height={1920} />

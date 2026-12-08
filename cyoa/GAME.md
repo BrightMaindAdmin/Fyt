@@ -129,3 +129,4 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - End card: "COMMENT THE CODE ⬇ + what should happen next". Viewer ideas used: swallowing alien, tripods (own design), king set up.
 - Ground battle: he takes 4 hits of -10 (Stefan, 8 Dec), so he reaches the lair door on **60 HP**. A wrong answer's damage comes off 60.
 - King's line: "You will bow before me!" (Stefan).
+- Ep7 answer rule: the most-liked comment with a code by Wed 9 Dec 8pm UK is what he types (both platforms; ties go to the first). Wrong-code damage decided when building Ep8.

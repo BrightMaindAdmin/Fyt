@@ -18,6 +18,14 @@ export type HeroProps = {
   blaster?: number; // 0..1: holds a laser blaster (points along aim degrees, 0 = right)
   aim?: number;
 };
+// where the held blaster's muzzle is in world space (mirrors Hero's arm + blaster transforms), for firing bolts from it
+export const gunTip = (f: number, x: number, armF: number, aim = 0, walk = false, y = GROUND, scale = 1): [number, number] => {
+  const bob = walk ? -Math.abs(Math.sin(f * 0.62)) * 10 : Math.sin(f / 7) * 2;
+  const r = (d: number) => (d * Math.PI) / 180, A = r(armF), B = r(aim);
+  const hx = 52 - 96 * Math.sin(A), hy = -200 + bob + 96 * Math.cos(A); // hand
+  const mx = hx + 88 * Math.cos(B) + 5 * Math.sin(B), my = hy + 88 * Math.sin(B) - 5 * Math.cos(B); // muzzle (80,-5) + a little past the tip
+  return [x + scale * mx, y + scale * my];
+};
 export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0, blaster = 0, aim = 0}) => {
   const ph = f * (tiptoe ? 0.3 : 0.62);
   const swing = walk ? Math.sin(ph) * (tiptoe ? 16 : 28) : 0;

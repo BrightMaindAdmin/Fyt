@@ -10,7 +10,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {NAVY, RED, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {GROUND, OL, rnd} from './Doors2D';
-import {Bubbles, Cue, Flash, GOLD, Hero, Hud, HudState, LASER, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
+import {Bubbles, Cue, Flash, GOLD, Hero, gunTip, Hud, HudState, LASER, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {ItemCard, Track} from './Ep04';
 import {AlienKing, Art7Defs, BigAlien, Belly, BlasterProp, Boom, CONSOLE_X, EVIL, Fleet, Grunt, HULL, KingRoom, LAIR_X, LaserBolt, Planet, SLIME, Ship, ShipInterior} from './Ep07Art';
@@ -193,7 +193,7 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
           {!grabbed ? <BlasterProp x={800} y={GROUND - 60 + Math.sin(f / 5) * 6} r={-12} s={1.1} /> : null}
           <Hero f={f} x={bx} y={m < T.land ? GROUND - 600 * (1 - ease(progress(m, T.belly, 6))) : GROUND} look={1} emo={m < T.glow ? 'shock' : m < T.aim ? 'wow' : 'determined'}
             walk={moving(m, [[T.grab - 8, 360], [T.grab, 640]])} blaster={grabbed ? 1 : 0} aim={m >= T.aim ? -30 : 0} armF={m >= T.aim ? -110 : grabbed ? -40 : undefined} sweat={m < T.glow} />
-          {[T.s1, T.s2, T.s3].map((s, i) => <LaserBolt key={i} from={[740, GROUND - 330]} to={[1100, GROUND - 560 - i * 60]} u={(m - s) / 6} w={16} />)}
+          {[T.s1, T.s2, T.s3].map((s, i) => { const g = gunTip(s, bx, -110, -30); return <LaserBolt key={i} from={g} to={[g[0] + 420, g[1] - 242 - i * 50]} u={(m - s) / 6} w={16} />; })}
         </svg>
         <ItemCard f={m} at={T.card} until={T.cardEnd} icon="blaster" title="LASER BLASTER" sub="Zaps anything in its way" col={LASER} x={540} y={1300} w={760} />
         <Flash f={m} at={T.s3 + 2} col="#FFFFFF" max={0.5} />
@@ -273,10 +273,11 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
           }))}
           {/* his shots */}
           {SHOTS.map((sq, k) => {
+            const kb = HIT_AT.reduce((a, h) => a + 22 * pulse(sq, h, 10), 0), from = gunTip(T.planet + sq, heroX(sq) - kb, -95, 0, moving(sq, heroPlanet));
             const tgt = GRUNTS.filter((g) => alive(g, sq + 4) || g.die - sq === 4).sort((a, b) => a.x - b.x)[0];
             const kill = tgt && tgt.die - sq === 4;
             const to: [number, number] = tgt ? [tgt.x + (kill ? 0 : 60), tgt.base - (kill ? 150 : 330)] : [heroX(sq) + 900, GROUND - 400];
-            return <LaserBolt key={`h${k}`} from={[heroX(sq) + 96, GROUND - 236]} to={to} u={(q - sq) / 5} w={13} />;
+            return <LaserBolt key={`h${k}`} from={from} to={to} u={(q - sq) / 5} w={13} />;
           })}
           {HITS.map(([g, at], k) => <LaserBolt key={`hit${k}`} from={[g.x - 150, g.base - 113]} to={[heroX(at + 5) + 10, GROUND - 210]} u={(q - at) / 6} col={EVIL} w={12} />)}
           <Hero f={f} x={hx - knock} look={q >= Q.door ? 0.4 : 1} emo={hurt > 0 ? 'shock' : q < Q.door ? 'determined' : q < Q.p4 ? 'wow' : 'think'} walk={moving(q, heroPlanet)} blaster={1} sweat={hurt > 0}

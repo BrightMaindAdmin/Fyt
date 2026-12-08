@@ -1,0 +1,40 @@
+# Comment Quest ep 8: THE LAIR (resume point)
+
+Story (Stefan, 8 Dec 2026). He goes in on 60 HP. Every comment got the code right (19), so he takes no damage.
+1. Opening: immediate action (he punches in 19 and the door blasts open), with a hook voiceover for new viewers.
+   The comments that answered show as small side cards; the action stays big.
+2. Inside, an alien steps out who wants to help overthrow the king (viewer idea: credit it).
+3. A heavily locked door with the sign "THE KING'S MUSEUM". They break in and steal the king's high-tech full-body armour
+   (fills the ARMOUR slot) and a lot of gold (coins).
+4. The hero and the ally fight lots of different aliens, some in mech suits, all the way to the king's lair.
+5. Two guns in two separate glass cases: open one and the other is vaporised (viewer idea: credit it). End on the choice.
+
+New from ep 8: character voices (ElevenLabs) plus speech bubbles, and a hook voiceover at the start of every episode.
+Art rule (Stefan, 8 Dec, permanent): every object is built from many shapes. The more detail the better.
+
+## Locked lines (Stefan's picks from Claude's drafts)
+- VO (narrator, over the door blast): "STOP! Our hero needs your help. One wrong move and he dies."
+- HERO (door opens): "Nineteen. Easy."
+- HERO (aims at the alien): "Don't move!"
+- ALLY (hands up): "Easy, human! I want the king gone too... and I know where he keeps his treasure."
+- ALLY (at the museum door): "Nobody's ever got in."
+- HERO: "Watch me."
+- HERO (armour): "Now THAT is armour."
+- HERO/ALLY (gold): "And we're taking that."
+- ALLY (first wave): "Here they come!"
+- HERO (mechs): "They have MECHS?!"
+- Glass-case sign: "CHOOSE ONE. LOSE THE OTHER."
+- ALLY: "Careful. Open one, and the other gets vaporised."
+- HERO: (none picked for "Which one?"; leave silent or decide in the build)
+- END VO: "Choose wisely. His life depends on it." On screen: "COMMENT A OR B ⬇ + what should happen next"
+
+## Guns (Claude's proposal 1, picked)
+- A: FREEZE RAY (ice blue: freezes enemies solid)
+- B: LIGHTNING GUN (electric yellow: lightning chains through crowds)
+
+## Voices
+Samples in `voices/` (eleven_v3): narrator (oliver / adam / wfstrong), hero (liam / ewan / charlie), ally (callum / harry / callum alien-pitched).
+Waiting on Stefan's picks.
+
+## Still needed from Stefan
+Screenshots: two or three "19" comments, the ally-alien idea, and the glass-cases idea.

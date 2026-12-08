@@ -15,8 +15,10 @@ export type HeroProps = {
   f: number; x: number; y?: number; walk?: boolean; tiptoe?: boolean; look?: number; emo?: Emo; mouth?: number;
   armF?: number; swordRot?: number; sword?: number; armour?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
   fire?: number; // 0..1: the blade turns into the fire sword (orange blade + flickering flames)
+  blaster?: number; // 0..1: holds a laser blaster (points along aim degrees, 0 = right)
+  aim?: number;
 };
-export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0}) => {
+export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0, blaster = 0, aim = 0}) => {
   const ph = f * (tiptoe ? 0.3 : 0.62);
   const swing = walk ? Math.sin(ph) * (tiptoe ? 16 : 28) : 0;
   const bob = (walk ? -Math.abs(Math.sin(ph)) * (tiptoe ? 6 : 10) : Math.sin(f / 7) * 2) - jump - (tiptoe ? 6 : 0);
@@ -49,6 +51,15 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
           {fire > 0.5 ? <FireBlade f={f} len={200} base={-26} w={20} k={1.35} /> : <>
           <path d="M-11 -26 L-11 -180 L0 -204 L11 -180 L11 -26 Z" fill="#E8EEF6" {...OL} strokeWidth={5} />
           <path d="M0 -36 L0 -186" stroke="#AEB8C8" strokeWidth={4} /></>}
+        </g>
+      ) : null}
+      {held && blaster > 0 ? (
+        <g transform={`translate(0 96) rotate(${aim - rot}) scale(${pop(6 * blaster, 0, 6)})`}>
+          <rect x={44} y={-12} width={34} height={14} rx={5} fill="#9AA6C0" {...OL} strokeWidth={4} />
+          <path d="M-22 -24 h62 a12 12 0 0 1 12 12 v14 a8 8 0 0 1 -8 8 h-66 Z" fill="#E8EEF6" {...OL} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M-12 -14 h44" stroke={LASER} strokeWidth={6} strokeLinecap="round" />
+          <path d="M-14 10 h22 l-6 30 h-20 Z" fill="#5A6280" {...OL} strokeWidth={4} strokeLinejoin="round" />
+          <circle cx={80} cy={-5} r={9} fill={LASER} opacity={0.5 + 0.3 * Math.sin(f / 3)} />
         </g>
       ) : null}
       <rect x={-15} y={0} width={30} height={92} rx={15} fill={col} {...OL} />
@@ -137,12 +148,22 @@ export const FireBlade: React.FC<{f: number; len?: number; base?: number; w?: nu
 // shield: magic shield points (bar under HP, max shieldMax); gadgetIcon: what fills the GADGET slot;
 // gadgetFull: 0..1 flashes the slot red with "FULL"; run: overrides the RUN counter
 export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number;
-  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: GadgetKind; gadgetFull?: number; run?: number; weaponFire?: number};
-export type GadgetKind = 'amulet' | 'key' | 'elixir' | 'firesword';
+  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: GadgetKind; gadgetFull?: number; run?: number; weaponFire?: number; weaponIcon?: GadgetKind; weaponLabel?: string};
+export type GadgetKind = 'amulet' | 'key' | 'elixir' | 'firesword' | 'blaster';
+export const LASER = '#3FF0FF';
 export const ELIXIR = '#FF4F7B';
 export const AMULET_BLUE = '#3FA9FF';
 // gadget icons in a 24x24 box
-export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'firesword' ? (
+export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'blaster' ? (
+  <g transform="rotate(-20 12 12)">
+    <circle cx={21.4} cy={9.6} r={2.4 + 0.5 * Math.sin(f / 3)} fill={LASER} opacity={0.55} />
+    <rect x={14.5} y={8.2} width={7} height={2.8} rx={1.2} fill="#9AA6C0" stroke={NAVY} strokeWidth={1} />
+    <path d="M3 6.4 h12.6 a2.4 2.4 0 0 1 2.4 2.4 v3.4 a1.6 1.6 0 0 1 -1.6 1.6 h-13.4 Z" fill="#E8EEF6" stroke={NAVY} strokeWidth={1.2} strokeLinejoin="round" />
+    <path d="M4.6 8.2 h9" stroke={LASER} strokeWidth={1.4} strokeLinecap="round" />
+    <path d="M5 13.8 h5 l-1.2 7.2 h-4.4 Z" fill="#5A6280" stroke={NAVY} strokeWidth={1.2} strokeLinejoin="round" />
+    <circle cx={2.4} cy={9.9} r={1.6} fill="#FF4F7B" stroke={NAVY} strokeWidth={0.9} />
+  </g>
+) : kind === 'firesword' ? (
   <g transform="rotate(40 12 12)">
     {[0, 1, 2, 3].map((i) => { const u = ((f * 1.4 + i * 5) % 20) / 20, y = 15 - i * 3.2 - u * 3, side = i % 2 ? 1 : -1, w = (1 - u) * 2.2;
       return <path key={i} d={`M${12 + side * 1.6 - w} ${y} Q${12 + side * 2.2} ${y - 4.5 * (1 - u)} ${12 + side * 2.6 + w} ${y} Z`} fill={i % 2 ? '#FFD23A' : '#FF5A14'} stroke={NAVY} strokeWidth={0.5} opacity={Math.sin(Math.PI * u)} />; })}
@@ -244,9 +265,10 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                 border: v > 0 ? `4px solid ${key === 'weapon' && s.weaponFire ? (Math.sin(f / 3) > 0 ? '#FF8A2A' : '#FFD23A') : ring}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: key === 'weapon' && s.weaponFire ? `0 0 ${22 + 14 * Math.sin(f / 4) + 40 * (1 - clamp01(s.weaponFire))}px #FF7A1A` : v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8 + 20 * full}px ${ring}` : 'none',
                 transform: `scale(${sc}) translateX(${Math.sin(f * 2.4) * 6 * full}px)`}}>
-                <svg width={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && s.weaponFire) ? 80 : 58} height={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && s.weaponFire) ? 80 : 58} viewBox="0 0 24 24" style={{overflow: 'visible'}}>
+                <svg width={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} height={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} viewBox="0 0 24 24" style={{overflow: 'visible'}}>
                   {v > 0
-                    ? key === 'weapon' && s.weaponFire ? <GadgetIcon kind="firesword" f={f} />
+                    ? key === 'weapon' && s.weaponIcon ? <GadgetIcon kind={s.weaponIcon} f={f} />
+                    : key === 'weapon' && s.weaponFire ? <GadgetIcon kind="firesword" f={f} />
                     : key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
                       : <path d={filled} fill={key === 'weapon' ? (s.weaponFire ? '#FF8A2A' : '#E8EEF6') : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
                     : <path d={empty} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={2} strokeLinejoin="round" />}
@@ -257,7 +279,7 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                   <span style={{...txt(34, '#FFFFFF', 6), background: RED, border: '4px solid #fff', borderRadius: 12, padding: '4px 10px'}}>FULL</span>
                 </div>
               ) : null}
-              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: key === 'weapon' && s.weaponFire ? '#FF9A3A' : v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{key === 'weapon' && s.weaponFire ? 'FIRE SWORD' : name}</span>
+              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: key === 'weapon' && s.weaponFire ? '#FF9A3A' : v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{key === 'weapon' && s.weaponLabel ? s.weaponLabel : key === 'weapon' && s.weaponFire ? 'FIRE SWORD' : name}</span>
             </div>
           );
         })}

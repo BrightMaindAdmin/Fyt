@@ -120,3 +120,10 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - OUTER SPACE won (about 4 votes). Ep7 opens with the hero teleported into the middle of an ongoing space battle (no riddle to replay: ep6 ended on the theme vote).
 - Viewer ideas to include: an epic battle with the alien king; a tripod walker (our own design: no film designs, names or music); an alien monster that swallows him and he gets out.
 - New comment rule: viewers comment the riddle answer AND what they want to see next. The answer decides the outcome; Stefan picks some ideas to use, and they are credited on screen.
+
+## Ep7 riddle (OUTER SPACE, run #2 chapter 1) — built 8 Dec
+- Lair door puzzle (picture maths, easy because a new run starts): alien+alien+alien=30, saucer+saucer+alien=20,
+  tripod+tripod+saucer=13, saucer+alien+tripod=? → **19** (alien 10, saucer 5, tripod 4).
+- Right: the door opens (proposed: the battle with the alien king). Wrong: damage only, no death (Stefan, 8 Dec).
+- Trap answers to expect: 15 or 14 (misreading the icons) → treat as wrong.
+- End card: "COMMENT THE CODE ⬇ + what should happen next". Viewer ideas used: swallowing alien, tripods (own design), king set up.

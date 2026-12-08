@@ -13,6 +13,7 @@ const EP3_WINNERS = EP3_VOTES.filter((c) => c.vote === 'accept');
 import {CQ05Cold, CQ05TakeKey, CQ05_COLD_FRAMES, CQ05_MAIN_FRAMES} from './cyoa/Ep05';
 import {Sequence} from 'remotion';
 import {CQ06Question, CQ06_FRAMES} from './cyoa/Ep06';
+import {Ep07ArtTest} from './cyoa/Ep07ArtTest';
 import {CQ07Cold, CQ07Space, CQ07_COLD_FRAMES, CQ07_MAIN_FRAMES} from './cyoa/Ep07';
 import {CQ04Accept, CQ04Refuse, CQ04_ACCEPT_FRAMES, CQ04_REFUSE_FRAMES} from './cyoa/Ep04';
 import {CQ03Blue, CQ03Fight, CQ03_FRAMES, Ep03IntroBg, cq03BlueFrames, ep03IntroBg} from './cyoa/Ep03';
@@ -91,6 +92,7 @@ export const Root: React.FC = () => (
     <Sequence from={CQ05_COLD_FRAMES}><WithYouChose cold choice="take key" col="#E0A92E" options={EP4_OPTIONS} comments={EP4_VOTES} ep={CQ05TakeKey} chapter="CHAPTER 5 · THE KEY" /></Sequence>
   </>} durationInFrames={CQ05_COLD_FRAMES + CQ05_MAIN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="cq06-question" component={CQ06Question} durationInFrames={CQ06_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="cq07-art" component={Ep07ArtTest} durationInFrames={400} fps={30} width={1080} height={1920} />
   <Composition id="cq07-space" component={() => <>
     <Sequence durationInFrames={CQ07_COLD_FRAMES}><CQ07Cold /></Sequence>
     <Sequence from={CQ07_COLD_FRAMES}><WithYouChose cold choice="outer space" col="#6A3FB8" options={[['cowboy', '#D9822B'], ['outer space', '#6A3FB8']]} ep={CQ07Space} chapter="CHAPTER 1 · OUTER SPACE" hud={{run: 2, level: 1, coins: 0}} /></Sequence>

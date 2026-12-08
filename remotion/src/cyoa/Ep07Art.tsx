@@ -658,7 +658,8 @@ export const KingRoom: React.FC<{f: number}> = ({f}) => (
 // =====================================================================================================
 // the big alien: faces left, origin at its feet. open: mouth 0..1. lunge: 0..1 forward. full: belly bulge. roar 0..1
 // =====================================================================================================
-export const BigAlien: React.FC<{f: number; x: number; open: number; lunge: number; full: number; roar: number}> = ({f, x, open, lunge, full, roar}) => {
+// gulp 0..1: a lump slides from the mouth down into the belly. lick 0..1: tongue sweeps the lips. burp 0..1: a puff
+export const BigAlien: React.FC<{f: number; x: number; open: number; lunge: number; full: number; roar: number; gulp?: number; lick?: number; burp?: number}> = ({f, x, open, lunge, full, roar, gulp = 0, lick = 0, burp = 0}) => {
   const bx = x - 160 * ease(lunge), wob = full * Math.sin(f / 2) * 10, br = Math.sin(f / 7) * 6;
   const body = 'M-240 -120 Q-262 -470 10 -506 Q270 -506 256 -200 Q256 -40 120 -40 L-180 -40 Q-252 -40 -240 -120 Z';
   return (
@@ -681,6 +682,18 @@ export const BigAlien: React.FC<{f: number; x: number; open: number; lunge: numb
           <g key={i}><circle cx={sx} cy={sy} r={r} fill="#4E9A2E" stroke="#3E7A22" strokeWidth={4} /><circle cx={sx - r * 0.3} cy={sy - r * 0.3} r={r * 0.3} fill="#9AE06A" /></g>
         ))}
         {[[30, -250], [150, -330], [-10, -390], [190, -230]].map(([wx, wy], i) => <circle key={i} cx={wx} cy={wy} r={6} fill="#C8FF8A" stroke="#4E9A2E" strokeWidth={2} />)}
+        {gulp > 0 && gulp < 1 ? (() => { const u = ease(gulp), lx = lerp(-120, 50, u), ly = lerp(-200, -130, u), r = 78 + 14 * Math.sin(u * Math.PI), k = Math.sin(f * 1.3) * 10;
+          return <g>
+            <ellipse cx={lx} cy={ly + 6} rx={r * 1.2} ry={r * 0.95} fill="#3E8A22" opacity={0.35} />
+            <ellipse cx={lx} cy={ly} rx={r * 1.15} ry={r * 0.9} fill="#B8F88A" stroke="#2E6A1A" strokeWidth={7} />
+            {/* him, a dark shape kicking inside */}
+            <g transform={`translate(${lx} ${ly}) rotate(${80 + k * 0.5}) scale(0.32)`} opacity={0.6}>
+              <circle cx={0} cy={-290} r={76} fill="#1E4A12" /><rect x={-60} y={-215} width={120} height={130} rx={36} fill="#1E4A12" />
+              <rect x={-42} y={-96} width={36} height={96} rx={16} fill="#1E4A12" transform={`rotate(${k} -24 -96)`} /><rect x={6} y={-96} width={36} height={96} rx={16} fill="#1E4A12" transform={`rotate(${-k} 24 -96)`} />
+              <rect x={56} y={-200} width={30} height={92} rx={15} fill="#1E4A12" transform={`rotate(${-120 + k * 2} 70 -200)`} />
+            </g>
+            <path d={`M${lx - r * 0.8} ${ly - r * 0.3} Q${lx - r * 0.3} ${ly - r * 0.85} ${lx + r * 0.5} ${ly - r * 0.7}`} stroke="#F0FFD0" strokeWidth={10} fill="none" opacity={0.7} strokeLinecap="round" />
+          </g>; })() : null}
       </g>
       {/* side eye stalks */}
       {[[60, -500, 0.6, 2], [140, -470, 0.5, 4]].map(([sx, sy, s, ph], i) => (
@@ -711,6 +724,8 @@ export const BigAlien: React.FC<{f: number; x: number; open: number; lunge: numb
         {/* lips */}
         <path d={`M0 0 Q60 ${-40 - 170 * open} 196 ${-30 - 60 * open}`} stroke="#5FB83A" strokeWidth={14} fill="none" strokeLinecap="round" />
         <path d={`M0 0 Q60 ${40 + 170 * open} 196 ${30 + 60 * open}`} stroke="#5FB83A" strokeWidth={14} fill="none" strokeLinecap="round" />
+        {lick > 0 && lick < 1 ? <path d={`M10 6 Q${-40 - 40 * Math.sin(lick * Math.PI)} ${-60 + 140 * lick} ${-20 * Math.sin(lick * Math.PI)} ${40 * lick}`} stroke="#E0457A" strokeWidth={26} strokeLinecap="round" fill="none" /> : null}
+        {burp > 0 && burp < 1 ? [0, 1, 2].map((k) => <circle key={`bp${k}`} cx={-30 - k * 40 - 60 * burp} cy={-10 - k * 20 - 40 * burp} r={(24 + k * 10) * (0.4 + burp)} fill="#C8FF8A" stroke="#4E9A2E" strokeWidth={4} opacity={1 - burp} />) : null}
         {roar > 0 ? [0, 1, 2].map((k) => <path key={k} d={`M${-30 - k * 50} ${-40 + k * 40} q-40 0 -70 ${-20 + k * 20}`} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" opacity={roar} />) : null}
         {[0, 1, 2, 3].map((k) => { const u = ((f * 1.5 + k * 9) % 30) / 30; return <g key={k} opacity={open > 0.2 ? 1 - u : 0.4 * (1 - u)}>
           <path d={`M${30 + k * 34} ${20 + 60 * open} V${20 + 60 * open + u * 140}`} stroke="#BFF29A" strokeWidth={7} strokeLinecap="round" />

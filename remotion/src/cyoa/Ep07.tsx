@@ -22,7 +22,10 @@ const HOLD = 18; // extra frames on the fleet battle (Stefan, 8 Dec: make the ba
 const T0 = {beam: 4, appear: 10, zOut: 82, fleet: 98, zIn: 134, back: 148, scr: 150, kLine: 156, kEnd: 214, quest: 206, run: 216,
   alien: 236, roar: 244, skid: 248, swallow: 262, gulp: 268, belly: 276, land: 282, glow: 288, grab: 298, card: 300, cardEnd: 336, slot: 316,
   aim: 336, s1: 340, s2: 345, s3: 350, burst: 356, outLand: 370, console: 392, done: 394, lever: 400, dive: 408, landed: 456, planet: 464};
-const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, v >= T0.zIn ? v + HOLD : v])) as typeof T0;
+const EAT = 26; // the eating is shown properly (Stefan, 8 Dec: tongue grab, dragged in head first, chomp, gulp, lick, burp)
+const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, v + (v >= T0.zIn ? HOLD : 0) + (k !== 'gulp' && v >= T0.belly ? EAT : 0)])) as typeof T0;
+// the eating, relative to T.swallow (the lunge lands)
+const E = {tongue: -3, pull: 0, chomp: 12, shut: 15, gulp0: 16, gulp1: 28, lick: 27, burp: 29};
 const Q = {g1: 24, g2: 50, g3: 70, door: 108, screen: 112, p1: 118, p2: 130, p3: 142, p4: 154, card: 170, len: 326}; // planet, local q
 export const CQ07_MAIN_FRAMES = T.planet + Q.len;
 const COLD = {len: 30, rew: 16};
@@ -116,7 +119,7 @@ const Credit: React.FC<{f: number; at: number; until: number; text: string; img?
 // the shot for episode frame m (no HUD)
 // =====================================================================================================
 const kingLines: Line[] = [{at: T.kLine, text: 'You will bow before me!', x: 700, bx: 700, y: 840, size: 56, until: T.kEnd}];
-const heroShip: [number, number][] = [[0, 190], [T.run, 190], [T.alien, 1080 + 260], [T.skid + 4, 1080 + 340]];
+const heroShip: [number, number][] = [[0, 190], [T.run, 190], [T.alien, 1080 + 180], [T.skid + 4, 1080 + 230]];
 const camShip: [number, number][] = [[T.run + 4, 0], [T.alien + 6, 1080]];
 const heroOut: [number, number][] = [[T.outLand, 1080 + 600], [T.outLand + 4, 1080 + 600], [T.console - 2, CONSOLE_X - 200]];
 const camOut: [number, number][] = [[T.outLand + 2, 1080], [T.console - 4, 2160]];
@@ -143,9 +146,20 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
     const out = zoom ? (m < T.fleet ? ease(progress(m, T.zOut, 14)) : m < T.zIn ? 1 : 1 - ease(progress(m, T.zIn, 14))) : 0;
     const cam = track(m, camShip);
     const hx = track(m, heroShip);
-    const open = m < T.alien + 4 ? 0 : m < T.swallow - 6 ? ease(progress(m, T.alien + 4, 8)) : m < T.swallow ? 1 : 1 - ease(progress(m, T.swallow, 4));
-    const lunge = ease(progress(m, T.swallow - 6, 6)) * (1 - ease(progress(m, T.swallow + 4, 8)));
-    const eaten = m >= T.swallow - 1;
+    const e = m - T.swallow;
+    const open = m < T.alien + 4 ? 0 : m < T.swallow - 6 ? ease(progress(m, T.alien + 4, 8)) : e < E.chomp ? 1 : e < E.shut ? 1 - ease(progress(e, E.chomp, E.shut - E.chomp)) : 0.12 * Math.abs(Math.sin((e - E.shut) / 2)) * (e < E.gulp1 ? 1 : 0);
+    const lunge = 0.3 * ease(progress(e, E.chomp - 2, 4)) * (1 - ease(progress(e, E.shut + 2, 8)));
+    const eaten = e >= E.shut;
+    const abx = ALIEN_X - 160 * ease(lunge), mouthX = abx - 200, mouthY = GROUND - 230; // the alien's lips
+    // dragged in: feet from where he stood to just outside the lips, tipping head-first into the mouth
+    const pu = ease(progress(e, E.pull, E.chomp - E.pull)), deep = ease(progress(e, E.chomp, E.shut - E.chomp));
+    const pulled = e >= E.pull && !eaten;
+    const pfx = lerp(hx, abx - 250, pu) + 70 * deep, pfy = lerp(GROUND, GROUND - 150, pu), prot = lerp(0, 76, pu), psc = lerp(1, 0.8, pu);
+    const dropY = -700 * (1 - easeOut(progress(m, T.alien - 10, 10)));
+    const maw = `M0 0 Q60 ${-40 - 170 * open} 196 ${-30 - 60 * open} L196 ${30 + 60 * open} Q60 ${40 + 170 * open} 0 0 Z`;
+    const tongueTo: [number, number] = pulled ? [pfx + 130 * psc * Math.sin((prot * Math.PI) / 180), pfy - 130 * psc * Math.cos((prot * Math.PI) / 180)] : [hx + 10, GROUND - 130];
+    const tongueOn = e >= E.tongue && e < E.chomp + 1;
+    const tongueReach = e < E.pull ? ease(progress(e, E.tongue, 3)) : 1;
     const scr = m >= T.scr && m < T.kEnd + 6 ? <g opacity={Math.min(1, (m - T.scr) / 4) * (1 - progress(m, T.kEnd, 6))}>
       <clipPath id="kclip"><rect x={-236} y={-6} width={472} height={312} rx={22} /></clipPath>
       <g clipPath="url(#kclip)"><KingRoom f={f} />
@@ -163,10 +177,21 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
             <rect x={190 - 70} y={0} width={140} height={GROUND} fill={LASER} opacity={0.35} filter="url(#blur)" />
             <rect x={190 - 30} y={0} width={60} height={GROUND} fill="#FFFFFF" opacity={0.8} />
           </g> : null}
-          {!eaten && m >= T.appear ? <Hero f={f} x={hx} scale={m < T.appear + 6 ? pop(m, T.appear, 6) : 1} look={m < T.run ? Math.sin(m / 10) : 1}
+          {!eaten && m >= T.appear && !pulled ? <Hero f={f} x={hx} scale={m < T.appear + 6 ? pop(m, T.appear, 6) : 1} look={m < T.run ? Math.sin(m / 10) : 1}
             emo={m < T.scr ? 'wow' : m < T.quest ? 'shock' : m < T.alien + 4 ? 'determined' : 'shock'} walk={moving(m, heroShip)} armour={0} sweat={m >= T.roar} /> : null}
           {m >= T.alien - 10 ? <g transform={`translate(0 ${-700 * (1 - easeOut(progress(m, T.alien - 10, 10)))})`}>
-            <BigAlien f={f} x={ALIEN_X} open={open} lunge={lunge} full={eaten ? 1 : 0} roar={pulse(m, T.roar, 14)} /></g> : null}
+            <BigAlien f={f} x={ALIEN_X} open={open} lunge={lunge} full={eaten ? 1 : 0} roar={pulse(m, T.roar, 14)}
+              gulp={progress(e, E.gulp0, E.gulp1 - E.gulp0)} lick={progress(e, E.lick, 6)} burp={progress(e, E.burp, 10)} /></g> : null}
+          {pulled ? <g>
+            <clipPath id="a7maw"><path d={maw} transform={`translate(${mouthX} ${mouthY + dropY})`} /><rect x={mouthX - 4000} y={0} width={4000 + 6} height={1920} /></clipPath>
+            <g clipPath="url(#a7maw)"><g transform={`rotate(${prot} ${pfx} ${pfy})`}><Hero f={f * 3} x={pfx} y={pfy} scale={psc} look={1} emo="shock" walk armF={-170 + 30 * Math.sin(f)} sweat /></g></g>
+          </g> : null}
+          {tongueOn ? (() => { const tx = lerp(mouthX + 20, tongueTo[0], tongueReach), ty = lerp(mouthY, tongueTo[1], tongueReach), d = `M${mouthX + 20} ${mouthY} Q${(mouthX + tx) / 2} ${Math.min(mouthY, ty) - 60} ${tx} ${ty}`;
+            return <g><path d={d} stroke={NAVY} strokeWidth={40} strokeLinecap="round" fill="none" /><path d={d} stroke="#E0457A" strokeWidth={30} strokeLinecap="round" fill="none" />
+              <path d={d} stroke="#FF8AB0" strokeWidth={8} strokeLinecap="round" fill="none" transform="translate(0 -6)" />
+              {tongueReach >= 1 && pu < 0.8 ? <ellipse cx={tx} cy={ty} rx={50} ry={24} fill="#E0457A" stroke={NAVY} strokeWidth={6} transform={`rotate(${prot} ${tx} ${ty})`} /> : null}</g>; })() : null}
+          {e >= E.chomp && e < E.chomp + 8 ? [...Array(6)].map((_, i) => { const a = Math.PI * (0.6 + 0.8 * rnd(i, 51)), d = 40 + 160 * easeOut(progress(e, E.chomp, 8));
+            return <circle key={i} cx={mouthX + Math.cos(a) * d} cy={mouthY + Math.sin(a) * d} r={12 * (1 - progress(e, E.chomp, 8))} fill="#BFF29A" stroke="#4E9A2E" strokeWidth={3} />; }) : null}
         </g>
       </svg>
     );
@@ -177,7 +202,8 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
         {zoom && out > 0.15 && out < 0.65 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: 0.55 * Math.sin(Math.PI * (out - 0.15) / 0.5)}} /> : null}
         <Bubbles f={m} lines={kingLines} />
         <Flash f={m} at={T.beam} col={LASER} max={0.6} />
-        {m >= T.swallow && m < T.swallow + 6 ? <AbsoluteFill style={{background: '#000', opacity: 0.5}} /> : null}
+        {m - T.swallow >= E.shut && m - T.swallow < E.shut + 3 ? <AbsoluteFill style={{background: '#000', opacity: 0.3}} /> : null}
+        {m - T.swallow >= E.burp && m - T.swallow < E.burp + 12 ? <div style={{position: 'absolute', top: 760, width: '100%', textAlign: 'center', transform: `scale(${pop(m, T.swallow + E.burp, 6)}) rotate(-6deg)`, opacity: 1 - progress(m, T.swallow + E.burp + 6, 6)}}><span style={txt(110, SLIME, 12)}>BURP!</span></div> : null}
       </AbsoluteFill>
     );
   }
@@ -308,7 +334,8 @@ const cues = (): Cue[] => [
   ...[0, 1, 2, 3].map((k) => [T.fleet + 6 + k * 8, SFX('zap'), 0.25] as Cue), [T.zIn, TT('whoosh'), 0.6],
   [T.scr, SFX('blip1'), 0.6], ...babble(kingLines, 'wblip', 0.9), [T.kLine + 2, SFX('mk_roar'), 0.25],
   [T.quest, TT('pop'), 0.7], [T.quest + 2, TT('sparkle'), 0.4], [T.run, TT('whoosh'), 0.4],
-  [T.alien - 10, SFX('thud'), 0.7], [T.roar, SFX('mk_roar'), 0.9], [T.skid, SFX('huh'), 0.6], [T.swallow, SFX('gulp'), 1], [T.gulp, SFX('mk_thud'), 0.5],
+  [T.alien - 10, SFX('thud'), 0.7], [T.roar, SFX('mk_roar'), 0.9], [T.skid, SFX('huh'), 0.6], [T.swallow + E.tongue, SFX('mk_swing'), 0.8], [T.swallow + E.pull, SFX('huh'), 0.7], [T.swallow + E.pull + 2, SFX('hurt'), 0.6], [T.swallow + E.chomp + 2, SFX('mk_thud'), 0.9], [T.swallow + E.chomp + 2, SFX('crack'), 0.5],
+  [T.swallow + E.gulp0 + 2, SFX('gulp'), 1], [T.swallow + E.burp, SFX('trollroar'), 0.35],
   [T.land, SFX('thud'), 0.5], [T.land + 6, SFX('hurt'), 0.4], [T.glow, TT('sparkle'), 0.6], [T.grab, TT('pop'), 0.7], [T.card, SFX('fanfare'), 0.45],
   ...[T.s1, T.s2, T.s3].map((s) => [s, SFX('laser'), 0.8] as Cue), [T.burst, SFX('mk_smash'), 0.9], [T.burst + 1, SFX('splat'), 0.8],
   [T.outLand, SFX('thud'), 0.5], [T.console - 4, TT('whoosh'), 0.4], [T.done, SFX('levelup'), 0.4], [T.lever, SFX('clank'), 0.7], [T.lever + 2, SFX('alarm'), 0.5],
@@ -360,7 +387,7 @@ export const CQ07Cold: React.FC = () => {
   const k = useCurrentFrame();
   useFont();
   const rew = k >= COLD.len;
-  const m = rew ? Math.round(lerp(T.swallow + 10, T.alien - 30, ease((k - COLD.len) / COLD.rew))) : T.swallow - 22 + k;
+  const m = rew ? Math.round(lerp(T.swallow + 16, T.alien - 30, ease((k - COLD.len) / COLD.rew))) : T.swallow - 14 + k;
   const zoom = rew ? 1.5 - 0.4 * ease((k - COLD.len) / COLD.rew) : 1.5 + 0.1 * (k / COLD.len);
   return (
     <AbsoluteFill style={{background: NAVY}}>
@@ -375,7 +402,7 @@ export const CQ07Cold: React.FC = () => {
           </div>
         </AbsoluteFill>
       ) : null}
-      <Sounds cues={[[4, SFX('mk_roar'), 0.9], [22, SFX('gulp'), 1], [24, SFX('mk_thud'), 0.6], [COLD.len, SFX('rewind'), 0.8]]} />
+      <Sounds cues={[[0, SFX('mk_roar'), 0.8], [14 + E.tongue, SFX('mk_swing'), 0.8], [14 + E.pull + 2, SFX('hurt'), 0.6], [14 + E.chomp + 2, SFX('mk_thud'), 0.9], [14 + E.gulp0 + 2, SFX('gulp'), 1], [COLD.len, SFX('rewind'), 0.8]]} />
     </AbsoluteFill>
   );
 };

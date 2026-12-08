@@ -127,6 +127,10 @@ const GRUNTS: G7[] = [[760, GROUND], [960, GROUND], [1080, GROUND - 140], [1270,
 });
 const SHOTS = [...new Set([...Array(30)].map((_, k) => RUN0 + k * 4).filter((s) => s <= RUN1).concat(GRUNTS.map((g) => g.die - 4)))].sort((a, b) => a - b);
 const camPlanet = (q: number) => Math.max(0, Math.min(1080, heroX(q) - 420));
+// four bolts get through: -10 each, 100 -> 60 HP (Stefan, 8 Dec). [shooter, fire frame]; the hit lands 5 frames later
+const HITS: [G7, number][] = GRUNTS.map((g) => [g, g.up + 7] as [G7, number]).filter(([g, at]) => at + 5 < g.die).filter((h, i, all) => i === 0 || h[1] - all[i - 1][1] >= 8).slice(0, 4);
+export const HIT_AT = HITS.map(([, at]) => at + 5);
+const DMG = 10;
 
 const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
   // ---- teleport + corridor + king + run + swallow
@@ -246,6 +250,8 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
   const hx = heroX(q);
   const shoot = q >= RUN0 - 2 && q < RUN1 + 4;
   const alive = (g: G7, at: number) => at >= g.up + 4 && at < g.die;
+  const hurt = HIT_AT.map((h) => (q >= h && q < h + 8 ? 1 - (q - h) / 8 : 0)).reduce((a, b) => Math.max(a, b), 0);
+  const knock = HIT_AT.reduce((a, h) => a + 22 * pulse(q, h, 10), 0);
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -268,10 +274,21 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
             const to: [number, number] = tgt ? [tgt.x + (kill ? 0 : 60), tgt.base - (kill ? 150 : 330)] : [heroX(sq) + 900, GROUND - 400];
             return <LaserBolt key={`h${k}`} from={[heroX(sq) + 96, GROUND - 236]} to={to} u={(q - sq) / 5} w={13} />;
           })}
-          <Hero f={f} x={hx} look={q >= Q.door ? 0.4 : 1} emo={q < Q.door ? 'determined' : q < Q.p4 ? 'wow' : 'think'} walk={moving(q, heroPlanet)} blaster={1}
+          {HITS.map(([g, at], k) => <LaserBolt key={`hit${k}`} from={[g.x - 150, g.base - 113]} to={[heroX(at + 5) + 10, GROUND - 210]} u={(q - at) / 6} col={EVIL} w={12} />)}
+          <Hero f={f} x={hx - knock} look={q >= Q.door ? 0.4 : 1} emo={hurt > 0 ? 'shock' : q < Q.door ? 'determined' : q < Q.p4 ? 'wow' : 'think'} walk={moving(q, heroPlanet)} blaster={1} sweat={hurt > 0}
             armF={shoot ? -95 : -40} aim={0} />
         </g>
       </svg>
+      {HIT_AT.map((h, k) => q >= h && q < h + 22 ? <React.Fragment key={k}>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+          <circle cx={heroX(h) - cam + 10} cy={GROUND - 210} r={30 + 90 * progress(q, h, 8)} fill="url(#a7gP)" opacity={1 - progress(q, h, 8)} />
+          {[...Array(8)].map((_, j) => { const a = (j / 8) * Math.PI * 2, d = 30 + 110 * easeOut(progress(q, h, 10));
+            return <circle key={j} cx={heroX(h) - cam + 10 + Math.cos(a) * d} cy={GROUND - 210 + Math.sin(a) * d} r={8 * (1 - progress(q, h, 10))} fill="#FFE07A" />; })}
+        </svg>
+        <div style={{position: 'absolute', left: heroX(h) - cam - 80, top: GROUND - 470 - 90 * easeOut(progress(q, h, 22)), width: 200, textAlign: 'center',
+          opacity: 1 - progress(q, h + 12, 10), transform: `scale(${pop(q, h, 6)})`}}><span style={txt(84, '#FF3A3A', 10)}>-{DMG}</span></div>
+      </React.Fragment> : null)}
+      {hurt > 0 ? <AbsoluteFill style={{boxShadow: `inset 0 0 160px rgba(255,30,30,${0.8 * hurt})`}} /> : null}
       <Puzzle q={q} />
       <EndAsk q={q} />
     </AbsoluteFill>
@@ -293,6 +310,7 @@ const cues = (): Cue[] => [
   [T.dive, SFX('engine'), 0.8], [T.landed - 2, SFX('mk_thud'), 1], [T.landed, SFX('collapse'), 0.4],
   [T.planet + 2, TT('pop'), 0.6], ...GRUNTS.flatMap((g) => [[T.planet + g.up, TT('boing'), 0.3], [T.planet + g.die, SFX('zap'), 0.6], [T.planet + g.die + 1, SFX('hurt'), 0.25]] as Cue[]),
   ...SHOTS.map((sq) => [T.planet + sq, SFX('laser'), 0.45] as Cue),
+  ...HIT_AT.flatMap((h) => [[T.planet + h, SFX('hurt'), 0.9], [T.planet + h, SFX('hit'), 0.7]] as Cue[]),
   ...[...Array(12)].map((_, k) => [T.planet + 12 + k * 8, SFX('blip3'), 0.18] as Cue),
   ...[0, 1, 2, 3].map((k) => [T.planet + 6 + k * 24, SFX('thunder'), 0.25] as Cue),
   [T.planet + Q.door - 4, SFX('clank'), 0.5], [T.planet + Q.screen, SFX('blip2'), 0.7],
@@ -308,7 +326,7 @@ export const CQ07Space: React.FC = () => {
   const ready = useFont();
   const blaster = m >= T.slot;
   const hud: HudState = {
-    hp: 100, coins: 0, level: 1, run: 2, armour: 0,
+    hp: 100 - DMG * HIT_AT.filter((h) => m >= T.planet + h).length, coins: 0, level: 1, run: 2, armour: 0,
     weapon: blaster ? Math.min(1, (m - T.slot) / 8) : 0, weaponIcon: blaster ? 'blaster' : undefined, weaponLabel: blaster ? 'BLASTER' : undefined,
     danger: m >= T.alien && m < T.burst ? 1 : 0,
     chapter: m < T.planet ? 'CHAPTER 1 · OUTER SPACE' : 'CHAPTER 1 · THE PLANET',

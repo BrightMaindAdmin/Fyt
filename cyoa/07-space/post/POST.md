@@ -68,13 +68,97 @@ The cover is the puzzle, not the ending, so it gives nothing away.
   ```
 Don't say which scene their idea is in.
 
+### Episode 6: people who didn't vote or suggest anything
+Rotate these so replies don't look copy-pasted. Every one points to episode 7.
+- **Hype or emoji only** ("🔥", "this is cool", "W"):
+  ```
+  Appreciate it 🔥 Episode 7 is up, and the comments steer it
+  ```
+  ```
+  🙌 You control what happens next. Episode 7 is live
+  ```
+- **Asking what this is or how it works:**
+  ```
+  The comments control the hero 🎮 Most-liked comment decides. Episode 7 is up, try it
+  ```
+  ```
+  You pick what he does by commenting. Most likes wins. Episode 7 is live 👆
+  ```
+- **Late vote (after the cut-off):**
+  ```
+  Just missed that one ⏳ Episode 7 is open now, get your answer in early
+  ```
+- **An idea we didn't use:**
+  ```
+  Love that 👀 Drop it on episode 7 too, ideas get credited on screen
+  ```
+- **"First" or "early":**
+  ```
+  Early crew 🫡 Episode 7 is up
+  ```
+- **Negative ("cringe", "AI slop"):** stay friendly, no arguing.
+  ```
+  Fair, not for everyone 😅 Thanks for watching
+  ```
+- **Off-topic, or a question you can't answer:** a heart is enough.
+
 ---
 
-## While the answers come in
-- Reply to new comments in the first hour, short and in character ("bold 👀", "noted, adventurer…"). **Don't say whether a code is right or wrong**, and don't hint.
-- **Never write "your call"** or anything that sounds like one person decides. Say "most likes decides".
-- Screenshot any good "what happens next" ideas for credit cards.
-- **Wed 8pm:** send Claude screenshots of the top-liked codes on both platforms, plus any ideas you want to use. Damage for a wrong code gets decided then (he's on 60 HP).
+## Replies on episode 7 (while the answers come in)
+**Rules:** never say whether a code is right or wrong, never hint, never write "your call". Say "most likes decides". Reply to everyone, fastest in the first hour.
+- **Code + an idea:**
+  ```
+  Code locked in 🔐 and that idea is noted 👀
+  ```
+  ```
+  Bold 👀 Get the likes and he types it. Idea noted too
+  ```
+- **Code only:**
+  ```
+  Locked in 🔐 Most likes by Wednesday 8pm decides. What should happen next?
+  ```
+  ```
+  Noted, adventurer 🔐 Got an idea for what happens next?
+  ```
+- **Idea only, no code:**
+  ```
+  Love it 👀 What's the code though? 🔐
+  ```
+  ```
+  Noted for the idea pile 👀 Crack the code too and you could steer both
+  ```
+- **No code and no idea** (hype, emoji, "cool"):
+  ```
+  🙌 Think you can crack the door code? 🔐
+  ```
+  ```
+  Appreciate it 🔥 The door needs a code. Comment it, most likes decides
+  ```
+- **"First" or "early":**
+  ```
+  Early crew 🫡 Comment the code + what happens next
+  ```
+- **"I don't get it" or asking how it works:**
+  ```
+  Each picture is a number 👽🛸 Work them out from the top lines, then comment the code. Most likes decides
+  ```
+- **Asking for the answer:**
+  ```
+  No spoilers 🤐 The most-liked code by Wednesday 8pm is what he types
+  ```
+- **Several codes in one comment:**
+  ```
+  Pick one 👀 Only one code per comment counts
+  ```
+- **People arguing over the answer:** leave it alone, and don't take a side.
+- **Negative ("cringe", "AI slop"):**
+  ```
+  Fair, not for everyone 😅 Thanks for watching
+  ```
+
+## Wednesday 9 Dec, 8pm
+- Screenshot the top-liked codes on both platforms, plus any ideas you want to use, and send them to Claude.
+- Damage for a wrong code gets decided then (he's on 60 HP).
 
 ## Data to send Claude
 - **Wed 9 Dec, about 8pm:** episode 6 at 48 h (TikTok 2 s retention, average watch time, % watched in full; YouTube "Stayed to watch", views, subs gained/lost).

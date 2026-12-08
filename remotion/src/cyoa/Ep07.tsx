@@ -22,8 +22,10 @@ const HOLD = 18; // extra frames on the fleet battle (Stefan, 8 Dec: make the ba
 const T0 = {beam: 4, appear: 10, zOut: 82, fleet: 98, zIn: 134, back: 148, scr: 150, kLine: 156, kEnd: 214, quest: 206, run: 216,
   alien: 236, roar: 244, skid: 248, swallow: 262, gulp: 268, belly: 276, land: 282, glow: 288, grab: 298, card: 300, cardEnd: 336, slot: 316,
   aim: 336, s1: 340, s2: 345, s3: 350, burst: 356, outLand: 370, console: 392, done: 394, lever: 400, dive: 408, landed: 456, planet: 464};
+const rad = (d: number) => (d * Math.PI) / 180;
+const LAND = 34; // follow the ship down: fleet → dive at the planet → through the clouds → zoom in to the landing (Stefan, 8 Dec)
 const EAT = 26; // the eating is shown properly (Stefan, 8 Dec: tongue grab, dragged in head first, chomp, gulp, lick, burp)
-const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, v + (v >= T0.zIn ? HOLD : 0) + (k !== 'gulp' && v >= T0.belly ? EAT : 0)])) as typeof T0;
+const T = Object.fromEntries(Object.entries(T0).map(([k, v]) => [k, v + (v >= T0.zIn ? HOLD : 0) + (k !== 'gulp' && v >= T0.belly ? EAT : 0) + (v >= T0.landed ? LAND : 0)])) as typeof T0;
 // the eating, relative to T.swallow (the lunge lands)
 const E = {tongue: -3, pull: 0, chomp: 12, shut: 15, gulp0: 16, gulp1: 28, lick: 27, burp: 29};
 const Q = {g1: 24, g2: 50, g3: 70, door: 108, screen: 112, p1: 118, p2: 130, p3: 142, p4: 154, card: 170, len: 326}; // planet, local q
@@ -248,28 +250,62 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
       </AbsoluteFill>
     );
   }
-  // ---- landing (exterior)
+  // ---- landing (exterior): the camera follows the ship down. A: dive from the fleet at the planet (zooming in),
+  //      B: punch through the clouds, C: approach, the camera pulling back from the ship to the landing site.
   if (m < T.planet) {
-    const u = progress(m, T.dive, T.landed - T.dive);
-    const pos = (v: number) => ({x: lerp(60, 130, ease(v)), y: lerp(140, GROUND - 120, ease(v)), r: lerp(38, -6, ease(v)), s: lerp(1.5, 0.9, ease(v))});
-    const P = pos(u), landed = u >= 1;
+    const DA = 32, DB = 8, cA = T.dive + DA, cB = cA + DB;
+    const flames = (heat: number) => [0, 1, 2].map((k) => <path key={k} d={`M${150 - k * 20} ${-70 - k * 10} Q${-200 - k * 80 + 20 * Math.sin(m + k)} ${-30} ${-420 - k * 90} ${-10 + 10 * Math.sin(m * 2 + k)} Q${-200 - k * 80} 30 ${150 - k * 20} ${70 + k * 10} Q${260 - k * 30} 0 ${150 - k * 20} ${-70 - k * 10} Z`}
+      fill={['#FF5A2A', '#FF9A2A', '#FFE07A'][k]} opacity={(0.75 - k * 0.1) * heat} transform={`scale(${0.6 + 0.4 * heat} 1)`} />);
+    const craft = (heat: number) => <g>
+      {flames(heat)}
+      <Ship x={0} y={0} s={1} f={f} seed={99} />
+      <ellipse cx={190} cy={0} rx={(90 + 10 * Math.sin(m * 3)) * (0.5 + heat * 0.6)} ry={80 * (0.5 + heat * 0.6)} fill="url(#a7gO)" />
+      {heat > 0.3 ? <path d="M150 -60 Q240 0 150 60" stroke="#FFF6C8" strokeWidth={14} fill="none" strokeLinecap="round" opacity={heat} /> : null}
+    </g>;
+    const speed = (n: number, o: number) => [...Array(n)].map((_, k) => { const y = ((m * 90 + k * 260) % 2400) - 300; return <path key={k} d={`M${1180 - ((k * 137) % 1300)} ${y} l-260 -150`} stroke="#FFFFFF" strokeWidth={5} opacity={o} strokeLinecap="round" />; });
+    // clouds rushing past (screen space), densest at the cut A→C
+    const cloud = 1 - Math.abs(m - cA - DB / 2) / (DB / 2 + 4);
+    const clouds = cloud > 0 ? [...Array(14)].map((_, i) => { const a = rnd(i, 91) * Math.PI * 2, d = ((m * 0.09 + rnd(i, 92)) % 1); const r = 120 + d * 900;
+      return <ellipse key={i} cx={540 + Math.cos(a) * d * 900} cy={900 + Math.sin(a) * d * 1300} rx={r} ry={r * 0.55} fill="#FFFFFF" opacity={Math.min(0.95, cloud * 1.6) * (0.5 + 0.5 * (1 - d))} />; }) : null;
+    if (m < cA + DB / 2) {
+      // A: in the fleet view, the camera locks on the ship and dives with it at the planet
+      const u = progress(m, T.dive, DA + DB / 2), e = ease(clamp01(u * 1.1));
+      const z = Math.pow(8, e * e), W: [number, number] = [lerp(540, 600, e), lerp(760, 1215, e)], C: [number, number] = [lerp(540, 520, e), lerp(760, 880, e)];
+      const heat = clamp01((u - 0.25) / 0.5);
+      return (
+        <AbsoluteFill style={{transform: `translate(${Math.sin(m * 3) * 8 * heat}px ${Math.cos(m * 4) * 6 * heat}px)`}}>
+          <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+            <Defs /><Art7Defs />
+            <g transform={`translate(${C[0]} ${C[1]}) scale(${z}) translate(${-W[0]} ${-W[1]})`}><Fleet f={f} t={240 + m - T.dive} beamAt={0} hero={false} /></g>
+            <circle cx={C[0]} cy={C[1]} r={260 + 160 * heat} fill="url(#a7gO)" opacity={0.6 * heat} />
+            {speed(10, 0.12 + 0.25 * heat)}
+            <g transform={`translate(${C[0]} ${C[1]}) rotate(${lerp(10, 62, e)}) scale(${lerp(0.75, 1.15, e)})`}>{craft(heat)}</g>
+            {clouds}
+          </svg>
+        </AbsoluteFill>
+      );
+    }
+    // C: under the clouds. Camera starts zoomed in on the ship and pulls back as it comes down to the landing site.
+    const u = progress(m, cA + DB / 2, T.landed - cA - DB / 2), e = ease(u);
+    const S: [number, number] = [lerp(330, 130, e), lerp(330, GROUND - 120, e)], landed = u >= 1;
+    const zc = ease(clamp01(u * 1.15));
+    const z = lerp(2.6, 1, zc), C: [number, number] = [lerp(560, S[0], zc), lerp(880, S[1], zc)];
+    const P = {r: lerp(62, -6, ease(clamp01(u * 1.2))), s: lerp(1.15 / 2.6, 0.9, e)};
     const dust = progress(m, T.landed - 2, 20);
+    const shake = pulse(m, T.landed - 2, 10);
     return (
       <AbsoluteFill>
-        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `translate(${Math.sin(m * 3) * 12 * pulse(m, T.landed - 2, 10)}px 0)`}}>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{transform: `translate(${Math.sin(m * 3) * (12 * shake + 5 * (1 - u))}px 0)`}}>
           <Defs /><Art7Defs />
-          <Planet f={f} cam={0} door={0} showShip={landed} />
-          {!landed ? [...Array(10)].map((_, k) => { const Q2 = pos(Math.max(0, u - 0.04 * (k + 1))); return <circle key={k} cx={Q2.x - 120} cy={Q2.y - 30} r={30 + k * 9} fill="url(#a7smoke)" opacity={0.85 - k * 0.07} />; }) : null}
-          {!landed ? [...Array(8)].map((_, k) => { const y = ((m * 70 + k * 260) % 2200) - 200; return <path key={k} d={`M${1100 - k * 40} ${y} l-300 -120`} stroke="#FFFFFF" strokeWidth={5} opacity={0.25} strokeLinecap="round" />; }) : null}
-          {!landed ? <g transform={`translate(${P.x} ${P.y}) rotate(${P.r}) scale(${P.s})`}>
-            {[0, 1, 2].map((k) => <path key={k} d={`M${150 - k * 20} ${-70 - k * 10} Q${-200 - k * 80 + 20 * Math.sin(m + k)} ${-30} ${-420 - k * 90} ${-10 + 10 * Math.sin(m * 2 + k)} Q${-200 - k * 80} 30 ${150 - k * 20} ${70 + k * 10} Q${260 - k * 30} 0 ${150 - k * 20} ${-70 - k * 10} Z`}
-              fill={['#FF5A2A', '#FF9A2A', '#FFE07A'][k]} opacity={0.75 - k * 0.1} />)}
-            <Ship x={0} y={0} s={1} f={f} seed={99} />
-            <ellipse cx={190} cy={0} rx={90 + 10 * Math.sin(m * 3)} ry={80} fill="url(#a7gO)" />
-            <path d="M150 -60 Q240 0 150 60" stroke="#FFF6C8" strokeWidth={14} fill="none" strokeLinecap="round" />
-          </g> : null}
-          {dust > 0 && dust < 1 ? [...Array(12)].map((_, i) => <circle key={i} cx={160 + (i - 5.5) * 80 * easeOut(dust)} cy={GROUND - 30 - rnd(i, 3) * 90 * dust} r={40 + 60 * dust} fill="url(#a7smoke)" opacity={0.9 * (1 - dust)} />) : null}
-          {dust > 0 && dust < 0.6 ? [...Array(10)].map((_, i) => { const a = -Math.PI * rnd(i, 7); return <circle key={`r${i}`} cx={160 + Math.cos(a) * 300 * easeOut(dust)} cy={GROUND - 20 + Math.sin(a) * 260 * easeOut(dust) + 400 * dust * dust} r={10 + rnd(i, 8) * 10} fill="#6A3A6E" stroke={NAVY} strokeWidth={4} />; }) : null}
+          <g transform={`translate(${C[0]} ${C[1]}) scale(${z}) translate(${-S[0]} ${-S[1]})`}>
+            <Planet f={f} cam={0} door={0} showShip={landed} />
+            {!landed ? [...Array(10)].map((_, k) => { const v = Math.max(0, u - 0.035 * (k + 1)), ev = ease(v); return <circle key={k} cx={lerp(330, 130, ev) - 110 * Math.cos(rad(lerp(62, -6, ease(clamp01(v * 1.2)))))} cy={lerp(330, GROUND - 120, ev) - 110 * Math.sin(rad(lerp(62, -6, ease(clamp01(v * 1.2)))))} r={30 + k * 9} fill="url(#a7smoke)" opacity={0.85 - k * 0.07} />; }) : null}
+            {!landed ? <g transform={`translate(${S[0]} ${S[1]}) rotate(${P.r}) scale(${P.s})`}>{craft(1 - 0.6 * u)}</g> : null}
+            {dust > 0 && dust < 1 ? [...Array(12)].map((_, i) => <circle key={i} cx={160 + (i - 5.5) * 80 * easeOut(dust)} cy={GROUND - 30 - rnd(i, 3) * 90 * dust} r={40 + 60 * dust} fill="url(#a7smoke)" opacity={0.9 * (1 - dust)} />) : null}
+            {dust > 0 && dust < 0.6 ? [...Array(10)].map((_, i) => { const a = -Math.PI * rnd(i, 7); return <circle key={`r${i}`} cx={160 + Math.cos(a) * 300 * easeOut(dust)} cy={GROUND - 20 + Math.sin(a) * 260 * easeOut(dust) + 400 * dust * dust} r={10 + rnd(i, 8) * 10} fill="#6A3A6E" stroke={NAVY} strokeWidth={4} />; }) : null}
+          </g>
+          {!landed ? speed(8, 0.25 * (1 - u)) : null}
+          {clouds}
         </svg>
       </AbsoluteFill>
     );
@@ -339,7 +375,7 @@ const cues = (): Cue[] => [
   [T.land, SFX('thud'), 0.5], [T.land + 6, SFX('hurt'), 0.4], [T.glow, TT('sparkle'), 0.6], [T.grab, TT('pop'), 0.7], [T.card, SFX('fanfare'), 0.45],
   ...[T.s1, T.s2, T.s3].map((s) => [s, SFX('laser'), 0.8] as Cue), [T.burst, SFX('mk_smash'), 0.9], [T.burst + 1, SFX('splat'), 0.8],
   [T.outLand, SFX('thud'), 0.5], [T.console - 4, TT('whoosh'), 0.4], [T.done, SFX('levelup'), 0.4], [T.lever, SFX('clank'), 0.7], [T.lever + 2, SFX('alarm'), 0.5],
-  [T.dive, SFX('engine'), 0.8], [T.landed - 2, SFX('mk_thud'), 1], [T.landed, SFX('collapse'), 0.4],
+  [T.dive, SFX('engine'), 0.8], [T.dive + 30, TT('whoosh'), 0.7], [T.dive + 34, SFX('thunder'), 0.3], [T.landed - 2, SFX('mk_thud'), 1], [T.landed, SFX('collapse'), 0.4],
   [T.planet + 2, TT('pop'), 0.6], ...GRUNTS.flatMap((g) => [[T.planet + g.up, TT('boing'), 0.3], [T.planet + g.die, SFX('zap'), 0.6], [T.planet + g.die + 1, SFX('hurt'), 0.25]] as Cue[]),
   ...SHOTS.map((sq) => [T.planet + sq, SFX('laser'), 0.45] as Cue),
   ...HIT_AT.flatMap((h) => [[T.planet + h, SFX('hurt'), 0.9], [T.planet + h, SFX('hit'), 0.7]] as Cue[]),

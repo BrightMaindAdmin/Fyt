@@ -6,7 +6,7 @@
 
 | Video | Cover |
 |---|---|
-| `comment-quest-07.mp4` (29.3 s) | `cover.png` (the door code puzzle) |
+| `comment-quest-07.mp4` (30.5 s) | `cover.png` (the door code puzzle) |
 
 The cover is the puzzle, not the ending, so it gives nothing away.
 

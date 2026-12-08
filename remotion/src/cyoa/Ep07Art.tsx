@@ -297,7 +297,7 @@ export const Saucer: React.FC<{x: number; y: number; s: number; f: number; seed?
 const FLEET: [number, number, number][] = [[220, 610, 0.55], [860, 600, 0.6], [140, 880, 0.7], [930, 900, 0.65], [380, 540, 0.4], [700, 500, 0.38],
   [80, 700, 0.35], [1000, 720, 0.4], [300, 1010, 0.5], [780, 1040, 0.5], [560, 460, 0.3], [460, 640, 0.32], [640, 980, 0.36]];
 const SQUADS: [number, number, number][] = [[-200, 300, 0], [-500, 650, 40], [-300, 950, 80], [-700, 420, 120]]; // start x, y, phase
-export const Fleet: React.FC<{f: number; t: number; beamAt: number}> = ({f, t, beamAt}) => {
+export const Fleet: React.FC<{f: number; t: number; beamAt: number; hero?: boolean}> = ({f, t, beamAt, hero = true}) => {
   const pan = t * 0.6;
   const charge = clamp01((t - beamAt + 14) / 14), beam = t >= beamAt && t < beamAt + 18 ? 1 : 0, beamT = (t - beamAt) / 18;
   const HIT: [number, number] = [610, 1210];
@@ -371,8 +371,8 @@ export const Fleet: React.FC<{f: number; t: number; beamAt: number}> = ({f, t, b
       </g> : null}
       <Boom x={HIT[0]} y={HIT[1]} t={(t - beamAt - 16) / 22} s={1.5} seed={9} />
       {/* he's in this one */}
-      <Ship x={540} y={760} s={0.75} f={f} seed={99} />
-      <circle cx={540} cy={760} r={160 + 10 * Math.sin(f / 3)} fill="none" stroke={GOLD} strokeWidth={10} strokeDasharray="30 18" transform={`rotate(${f * 2} 540 760)`} />
+      {hero ? <Ship x={540} y={760} s={0.75} f={f} seed={99} /> : null}
+      {hero ? <circle cx={540} cy={760} r={160 + 10 * Math.sin(f / 3)} fill="none" stroke={GOLD} strokeWidth={10} strokeDasharray="30 18" transform={`rotate(${f * 2} 540 760)`} /> : null}
       {/* foreground: a frigate sweeps past the lens, and debris */}
       <Ship x={-260 + t * 16} y={1640} s={2.1} f={f} fire seed={51} />
       {[...Array(6)].map((_, i) => <g key={i} transform={`translate(${((rnd(i, 80) * 1400 - t * (6 + i * 2)) % 1400 + 1400) % 1400 - 160} ${200 + rnd(i, 81) * 1500}) rotate(${f * (3 + i) * (i % 2 ? 1 : -1)})`}>

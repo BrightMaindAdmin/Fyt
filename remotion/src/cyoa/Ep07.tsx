@@ -343,8 +343,8 @@ export const CQ07Space: React.FC = () => {
       {ready ? <>
         <Quest f={m} at={T.quest} text="GET TO THE BRIDGE" done={T.done} until={T.dive - 4} />
         <Quest f={m} at={T.planet + 4} text="REACH THE KING'S LAIR" done={T.planet + Q.door} until={T.planet + Q.screen + 4} />
-        <Credit f={m} at={T.scr + 2} until={T.alien - 18} text="THE ALIEN KING: YOUR IDEA" img="cyoa/votes/ep6_idea_explorer.png" w={560} top={1270} />
-        <Credit f={m} at={T.alien - 10} until={T.card - 10} text="IDEA FROM THE COMMENTS" img="cyoa/votes/ep6_idea_zom.png" w={760} />
+        <Credit f={m} at={T.zOut + 10} until={T.alien - 18} text="EPIC BATTLE + ALIEN KING: YOUR IDEA" img="cyoa/votes/ep6_idea_explorer.png" w={560} top={1270} />
+        <Credit f={m} at={T.alien - 10} until={T.burst - 2} text="IDEA FROM THE COMMENTS" img="cyoa/votes/ep6_idea_zom.png" w={760} top={1500} />
         <Credit f={m} at={T.planet + 6} until={T.planet + Q.screen - 10} text="TRIPODS: YOUR IDEA" img="cyoa/votes/ep6_idea_eggman.png" w={640} />
       </> : null}
       <Sounds cues={cues()} />

@@ -1,6 +1,6 @@
 // Comment Quest episode 7: OUTER SPACE (Stefan's story, 8 Dec 2026). Run #2 starts here: LV 1, no gold, no gear.
 //   He teleports onto a spaceship; zoom out: it's one ship in a huge fleet attacking a planet; zoom back in. The alien king
-//   appears on the ship's screen: "You'll never take me alive!". Quest: GET TO THE BRIDGE. A big alien swallows him; inside
+//   appears on the ship's screen: "You will bow before me!". Quest: GET TO THE BRIDGE. A big alien swallows him; inside
 //   he finds a LASER BLASTER and blasts out. At the controls he lands the ship on the planet, shoots through aliens while
 //   tripods stride in the background, and reaches the king's lair: an electronic door with a picture-maths puzzle (answer 19).
 // Viewer ideas used: the epic battle with the alien king (set up), a tripod walker (our own design), the alien that swallows him.
@@ -13,7 +13,7 @@ import {GROUND, OL, rnd} from './Doors2D';
 import {Bubbles, Cue, Flash, GOLD, Hero, Hud, HudState, LASER, Line, Sounds, babble, lerp, moving, progress, track, txt, typing} from './kit';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {ItemCard, Track} from './Ep04';
-import {AlienKing, Art7Defs, BigAlien, Belly, BlasterProp, Boom, CONSOLE_X, Fleet, Grunt, HULL, KingRoom, LAIR_X, LaserBolt, Planet, SLIME, Ship, ShipInterior} from './Ep07Art';
+import {AlienKing, Art7Defs, BigAlien, Belly, BlasterProp, Boom, CONSOLE_X, EVIL, Fleet, Grunt, HULL, KingRoom, LAIR_X, LaserBolt, Planet, SLIME, Ship, ShipInterior} from './Ep07Art';
 
 // =====================================================================================================
 // timeline (episode frame m)
@@ -111,14 +111,22 @@ const Credit: React.FC<{f: number; at: number; until: number; text: string}> = (
 // =====================================================================================================
 // the shot for episode frame m (no HUD)
 // =====================================================================================================
-const kingLines: Line[] = [{at: T.kLine, text: "You'll never take me alive!", x: 700, bx: 650, y: 1150, size: 56, until: T.kEnd}];
+const kingLines: Line[] = [{at: T.kLine, text: 'You will bow before me!', x: 700, bx: 700, y: 840, size: 56, until: T.kEnd}];
 const heroShip: [number, number][] = [[0, 190], [T.run, 190], [T.alien, 1080 + 260], [T.skid + 4, 1080 + 340]];
 const camShip: [number, number][] = [[T.run + 4, 0], [T.alien + 6, 1080]];
 const heroOut: [number, number][] = [[T.outLand, 1080 + 600], [T.outLand + 4, 1080 + 600], [T.console - 2, CONSOLE_X - 200]];
 const camOut: [number, number][] = [[T.outLand + 2, 1080], [T.console - 4, 2160]];
-const heroPlanet: [number, number][] = [[0, 300], [8, 300], [20, 460], [30, 460], [46, 800], [56, 800], [66, 1060], [76, 1060], [Q.door - 6, LAIR_X - 300]];
-const GRUNTS: [number, number][] = [[880, Q.g1], [1220, Q.g2], [1480, Q.g3]];
-const camPlanet = (q: number) => Math.max(0, Math.min(1080, track(q, heroPlanet) - 420));
+// run and gun: he keeps moving and firing; grunts pop up ahead (two on rocks), fire back, and drop when hit
+const RUN0 = 8, RUN1 = Q.door - 6, HX0 = 300, HX1 = LAIR_X - 300;
+const heroX = (q: number) => { const u = clamp01((q - RUN0) / (RUN1 - RUN0)); return lerp(HX0, HX1, 0.75 * u + 0.25 * ease(u)); };
+const qAt = (x: number) => { for (let q = 0; q <= RUN1; q++) if (heroX(q) >= x) return q; return RUN1; };
+const heroPlanet: [number, number][] = [[0, HX0], [RUN0, HX0], [RUN1, HX1]];
+type G7 = {x: number; base: number; up: number; die: number};
+const GRUNTS: G7[] = [[760, GROUND], [960, GROUND], [1080, GROUND - 140], [1270, GROUND], [1560, GROUND - 140], [1720, GROUND]].map(([x, base], i) => {
+  const die = Math.min(RUN1 + 2, qAt(x - 440) + (i === 5 ? 6 : 0)); return {x, base, up: Math.max(2, die - 20), die};
+});
+const SHOTS = [...new Set([...Array(30)].map((_, k) => RUN0 + k * 4).filter((s) => s <= RUN1).concat(GRUNTS.map((g) => g.die - 4)))].sort((a, b) => a - b);
+const camPlanet = (q: number) => Math.max(0, Math.min(1080, heroX(q) - 420));
 
 const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
   // ---- teleport + corridor + king + run + swallow
@@ -235,16 +243,31 @@ const Shot: React.FC<{m: number; f: number}> = ({m, f}) => {
   // ---- planet: run and gun to the lair, the puzzle
   const q = m - T.planet;
   const cam = camPlanet(q);
-  const hx = track(q, heroPlanet);
-  const shoot = GRUNTS.map(([, z]) => q >= z - 2 && q < z + 6).some(Boolean);
+  const hx = heroX(q);
+  const shoot = q >= RUN0 - 2 && q < RUN1 + 4;
+  const alive = (g: G7, at: number) => at >= g.up + 4 && at < g.die;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <Defs /><Art7Defs />
         <Planet f={f} cam={cam} door={progress(q, Q.screen - 6, 6)} />
         <g transform={`translate(${-cam} 0)`}>
-          {GRUNTS.map(([gx, z], i) => <Grunt key={i} x={gx} f={f} up={progress(q, z - 12, 6)} hit={progress(q, z + 2, 10)} />)}
-          {GRUNTS.map(([gx, z], i) => <LaserBolt key={`b${i}`} from={[hx + 90, GROUND - 260]} to={[gx, GROUND - 150]} u={(q - z) / 5} w={14} />)}
+          {GRUNTS.map((g, i) => <Grunt key={i} x={g.x} base={g.base} f={f} up={progress(q, g.up, 6)} hit={progress(q, g.die, 10)} fire={alive(g, q) && (q + i * 3) % 9 < 2} />)}
+          {GRUNTS.map((g, i) => <Boom key={`k${i}`} x={g.x} y={g.base - 150} t={(q - g.die) / 14} s={0.6} seed={i} col={SLIME} />)}
+          {/* return fire: red bolts at him, sparking on the ground around him */}
+          {GRUNTS.flatMap((g, i) => [...Array(8)].map((_, k) => {
+            const at = g.up + 6 + k * 9 + (i % 3) * 3; if (!alive(g, at)) return null;
+            const ex = heroX(at + 5) + 40 + (rnd(k, i + 3) - 0.5) * 220, ey = GROUND - 30 - rnd(k, i + 4) * 300, u = (q - at) / 6;
+            return <g key={`r${i}${k}`}><LaserBolt from={[g.x - 150, g.base - 113]} to={[ex, ey]} u={u} col={EVIL} w={9} />
+              {u > 0.8 && u < 1.6 ? <circle cx={ex} cy={ey} r={30 * (1.6 - u)} fill="url(#a7gP)" /> : null}</g>;
+          }))}
+          {/* his shots */}
+          {SHOTS.map((sq, k) => {
+            const tgt = GRUNTS.filter((g) => alive(g, sq + 4) || g.die - sq === 4).sort((a, b) => a.x - b.x)[0];
+            const kill = tgt && tgt.die - sq === 4;
+            const to: [number, number] = tgt ? [tgt.x + (kill ? 0 : 60), tgt.base - (kill ? 150 : 330)] : [heroX(sq) + 900, GROUND - 400];
+            return <LaserBolt key={`h${k}`} from={[heroX(sq) + 96, GROUND - 236]} to={to} u={(q - sq) / 5} w={13} />;
+          })}
           <Hero f={f} x={hx} look={q >= Q.door ? 0.4 : 1} emo={q < Q.door ? 'determined' : q < Q.p4 ? 'wow' : 'think'} walk={moving(q, heroPlanet)} blaster={1}
             armF={shoot ? -95 : -40} aim={0} />
         </g>
@@ -268,7 +291,10 @@ const cues = (): Cue[] => [
   ...[T.s1, T.s2, T.s3].map((s) => [s, SFX('laser'), 0.8] as Cue), [T.burst, SFX('mk_smash'), 0.9], [T.burst + 1, SFX('splat'), 0.8],
   [T.outLand, SFX('thud'), 0.5], [T.console - 4, TT('whoosh'), 0.4], [T.done, SFX('levelup'), 0.4], [T.lever, SFX('clank'), 0.7], [T.lever + 2, SFX('alarm'), 0.5],
   [T.dive, SFX('engine'), 0.8], [T.landed - 2, SFX('mk_thud'), 1], [T.landed, SFX('collapse'), 0.4],
-  [T.planet + 2, TT('pop'), 0.6], ...GRUNTS.flatMap(([, z]) => [[T.planet + z - 12, TT('boing'), 0.3], [T.planet + z, SFX('laser'), 0.8], [T.planet + z + 3, SFX('zap'), 0.5]] as Cue[]),
+  [T.planet + 2, TT('pop'), 0.6], ...GRUNTS.flatMap((g) => [[T.planet + g.up, TT('boing'), 0.3], [T.planet + g.die, SFX('zap'), 0.6], [T.planet + g.die + 1, SFX('hurt'), 0.25]] as Cue[]),
+  ...SHOTS.map((sq) => [T.planet + sq, SFX('laser'), 0.45] as Cue),
+  ...[...Array(12)].map((_, k) => [T.planet + 12 + k * 8, SFX('blip3'), 0.18] as Cue),
+  ...[0, 1, 2, 3].map((k) => [T.planet + 6 + k * 24, SFX('thunder'), 0.25] as Cue),
   [T.planet + Q.door - 4, SFX('clank'), 0.5], [T.planet + Q.screen, SFX('blip2'), 0.7],
   ...[Q.p1, Q.p2, Q.p3, Q.p4].map((p, i) => [T.planet + p, `cyoa/sfx/blip${i + 1}`, 0.6] as Cue), [T.planet + Q.p4 + 2, SFX('hmm'), 0.5],
   [T.planet + Q.card, TT('whoosh'), 0.5], [T.planet + Q.card + 1, TT('pop'), 0.7], [T.planet + Q.card + 9, TT('pop'), 0.6], [T.planet + Q.card + 12, TT('sparkle'), 0.4],

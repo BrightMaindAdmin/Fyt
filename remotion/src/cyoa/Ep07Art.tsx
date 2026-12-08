@@ -174,7 +174,7 @@ const ShipTiny: React.FC<{x: number; y: number; s: number; f: number; i: number}
   </g>
 );
 // fighter (small arrow) facing angle a (degrees)
-const Fighter: React.FC<{x: number; y: number; a: number; s: number; f: number}> = ({x, y, a, s, f}) => (
+export const Fighter: React.FC<{x: number; y: number; a: number; s: number; f: number}> = ({x, y, a, s, f}) => (
   <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
     <path d={`M-24 0 L${-90 - 20 * Math.sin(f)} 0`} stroke={LASER} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
     <path d="M36 0 L-20 -22 L-10 0 L-20 22 Z" fill="url(#a7hull)" {...sw(4)} />
@@ -565,13 +565,13 @@ export const ShipInterior: React.FC<{f: number; cam: number; alarm: number; scre
     <path d={`M-10 ${GROUND + 610} H3290`} stroke="#5A6584" strokeWidth={5} />
     {[...Array(12)].map((_, i) => <rect key={`pc${i}`} x={i * 300 + 40} y={GROUND + 592} width={36} height={60} rx={6} fill="#3E4866" stroke={NAVY} strokeWidth={4} />)}
     <rect x={-10} y={GROUND + 664} width={3300} height={30} rx={10} fill="#5A3A2A" stroke={NAVY} strokeWidth={5} />
-    {screen ? <g transform="translate(700 560)">
+    {screen ? <g transform="translate(700 730)">
       <rect x={-250} y={-20} width={500} height={340} rx={28} fill="#3A4566" {...sw(6)} />
       <rect x={-236} y={-6} width={472} height={312} rx={22} fill="#0B1020" stroke="#9AA6C0" strokeWidth={8} />
       {[[-240, -16], [240, -16], [-240, 316], [240, 316]].map(([bx, by], i) => <circle key={i} cx={bx} cy={by} r={6} fill="#6E7894" stroke={NAVY} strokeWidth={2} />)}
       <path d="M150 -20 L180 -70" stroke={NAVY} strokeWidth={6} /><circle cx={182} cy={-74} r={8} fill={blinkOn(f, 6) ? '#FF4A4A' : '#5A2A2A'} />
       {screen}
-    </g> : <g transform="translate(700 560)">
+    </g> : <g transform="translate(700 730)">
       <rect x={-250} y={-20} width={500} height={340} rx={28} fill="#3A4566" {...sw(6)} />
       <rect x={-236} y={-6} width={472} height={312} rx={22} fill="#0B1020" stroke="#9AA6C0" strokeWidth={8} />
       <path d="M150 -20 L180 -70" stroke={NAVY} strokeWidth={6} /><circle cx={182} cy={-74} r={8} fill="#5A2A2A" />
@@ -867,6 +867,9 @@ export const Tripod: React.FC<{x: number; f: number; s: number; ph: number; haze
       <ellipse cx={0} cy={-950} rx={44} ry={24} fill={EVIL} />
       <ellipse cx={-10} cy={-958} rx={12} ry={8} fill="#FFD0E0" />
       <circle cx={0} cy={-950} r={90 + 10 * Math.sin(f / 4 + ph)} fill="url(#a7gP)" opacity={0.7} />
+      {(() => { const u = ((f + ph * 13) % 50) / 50; if (u > 0.4) return null; const tx = -500 + ph * 120, w = Math.sin((u / 0.4) * Math.PI);
+        return <g><path d={`M0 -950 L${tx} -10`} stroke={EVIL} strokeWidth={60 * w} opacity={0.35} strokeLinecap="round" /><path d={`M0 -950 L${tx} -10`} stroke="#FFB0D0" strokeWidth={22 * w} strokeLinecap="round" />
+          <circle cx={tx} cy={-10} r={140 * w} fill="url(#a7gO)" /></g>; })()}
       <path d="M0 -900 V-840" stroke="#3E4866" strokeWidth={20} /><circle cx={0} cy={-836} r={16} fill="#FFE8A0" {...sw(5)} />
       <path d="M-14 -1100 L0 -1200 L14 -1100 M0 -1200 l-30 -14 M0 -1200 l30 -14" stroke="#3E4866" strokeWidth={8} fill="none" />
       <circle cx={0} cy={-1206} r={10} fill={blinkOn(f, 6, ph) ? '#FF4A4A' : '#5A2A2A'} />
@@ -877,9 +880,9 @@ export const Tripod: React.FC<{x: number; f: number; s: number; ph: number; haze
 // =====================================================================================================
 // alien grunt (the king's soldier). up: rises in 0..1, hit: 0..1 blown away
 // =====================================================================================================
-export const Grunt: React.FC<{x: number; f: number; up: number; hit: number}> = ({x, f, up, hit}) => {
+export const Grunt: React.FC<{x: number; f: number; up: number; hit: number; base?: number; fire?: boolean}> = ({x, f, up, hit, base = GROUND, fire = false}) => {
   if (up <= 0 || hit >= 1) return null;
-  const y = GROUND + 120 * (1 - easeOut(up));
+  const y = base + 120 * (1 - easeOut(up));
   return (
     <g transform={`translate(${x} ${y}) rotate(${-50 * ease(hit)}) scale(${1 - 0.4 * hit})`} opacity={1 - hit}>
       <ellipse cx={0} cy={4} rx={66} ry={13} fill="#000" opacity={0.3} />
@@ -911,7 +914,7 @@ export const Grunt: React.FC<{x: number; f: number; up: number; hit: number}> = 
         <rect x={-84} y={-14} width={84} height={26} rx={8} fill="#5A6280" {...sw(4)} />
         <rect x={-100} y={-8} width={20} height={14} rx={4} fill="#3E4866" {...sw(3)} />
         <path d="M-70 -6 h50" stroke={EVIL} strokeWidth={5} strokeLinecap="round" />
-        <circle cx={-104} cy={-1} r={10 + 3 * Math.sin(f)} fill="url(#a7gP)" />
+        <circle cx={-104} cy={-1} r={fire ? 34 : 10 + 3 * Math.sin(f)} fill="url(#a7gP)" />
         <circle cx={0} cy={0} r={13} fill="#5FB83A" stroke={NAVY} strokeWidth={4} />
       </g>
       {hit > 0 ? <circle cx={0} cy={-150} r={140 * hit} fill="url(#a7gC)" opacity={1 - hit} /> : null}
@@ -923,6 +926,65 @@ export const Grunt: React.FC<{x: number; f: number; up: number; hit: number}> = 
 // the planet surface: world x 0..2160 (lair door at LAIR_X), parallax sky, tripods in the background
 // =====================================================================================================
 export const LAIR_X = 1840;
+const Trooper: React.FC<{x: number; y: number; s: number; f: number; ally: boolean; ph: number}> = ({x, y, s, f, ally, ph}) => {
+  const fire = (f + ph) % 10 < 2, d = ally ? 1 : -1;
+  return (
+    <g transform={`translate(${x} ${y + Math.abs(Math.sin(f / 5 + ph)) * -4}) scale(${s * d} ${s})`}>
+      <rect x={-14} y={-70} width={28} height={44} rx={10} fill={ally ? FLEET_BLUE : '#9A4AD9'} {...sw(4)} />
+      <rect x={-12} y={-28} width={10} height={28} rx={4} fill={ally ? '#2A4A9A' : '#5A2A8C'} /><rect x={2} y={-28} width={10} height={28} rx={4} fill={ally ? '#2A4A9A' : '#5A2A8C'} />
+      <circle cx={0} cy={-88} r={18} fill={ally ? '#E8EEF6' : SLIME} {...sw(4)} />
+      {ally ? <rect x={-2} y={-96} width={18} height={10} rx={4} fill={LASER} /> : <g><circle cx={6} cy={-92} r={5} fill="#fff" /><path d="M-6 -104 l-8 -14 M6 -104 l8 -14" stroke={SLIME} strokeWidth={4} /></g>}
+      <rect x={4} y={-62} width={44} height={10} rx={4} fill="#3E4866" stroke={NAVY} strokeWidth={3} />
+      {fire ? <circle cx={56} cy={-57} r={18} fill={ally ? 'url(#a7gC)' : 'url(#a7gP)'} /> : null}
+    </g>
+  );
+};
+// near skirmish in the lower foreground: troops firing from behind rocks, shells landing
+export const ForeWar: React.FC<{f: number}> = ({f}) => {
+  const A: [number, number][] = [[40, 1640], [130, 1660], [600, 1720], [700, 1740], [1700, 1690]], E: [number, number][] = [[1180, 1650], [1270, 1670], [1450, 1700], [2060, 1730]];
+  const foe = (x: number) => E.find(([ex]) => ex > x) ?? E[E.length - 1];
+  return (
+    <g>
+      {A.map(([x, y], i) => <Trooper key={`a${i}`} x={x} y={y} s={1.25} f={f} ally ph={i * 4} />)}
+      {E.map(([x, y], i) => <Trooper key={`e${i}`} x={x} y={y} s={1.25} f={f} ally={false} ph={i * 5 + 2} />)}
+      {A.map(([x, y], i) => { const [tx, ty] = foe(x); return [0, 1].map((k) => { const u = ((f + i * 5 + k * 7) % 14) / 14; return <LaserBolt key={`ab${i}${k}`} from={[x + 70, y - 72]} to={[tx - 20, ty - 70 + k * 30]} u={u} w={9} />; }); })}
+      {E.map(([x, y], i) => { const t = A.filter(([ax]) => ax < x).pop() ?? A[0]; return [0, 1].map((k) => { const u = ((f + i * 6 + k * 8 + 4) % 15) / 15; return <LaserBolt key={`eb${i}${k}`} from={[x - 70, y - 72]} to={[t[0] + 40, t[1] - 60 - k * 40]} u={u} col={EVIL} w={9} />; }); })}
+      {[...Array(5)].map((_, k) => { const cyc = 44, u = ((f + k * 17) % cyc) / cyc, bx = 200 + rnd(k + Math.floor((f + k * 17) / cyc), 90) * 1800, by = 1450 + rnd(k, 91) * 300;
+        return <g key={`sh${k}`}>{u < 0.25 ? <path d={`M${bx + 120 - u * 480} ${by - 600 + u * 2400} l-30 -120`} stroke="#FFE07A" strokeWidth={8} strokeLinecap="round" /> : null}
+          <Boom x={bx} y={by} t={(u - 0.25) / 0.5} s={0.8} seed={k} /></g>; })}
+    </g>
+  );
+};
+// far-off ground war behind the run: two lines of troops trading fire, blasts and smoke on the horizon
+export const GroundWar: React.FC<{f: number}> = ({f}) => {
+  const lines = [0, 1, 2, 3].map((k) => ({x0: k * 560 - 60, y: 1050 + (k % 2) * 24}));
+  return (
+    <g>
+      {/* smoke plumes */}
+      {[150, 560, 980, 1420, 1800].map((px, i) => (
+        <g key={i}>{[...Array(7)].map((_, k) => { const u = ((f * 0.6 + k * 14 + i * 9) % 100) / 100;
+          return <circle key={k} cx={px + Math.sin(u * 4 + i) * 30 + u * 80} cy={1080 - u * 520} r={30 + u * 90} fill="url(#a7smoke)" opacity={0.75 * (1 - u)} />; })}
+          <circle cx={px} cy={1090} r={40 + 8 * Math.sin(f / 3 + i)} fill="url(#a7gO)" />
+        </g>
+      ))}
+      {/* the two lines */}
+      {lines.map(({x0, y}, k) => (
+        <g key={k}>
+          {[0, 1, 2, 3].map((j) => <Trooper key={`a${j}`} x={x0 + j * 56} y={y + (j % 2) * 12} s={0.62} f={f} ally ph={j * 3 + k} />)}
+          {[0, 1, 2, 3].map((j) => <Trooper key={`e${j}`} x={x0 + 330 + j * 56} y={y + (j % 2) * 12} s={0.62} f={f} ally={false} ph={j * 4 + k + 5} />)}
+          {[0, 1, 2, 3].map((j) => { const u = ((f + j * 7 + k * 3) % 14) / 14; return <LaserBolt key={`b${j}`} from={[x0 + j * 56 + 44, y - 46]} to={[x0 + 330 + (3 - j) * 56, y - 60 + j * 6]} u={u} w={6} />; })}
+          {[0, 1, 2, 3].map((j) => { const u = ((f + j * 9 + k * 5 + 6) % 16) / 16; return <LaserBolt key={`r${j}`} from={[x0 + 330 + j * 56 - 44, y - 46]} to={[x0 + (3 - j) * 56, y - 56]} u={u} col={EVIL} w={6} />; })}
+          {(() => { const u = ((f + k * 11) % 36) / 36; return <Boom x={x0 + 180 + 60 * Math.sin(k)} y={y - 20} t={u * 1.6} s={0.55} seed={k} />; })()}
+        </g>
+      ))}
+      {/* fighters strafing the enemy line */}
+      {[0, 1, 2].map((k) => { const u = ((f * 1.2 + k * 40) % 120) / 120, x = -200 + u * 2400, y = 760 + u * 260 + k * 30;
+        return <g key={k}><Fighter x={x} y={y} a={14} s={0.55} f={f} />
+          {(f + k * 3) % 6 < 3 ? <LaserBolt from={[x + 20, y + 6]} to={[x + 260, 1100]} u={((f + k) % 6) / 6} w={4} /> : null}
+          <Boom x={x + 240} y={1100} t={((f + k * 5) % 12) / 12} s={0.22} seed={k} /></g>; })}
+    </g>
+  );
+};
 const Plant: React.FC<{x: number; f: number; h: number; col: string; i: number}> = ({x, f, h, col, i}) => (
   <g>
     <path d={`M${x} ${GROUND} q${10 + Math.sin(f / 10 + i) * 8} ${-h * 0.5} ${Math.sin(f / 12 + i) * 14} ${-h}`} stroke="#2E6A5A" strokeWidth={10} fill="none" strokeLinecap="round" />
@@ -942,7 +1004,7 @@ const Crystal: React.FC<{x: number; s: number; col?: string}> = ({x, s, col = '#
     ))}
   </g>
 );
-export const Planet: React.FC<{f: number; cam: number; door: number; showShip?: boolean}> = ({f, cam, door, showShip = true}) => (
+export const Planet: React.FC<{f: number; cam: number; door: number; showShip?: boolean; battle?: boolean}> = ({f, cam, door, showShip = true, battle = true}) => (
   <g>
     <rect width={1080} height={1920} fill="url(#a7sky)" />
     <Stars f={f} seed={9} n={50} h={700} />
@@ -976,6 +1038,7 @@ export const Planet: React.FC<{f: number; cam: number; door: number; showShip?: 
       <path d="M-100 1080 L180 970 L260 990 L420 1060 L700 940 L800 970 L980 1080 L1300 960 L1420 990 L1600 1070 L1900 980 L2200 1080 V1200 H-100 Z" fill="url(#a7mtn2)" />
       {[[300, 1010], [860, 980], [1500, 1010]].map(([mx, my], i) => <path key={i} d={`M${mx - 120} ${my + 20} h240 M${mx - 90} ${my + 44} h180`} stroke="#3A1A44" strokeWidth={6} />)}
       {[...Array(10)].map((_, i) => <circle key={i} cx={100 + i * 190} cy={1060 - rnd(i, 4) * 40} r={4} fill="#FFC86A" opacity={0.8} />)}
+      {battle ? <GroundWar f={f} /> : null}
     </g>
     {/* ground */}
     <g transform={`translate(${-cam} 0)`}>
@@ -1006,6 +1069,7 @@ export const Planet: React.FC<{f: number; cam: number; door: number; showShip?: 
           <path d="M20 -40 l26 30 l-12 40" stroke="#2A0E30" strokeWidth={5} fill="none" />
         </g>
       ))}
+      {battle ? <ForeWar f={f} /> : null}
       <Crystal x={420} s={1.4} col="#FF7AB8" />
       <g transform="translate(0 520)"><Crystal x={980} s={1.6} /></g>
       <g transform="translate(0 420)"><Crystal x={1620} s={1.2} col="#B07AFF" /></g>

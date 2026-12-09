@@ -7,10 +7,10 @@ OUT = 'remotion/public/cyoa/vo8/'
 V = {'nar': 'hKUnzqLzU3P9IVhYHREu', 'hero': 'nPczCjzI2devNBz1zQrb', 'ally': 'N2lVS1w4EtoT3dr4eOWO'}
 LINES = [
   ('nar_stop', 'nar', "[yelling, urgent] STOP!!"),
-  ('nar_hook', 'nar', "[urgent] Our hero needs your help. [ominous] One wrong move... and he dies."),
+  ('nar_hook', 'nar', "[urgent] Our hero needs your help. [ominous] One wrong move and he dies."),
   ('hero_19', 'hero', "[confident] Nineteen. Easy."),
   ('hero_freeze', 'hero', "[serious, low voice] Don't move!"),
-  ('ally_easy', 'ally', "[nervous] Easy, human! I want the king gone too... [sly] and I know where he keeps his treasure."),
+  ('ally_easy', 'ally', "[sly] I want the king gone too, and I know where he keeps his treasure."),
   ('ally_never', 'ally', "[whispering] Nobody's ever got in."),
   ('hero_watch', 'hero', "[confident] Watch me."),
   ('hero_armour', 'hero', "[amazed] Now THAT is armour."),

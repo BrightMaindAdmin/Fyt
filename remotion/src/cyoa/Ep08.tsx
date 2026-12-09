@@ -25,9 +25,9 @@ const HOOK = 40; // the hook line starts after the STOP freeze
 // v7 (Stefan, 9 Dec): built from the voice lengths so cuts ripple through. Opening: the door opens on "he dies" and he charges in
 // ("Nineteen. Easy." cut); museum: no talking, suit and gold in one fast move.
 const T = (() => {
-  const grant = HOOK + tAt0('nar_hook', 'dies') + 4, k1 = HOOK + 30, k2 = grant - 14, open = grant + 4, enter = grant + 10, hall = enter + 24;
+  const grant = HOOK + tAt0('nar_hook', 'One') - 4, k1 = HOOK + 10, k2 = grant - 12, open = grant + 4, enter = grant + 10, hall = enter + 24; // the door opens as "One wrong move" starts
   const allyOut = hall + 6, guard = hall + 12, gShot = hall + 22, gDie = hall + 32, freeze = hall + 34;
-  const allyLine = freeze + VF('hero_freeze') + 2, run = allyLine + 14, arrive = allyLine + VF('ally_easy') - 2, shot = arrive + 2, boom = shot + 10, museum = boom + 22;
+  const allyLine = freeze + VF('hero_freeze') + 2, run = allyLine + 4, arrive = run + 40, shot = Math.max(arrive + 8, allyLine + VF('ally_easy')), boom = shot + 10, museum = boom + 22; // a fast run, then he shoots the locks while the ally finishes
   const take = museum + 16, suitOn = take + 6, gold = suitOn + 14, goldTake = gold + 10, fight = goldTake + 24;
   const gate = fight + 224, plaque = gate + 36, careful = gate + 54, endVO = careful + VF('ally_careful') + 4;
   return {k1, k2, grant, open, enter, hall, allyOut, guard, gShot, gDie, freeze, allyLine, run, arrive, shot, boom, museum,
@@ -106,8 +106,8 @@ const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduc
 const AND_T = tAt('ally_easy', 'and I');
 const LINES: Line[] = [
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
-  {at: T.allyLine, text: 'Easy, human! I want the king gone too...', x: 640, bx: 560, y: 540, size: 56, until: T.allyLine + AND_T},
-  {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 670, bx: 560, y: 540, size: 56, until: T.allyLine + VF('ally_easy') + 8},
+  {at: T.allyLine, text: 'I want the king gone too...', x: 700, bx: 600, y: 885, size: 48, until: T.allyLine + AND_T},
+  {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 700, bx: 600, y: 885, size: 46, until: T.allyLine + VF('ally_easy') + 8},
   {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
   {at: T.fight + R.mechLine, text: 'They have... MECHS?!', x: 380, bx: 540, y: 560, size: 80, until: T.fight + R.mechLine + VF('hero_mechs') + 12},
   {at: T.careful, text: 'Careful. Open one, and the other gets vaporised.', x: 640, bx: 600, y: 770, size: 48, until: T.careful + VF('ally_careful') + 4},
@@ -161,7 +161,7 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
   );
 };
 const Cracked: React.FC<{m: number}> = ({m}) => {
-  const at = HOOK + VF('nar_hook') + 4, until = T.hall + 34;
+  const at = HOOK + VF('nar_hook') + 2, until = at + 50;
   if (m < at || m > until + 8) return null;
   return (
     <div style={{position: 'absolute', top: 1230, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: 1 - progress(m, until, 8)}}>
@@ -270,14 +270,15 @@ const Shot: React.FC<{m: number}> = ({m}) => {
   if (m < T.museum) {
     const cam = track(m, [[T.run, 0], [T.arrive, 1330]]);
     const hx = track(m, [[T.hall, -80], [T.hall + 16, 260], [T.run, 260], [T.arrive, 1560]]);
-    const ax = track(m, [[T.allyOut, 1300], [T.allyOut + 14, 640], [T.run, 640], [T.arrive + 4, 2060]]);
+    const ax = track(m, [[T.allyOut, 1300], [T.allyOut + 14, 640], [T.run, 640], [T.arrive + 4, 2160]]);
     const gx = track(m, [[T.guard, 1500], [T.guard + 14, 920]]);
     const moving = (k: number, d: number) => m > k && m < k + d;
     const allyRun = moving(T.allyOut, 14) || moving(T.run, T.arrive - T.run + 4);
     const heroRun = moving(T.hall, 16) || moving(T.run, T.arrive - T.run);
-    const RG = [{x: 1000, app: T.run + 30, die: T.run + 44}, {x: 1420, app: T.run + 84, die: T.run + 98}]; // guards on the run (world x)
+    const RG = [{x: 1000, app: T.run + 10, die: T.run + 22}]; // a guard on the run (world x)
+    const LOCKS = [...Array(Math.max(0, Math.floor((T.shot - T.arrive - 6) / 6)))].map((_, k) => T.arrive + 4 + k * 6); // he shoots the padlocks while the ally talks
     const onRunShot = RG.some((r) => m >= r.app + 2 && m < r.die + 4);
-    const aimAt = (m >= T.gShot - 4 && m < T.run) || onRunShot || (m >= T.shot - 3 && m < T.boom + 6);
+    const aimAt = (m >= T.gShot - 4 && m < T.run) || onRunShot || (m >= T.arrive && m < T.boom + 6);
     const hands = m < T.freeze ? 0 : m < T.run ? ease(progress(m, T.freeze, 5)) : 0;
     const firing = m >= T.shot && m < T.boom + 2;
     const g = gunTip(f, hx - cam, -95, 0, heroRun);
@@ -308,6 +309,8 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           {RG.map((r, i) => [0, 1, 2].map((k) => { const s0 = r.app + 3 + k * 3; if (m < s0 || m > s0 + 8) return null;
             return <g key={`rg${i}${k}`}><LaserBolt from={g} to={[r.x - cam - 20, GROUND - 160 + (k - 1) * 30]} u={(m - s0) / 6} w={12} /><Sparks x={r.x - cam - 20} y={GROUND - 160 + (k - 1) * 30} t={progress(m, s0 + 5, 7)} /></g>; }))}
           {RG.map((r, i) => <Sparks key={`rk${i}`} x={r.x - cam} y={GROUND - 150} t={progress(m, r.die - 1, 10)} />)}
+          {LOCKS.map((s0, k) => { if (m < s0 || m > s0 + 8) return null; const tx = 1850 - cam + ((k * 97) % 240) - 120, ty = GROUND - 420 + ((k * 61) % 300);
+            return <g key={`lk${k}`}><LaserBolt from={g} to={[tx, ty]} u={(m - s0) / 5} w={12} /><Sparks x={tx} y={ty} t={progress(m, s0 + 4, 8)} /></g>; })}
           {firing ? [0, 1, 2].map((k) => <LaserBolt key={k} from={g} to={[1850 - cam + (k - 1) * 60, GROUND - 310 + (k - 1) * 40]} u={(m - (T.shot + k * 4)) / 7} w={14} />) : null}
         </svg>
         <Flash f={m} at={T.boom} col="#FFE8A0" max={0.7} />
@@ -468,7 +471,8 @@ const cues = (): Cue[] => [
   ...SAY.map(([k, at]) => [at, `cyoa/vo8/${k}`, 1] as Cue),
   [0, TT('slam'), 1], [0, SFX('mk_thud'), 1], [0, SFX('mk_smash'), 0.6], [HOOK - 4, TT('whoosh'), 0.5], [HOOK + 4, SFX('engine'), 0.25], [T.grant + 2, SFX('creak'), 0.5], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
   [T.hall - 6, TT('whoosh'), 0.6], [T.allyOut, TT('whoosh'), 0.5], ...[0, 1, 2].map((k) => [T.guard + 6 + k * 5, SFX('laser'), 0.35] as Cue), ...[0, 1, 2].map((k) => [T.gShot + k * 3, SFX('laser'), 0.5] as Cue), [T.gDie, SFX('zap'), 0.6], [T.freeze - 2, SFX('clink'), 0.6],
-  [T.run, TT('whoosh'), 0.5], ...[T.run + 30, T.run + 84].flatMap((a) => [[a, TT('pop'), 0.4], ...[0, 1, 2].map((k) => [a + 3 + k * 3, SFX('laser'), 0.4]), [a + 14, SFX('zap'), 0.55]] as Cue[]), [T.arrive - 14, SFX('clank'), 0.5],
+  [T.run, TT('whoosh'), 0.5], ...[T.run + 10].flatMap((a) => [[a, TT('pop'), 0.4], ...[0, 1, 2].map((k) => [a + 3 + k * 3, SFX('laser'), 0.4]), [a + 12, SFX('zap'), 0.55]] as Cue[]),
+  ...[...Array(Math.max(0, Math.floor((T.shot - T.arrive - 6) / 6)))].flatMap((_, k) => [[T.arrive + 4 + k * 6, SFX('laser'), 0.4], [T.arrive + 8 + k * 6, SFX('clink'), 0.35]] as Cue[]),
   ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
   [T.museum - 6, TT('whoosh'), 0.5], [T.museum + 2, TT('sparkle'), 0.4], [T.take, SFX('magic'), 0.7], [T.suitOn + 8, SFX('shield'), 0.8], [T.suitOn + 20, SFX('levelup'), 0.6],
   ...[...Array(10)].map((_, k) => [T.goldTake + k * 2, SFX('coin'), 0.35] as Cue), [T.goldTake + 22, TT('sparkle'), 0.5],
@@ -512,9 +516,8 @@ export const CQ08Palace: React.FC = () => {
         <Cracked m={m} />
         <Floater f={m} at={T.suitOn + 6} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
         <Floater f={m} at={T.goldTake + 2} text="+500 GOLD" x={540} y={1580} />
-        <Credit f={m} at={T.freeze + 4} until={T.allyLine + AND_T} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
-        <Credit f={m} at={T.allyLine + AND_T + 6} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} top={1470} />
-        <PlaceStamp m={m} at={T.arrive - 16} until={T.museum + 14} text="THE KING'S MUSEUM" />
+        <Credit f={m} at={Math.max(T.freeze + 4, HOOK + VF('nar_hook') + 58)} until={T.allyLine + AND_T + 20} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
+        <Credit f={m} at={T.allyLine + AND_T + 26} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}

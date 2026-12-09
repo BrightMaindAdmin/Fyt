@@ -285,13 +285,19 @@ export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: n
       {lock > 0 && !broken ? [-1, 1].map((d) => <g key={d} transform={`translate(${x + d * (W / 2 + 140)} ${GROUND - 300})`}>
         <path d="M0 -50 L48 34 H-48 Z" fill="#FFD23A" {...sw(5)} /><path d="M0 -20 V10" stroke={NAVY} strokeWidth={9} strokeLinecap="round" /><circle cx={0} cy={22} r={5} fill={NAVY} />
       </g>) : null}
-      {/* the sign */}
-      <g transform={`translate(${x} ${top - 40})`}>
-        <rect x={-300} y={-62} width={600} height={124} rx={18} fill="#2A1640" {...sw(7)} />
-        <rect x={-286} y={-48} width={572} height={96} rx={12} fill="none" stroke={GOLD} strokeWidth={5} />
-        {[-1, 1].map((d) => <g key={d}><circle cx={d * 312} cy={0} r={22} fill={GOLD} {...sw(5)} /><circle cx={d * 312} cy={0} r={8} fill="#8A1A3A" /></g>)}
-        <text x={0} y={20} textAnchor="middle" fontFamily="Lilita One" fontSize={58} fill="#FFD84A" stroke={NAVY} strokeWidth={8} paintOrder="stroke" letterSpacing={2}>THE KING'S MUSEUM</text>
-        {[-200, 200].map((cx, i) => <circle key={i} cx={cx} cy={-62} r={8} fill="#FFE8A0" opacity={0.6 + 0.4 * Math.sin(f / 3 + i)} />)}
+      {/* the sign (v8: big hanging marquee so the place reads at a glance): chains, glow, crown, bulbs, two lines */}
+      <g transform={`translate(${x} ${top - 6})`}>
+        {[-250, 250].map((cx) => <g key={cx}>{[...Array(12)].map((_, k) => <ellipse key={k} cx={cx} cy={-110 - k * 40} rx={9} ry={16} fill="none" stroke="#C8A040" strokeWidth={6} />)}</g>)}
+        <ellipse cx={0} cy={0} rx={420} ry={150} fill="url(#a8spot)" opacity={0.9} />
+        <rect x={-340} y={-100} width={680} height={200} rx={24} fill="#8A1A3A" {...sw(8)} />
+        <rect x={-322} y={-82} width={644} height={164} rx={16} fill="#2A1640" stroke={GOLD} strokeWidth={6} />
+        {[...Array(26)].map((_, i) => { const t = i / 26, per = 2 * (644 + 164), d = t * per;
+          const [bx, by] = d < 644 ? [-322 + d, -82] : d < 808 ? [322, -82 + (d - 644)] : d < 1452 ? [322 - (d - 808), 82] : [-322, 82 - (d - 1452)];
+          return <circle key={i} cx={bx} cy={by} r={8} fill={(i + Math.floor(f / 4)) % 2 ? '#FFF6C8' : '#FFB04A'} stroke={NAVY} strokeWidth={2} />; })}
+        <path d="M-70 -100 l18 -50 l26 30 l26 -44 l26 44 l26 -30 l18 50 Z" fill="url(#a8gold)" {...sw(6)} />
+        {[-44, 0, 44].map((cx) => <circle key={cx} cx={cx} cy={-138 + (cx === 0 ? -6 : 0)} r={8} fill={EVIL} stroke={NAVY} strokeWidth={3} />)}
+        <text x={0} y={-22} textAnchor="middle" fontFamily="Lilita One" fontSize={50} fill="#FFFFFF" stroke={NAVY} strokeWidth={9} paintOrder="stroke" letterSpacing={4}>THE KING'S</text>
+        <text x={0} y={62} textAnchor="middle" fontFamily="Lilita One" fontSize={96} fill="#FFD84A" stroke={NAVY} strokeWidth={11} paintOrder="stroke" letterSpacing={4}>MUSEUM</text>
       </g>
       {/* the blast */}
       {boom > 0 && boom < 1 ? <g>

@@ -14,13 +14,13 @@ Art rule (Stefan, 8 Dec, permanent): every object is built from many shapes. The
 
 ## Locked lines (Stefan's picks from Claude's drafts)
 - VO (narrator, over the door blast): "STOP! Our hero needs your help. One wrong move and he dies."
-- HERO (door opens): "Nineteen. Easy."
+- ~~HERO (door opens): "Nineteen. Easy."~~ (cut v7)
 - HERO (aims at the alien): "Don't move!"
 - ALLY (hands up): "Easy, human! I want the king gone too... and I know where he keeps his treasure."
 - ALLY (at the museum door): "Nobody's ever got in."
 - HERO: "Watch me."
-- HERO (armour): "Now THAT is armour."
-- HERO/ALLY (gold): "And we're taking that."
+- ~~HERO (armour): "Now THAT is armour."~~ (cut v7)
+- ~~HERO/ALLY (gold): "And we're taking that."~~ (cut v7)
 - ALLY (first wave): "Here they come!"
 - HERO (mechs): "They have MECHS?!"
 - Glass-case sign: "CHOOSE ONE. LOSE THE OTHER."
@@ -55,3 +55,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - v4 (9 Dec): HUD says CHAPTER 2 (run #2: Ep7 was chapter 1), sub-titled PALACE / MUSEUM / FIGHT / LAIR. Fight to lair is one continuous run (camera pans on, the lair slides in); no cut. 43.8 s. Cover = 40.4 s.
 - v5 (9 Dec): hall rebuilt for pace (Stefan picked 1, 2, 3a): the ally runs in chased by a guard, he drops the guard and swings onto the ally; during the ally's line a searchlight drone sweeps the hall while they hide behind pillars; walk-and-talk to the museum door, fires on "Watch me". Hall 12.3 s -> 9.9 s. 41.5 s total. Cover = 38.2 s.
 - v6 (9 Dec): cut "Nobody's ever got in" / "Watch me" and the drone; the ally talks while they run to the museum (he drops two guards on the run) and a big THE KING'S MUSEUM title pops on arrival. "They have... MECHS?!" is said mid-fire (no pause, no zoom); mechs walk in while he's shooting. No A/B: glass cases show a snowflake / bolt emblem and the name; end card asks viewers to comment the gun's name. 38.3 s. Cover = 36.6 s.
+- v7 (9 Dec): hero voice now Brian (nPczCjzI2devNBz1zQrb; Liam was too light). Opening: door opens on "he dies", he charges in ("Nineteen. Easy." cut). Museum: no lines, suit + gold in one fast move (6.4 s -> 2.3 s). Timeline is computed from voice lengths (T in Ep08.tsx). Missiles land after "MECHS" so the word is clear. 32.7 s. Cover = 31.1 s.

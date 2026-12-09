@@ -22,17 +22,22 @@ const VF = (k: string) => Math.round(VO8[k].dur * 30); // a voice line's length 
 // freeze frame; the fight is shorter and built on cover (pillar, toppled statue), dives and explosions.
 // =====================================================================================================
 const HOOK = 40; // the hook line starts after the STOP freeze
-const T = {
-  k1: 74, k2: 140, grant: 150, open: 156, line19: 162, enter: 194, hall: 224,
-  allyOut: 230, guard: 236, gShot: 246, gDie: 256, freeze: 258, allyLine: 286, run: 300, arrive: 444, shot: 446, boom: 456, museum: 478,
-  armour: 506, take: 568, suitOn: 574, gold: 610, goldTake: 640, fight: 670,
-  gate: 884, plaque: 920, careful: 938, endVO: 1050, card: 1050, len: 1150,
-};
+// v7 (Stefan, 9 Dec): built from the voice lengths so cuts ripple through. Opening: the door opens on "he dies" and he charges in
+// ("Nineteen. Easy." cut); museum: no talking, suit and gold in one fast move.
+const T = (() => {
+  const grant = HOOK + tAt0('nar_hook', 'dies') + 4, k1 = HOOK + 30, k2 = grant - 14, open = grant + 4, enter = grant + 10, hall = enter + 24;
+  const allyOut = hall + 6, guard = hall + 12, gShot = hall + 22, gDie = hall + 32, freeze = hall + 34;
+  const allyLine = freeze + VF('hero_freeze') + 2, run = allyLine + 14, arrive = allyLine + VF('ally_easy') - 2, shot = arrive + 2, boom = shot + 10, museum = boom + 22;
+  const take = museum + 16, suitOn = take + 6, gold = suitOn + 14, goldTake = gold + 10, fight = goldTake + 24;
+  const gate = fight + 224, plaque = gate + 36, careful = gate + 54, endVO = careful + VF('ally_careful') + 4;
+  return {k1, k2, grant, open, enter, hall, allyOut, guard, gShot, gDie, freeze, allyLine, run, arrive, shot, boom, museum,
+    take, suitOn, gold, goldTake, fight, gate, plaque, careful, endVO, card: endVO, len: endVO + 100};
+})();
 export const CQ08_FRAMES = T.len;
 
 // ---- the fight, in frames r from T.fight and world x (the hall background sits at +FX) ----
 const FX = 2900;
-const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [98, 112, 126], mechLine: 104, mechs: 132, missile: 136, barBoom: 148, dive2: 142, land2: 164, end: 214};
+const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [98, 112, 126], mechLine: 104, mechs: 142, missile: 146, barBoom: 158, dive2: 152, land2: 174, end: 224};
 const MECHS_AT = R.mechLine + tAt0('hero_mechs', 'MECHS'); // the reveal lands on the word
 function tAt0(key: string, word: string) { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); }
 type FE = {id: string; kind: 'grunt' | 'drone' | 'brute' | 'mech'; x: number; app: number; die: number; s?: number; seed: number};
@@ -43,8 +48,8 @@ const FE_: FE[] = [
   {id: 'd1', kind: 'drone', x: 560, app: 30, die: 56, seed: 3},
   {id: 'br', kind: 'brute', x: 1560, app: 68, die: 100, seed: 4},
   {id: 'd2', kind: 'drone', x: 1440, app: 72, die: 90, seed: 5},
-  {id: 'm2', kind: 'mech', x: 1650, app: 100, die: 190, s: 0.62, seed: 1},
-  {id: 'm1', kind: 'mech', x: 1480, app: 96, die: 180, s: 0.78, seed: 0},
+  {id: 'm2', kind: 'mech', x: 1650, app: 100, die: 200, s: 0.62, seed: 1},
+  {id: 'm1', kind: 'mech', x: 1480, app: 96, die: 190, s: 0.78, seed: 0},
 ];
 const E = (id: string) => FE_.find((e) => e.id === id)!;
 const PIL = 430, BAR = 1200, BAR_S = 0.85;
@@ -61,11 +66,11 @@ const ePos = (e: FE, r: number): [number, number] => {
 // shots: [fight frame, target id]
 const HS: [number, string][] = [[19, 'g1'], [22, 'g1'], [26, 'g2'], [29, 'g2'], [41, 'g3'], [44, 'g3'],
   [77, 'br'], [80, 'd2'], [83, 'br'], [86, 'br'], [89, 'br'], [92, 'br'], [95, 'br'],
-  [104, 'm1'], [108, 'm2'], [112, 'm1'], [116, 'm1'], [120, 'm2'], [124, 'm1'], [128, 'm2'],
-  [166, 'm1'], [169, 'm1'], [172, 'm1'], [175, 'm1'], [178, 'm1'], [182, 'm2'], [185, 'm2'], [188, 'm2']];
-const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [106, 'm1'], [114, 'm2'], [122, 'm1'], [130, 'm2'], [168, 'm1'], [174, 'm1'], [182, 'm2'], [186, 'm2']];
+  [104, 'm1'], [108, 'm2'], [112, 'm1'], [116, 'm1'], [120, 'm2'], [124, 'm1'], [128, 'm2'], [133, 'm1'], [137, 'm2'], [146, 'm1'], [150, 'm1'],
+  [176, 'm1'], [179, 'm1'], [182, 'm1'], [185, 'm1'], [188, 'm1'], [192, 'm2'], [195, 'm2'], [198, 'm2']];
+const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [106, 'm1'], [114, 'm2'], [122, 'm1'], [130, 'm2'], [140, 'm1'], [148, 'm2'], [178, 'm1'], [184, 'm1'], [192, 'm2'], [196, 'm2']];
 // shrapnel that hits him mid-dive (the suit takes it: armour 50 -> 30)
-const SHRAP = [152, 158];
+const SHRAP = [162, 168];
 const ARMOUR = 50, ARM_DMG = 10;
 // the hero in the fight: world x, crouch (px down, clipped at the floor), lift, roll (deg), arm angle
 const heroAt = (r: number) => {
@@ -94,18 +99,15 @@ const mouthOf = (key: string, at: number, m: number) => {
   return /[aeiou]/.test(c) ? 0.75 + 0.25 * Math.sin(m * 1.7) : /[a-z]/.test(c) ? 0.3 : 0;
 };
 const tAt = (key: string, word: string) => { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); };
-const SAY: [string, number][] = [['nar_stop', 0], ['nar_hook', HOOK], ['hero_19', T.line19], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine],
-  ['hero_armour', T.armour], ['hero_gold', T.gold], ['ally_here', T.fight + R.here], ['hero_mechs', T.fight + R.mechLine], ['ally_careful', T.careful], ['nar_end', T.endVO]];
+const SAY: [string, number][] = [['nar_stop', 0], ['nar_hook', HOOK], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine],
+  ['ally_here', T.fight + R.here], ['hero_mechs', T.fight + R.mechLine], ['ally_careful', T.careful], ['nar_end', T.endVO]];
 const heroMouth = (m: number) => SAY.filter(([k]) => k.startsWith('hero')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
 const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
 const AND_T = tAt('ally_easy', 'and I');
 const LINES: Line[] = [
-  {at: T.line19, text: 'Nineteen. Easy.', x: 460, bx: 470, y: 740, size: 64, until: T.line19 + VF('hero_19') + 8},
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
   {at: T.allyLine, text: 'Easy, human! I want the king gone too...', x: 640, bx: 560, y: 540, size: 56, until: T.allyLine + AND_T},
   {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 670, bx: 560, y: 540, size: 56, until: T.allyLine + VF('ally_easy') + 8},
-  {at: T.armour, text: 'Now THAT is armour.', x: 300, bx: 400, y: 740, size: 64, until: T.armour + VF('hero_armour') + 6},
-  {at: T.gold, text: "And we're taking that.", x: 520, bx: 520, y: 740, size: 60, until: T.gold + VF('hero_gold') + 10},
   {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
   {at: T.fight + R.mechLine, text: 'They have... MECHS?!', x: 380, bx: 540, y: 560, size: 80, until: T.fight + R.mechLine + VF('hero_mechs') + 12},
   {at: T.careful, text: 'Careful. Open one, and the other gets vaporised.', x: 640, bx: 600, y: 770, size: 48, until: T.careful + VF('ally_careful') + 4},
@@ -159,7 +161,7 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
   );
 };
 const Cracked: React.FC<{m: number}> = ({m}) => {
-  const at = T.grant + 8, until = T.hall - 4;
+  const at = HOOK + VF('nar_hook') + 4, until = T.hall + 34;
   if (m < at || m > until + 8) return null;
   return (
     <div style={{position: 'absolute', top: 1230, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: 1 - progress(m, until, 8)}}>
@@ -315,8 +317,8 @@ const Shot: React.FC<{m: number}> = ({m}) => {
   }
   // ---- inside the museum: the suit and the gold
   if (m < T.fight) {
-    const hx = track(m, [[T.museum, -80], [T.museum + 24, 300], [T.gold - 6, 300], [T.gold + 12, 640]]);
-    const ax = track(m, [[T.museum, -240], [T.museum + 28, 130]]);
+    const hx = track(m, [[T.museum, -80], [T.museum + 18, 300], [T.gold - 4, 300], [T.gold + 10, 640]]);
+    const ax = track(m, [[T.museum, -240], [T.museum + 20, 130]]);
     const suit = progress(m, T.suitOn, 30);
     return (
       <AbsoluteFill>
@@ -334,8 +336,8 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           {/* gold streaming into his pockets */}
           {m >= T.goldTake && m < T.goldTake + 26 ? [...Array(14)].map((_, i) => { const u = progress(m, T.goldTake + i * 1.5, 10);
             return u > 0 && u < 1 ? <ellipse key={i} cx={lerp(900 + (rnd(i, 3) - 0.5) * 240, hx, u)} cy={lerp(GROUND - 80 - rnd(i, 4) * 120, GROUND - 160, u) - 120 * Math.sin(Math.PI * u)} rx={16} ry={8} fill="#FFD84A" stroke="#B87A10" strokeWidth={3} /> : null; }) : null}
-          <Ally f={f} x={ax} dir={-1} walk={m < T.museum + 28} emo="happy" mouth={allyMouth(m)} />
-          <Hero f={f} x={hx} look={1} emo={m >= T.armour ? 'happy' : 'wow'} walk={(m > T.museum && m < T.museum + 24) || (m > T.gold - 6 && m < T.gold + 12)} blaster={1} suit={suit} mouth={heroMouth(m)} />
+          <Ally f={f} x={ax} dir={-1} walk={m < T.museum + 20} emo="happy" mouth={allyMouth(m)} />
+          <Hero f={f} x={hx} look={1} emo={m >= T.suitOn ? 'happy' : 'wow'} walk={(m > T.museum && m < T.museum + 18) || (m > T.gold - 4 && m < T.gold + 10)} blaster={1} suit={suit} mouth={heroMouth(m)} />
         </svg>
         <Flash f={m} at={T.suitOn + 8} col="#5FF2FF" max={0.5} />
         <Flash f={m} at={T.fight - 4} col="#FF3A4A" max={0.5} />
@@ -477,7 +479,7 @@ const cues = (): Cue[] => [
   [T.fight + 70, SFX('roar'), 0.6],
   [T.fight + R.bomb, SFX('fallwhistle'), 0.5], [T.fight + R.dive1, TT('whoosh'), 0.6], [T.fight + R.blast, SFX('smash'), 1], [T.fight + R.blast + 3, SFX('crack'), 0.7], [T.fight + R.blast + 10, SFX('collapse'), 0.7],
   ...R.thud.map((t, k) => [T.fight + t, SFX('mk_thud'), 0.55 + 0.11 * k] as Cue),
-  [T.fight + R.mechs - 4, SFX('mk_roar'), 0.35],
+  [T.fight + R.mechs + 6, SFX('mk_roar'), 0.35],
   ...[0, 1, 2].map((k) => [T.fight + R.mechs + 1 + k * 4, SFX('laser'), 0.25] as Cue),
   [T.fight + R.missile, TT('whoosh'), 0.25], [T.fight + R.missile + 4, TT('whoosh'), 0.2], [T.fight + R.dive2, TT('whoosh'), 0.6],
   [T.fight + R.barBoom, SFX('smash'), 1], [T.fight + R.barBoom + 4, SFX('collapse'), 0.8],
@@ -508,11 +510,11 @@ export const CQ08Palace: React.FC = () => {
         <Bubbles f={m} lines={LINES} />
         <HookCaps m={m} />
         <Cracked m={m} />
-        <Floater f={m} at={T.suitOn + 16} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
-        <Floater f={m} at={T.goldTake + 6} text="+500 GOLD" x={540} y={1360} />
+        <Floater f={m} at={T.suitOn + 6} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
+        <Floater f={m} at={T.goldTake + 2} text="+500 GOLD" x={540} y={1580} />
         <Credit f={m} at={T.freeze + 4} until={T.allyLine + AND_T} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
         <Credit f={m} at={T.allyLine + AND_T + 6} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} top={1470} />
-        <PlaceStamp m={m} at={T.arrive - 16} until={T.museum + 30} text="THE KING'S MUSEUM" />
+        <PlaceStamp m={m} at={T.arrive - 16} until={T.museum + 14} text="THE KING'S MUSEUM" />
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}

@@ -1,22 +1,22 @@
 # Ep8 voice lines: one mp3 per line + alignment (for lip-sync), into remotion/public/cyoa/vo8/
-# Voices (Stefan, 8 Dec): narrator WF Strong, hero Liam, ally Callum pitched up with an alien warble.
+# Voices: narrator WF Strong, hero Brian (9 Dec; Liam was too light), ally Callum pitched up with an alien warble.
 import sys, json, subprocess
 sys.path.insert(0, 'tools')
 import el
 OUT = 'remotion/public/cyoa/vo8/'
-V = {'nar': 'hKUnzqLzU3P9IVhYHREu', 'hero': 'TX3LPaxmHKxFdv7VOQHJ', 'ally': 'N2lVS1w4EtoT3dr4eOWO'}
+V = {'nar': 'hKUnzqLzU3P9IVhYHREu', 'hero': 'nPczCjzI2devNBz1zQrb', 'ally': 'N2lVS1w4EtoT3dr4eOWO'}
 LINES = [
   ('nar_stop', 'nar', "[yelling, urgent] STOP!!"),
   ('nar_hook', 'nar', "[urgent] Our hero needs your help. [ominous] One wrong move... and he dies."),
   ('hero_19', 'hero', "[confident] Nineteen. Easy."),
-  ('hero_freeze', 'hero', "[shouting] Don't move!"),
+  ('hero_freeze', 'hero', "[serious, low voice] Don't move!"),
   ('ally_easy', 'ally', "[nervous] Easy, human! I want the king gone too... [sly] and I know where he keeps his treasure."),
   ('ally_never', 'ally', "[whispering] Nobody's ever got in."),
   ('hero_watch', 'hero', "[confident] Watch me."),
   ('hero_armour', 'hero', "[amazed] Now THAT is armour."),
   ('hero_gold', 'hero', "[excited] And we're taking that."),
   ('ally_here', 'ally', "[shouting] Here they come!"),
-  ('hero_mechs', 'hero', "[terrified, shouting] They have... MECHS?!"),
+  ('hero_mechs', 'hero', "[shouting] They have... MECHS?!"),
   ('ally_careful', 'ally', "[serious] Careful. Open one, and the other gets vaporised."),
   ('nar_end', 'nar', "[ominous] Choose wisely... his life depends on it."),
 ]

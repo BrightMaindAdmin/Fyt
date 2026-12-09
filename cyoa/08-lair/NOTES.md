@@ -50,4 +50,5 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - Fight cut from 11 s to 7.7 s and rebuilt on cover: behind a pillar, a drone bomb blows it in half, he dives to a toppled statue,
   a brute charges, the floor shakes, push in on his face for "They have... MECHS?!" and snap out on the word (sting, roar, red flash,
   music ducked), missiles blow the statue, he dives clear (shrapnel: BLOCKED x2, armour 50 -> 30), they drop both mechs.
-- Final: post/comment-quest-08.mp4, 44.7 s, -14.5 LUFS. Cover = 41.3 s.
+- Final: post/comment-quest-08.mp4, 43.0 s, -14.3 LUFS. Cover = 39.5 s.
+- v3 (9 Dec): bigger code-comment cards; hook + end narration x1.2, all other lines x1.08 (atempo); the mechs reveal sounds now land after the word so "MECHS" is heard.

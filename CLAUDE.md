@@ -13,4 +13,4 @@ Main session should run on Opus (`/model opus`). Route each build step by diffic
 - Every object is built from many shapes: layered parts, shading, highlights, small details. The more detail the better. This applies to all new art going forward.
 
 # Voices (Stefan, standing rule)
-- Every ElevenLabs voice uses `eleven_v4`, on every project (Whyre, Comment Quest, the book). `tools/el.py` enforces it. Never v3, v2 or a speed setting to fix pacing.
+- Every ElevenLabs voice uses `eleven_v4`, on every project (Whyre, Comment Quest, the book). `tools/el.py` enforces it. Never v3 or v2. To change pace, time-stretch the finished line with ffmpeg atempo (keeps the pitch).

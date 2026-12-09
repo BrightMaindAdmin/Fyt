@@ -23,16 +23,16 @@ const VF = (k: string) => Math.round(VO8[k].dur * 30); // a voice line's length 
 // =====================================================================================================
 const HOOK = 40; // the hook line starts after the STOP freeze
 const T = {
-  k1: 84, k2: 160, grant: 170, open: 176, line19: 182, enter: 214, hall: 244,
-  allyOut: 270, freeze: 276, allyLine: 308, walk: 486, never: 516, watch: 574, shot: 600, boom: 610, museum: 634,
-  armour: 662, take: 728, suitOn: 734, gold: 772, goldTake: 802, fight: 832,
-  gate: 1064, plaque: 1086, careful: 1104, endVO: 1224, card: 1224, len: 1340,
+  k1: 74, k2: 140, grant: 150, open: 156, line19: 162, enter: 194, hall: 224,
+  allyOut: 250, freeze: 256, allyLine: 288, walk: 452, never: 482, watch: 536, shot: 560, boom: 570, museum: 594,
+  armour: 622, take: 684, suitOn: 690, gold: 726, goldTake: 756, fight: 786,
+  gate: 1026, plaque: 1048, careful: 1066, endVO: 1178, card: 1178, len: 1290,
 };
 export const CQ08_FRAMES = T.len;
 
 // ---- the fight, in frames r from T.fight and world x (the hall background sits at +FX) ----
 const FX = 2900;
-const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [100, 112, 124, 138, 150], mechLine: 126, mechs: 160, missile: 164, barBoom: 176, dive2: 170, land2: 192, end: 228};
+const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [100, 112, 124, 138, 150], mechLine: 126, mechs: 166, missile: 172, barBoom: 184, dive2: 178, land2: 200, end: 236};
 const MECHS_AT = R.mechLine + tAt0('hero_mechs', 'MECHS'); // the reveal lands on the word
 function tAt0(key: string, word: string) { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); }
 type FE = {id: string; kind: 'grunt' | 'drone' | 'brute' | 'mech'; x: number; app: number; die: number; s?: number; seed: number};
@@ -43,8 +43,8 @@ const FE_: FE[] = [
   {id: 'd1', kind: 'drone', x: 560, app: 30, die: 56, seed: 3},
   {id: 'br', kind: 'brute', x: 1560, app: 68, die: 100, seed: 4},
   {id: 'd2', kind: 'drone', x: 1440, app: 72, die: 90, seed: 5},
-  {id: 'm2', kind: 'mech', x: 1650, app: 128, die: 218, s: 0.62, seed: 1},
-  {id: 'm1', kind: 'mech', x: 1480, app: 124, die: 208, s: 0.78, seed: 0},
+  {id: 'm2', kind: 'mech', x: 1650, app: 128, die: 226, s: 0.62, seed: 1},
+  {id: 'm1', kind: 'mech', x: 1480, app: 124, die: 216, s: 0.78, seed: 0},
 ];
 const E = (id: string) => FE_.find((e) => e.id === id)!;
 const PIL = 430, BAR = 1200, BAR_S = 0.85;
@@ -61,10 +61,10 @@ const ePos = (e: FE, r: number): [number, number] => {
 // shots: [fight frame, target id]
 const HS: [number, string][] = [[19, 'g1'], [22, 'g1'], [26, 'g2'], [29, 'g2'], [41, 'g3'], [44, 'g3'],
   [77, 'br'], [80, 'd2'], [83, 'br'], [86, 'br'], [89, 'br'], [92, 'br'], [95, 'br'],
-  [193, 'm1'], [196, 'm1'], [199, 'm1'], [202, 'm1'], [205, 'm1'], [209, 'm2'], [212, 'm2'], [215, 'm2']];
-const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [195, 'm1'], [201, 'm1'], [207, 'm2'], [213, 'm2']];
+  [201, 'm1'], [204, 'm1'], [207, 'm1'], [210, 'm1'], [213, 'm1'], [217, 'm2'], [220, 'm2'], [223, 'm2']];
+const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [203, 'm1'], [209, 'm1'], [215, 'm2'], [221, 'm2']];
 // shrapnel that hits him mid-dive (the suit takes it: armour 50 -> 30)
-const SHRAP = [180, 186];
+const SHRAP = [188, 194];
 const ARMOUR = 50, ARM_DMG = 10;
 // the hero in the fight: world x, crouch (px down, clipped at the floor), lift, roll (deg), arm angle
 const heroAt = (r: number) => {
@@ -130,7 +130,7 @@ const Credit: React.FC<{f: number; at: number; until: number; text: string; img?
 };
 // the hook: STOP!! slams in over a frozen, drained frame; then big captions of the narrator's line (sound-off viewers read it)
 const HookCaps: React.FC<{m: number}> = ({m}) => {
-  if (m > HOOK + 136) return null;
+  if (m > HOOK + VF('nar_hook') + 8) return null;
   const t2 = HOOK + tAt('nar_hook', 'Our'), t3 = HOOK + tAt('nar_hook', 'One');
   const cap = m < t2 ? 0 : m < t3 ? 1 : 2;
   const at = [0, t2, t3][cap];
@@ -151,7 +151,7 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
     );
   }
   return (
-    <div style={{position: 'absolute', top: 1330, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, HOOK + 130, 6)}}>
+    <div style={{position: 'absolute', top: 1330, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, HOOK + VF('nar_hook') + 2, 6)}}>
       <div style={{transform: `scale(${pop(m, at, 6)})`, textAlign: 'center', width: 980}}>
         {cap === 1 ? <span style={txt(84, '#FFFFFF', 12)}>OUR HERO NEEDS <span style={{color: GOLD}}>YOUR</span> HELP</span>
           : <span style={txt(84, '#FFFFFF', 12)}>ONE WRONG MOVE AND <span style={{color: '#FF3A4A'}}>HE DIES</span></span>}
@@ -160,17 +160,15 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
   );
 };
 const Cracked: React.FC<{m: number}> = ({m}) => {
-  const at = T.grant + 6, until = T.hall - 4;
+  const at = T.grant + 8, until = T.hall - 4;
   if (m < at || m > until + 8) return null;
   return (
-    <div style={{position: 'absolute', top: 1500, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, opacity: 1 - progress(m, until, 8)}}>
-      <div style={{transform: `scale(${pop(m, at, 8)}) rotate(-2deg)`, background: '#2E8A4A', border: '6px solid #fff', borderRadius: 24, padding: '8px 26px', boxShadow: `0 8px 0 ${NAVY}`}}>
-        <span style={txt(42, '#FFFFFF', 7)}>✔ YOU CRACKED IT: 19</span>
+    <div style={{position: 'absolute', top: 1230, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: 1 - progress(m, until, 8)}}>
+      <div style={{transform: `scale(${pop(m, at, 8)}) rotate(-2deg)`, background: '#2E8A4A', border: '7px solid #fff', borderRadius: 26, padding: '10px 32px', boxShadow: `0 8px 0 ${NAVY}`}}>
+        <span style={txt(58, '#FFFFFF', 9)}>✔ YOU CRACKED IT: 19</span>
       </div>
-      <div style={{display: 'flex', gap: 14, alignItems: 'flex-start'}}>
-        <div style={{transform: `scale(${pop(m, at + 5, 8)}) rotate(-2deg)`, border: '5px solid #2E8A4A', borderRadius: 18, overflow: 'hidden', background: '#fff'}}><Img src={staticFile('cyoa/votes/ep7_code_caseoh.png')} style={{width: 330, display: 'block'}} /></div>
-        <div style={{transform: `scale(${pop(m, at + 9, 8)}) rotate(2deg)`, border: '5px solid #2E8A4A', borderRadius: 18, overflow: 'hidden', background: '#000'}}><Img src={staticFile('cyoa/votes/ep7_code_eggman.png')} style={{width: 560, display: 'block'}} /></div>
-      </div>
+      <div style={{transform: `scale(${pop(m, at + 5, 8)}) rotate(-1.5deg)`, border: '7px solid #2E8A4A', borderRadius: 22, overflow: 'hidden', background: '#fff', boxShadow: `0 8px 0 ${NAVY}`}}><Img src={staticFile('cyoa/votes/ep7_code_caseoh.png')} style={{width: 760, display: 'block'}} /></div>
+      <div style={{transform: `scale(${pop(m, at + 9, 8)}) rotate(1.5deg)`, border: '7px solid #2E8A4A', borderRadius: 22, overflow: 'hidden', background: '#000', boxShadow: `0 8px 0 ${NAVY}`}}><Img src={staticFile('cyoa/votes/ep7_code_eggman.png')} style={{width: 1010, display: 'block'}} /></div>
     </div>
   );
 };
@@ -447,8 +445,8 @@ const cues = (): Cue[] => [
   [T.fight + 70, SFX('roar'), 0.6],
   [T.fight + R.bomb, SFX('fallwhistle'), 0.5], [T.fight + R.dive1, TT('whoosh'), 0.6], [T.fight + R.blast, SFX('smash'), 1], [T.fight + R.blast + 3, SFX('crack'), 0.7], [T.fight + R.blast + 10, SFX('collapse'), 0.7],
   ...R.thud.map((t, k) => [T.fight + t, SFX('mk_thud'), 0.55 + 0.11 * k] as Cue),
-  [T.fight + MECHS_AT, SFX('sting'), 0.9], [T.fight + MECHS_AT, SFX('mk_roar'), 0.7], [T.fight + MECHS_AT + 1, SFX('thunder'), 0.6],
-  ...[0, 1, 2].map((k) => [T.fight + R.mechs + 1 + k * 4, SFX('laser'), 0.5] as Cue),
+  [T.fight + MECHS_AT, TT('whoosh'), 0.35], [T.fight + MECHS_AT + 16, SFX('sting'), 0.8], [T.fight + MECHS_AT + 18, SFX('mk_roar'), 0.6], [T.fight + MECHS_AT + 20, SFX('thunder'), 0.45],
+  ...[0, 1, 2].map((k) => [T.fight + R.mechs + 1 + k * 4, SFX('laser'), 0.25] as Cue),
   [T.fight + R.missile, TT('whoosh'), 0.6], [T.fight + R.missile + 4, TT('whoosh'), 0.5], [T.fight + R.dive2, TT('whoosh'), 0.6],
   [T.fight + R.barBoom, SFX('smash'), 1], [T.fight + R.barBoom + 4, SFX('collapse'), 0.8],
   ...SHRAP.map((h) => [T.fight + h, SFX('shieldhit'), 0.9] as Cue),
@@ -487,7 +485,7 @@ export const CQ08Palace: React.FC = () => {
       </> : null}
       <Sounds cues={cues()} />
       <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14))
-        * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
+        * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT + 16 ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
     </AbsoluteFill>
   );
 };

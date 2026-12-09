@@ -151,7 +151,7 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
     );
   }
   return (
-    <div style={{position: 'absolute', top: 1330, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, HOOK + VF('nar_hook') + 2, 6)}}>
+    <div style={{position: 'absolute', top: 170, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, HOOK + VF('nar_hook') + 2, 6)}}>
       <div style={{transform: `scale(${pop(m, at, 6)})`, textAlign: 'center', width: 980}}>
         {cap === 1 ? <span style={txt(84, '#FFFFFF', 12)}>OUR HERO NEEDS <span style={{color: GOLD}}>YOUR</span> HELP</span>
           : <span style={txt(84, '#FFFFFF', 12)}>ONE WRONG MOVE AND <span style={{color: '#FF3A4A'}}>HE DIES</span></span>}
@@ -160,12 +160,12 @@ const HookCaps: React.FC<{m: number}> = ({m}) => {
   );
 };
 const Cracked: React.FC<{m: number}> = ({m}) => {
-  const at = HOOK + VF('nar_hook') + 2, until = at + 50;
+  const at = HOOK + 2, until = T.grant + 44, ok = m >= T.grant;
   if (m < at || m > until + 8) return null;
   return (
     <div style={{position: 'absolute', top: 1230, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, opacity: 1 - progress(m, until, 8)}}>
-      <div style={{transform: `scale(${pop(m, at, 8)}) rotate(-2deg)`, background: '#2E8A4A', border: '7px solid #fff', borderRadius: 26, padding: '10px 32px', boxShadow: `0 8px 0 ${NAVY}`}}>
-        <span style={txt(58, '#FFFFFF', 9)}>✔ YOU CRACKED IT: 19</span>
+      <div style={{transform: `scale(${pop(m, at, 8) * (1 + 0.12 * pulse(m, T.grant, 8))}) rotate(-2deg)`, background: ok ? '#2E8A4A' : '#2A1640', border: `7px solid ${ok ? '#fff' : GOLD}`, borderRadius: 26, padding: '10px 32px', boxShadow: `0 8px 0 ${NAVY}`}}>
+        <span style={txt(58, ok ? '#FFFFFF' : GOLD, 9)}>{ok ? '✔ YOU CRACKED IT: 19' : 'YOUR CODE: 19'}</span>
       </div>
       <div style={{transform: `scale(${pop(m, at + 5, 8)}) rotate(-1.5deg)`, border: '7px solid #2E8A4A', borderRadius: 22, overflow: 'hidden', background: '#fff', boxShadow: `0 8px 0 ${NAVY}`}}><Img src={staticFile('cyoa/votes/ep7_code_caseoh.png')} style={{width: 760, display: 'block'}} /></div>
       <div style={{transform: `scale(${pop(m, at + 9, 8)}) rotate(1.5deg)`, border: '7px solid #2E8A4A', borderRadius: 22, overflow: 'hidden', background: '#000', boxShadow: `0 8px 0 ${NAVY}`}}><Img src={staticFile('cyoa/votes/ep7_code_eggman.png')} style={{width: 1010, display: 'block'}} /></div>
@@ -216,13 +216,13 @@ const Shot: React.FC<{m: number}> = ({m}) => {
     const hx = track(m, [[0, 460], [T.enter, 460], [T.hall - 2, 790]]);
     const sc = m > T.enter ? lerp(1, 0.75, progress(m, T.enter, 28)) : 1;
     const op = ease(progress(m, T.open, 12));
-    const typed = m < T.k1 ? '' : m < T.k2 ? '1' : '19';
+    const typed = m < T.k1 ? '_ _' : m < T.k2 ? '1 _' : '1 9';
     const frozen = m < HOOK - 4;
     const push = frozen ? lerp(1.14, 1.08, ease(progress(m, 0, 8))) : 1 + 0.08 * ease(progress(m, HOOK, 120)) * (1 - ease(progress(m, T.grant, 14)));
     const zoom = push + 0.25 * ease(progress(m, T.enter + 8, 20)), cam = 1080;
     const armed = 1 - progress(m, T.grant + 2, 10);
     const press = (k: number) => pulse(m, k, 6);
-    const reach = m < T.grant + 4 ? -150 + 6 * Math.sin(m / 1.5) * (m > HOOK ? 1 : 0) + 20 * (press(T.k1) + press(T.k2)) : undefined;
+    const reach = m < T.grant + 4 ? -150 + 6 * Math.sin(m / 1.5) * (m > HOOK ? 1 : 0) + 20 * (press(T.k1) + press(T.k2) + press(T.grant)) : undefined;
     return (
       <AbsoluteFill style={{transform: `scale(${zoom * (1 + 0.04 * pulse(m, T.open, 10))})`, transformOrigin: '600px 960px',
         filter: frozen ? 'grayscale(1) contrast(1.35) brightness(0.75)' : m < HOOK + 6 ? `grayscale(${1 - progress(m, HOOK - 4, 10)})` : undefined}}>
@@ -251,10 +251,24 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           <Turret f={frozen ? 0 : f + 9} x={990} y={478} aim={[hx - 10, GROUND - 190]} on={armed} flip />
           {/* the code screen */}
           <rect x={652} y={562} width={216} height={126} rx={8} fill={m >= T.grant ? '#2E8A4A' : '#0B1020'} />
-          <text x={760} y={648} fontFamily="Lilita One" fontSize={m >= T.grant ? 34 : 72} fill={m >= T.grant ? '#C8FFD0' : LASER} textAnchor="middle">{m >= T.grant ? 'ACCESS GRANTED' : typed}</text>
+          {m < T.grant ? <text x={760} y={590} fontFamily="Lilita One" fontSize={24} fill="#FFD84A" textAnchor="middle" opacity={0.6 + 0.4 * Math.sin(m / 3)}>ENTER CODE</text> : null}
+          <text x={760} y={m >= T.grant ? 638 : 668} fontFamily="Lilita One" fontSize={m >= T.grant ? 34 : 70} fill={m >= T.grant ? '#C8FFD0' : LASER} textAnchor="middle">{m >= T.grant ? 'ACCESS GRANTED' : typed}</text>
+          {/* the keypad on the door frame, right under his finger */}
+          <g transform="translate(590 806)" opacity={1 - op}>
+            <rect x={-6} y={-6} width={112} height={168} rx={12} fill="#2A2C40" stroke={NAVY} strokeWidth={5} />
+            <rect x={4} y={4} width={92} height={22} rx={5} fill="#0B1020" />
+            <text x={50} y={21} fontFamily="Lilita One" fontSize={18} fill={LASER} textAnchor="middle">{typed.replace(/ /g, '')}</text>
+            {[...Array(12)].map((_, i) => { const r = Math.floor(i / 3), c = i % 3, lab = ['1','2','3','4','5','6','7','8','9','✱','0','#'][i];
+              const hit = (lab === '1' && m >= T.k1 - 1 && m < T.k1 + 7) || (lab === '9' && m >= T.k2 - 1 && m < T.k2 + 7) || (lab === '#' && m >= T.grant - 1 && m < T.grant + 7);
+              return <g key={i} transform={`translate(${8 + c * 30} ${34 + r * 30})`}>
+                <rect width={26} height={26} rx={5} fill={hit ? '#FFE070' : '#4E5A80'} stroke={NAVY} strokeWidth={2} transform={hit ? 'translate(1 2)' : undefined} />
+                <text x={13} y={20} fontFamily="Lilita One" fontSize={17} fill={hit ? NAVY : '#DDE4FF'} textAnchor="middle">{lab}</text></g>; })}
+          </g>
           {[T.k1, T.k2].map((k) => m >= k && m < k + 8 ? <rect key={k} x={652} y={562} width={216} height={126} rx={8} fill={LASER} opacity={0.4 * (1 - progress(m, k, 8))} /> : null)}
           {m >= T.grant && m < T.grant + 12 ? <rect x={652} y={562} width={216} height={126} rx={8} fill="#FFFFFF" opacity={0.6 * (1 - progress(m, T.grant, 12))} /> : null}
-          <Hero f={frozen ? 0 : f} x={hx} scale={sc} look={1} emo={m < T.grant ? (m < HOOK ? 'shock' : 'worried') : 'happy'} walk={m > T.enter} blaster={1} armF={reach}
+          {[[T.k1, '1'], [T.k2, '9']].map(([k, d]) => { const u = progress(m, k as number, 16); return m >= (k as number) && u < 1 ?
+            <text key={d} x={640 + 30 * u} y={860 - 200 * easeOut(u)} fontFamily="Lilita One" fontSize={150 * (0.6 + 0.6 * easeOut(Math.min(1, u * 3)))} fill="#FFD84A" stroke={NAVY} strokeWidth={8} paintOrder="stroke" textAnchor="middle" opacity={1 - u * u}>{d}</text> : null; })}
+          <Hero f={frozen ? 0 : f} x={hx} scale={sc} look={1} emo={m < T.grant ? (m < HOOK ? 'shock' : 'worried') : 'happy'} walk={m > T.enter} blaster={m < T.grant ? 0 : 1} armF={reach}
             sweat={m >= HOOK && m < T.grant} mouth={heroMouth(m)} />
         </svg>
         {frozen ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 45%, rgba(255,0,30,0) 30%, rgba(255,0,30,0.55) 100%)', mixBlendMode: 'multiply'}} /> : null}
@@ -510,11 +524,11 @@ export const CQ08Palace: React.FC = () => {
     shieldHit: SHRAP.reduce((a, h) => a + pulse(m, T.fight + h, 10), 0),
     chapter: m < T.museum ? 'CHAPTER 2 · THE PALACE' : m < T.fight ? 'CHAPTER 2 · THE MUSEUM' : m < T.gate + 20 ? 'CHAPTER 2 · THE FIGHT' : 'CHAPTER 2 · THE LAIR',
   };
-  const hudOn = m >= T.grant;
+  const hudOn = m >= HOOK + VF('nar_hook') + 8; // after the hook caption clears the top
   return (
     <AbsoluteFill style={{background: NAVY}}>
       <Shot m={m} />
-      {ready && hudOn ? <div style={{opacity: progress(m, T.grant, 8)}}><Hud f={m} s={hud} /></div> : null}
+      {ready && hudOn ? <div style={{opacity: progress(m, HOOK + VF('nar_hook') + 8, 8)}}><Hud f={m} s={hud} /></div> : null}
       {ready ? <>
         <Bubbles f={m} lines={LINES} />
         <HookCaps m={m} />

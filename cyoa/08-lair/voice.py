@@ -10,7 +10,7 @@ LINES = [
   ('nar_hook', 'nar', "[urgent] Our hero needs your help. [ominous] One wrong move and he dies."),
   ('hero_19', 'hero', "[confident] Nineteen. Easy."),
   ('hero_freeze', 'hero', "[serious, low voice] Don't move!"),
-  ('ally_easy', 'ally', "[sly] I want the king gone too, and I know where he keeps his treasure."),
+  ('ally_easy', 'ally', "[sly] I want the king gone too and I know where he keeps his treasure."),
   ('ally_never', 'ally', "[whispering] Nobody's ever got in."),
   ('hero_watch', 'hero', "[confident] Watch me."),
   ('hero_armour', 'hero', "[amazed] Now THAT is armour."),
@@ -33,7 +33,7 @@ for key, who, text in LINES:
     raw = f'/tmp/{key}.mp3'; open(raw, 'wb').write(mp3)
     af = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
     k = 1.0 / TEMPO.get(key, 1.08)
-    af = af + f',atempo={TEMPO.get(key, 1.08)}'
+    af = af + f',atempo={TEMPO.get(key, 1.08)}' + (',loudnorm=I=-16:TP=-1.5:LRA=11' if key != 'nar_stop' else '')  # every line at the same loudness (9 Dec)
     if who == 'ally':
         af = 'asetrate=44100*1.22,aresample=44100,atempo=0.82,flanger=delay=2:depth=2:speed=0.6,' + af; k = k / ALLY_RATE
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '44100', OUT + key + '.wav'], check=True)

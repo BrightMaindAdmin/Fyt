@@ -16,7 +16,7 @@ Art rule (Stefan, 8 Dec, permanent): every object is built from many shapes. The
 - VO: "STOP!!" then "Our hero needs your help. One wrong move and he dies." (no pause, v8)
 - ~~HERO (door opens): "Nineteen. Easy."~~ (cut v7)
 - HERO (aims at the alien): "Don't move!"
-- ALLY (running to the museum): "I want the king gone too, and I know where he keeps his treasure." (cut v8)
+- ALLY (running to the museum): "I want the king gone too and I know where he keeps his treasure." (one breath, v9)
 - ALLY (at the museum door): "Nobody's ever got in."
 - HERO: "Watch me."
 - ~~HERO (armour): "Now THAT is armour."~~ (cut v7)
@@ -57,3 +57,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - v6 (9 Dec): cut "Nobody's ever got in" / "Watch me" and the drone; the ally talks while they run to the museum (he drops two guards on the run) and a big THE KING'S MUSEUM title pops on arrival. "They have... MECHS?!" is said mid-fire (no pause, no zoom); mechs walk in while he's shooting. No A/B: glass cases show a snowflake / bolt emblem and the name; end card asks viewers to comment the gun's name. 38.3 s. Cover = 36.6 s.
 - v7 (9 Dec): hero voice now Brian (nPczCjzI2devNBz1zQrb; Liam was too light). Opening: door opens on "he dies", he charges in ("Nineteen. Easy." cut). Museum: no lines, suit + gold in one fast move (6.4 s -> 2.3 s). Timeline is computed from voice lengths (T in Ep08.tsx). Missiles land after "MECHS" so the word is clear. 32.7 s. Cover = 31.1 s.
 - v8 (9 Dec): door opens as "One wrong move" starts (no pause in the line); ally line cut to "I want the king gone too, and I know where he keeps his treasure." said on a fast run; second guard on the run removed; at the door he shoots the padlocks while the ally finishes; museum now has a big hanging marquee sign (THE KING'S / MUSEUM) instead of a pop-up title. 29.7 s.
+- v9 (9 Dec): ally line re-taken with no comma and its leftover 0.11 s gap squeezed out (one bubble). Every voice line loudness-normalised (-16 LUFS, in voice.py); effects duck under speech (narrator x0.3, characters x0.55) and the music dips under the hook and end lines, so "One wrong move and he dies" is clear. 29.6 s.

@@ -106,8 +106,7 @@ const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduc
 const AND_T = tAt('ally_easy', 'and I');
 const LINES: Line[] = [
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
-  {at: T.allyLine, text: 'I want the king gone too...', x: 700, bx: 600, y: 885, size: 48, until: T.allyLine + AND_T},
-  {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 700, bx: 600, y: 885, size: 46, until: T.allyLine + VF('ally_easy') + 8},
+  {at: T.allyLine, text: 'I want the king gone too and I know where he keeps his treasure.', x: 700, bx: 600, y: 885, size: 44, until: T.allyLine + VF('ally_easy') + 6},
   {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
   {at: T.fight + R.mechLine, text: 'They have... MECHS?!', x: 380, bx: 540, y: 560, size: 80, until: T.fight + R.mechLine + VF('hero_mechs') + 12},
   {at: T.careful, text: 'Careful. Open one, and the other gets vaporised.', x: 640, bx: 600, y: 770, size: 48, until: T.careful + VF('ally_careful') + 4},
@@ -467,6 +466,12 @@ const Shot: React.FC<{m: number}> = ({m}) => {
   );
 };
 
+// effects duck under speech so every line is heard (Stefan, 9 Dec: the hook line was buried): narrator x0.3, characters x0.55
+const ducked = (cs: Cue[]): Cue[] => cs.map(([t, src, v]) => {
+  if (src.startsWith('cyoa/vo8/')) return [t, src, v] as Cue;
+  const hit = SAY.filter(([k, at]) => k !== 'nar_stop' && t >= at - 2 && t < at + VF(k)).map(([k]) => (k.startsWith('nar') ? 0.3 : 0.55));
+  return [t, src, v * (hit.length ? Math.min(...hit) : 1)] as Cue;
+});
 const cues = (): Cue[] => [
   ...SAY.map(([k, at]) => [at, `cyoa/vo8/${k}`, 1] as Cue),
   [0, TT('slam'), 1], [0, SFX('mk_thud'), 1], [0, SFX('mk_smash'), 0.6], [HOOK - 4, TT('whoosh'), 0.5], [HOOK + 4, SFX('engine'), 0.25], [T.grant + 2, SFX('creak'), 0.5], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
@@ -521,8 +526,8 @@ export const CQ08Palace: React.FC = () => {
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}
-      <Sounds cues={cues()} />
-      <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14))
+      <Sounds cues={ducked(cues())} />
+      <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14)) * ((fr >= HOOK && fr < HOOK + VF('nar_hook') + 4) || (fr >= T.endVO && fr < T.endVO + VF('nar_end')) ? 0.5 : 1)
        } />
     </AbsoluteFill>
   );

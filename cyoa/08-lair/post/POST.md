@@ -119,7 +119,7 @@ Don't say what their idea is or where it appears.
   ```
 - **About the voices** ("love the voices"):
   ```
-  New this episode 🎙️ Glad you like them
+  Glad you like them 🎙️ More next episode
   ```
 - **People arguing freeze vs lightning:** leave it alone, and don't take a side.
 - **Negative:**

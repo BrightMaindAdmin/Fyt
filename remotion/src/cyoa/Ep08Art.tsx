@@ -749,3 +749,130 @@ export const LairGate: React.FC<{f: number; x: number; plaque?: number}> = ({f, 
     </g>
   );
 };
+
+// =====================================================================================================
+// ep 8 v2 (9 Dec): cover, turrets, missiles. Stefan: the fight should have dives, explosions and hiding behind pillars.
+// =====================================================================================================
+// ceiling laser turret: mount, arm, swivel head, twin barrels, lens. on 1 = armed (red lens + laser sight to `aim`), 0 = powered down.
+export const Turret: React.FC<{f: number; x: number; y: number; aim: [number, number]; on?: number; flip?: boolean}> = ({f, x, y, aim, on = 1, flip = false}) => {
+  const hx = x, hy = y + 120;
+  const a = (Math.atan2(aim[1] - hy, aim[0] - hx) * 180) / Math.PI;
+  const rot = lerp(flip ? 135 : 45, a + Math.sin(f / 5) * 1.5, on) + (1 - on) * 40;
+  const lens = on > 0.5 ? EVIL : '#5AE07A';
+  return (
+    <g>
+      {on > 0.05 ? <g opacity={on}>
+        <path d={`M${hx + Math.cos((rot * Math.PI) / 180) * 120} ${hy + Math.sin((rot * Math.PI) / 180) * 120} L${aim[0]} ${aim[1]}`} stroke={EVIL} strokeWidth={9} opacity={0.7 + 0.25 * Math.sin(f / 2)} />
+        <path d={`M${hx + Math.cos((rot * Math.PI) / 180) * 120} ${hy + Math.sin((rot * Math.PI) / 180) * 120} L${aim[0]} ${aim[1]}`} stroke="#FFC8C8" strokeWidth={1.5} />
+        <circle cx={aim[0]} cy={aim[1]} r={14 + 3 * Math.sin(f)} fill={EVIL} opacity={0.5} /><circle cx={aim[0]} cy={aim[1]} r={6} fill="#FFE0E0" />
+      </g> : null}
+      {/* ceiling mount */}
+      <rect x={x - 70} y={y - 10} width={140} height={34} rx={6} fill="#3A3C52" {...sw(5)} />
+      {[-50, -17, 17, 50].map((bx) => <circle key={bx} cx={x + bx} cy={y + 7} r={5} fill="#9AA0B8" stroke={NAVY} strokeWidth={2} />)}
+      <path d={`M${x - 40} ${y + 24} L${x - 24} ${y + 84} H${x + 24} L${x + 40} ${y + 24} Z`} fill="url(#a8door)" {...sw(5)} />
+      <path d={`M${x - 30} ${y + 40} h60 M${x - 26} ${y + 58} h52`} stroke="#9AA0B8" strokeWidth={3} />
+      {[0, 1, 2].map((k) => <circle key={k} cx={x - 14 + k * 14} cy={y + 72} r={4} fill={k === 1 ? lens : '#FFB04A'} opacity={0.5 + 0.5 * Math.sin(f / 3 + k)} />)}
+      {/* swivel head */}
+      <g transform={`translate(${hx} ${hy}) rotate(${rot})`}>
+        <rect x={-50} y={-44} width={110} height={88} rx={22} fill="url(#a8mech)" {...sw(6)} />
+        <path d="M-40 -30 Q0 -44 46 -30" stroke="#C8A0F0" strokeWidth={6} fill="none" strokeLinecap="round" />
+        <rect x={-30} y={22} width={60} height={12} rx={4} fill="#3A2458" />
+        {[-16, 16].map((by) => <g key={by}><rect x={56} y={by - 9} width={66} height={18} rx={6} fill="#9AA0B8" {...sw(4)} /><rect x={112} y={by - 12} width={14} height={24} rx={3} fill="#5A5E78" {...sw(3)} /></g>)}
+        <circle cx={18} cy={0} r={20} fill={NAVY} /><circle cx={18} cy={0} r={13} fill={lens} /><circle cx={13} cy={-5} r={5} fill="#FFFFFF" opacity={0.8} />
+        <circle cx={-28} cy={0} r={10} fill="#5A5E78" stroke={NAVY} strokeWidth={3} />
+      </g>
+      <circle cx={hx} cy={hy} r={16} fill={GOLD} stroke={NAVY} strokeWidth={4} />
+    </g>
+  );
+};
+
+// a palace pillar that can be blown in half. t 0 = whole; t > 0 the top half topples away to the right and smashes.
+export const BreakPillar: React.FC<{x: number; t?: number; h?: number; id: string}> = ({x, t = 0, h = 900, id}) => {
+  const cut = GROUND - 420;
+  if (t <= 0) return <Pillar x={x} h={h} />;
+  const T = clamp01(t), r = 95 * T * T, drop = 380 * T * T;
+  const jag = `M${x - 90} ${cut + 10} L${x - 50} ${cut - 18} L${x - 20} ${cut + 14} L${x + 10} ${cut - 24} L${x + 40} ${cut + 6} L${x + 90} ${cut - 14}`;
+  return (
+    <g>
+      <clipPath id={`${id}lo`}><path d={`${jag} V${GROUND + 10} H${x - 90} Z`} /></clipPath>
+      <clipPath id={`${id}hi`}><path d={`${jag} V${GROUND - h - 40} H${x - 90} Z`} /></clipPath>
+      <g clipPath={`url(#${id}lo)`}><Pillar x={x} h={h} /></g>
+      <path d={jag.replace(`M${x - 90}`, `M${x - 64}`).replace(`L${x + 90}`, `L${x + 64}`)} stroke="#2A1640" strokeWidth={7} fill="none" />
+      <path d={`M${x - 30} ${cut + 10} l12 60 l-14 40 M${x + 20} ${cut} l-10 70`} stroke="#2A1640" strokeWidth={4} fill="none" />
+      {T < 1 ? <g transform={`translate(${x + 64} ${cut}) rotate(${r}) translate(${-x - 64} ${-cut}) translate(${220 * T} ${drop})`} opacity={1 - Math.max(0, T - 0.8) * 5}>
+        <g clipPath={`url(#${id}hi)`}><Pillar x={x} h={h} /></g>
+      </g> : null}
+      {/* chunks */}
+      {[...Array(10)].map((_, i) => { const a = -Math.PI * (0.15 + 0.7 * rnd(i, 61)), d = 60 + 340 * easeOut(T);
+        return <path key={i} d="M-18 -12 L14 -16 L20 10 L-12 16 Z" fill={i % 3 ? '#6A4A94' : '#7A5AA8'} {...sw(3)}
+          transform={`translate(${x + Math.cos(a) * d * (i % 2 ? 1 : -0.6)} ${cut + Math.sin(a) * d + 900 * T * T}) rotate(${T * 500 * (i % 2 ? 1 : -1)}) scale(${0.6 + rnd(i, 62)})`} opacity={1 - T * 0.7} />; })}
+    </g>
+  );
+};
+
+// a toppled statue plinth used as cover: stone block with gold trim and the king's sigil, the statue's gold head lying beside it,
+// rubble at its foot, laser scorch marks. boom 0..1 blows it apart.
+export const Barricade: React.FC<{f: number; x: number; boom?: number; scorch?: number}> = ({f, x, boom = 0, scorch = 0}) => {
+  const W = 340, H = 270, top = GROUND - H, B = easeOut(clamp01(boom));
+  if (boom >= 1) return (
+    <g>{[...Array(7)].map((_, i) => <path key={i} d={`M${x - 160 + i * 52} ${GROUND} l12 -30 l26 -8 l14 38 Z`} fill={i % 2 ? '#5A3A80' : '#6A4A94'} {...sw(3)} />)}</g>
+  );
+  const piece = (i: number, el: React.ReactNode) => {
+    if (boom <= 0) return el;
+    const a = -Math.PI * (0.2 + 0.6 * rnd(i, 70)), d = 520 * B;
+    return <g transform={`translate(${Math.cos(a) * d} ${Math.sin(a) * d + 1100 * boom * boom}) rotate(${boom * 300 * (i % 2 ? 1 : -1)} ${x} ${top + H / 2})`} opacity={1 - boom}>{el}</g>;
+  };
+  return (
+    <g>
+      <ellipse cx={x} cy={GROUND + 8} rx={W / 2 + 30} ry={20} fill="#000" opacity={0.3 * (1 - B)} />
+      {piece(0, <g>
+        <path d={`M${x - W / 2} ${GROUND} V${top + 24} L${x - W / 2 + 24} ${top} H${x + W / 2 - 40} L${x + W / 2} ${top + 30} V${GROUND} Z`} fill="url(#a8stone)" {...sw(7)} />
+        <path d={`M${x - W / 2 + 14} ${top + 34} H${x + W / 2 - 14}`} stroke={GOLD} strokeWidth={7} />
+        <path d={`M${x - W / 2 + 14} ${GROUND - 34} H${x + W / 2 - 14}`} stroke={GOLD} strokeWidth={7} />
+        <rect x={x - W / 2 + 34} y={top + 56} width={W - 68} height={H - 110} rx={10} fill="#4A3270" stroke="#2A1640" strokeWidth={5} />
+        <path d={`M${x - 40} ${top + 130} l14 -34 l14 22 l12 -30 l12 30 l14 -22 l14 34 Z`} fill={GOLD} {...sw(4)} />
+        {[-24, 0, 24].map((ex, i) => <g key={i}><ellipse cx={x + ex + 2} cy={top + 156} rx={10} ry={13} fill="#FFF6C8" stroke={NAVY} strokeWidth={3} /><circle cx={x + ex + 2} cy={top + 158} r={4} fill={EVIL} /></g>)}
+        <path d={`M${x - W / 2 + 40} ${top + 8} l30 50 l-10 40 M${x + 90} ${top + 60} l20 40 l-16 30`} stroke="#2A1640" strokeWidth={4} fill="none" />
+        <path d={`M${x - W / 2 + 6} ${top + 40} V${GROUND - 40}`} stroke="#8A6AB8" strokeWidth={8} opacity={0.5} />
+        {[0, 1, 2].map((k) => <ellipse key={k} cx={x + 60 - k * 90} cy={top + 80 + k * 50} rx={22 * scorch} ry={16 * scorch} fill="#1A0E2A" opacity={0.7} />)}
+      </g>)}
+      {/* the fallen statue head (gold bust, crown) on top */}
+      {piece(1, <g transform={`translate(${x + 90} ${top - 50}) rotate(${-18 + Math.sin(f / 20) * 0.5})`}>
+        <ellipse cx={0} cy={0} rx={62} ry={56} fill="url(#a8gold)" {...sw(6)} />
+        <path d="M-44 -40 l10 -40 l18 24 l16 -34 l16 34 l18 -24 l10 40 Z" fill="url(#a8gold)" {...sw(5)} />
+        {[-30, 0, 30].map((cx) => <circle key={cx} cx={cx} cy={-64} r={6} fill={EVIL} stroke={NAVY} strokeWidth={2} />)}
+        {[-22, 0, 22].map((ex, i) => <ellipse key={i} cx={ex} cy={-4 + (i === 1 ? -6 : 0)} rx={9} ry={12} fill="#C88A1A" stroke={NAVY} strokeWidth={3} />)}
+        <path d="M-20 30 q20 10 40 0" stroke={NAVY} strokeWidth={5} fill="none" />
+        <path d="M-40 -16 Q-30 -40 -6 -44" stroke="#FFF6C8" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} />
+        <path d="M30 20 l18 26 l-8 16" stroke={NAVY} strokeWidth={4} fill="none" />
+      </g>)}
+      {/* rubble */}
+      {[...Array(6)].map((_, i) => piece(2 + i, <path key={i} d={`M${x - W / 2 - 50 + i * 80} ${GROUND} l10 -${18 + (i % 3) * 8} l${20 + (i % 2) * 8} -6 l12 ${24 + (i % 3) * 8} Z`} fill={i % 2 ? '#5A3A80' : '#7A5AA8'} {...sw(3)} />))}
+      {boom > 0 && boom < 1 ? <g>
+        <circle cx={x} cy={top + 120} r={120 + 380 * B} fill="#FFE8A0" opacity={0.8 * (1 - boom)} />
+        <circle cx={x} cy={top + 120} r={80 + 260 * B} fill="#FF8A3A" opacity={0.7 * (1 - boom)} />
+      </g> : null}
+    </g>
+  );
+};
+
+// a mech missile flying along angle ang (deg), nose at (x, y): red nose cone, body bands, fins, flame and a smoke trail.
+export const Missile: React.FC<{f: number; x: number; y: number; ang: number; trail?: number}> = ({f, x, y, ang, trail = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${ang})`}>
+    {[...Array(6)].map((_, i) => <circle key={i} cx={-110 - i * 46} cy={Math.sin(f + i) * 6} r={18 + i * 7} fill="url(#a7smoke)" opacity={(0.8 - i * 0.12) * trail} />)}
+    <path d={`M-92 0 L-150 ${-14 + Math.sin(f * 3) * 4} L-130 0 L-150 ${14 - Math.sin(f * 3) * 4} Z`} fill="#FFB04A" />
+    <path d="M-92 0 L-124 -7 L-118 0 L-124 7 Z" fill="#FFF6C8" />
+    <path d="M-92 -16 H-10 L30 0 L-10 16 H-92 Z" fill="#C8CED8" {...sw(5)} />
+    <path d="M-10 -16 L30 0 L-10 16 Z" fill="#E0303A" {...sw(4)} />
+    {[-70, -44].map((bx) => <rect key={bx} x={bx} y={-16} width={10} height={32} fill="#5A5E78" />)}
+    <path d="M-92 -16 L-104 -34 L-74 -16 Z M-92 16 L-104 34 L-74 16 Z" fill="#7A4AB8" {...sw(4)} />
+    <path d="M-80 -8 H-20" stroke="#FFFFFF" strokeWidth={4} opacity={0.7} strokeLinecap="round" />
+  </g>
+);
+
+// dust and grit shaken loose from the ceiling (mech footsteps). k 0..1 = how hard it's shaking.
+export const CeilingDust: React.FC<{f: number; k: number}> = ({f, k}) => k <= 0 ? null : (
+  <g opacity={k}>{[...Array(26)].map((_, i) => { const x = rnd(i, 91) * 1080, sp = 14 + rnd(i, 92) * 18, y = ((f * sp + rnd(i, 93) * 1900) % 1900);
+    return <g key={i}><circle cx={x + Math.sin(f / 6 + i) * 8} cy={y} r={3 + rnd(i, 94) * 6} fill="#C8B0E0" opacity={0.7} />
+      {i % 4 === 0 ? <path d={`M${x} ${y - 20} l0 -${30 + 40 * rnd(i, 95)}`} stroke="#C8B0E0" strokeWidth={3} opacity={0.4} /> : null}</g>; })}</g>
+);

@@ -6,7 +6,8 @@ import el
 OUT = 'remotion/public/cyoa/vo8/'
 V = {'nar': 'hKUnzqLzU3P9IVhYHREu', 'hero': 'TX3LPaxmHKxFdv7VOQHJ', 'ally': 'N2lVS1w4EtoT3dr4eOWO'}
 LINES = [
-  ('nar_hook', 'nar', "STOP! Our hero needs your help. One wrong move, and he dies!"),
+  ('nar_stop', 'nar', "[yelling, urgent] STOP!!"),
+  ('nar_hook', 'nar', "[urgent] Our hero needs your help. [ominous] One wrong move... and he dies."),
   ('hero_19', 'hero', "[confident] Nineteen. Easy."),
   ('hero_freeze', 'hero', "[shouting] Don't move!"),
   ('ally_easy', 'ally', "[nervous] Easy, human! I want the king gone too... [sly] and I know where he keeps his treasure."),
@@ -15,28 +16,27 @@ LINES = [
   ('hero_armour', 'hero', "[amazed] Now THAT is armour."),
   ('hero_gold', 'hero', "[excited] And we're taking that."),
   ('ally_here', 'ally', "[shouting] Here they come!"),
-  ('hero_mechs', 'hero', "[shocked] They have MECHS?!"),
+  ('hero_mechs', 'hero', "[terrified, shouting] They have... MECHS?!"),
   ('ally_careful', 'ally', "[serious] Careful. Open one, and the other gets vaporised."),
-  ('nar_end', 'nar', "Choose wisely... his life depends on it."),
+  ('nar_end', 'nar', "[ominous] Choose wisely... his life depends on it."),
 ]
-ALLY_RATE = 1.22 * 0.88  # the alien FX speeds the line up by this much
+ALLY_RATE = 1.0  # pitch-up only: atempo cancels the asetrate speed-up (9 Dec: speech was too fast)
 only = sys.argv[1:]
 meta = {}
 for key, who, text in LINES:
     if only and key not in only: continue
-    # the narrator uses multilingual v2 at speed 1.2: v3 ignores speed and the hook must land in about 3 s
-    cfg = {"voice": {"voice_id": V[who], "model_id": "eleven_v3", "settings": {"stability": 0.5, "similarity_boost": 0.8}}} if who != 'nar' else \
-          {"voice": {"voice_id": V[who], "model_id": "eleven_multilingual_v2", "settings": {"stability": 0.35, "similarity_boost": 0.8, "style": 0.6, "speed": 1.2}}}
+    # everything on eleven_v4 at natural speed (Stefan, 9 Dec: v2 at 1.2 and the sped-up ally were too fast)
+    cfg = {"voice": {"voice_id": V[who], "model_id": "eleven_v4", "settings": {"stability": 0.0 if who == 'nar' else 0.5, "similarity_boost": 0.8}}}
     mp3, al = el.tts_with_timestamps(cfg, text)
     raw = f'/tmp/{key}.mp3'; open(raw, 'wb').write(mp3)
     af = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
     k = 1.0
     if who == 'ally':
-        af = 'asetrate=44100*1.22,aresample=44100,atempo=0.88,flanger=delay=2:depth=2:speed=0.6,' + af; k = 1 / ALLY_RATE
+        af = 'asetrate=44100*1.22,aresample=44100,atempo=0.82,flanger=delay=2:depth=2:speed=0.6,' + af; k = 1 / ALLY_RATE
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '44100', OUT + key + '.wav'], check=True)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', OUT + key + '.wav'], capture_output=True, text=True).stdout)
     meta[key] = {'who': who, 'dur': round(dur, 3), 'chars': al['characters'], 'start': [round(t * k, 3) for t in al['character_start_times_seconds']]}
     print(key, round(dur, 2))
 old = json.load(open(OUT + 'lines.json')) if only else {}
 old.update(meta); json.dump(old, open(OUT + 'lines.json', 'w'))
-# afterwards: ally_easy was sped up x1.15 (atempo) and remotion/src/cyoa/vo8lines.ts regenerated from lines.json (see NOTES.md)
+# afterwards: remotion/src/cyoa/vo8lines.ts regenerated from lines.json (see NOTES.md)

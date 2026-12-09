@@ -34,12 +34,20 @@ Art rule (Stefan, 8 Dec, permanent): every object is built from many shapes. The
 
 ## Voices
 Picked (Stefan, 9 Dec): narrator WF Strong (hKUnzqLzU3P9IVhYHREu), hero Liam (TX3LPaxmHKxFdv7VOQHJ),
-ally Callum (N2lVS1w4EtoT3dr4eOWO) pitched x1.22 with a flanger. `python3 cyoa/08-lair/voice.py [keys]` writes
-remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-sync). Narrator: multilingual v2 at speed 1.2
-(v3 ignores speed); the hook is 2.87 s.
+ally Callum (N2lVS1w4EtoT3dr4eOWO) pitched x1.22 with a flanger (atempo 0.82 cancels the speed-up). `python3 cyoa/08-lair/voice.py [keys]` writes
+remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-sync). All lines on eleven_v4 at natural speed (v2 Dec 9: Stefan said v1 was too fast).
 
 ## Comment cards (remotion/public/cyoa/votes/, sources in votes/)
 - Codes (opening side cards): ep7_code_caseoh (TikTok "Its 19"), ep7_code_eggman (YouTube, the working-out)
 - Ally idea: ep7_idea_zzz ("Can I become an Aileen friend")
 - Steal from the king (museum): ep7_idea_eggman ("have him steal something valuable from the alien king")
 - Two weapons, choose one (glass cases): ep7_idea_caseoh
+
+## v2 (Stefan, 9 Dec): fixes
+- "STOP!!" is its own shouted v4 line (nar_stop, +5 dB, echo) over a frozen, drained frame with speed lines; the music starts after it.
+  Then the hook line, while two laser turrets lock on him as he types 1... 9 (shows "one wrong move and he dies").
+- Voices re-made on eleven_v4 at natural speed (the old ones were v3/v2 and sped up).
+- Fight cut from 11 s to 7.7 s and rebuilt on cover: behind a pillar, a drone bomb blows it in half, he dives to a toppled statue,
+  a brute charges, the floor shakes, push in on his face for "They have... MECHS?!" and snap out on the word (sting, roar, red flash,
+  music ducked), missiles blow the statue, he dives clear (shrapnel: BLOCKED x2, armour 50 -> 30), they drop both mechs.
+- Final: post/comment-quest-08.mp4, 44.7 s, -14.5 LUFS. Cover = 41.3 s.

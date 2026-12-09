@@ -5,50 +5,84 @@
 //   mechs, and reach the lair: two guns in glass cases. Open one and the other is vaporised (viewer idea). End: A or B?
 // New from ep 8: character voices + speech bubbles, a hook voiceover at the start. No vote recap at the start.
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
 import {NAVY, clamp01, ease, easeOut, pop, useFont} from './shared';
 import {GROUND, rnd} from './Doors2D';
 import {Bubbles, Cue, Flash, Floater, GOLD, Hero, Hud, HudState, LASER, Line, Sounds, gunTip, lerp, progress, track, txt} from './kit';
 import {Defs, SFX, TT, pulse} from './Ep03';
 import {Track} from './Ep04';
 import {Art7Defs, Boom, EVIL, Grunt, LaserBolt, Planet} from './Ep07Art';
-import {Ally, Art8Defs, Brute, Drone, Exhibits, GlassCase, GoldHoard, ICE, LairGate, Mech, MuseumDoor, PalaceHall, Pillar, SuitDisplay, VOLT} from './Ep08Art';
+import {Ally, Art8Defs, Barricade, BreakPillar, Brute, CeilingDust, Drone, Exhibits, GlassCase, GoldHoard, ICE, LairGate, Mech, Missile, MuseumDoor, PalaceHall, Pillar, SuitDisplay, Turret, VOLT} from './Ep08Art';
 import {VO8} from './vo8lines';
 
 const PURPLE = '#7A3FD0';
 const VF = (k: string) => Math.round(VO8[k].dur * 30); // a voice line's length in frames
 // =====================================================================================================
-// timeline (frame m)
+// timeline (frame m). v2 (9 Dec): all voices on ElevenLabs v4 at natural speed; "STOP!!" is its own shouted line over a
+// freeze frame; the fight is shorter and built on cover (pillar, toppled statue), dives and explosions.
 // =====================================================================================================
+const HOOK = 40; // the hook line starts after the STOP freeze
 const T = {
-  k1: 8, k2: 16, grant: 24, open: 30, line19: 88, enter: 118, hall: 146,
-  allyOut: 172, freeze: 178, allyLine: 204, walk: 388, never: 418, watch: 478, shot: 506, boom: 516, museum: 540,
-  armour: 568, take: 620, suitOn: 626, gold: 664, goldTake: 690, fight: 720, here: 722, stop: 925, mechs: 922, mechLine: 928,
-  gate: 1050, plaque: 1072, careful: 1090, endVO: 1206, card: 1206, len: 1300,
+  k1: 84, k2: 160, grant: 170, open: 176, line19: 182, enter: 214, hall: 244,
+  allyOut: 270, freeze: 276, allyLine: 308, walk: 486, never: 516, watch: 574, shot: 600, boom: 610, museum: 634,
+  armour: 662, take: 728, suitOn: 734, gold: 772, goldTake: 802, fight: 832,
+  gate: 1064, plaque: 1086, careful: 1104, endVO: 1224, card: 1224, len: 1340,
 };
 export const CQ08_FRAMES = T.len;
-// the fight: the camera runs right at 7 px a frame until the mechs arrive
-const camFight = (m: number) => Math.max(0, Math.min(m, T.stop) - T.fight) * 7;
-type En = {kind: 'grunt' | 'drone' | 'brute' | 'mech'; die: number; sx: number; y?: number; app: number; seed: number; s?: number; base?: number};
-const EN: En[] = [
-  {kind: 'grunt', die: 748, sx: 760, app: 722, seed: 0},
-  {kind: 'grunt', die: 766, sx: 880, app: 734, seed: 1},
-  {kind: 'grunt', die: 786, sx: 720, app: 752, seed: 2},
-  {kind: 'drone', die: 812, sx: 800, y: 700, app: 782, seed: 3},
-  {kind: 'drone', die: 828, sx: 620, y: 560, app: 790, seed: 4},
-  {kind: 'drone', die: 846, sx: 900, y: 780, app: 800, seed: 5},
-  {kind: 'brute', die: 906, sx: 780, app: 850, seed: 6},
-  {kind: 'mech', die: 1002, sx: 760, app: 920, seed: 0, s: 0.8},
-  {kind: 'mech', die: 1030, sx: 980, app: 932, seed: 1, s: 0.66},
+
+// ---- the fight, in frames r from T.fight and world x (the hall background sits at +FX) ----
+const FX = 2900;
+const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [100, 112, 124, 138, 150], mechLine: 126, mechs: 160, missile: 164, barBoom: 176, dive2: 170, land2: 192, end: 228};
+const MECHS_AT = R.mechLine + tAt0('hero_mechs', 'MECHS'); // the reveal lands on the word
+function tAt0(key: string, word: string) { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); }
+type FE = {id: string; kind: 'grunt' | 'drone' | 'brute' | 'mech'; x: number; app: number; die: number; s?: number; seed: number};
+const FE_: FE[] = [
+  {id: 'g1', kind: 'grunt', x: 790, app: 8, die: 24, seed: 0},
+  {id: 'g2', kind: 'grunt', x: 900, app: 12, die: 32, seed: 1},
+  {id: 'g3', kind: 'grunt', x: 990, app: 16, die: 46, seed: 2},
+  {id: 'd1', kind: 'drone', x: 560, app: 30, die: 56, seed: 3},
+  {id: 'br', kind: 'brute', x: 1560, app: 68, die: 100, seed: 4},
+  {id: 'd2', kind: 'drone', x: 1440, app: 72, die: 90, seed: 5},
+  {id: 'm2', kind: 'mech', x: 1650, app: 128, die: 218, s: 0.62, seed: 1},
+  {id: 'm1', kind: 'mech', x: 1480, app: 124, die: 208, s: 0.78, seed: 0},
 ];
-const wx = (e: En) => camFight(e.die) + e.sx;
-const aimY = (e: En) => e.kind === 'drone' ? (e.y ?? 700) : e.kind === 'brute' ? GROUND - 300 : e.kind === 'mech' ? GROUND - 460 * (e.s ?? 1) : GROUND - 150;
-// hero shots: every 5 frames, at the nearest live enemy
-const HSHOTS = [...Array(64)].map((_, k) => T.fight + 6 + k * 5).filter((s) => s < 1034 && !(s > T.mechLine - 2 && s < T.mechLine + 30));
-const target = (s: number) => EN.find((e) => s >= e.app + 4 && s + 6 <= e.die + 2 && (e.kind !== 'mech' || s >= e.app + 30));
-// mech shots that hit him (the suit takes it: armour 50 -> 20)
-const MECH_HITS = [968, 980, 992];
+const E = (id: string) => FE_.find((e) => e.id === id)!;
+const PIL = 430, BAR = 1200, BAR_S = 0.85;
+// enemy position (world) at fight frame r
+const ePos = (e: FE, r: number): [number, number] => {
+  if (e.kind === 'grunt') return [e.x, GROUND - 150];
+  if (e.kind === 'drone') {
+    if (e.id === 'd1') { const u = easeOut(progress(r, e.app, 14)); return [r < R.bomb ? lerp(1250, 560, u) : 560 + (r - R.bomb) * 10, lerp(-200, 470, u)]; }
+    return [e.x, lerp(-200, 560, easeOut(progress(r, e.app, 12)))];
+  }
+  if (e.kind === 'brute') return [e.x + 340 * (1 - easeOut(progress(r, e.app, 20))), GROUND - 300];
+  return [e.x + 560 * (1 - progress(r, e.app, 36)), GROUND - 460 * (e.s ?? 1)];
+};
+// shots: [fight frame, target id]
+const HS: [number, string][] = [[19, 'g1'], [22, 'g1'], [26, 'g2'], [29, 'g2'], [41, 'g3'], [44, 'g3'],
+  [77, 'br'], [80, 'd2'], [83, 'br'], [86, 'br'], [89, 'br'], [92, 'br'], [95, 'br'],
+  [193, 'm1'], [196, 'm1'], [199, 'm1'], [202, 'm1'], [205, 'm1'], [209, 'm2'], [212, 'm2'], [215, 'm2']];
+const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [195, 'm1'], [201, 'm1'], [207, 'm2'], [213, 'm2']];
+// shrapnel that hits him mid-dive (the suit takes it: armour 50 -> 30)
+const SHRAP = [180, 186];
 const ARMOUR = 50, ARM_DMG = 10;
+// the hero in the fight: world x, crouch (px down, clipped at the floor), lift, roll (deg), arm angle
+const heroAt = (r: number) => {
+  if (r < R.dive1) {
+    const x = track(r, [[0, -100], [12, 380], [18, 380], [21, 540], [30, 540], [33, 380], [38, 380], [41, 540]]);
+    return {x, cy: 0, lift: 0, rot: 0, armF: x > 500 ? -95 : -150, walk: r < 12, peek: x > 500};
+  }
+  if (r < R.land1) { const u = progress(r, R.dive1, R.land1 - R.dive1); return {x: lerp(540, 980, ease(u)), cy: 0, lift: 300 * Math.sin(Math.PI * u), rot: 360 * ease(u), armF: -150, walk: false, peek: false}; }
+  if (r < R.dive2) {
+    const cy = r < 72 ? 70 : r < 76 ? lerp(70, 0, (r - 72) / 4) : r < 98 ? 0 : r < 102 ? lerp(0, 70, (r - 98) / 4) : 70;
+    return {x: 980, cy, lift: 0, rot: 0, armF: cy < 30 ? -95 : -150, walk: false, peek: cy < 30};
+  }
+  if (r < R.land2) { const u = progress(r, R.dive2, R.land2 - R.dive2); return {x: lerp(980, 800, ease(u)), cy: 0, lift: 260 * Math.sin(Math.PI * u), rot: -360 * ease(u), armF: -150, walk: false, peek: false}; }
+  return {x: 800, cy: 0, lift: 0, rot: 0, armF: -95, walk: false, peek: true};
+};
+const allyAt = (r: number) => r < 14 ? {x: track(r, [[0, -240], [14, 140]]), walk: true} : r < 58 ? {x: 140, walk: false}
+  : r < 72 ? {x: track(r, [[58, 140], [72, 700]]), walk: true} : {x: 700, walk: false};
+const fightCam = (r: number) => track(r, [[50, 0], [66, 600]]);
 
 // lip-sync: mouth open on vowels, half on consonants, from the voice line's character timings
 const mouthOf = (key: string, at: number, m: number) => {
@@ -59,8 +93,8 @@ const mouthOf = (key: string, at: number, m: number) => {
   return /[aeiou]/.test(c) ? 0.75 + 0.25 * Math.sin(m * 1.7) : /[a-z]/.test(c) ? 0.3 : 0;
 };
 const tAt = (key: string, word: string) => { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); };
-const SAY: [string, number][] = [['nar_hook', 0], ['hero_19', T.line19], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine], ['ally_never', T.never], ['hero_watch', T.watch],
-  ['hero_armour', T.armour], ['hero_gold', T.gold], ['ally_here', T.here], ['hero_mechs', T.mechLine], ['ally_careful', T.careful], ['nar_end', T.endVO]];
+const SAY: [string, number][] = [['nar_stop', 0], ['nar_hook', HOOK], ['hero_19', T.line19], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine], ['ally_never', T.never], ['hero_watch', T.watch],
+  ['hero_armour', T.armour], ['hero_gold', T.gold], ['ally_here', T.fight + R.here], ['hero_mechs', T.fight + R.mechLine], ['ally_careful', T.careful], ['nar_end', T.endVO]];
 const heroMouth = (m: number) => SAY.filter(([k]) => k.startsWith('hero')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
 const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
 const AND_T = tAt('ally_easy', 'and I');
@@ -73,8 +107,8 @@ const LINES: Line[] = [
   {at: T.watch, text: 'Watch me.', x: 230, bx: 330, y: 740, size: 70, until: T.watch + VF('hero_watch') + 6},
   {at: T.armour, text: 'Now THAT is armour.', x: 300, bx: 400, y: 740, size: 64, until: T.armour + VF('hero_armour') + 6},
   {at: T.gold, text: "And we're taking that.", x: 520, bx: 520, y: 740, size: 60, until: T.gold + VF('hero_gold') + 10},
-  {at: T.here, text: 'Here they come!', x: 150, bx: 340, y: 720, size: 64, until: T.here + VF('ally_here') + 8},
-  {at: T.mechLine, text: 'They have MECHS?!', x: 300, bx: 400, y: 740, size: 70, until: T.mechLine + VF('hero_mechs') + 10},
+  {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
+  {at: T.fight + R.mechLine, text: 'They have... MECHS?!', x: 380, bx: 540, y: 560, size: 80, until: T.fight + R.mechLine + VF('hero_mechs') + 12},
   {at: T.careful, text: 'Careful. Open one, and the other gets vaporised.', x: 640, bx: 600, y: 770, size: 48, until: T.careful + VF('ally_careful') + 4},
 ];
 
@@ -94,20 +128,34 @@ const Credit: React.FC<{f: number; at: number; until: number; text: string; img?
     </div>
   );
 };
-// the hook: big captions of the narrator's line (sound-off viewers read it)
+// the hook: STOP!! slams in over a frozen, drained frame; then big captions of the narrator's line (sound-off viewers read it)
 const HookCaps: React.FC<{m: number}> = ({m}) => {
-  if (m > 96) return null;
-  const t2 = tAt('nar_hook', 'Our'), t3 = tAt('nar_hook', 'One');
+  if (m > HOOK + 136) return null;
+  const t2 = HOOK + tAt('nar_hook', 'Our'), t3 = HOOK + tAt('nar_hook', 'One');
   const cap = m < t2 ? 0 : m < t3 ? 1 : 2;
   const at = [0, t2, t3][cap];
-  const shake = cap === 0 ? Math.sin(m * 2.7) * 10 * (1 - progress(m, 0, 14)) : 0;
+  if (cap === 0) {
+    const slam = m < 5 ? lerp(3.2, 1, ease(m / 5)) : 1 + 0.04 * Math.sin(m / 2);
+    const shake = Math.sin(m * 3.1) * 26 * (1 - progress(m, 2, 30));
+    return (
+      <AbsoluteFill>
+        {/* radial speed lines */}
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', opacity: 0.55 * (1 - progress(m, 30, 8))}}>
+          {[...Array(28)].map((_, i) => { const a = (i / 28) * Math.PI * 2 + m * 0.02, r0 = 420 + 60 * rnd(i, 3);
+            return <path key={i} d={`M${540 + Math.cos(a) * r0} ${900 + Math.sin(a) * r0} L${540 + Math.cos(a - 0.03) * 1400} ${900 + Math.sin(a - 0.03) * 1400} L${540 + Math.cos(a + 0.03) * 1400} ${900 + Math.sin(a + 0.03) * 1400} Z`} fill="#FFFFFF" />; })}
+        </svg>
+        <div style={{position: 'absolute', top: 690, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, 34, 6)}}>
+          <span style={{...txt(300, '#FF2A3A', 28), textShadow: '0 0 60px #FF2A3A, 0 14px 0 #3A0010', transform: `translate(${shake}px, ${shake * 0.4}px) scale(${slam}) rotate(-5deg)`, display: 'inline-block'}}>STOP!!</span>
+        </div>
+      </AbsoluteFill>
+    );
+  }
   return (
-    <div style={{position: 'absolute', top: cap === 0 ? 760 : 1330, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, 90, 6)}}>
-      {cap === 0 ? <span style={{...txt(230, '#FF3A4A', 22), transform: `translate(${shake}px, 0) scale(${m < 1 ? 1.15 : pop(m, 0, 5)}) rotate(-4deg)`}}>STOP!</span>
-        : <div style={{transform: `scale(${pop(m, at, 6)})`, textAlign: 'center', width: 980}}>
-          {cap === 1 ? <span style={txt(84, '#FFFFFF', 12)}>OUR HERO NEEDS <span style={{color: GOLD}}>YOUR</span> HELP</span>
-            : <span style={txt(84, '#FFFFFF', 12)}>ONE WRONG MOVE AND <span style={{color: '#FF3A4A'}}>HE DIES</span></span>}
-        </div>}
+    <div style={{position: 'absolute', top: 1330, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, HOOK + 130, 6)}}>
+      <div style={{transform: `scale(${pop(m, at, 6)})`, textAlign: 'center', width: 980}}>
+        {cap === 1 ? <span style={txt(84, '#FFFFFF', 12)}>OUR HERO NEEDS <span style={{color: GOLD}}>YOUR</span> HELP</span>
+          : <span style={txt(84, '#FFFFFF', 12)}>ONE WRONG MOVE AND <span style={{color: '#FF3A4A'}}>HE DIES</span></span>}
+      </div>
     </div>
   );
 };
@@ -153,18 +201,24 @@ const Sparks: React.FC<{x: number; y: number; t: number; col?: string}> = ({x, y
 // =====================================================================================================
 const Shot: React.FC<{m: number}> = ({m}) => {
   const f = m;
-  // ---- opening: the lair door, he types 19, the door blasts open, he goes in
+  // ---- opening: the lair door. STOP!! freezes him mid-reach under two laser turrets; then he types 1... 9, the door opens
   if (m < T.hall) {
     const hx = track(m, [[0, 460], [T.enter, 460], [T.hall - 2, 790]]);
     const sc = m > T.enter ? lerp(1, 0.75, progress(m, T.enter, 28)) : 1;
     const op = ease(progress(m, T.open, 12));
     const typed = m < T.k1 ? '' : m < T.k2 ? '1' : '19';
-    const zoom = 1 + 0.25 * ease(progress(m, T.enter + 8, 20)), cam = 1080;
+    const frozen = m < HOOK - 4;
+    const push = frozen ? lerp(1.14, 1.08, ease(progress(m, 0, 8))) : 1 + 0.08 * ease(progress(m, HOOK, 120)) * (1 - ease(progress(m, T.grant, 14)));
+    const zoom = push + 0.25 * ease(progress(m, T.enter + 8, 20)), cam = 1080;
+    const armed = 1 - progress(m, T.grant + 2, 10);
+    const press = (k: number) => pulse(m, k, 6);
+    const reach = m < T.grant + 4 ? -150 + 6 * Math.sin(m / 1.5) * (m > HOOK ? 1 : 0) + 20 * (press(T.k1) + press(T.k2)) : undefined;
     return (
-      <AbsoluteFill style={{transform: `scale(${zoom * (1 + 0.04 * pulse(m, T.open, 10))})`, transformOrigin: '760px 960px'}}>
+      <AbsoluteFill style={{transform: `scale(${zoom * (1 + 0.04 * pulse(m, T.open, 10))})`, transformOrigin: '600px 960px',
+        filter: frozen ? 'grayscale(1) contrast(1.35) brightness(0.75)' : m < HOOK + 6 ? `grayscale(${1 - progress(m, HOOK - 4, 10)})` : undefined}}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
-          <Planet f={f + 900} cam={cam} door={0} />
+          <Planet f={frozen ? 900 : f + 900} cam={cam} door={0} />
           {/* the doorway: dark inside, red palace light, the panels slide apart */}
           <g>
             <rect x={604} y={GROUND - 426} width={312} height={426} fill="#140A22" />
@@ -177,13 +231,25 @@ const Shot: React.FC<{m: number}> = ({m}) => {
             <rect x={900} y={GROUND - 436} width={30} height={436} fill="#2A3450" stroke={NAVY} strokeWidth={6} />
             {op > 0 && op < 1 ? [...Array(10)].map((_, i) => <circle key={i} cx={760 + (rnd(i, 4) - 0.5) * 400 * op} cy={GROUND - 20 - rnd(i, 5) * 60} r={20 + 30 * op} fill="url(#a7smoke)" opacity={1 - op} />) : null}
           </g>
+          {/* the gantry and its two laser turrets, locked on him until the code is right */}
+          <rect x={300} y={452} width={760} height={34} rx={8} fill="#3A3C52" stroke={NAVY} strokeWidth={6} />
+          <path d="M310 469 H1050" stroke="#5A5E78" strokeWidth={6} />
+          {[...Array(11)].map((_, i) => <circle key={i} cx={330 + i * 70} cy={469} r={6} fill="#9AA0B8" stroke={NAVY} strokeWidth={2} />)}
+          {[320, 1040].map((sx) => <rect key={sx} x={sx - 12} y={380} width={24} height={80} fill="#2A2C40" stroke={NAVY} strokeWidth={4} />)}
+          <path d="M600 486 L620 520 M920 486 L900 520" stroke="#2A2C40" strokeWidth={10} />
+          <Turret f={frozen ? 0 : f} x={420} y={478} aim={[hx + 8, GROUND - 300]} on={armed} />
+          <Turret f={frozen ? 0 : f + 9} x={990} y={478} aim={[hx - 10, GROUND - 190]} on={armed} flip />
           {/* the code screen */}
           <rect x={652} y={562} width={216} height={126} rx={8} fill={m >= T.grant ? '#2E8A4A' : '#0B1020'} />
           <text x={760} y={648} fontFamily="Lilita One" fontSize={m >= T.grant ? 34 : 72} fill={m >= T.grant ? '#C8FFD0' : LASER} textAnchor="middle">{m >= T.grant ? 'ACCESS GRANTED' : typed}</text>
+          {[T.k1, T.k2].map((k) => m >= k && m < k + 8 ? <rect key={k} x={652} y={562} width={216} height={126} rx={8} fill={LASER} opacity={0.4 * (1 - progress(m, k, 8))} /> : null)}
           {m >= T.grant && m < T.grant + 12 ? <rect x={652} y={562} width={216} height={126} rx={8} fill="#FFFFFF" opacity={0.6 * (1 - progress(m, T.grant, 12))} /> : null}
-          <Hero f={f} x={hx} scale={sc} look={1} emo={m < T.grant ? 'determined' : 'happy'} walk={m > T.enter} blaster={1} armF={m < T.grant + 4 ? -150 + 14 * Math.abs(Math.sin(m / 2)) : undefined}
-            mouth={heroMouth(m)} />
+          <Hero f={frozen ? 0 : f} x={hx} scale={sc} look={1} emo={m < T.grant ? (m < HOOK ? 'shock' : 'worried') : 'happy'} walk={m > T.enter} blaster={1} armF={reach}
+            sweat={m >= HOOK && m < T.grant} mouth={heroMouth(m)} />
         </svg>
+        {frozen ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 45%, rgba(255,0,30,0) 30%, rgba(255,0,30,0.55) 100%)', mixBlendMode: 'multiply'}} /> : null}
+        <Flash f={m} at={0} col="#FF2A3A" max={0.7} />
+        <Flash f={m} at={HOOK - 4} col="#FFFFFF" max={0.5} />
         <Flash f={m} at={T.hall - 6} col="#FFFFFF" max={0.8} />
       </AbsoluteFill>
     );
@@ -247,53 +313,101 @@ const Shot: React.FC<{m: number}> = ({m}) => {
       </AbsoluteFill>
     );
   }
-  // ---- the fight: run right through waves; the mechs stop them; then the lair
+  // ---- the fight: cover behind a pillar, a drone bomb blows it in half, he dives to a toppled statue, a brute charges,
+  //      the floor shakes, "They have... MECHS?!" (push in on his face, snap out on the word), missiles blow his cover, he dives clear
+  //      and they bring both mechs down.
   if (m < T.gate) {
-    const cam = camFight(m) + 2900;
-    const hx = cam + 300, ax = cam + 130;
-    const run = m < T.stop - 2;
-    const g = gunTip(f, 300, -95, 0, run);
-    const hitK = MECH_HITS.reduce((a, h) => a + pulse(m, h, 8), 0);
+    const r = m - T.fight;
+    const cam = fightCam(r);
+    const H = heroAt(r), A = allyAt(r);
+    const hS = H.x - cam, aS = A.x - cam; // screen x
+    const g = gunTip(f, hS, -95, 0, false, GROUND + H.cy);
+    const aG: [number, number] = [aS + 124, GROUND - 184];
+    const thudK = R.thud.reduce((a, t) => a + pulse(r, t, 10) * (0.5 + 0.12 * R.thud.indexOf(t)), 0);
+    const boomK = [R.blast, R.barBoom, R.barBoom + 4, E('m1').die, E('m2').die].reduce((a, t) => a + pulse(r, t, 12), 0) + SHRAP.reduce((a, t) => a + 0.5 * pulse(r, t, 8), 0);
+    const shake = thudK * 16 + boomK * 14;
+    const zoom = r >= R.mechLine && r < MECHS_AT ? 1 + 0.85 * ease(progress(r, R.mechLine, 14)) : r >= MECHS_AT && r < MECHS_AT + 6 ? lerp(1.85, 1, ease(progress(r, MECHS_AT, 6))) : 1;
+    const dust = Math.min(1, R.thud.reduce((a, t) => a + (r >= t ? 0.6 * (1 - progress(r, t, 40)) : 0), 0) + (r >= R.thud[0] && r < R.barBoom ? 0.25 : 0));
+    const at = (e: FE): [number, number] => { const [x, y] = ePos(e, r); return [x - cam, y]; };
+    const live = (e: FE) => r >= e.app && r < e.die + 26;
+    const heroEl = (k: number, rr: number, op: number) => { const h = heroAt(rr); return (
+      <g key={k} opacity={op} transform={`translate(0 ${-h.lift}) rotate(${h.rot} ${h.x} ${GROUND - 170 + h.cy})`}>
+        <Hero f={f} x={h.x} y={GROUND + h.cy} look={1} emo={r >= R.mechLine - 4 && r < R.missile ? 'shock' : 'determined'} walk={h.walk} blaster={1} armF={h.armF} suit={1}
+          sweat={r >= R.mechLine && r < R.missile} mouth={heroMouth(m)} />
+      </g>); };
+    const diving = (r >= R.dive1 && r < R.land1) || (r >= R.dive2 && r < R.land2);
     return (
-      <AbsoluteFill style={{transform: `translate(${Math.sin(m * 3) * 10 * hitK}px 0)`}}>
+      <AbsoluteFill style={{transform: `translate(${Math.sin(m * 3.3) * shake}px, ${Math.cos(m * 2.7) * shake * 0.6}px) scale(${zoom})`, transformOrigin: `${380}px ${GROUND - 230}px`}}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
-          <PalaceHall f={f} cam={cam} alarm={1} />
+          <clipPath id="f8floor"><rect x={-2000} y={-2000} width={9000} height={2000 + GROUND + 4} /></clipPath>
+          <PalaceHall f={f} cam={FX + cam} alarm={1 + (r >= R.thud[0] && r < R.missile ? 0.8 : 0)} />
           <g transform={`translate(${-cam} 0)`}>
-            {EN.map((e, i) => {
-              if (m < e.app) return null;
-              const x = wx(e) + 2900;
-              if (e.kind === 'grunt') return <Grunt key={i} x={x} f={f} up={progress(m, e.app, 8)} hit={progress(m, e.die, 10)} fire={m > e.app + 8 && m < e.die} />;
-              if (e.kind === 'drone') return <Drone key={i} f={f} x={x} y={lerp(-200, e.y ?? 700, easeOut(progress(m, e.app, 14)))} hit={progress(m, e.die, 14)} fire={m > e.app + 10 && m < e.die} s={0.9} />;
-              if (e.kind === 'brute') return <Brute key={i} f={f} x={x + 300 * (1 - easeOut(progress(m, e.app, 20)))} walk={m < e.app + 20} hit={progress(m, e.die, 16)} fire={m > e.app + 22 && m < e.die && m % 8 < 4} s={0.85} />;
-              const mx = x + 520 * (1 - progress(m, e.app, 34));
-              return <Mech key={i} f={f} x={mx} walk={m < e.app + 34} seed={e.seed} s={e.s ?? 1} fire={m > e.app + 36 && m < e.die && (m + e.seed * 3) % 10 < 5} boom={progress(m, e.die, 24)} />;
+            {/* enemies, back to front */}
+            {FE_.map((e) => { if (!live(e)) return null; const [x, y] = ePos(e, r);
+              if (e.kind === 'grunt') return <Grunt key={e.id} x={x} f={f} up={progress(r, e.app, 8)} hit={progress(r, e.die, 10)} fire={r > e.app + 6 && r < e.die} />;
+              if (e.kind === 'drone') return <Drone key={e.id} f={f} x={x} y={y} hit={progress(r, e.die, 14)} fire={r > e.app + 10 && r < e.die && e.id === 'd2'} s={0.9} />;
+              if (e.kind === 'brute') return <Brute key={e.id} f={f} x={x} walk={r < e.app + 20} hit={progress(r, e.die, 16)} fire={r > e.app + 12 && r < e.die && r % 8 < 4} s={0.85} />;
+              return <Mech key={e.id} f={f} x={x} walk={r < e.app + 36} seed={e.seed} s={e.s ?? 1} fire={r >= R.mechs && r < R.barBoom && (r + e.seed * 3) % 8 < 4} boom={progress(r, e.die, 24)} />;
             })}
-            <Ally f={f} x={ax} dir={-1} walk={run} aim={1} emo="serious" mouth={allyMouth(m)} />
-            <Hero f={f} x={hx} look={1} emo={m >= T.mechLine && m < T.mechLine + 36 ? 'shock' : 'determined'} walk={run} blaster={1} armF={-95} suit={1} mouth={heroMouth(m)} />
+            {/* the ally */}
+            <Ally f={f} x={A.x} dir={-1} walk={A.walk} aim={A.walk ? 0.4 : 1} emo="serious" mouth={allyMouth(m)} />
+            {/* the hero (motion ghosts while diving), clipped at the floor so he can crouch behind cover */}
+            <g clipPath="url(#f8floor)">
+              {diving ? [6, 3].map((d, k) => heroEl(k, r - d, 0.18 + 0.12 * k)) : null}
+              {heroEl(9, r, 1)}
+            </g>
+            {/* cover in front of him */}
+            {r < 80 ? <BreakPillar x={PIL} t={progress(r, R.blast, 30)} id="bp1" /> : null}
+            <g transform={`translate(${BAR} ${GROUND}) scale(${BAR_S}) translate(${-BAR} ${-GROUND})`}>
+              <Barricade f={f} x={BAR} boom={progress(r, R.barBoom, 26)} scorch={clamp01((r - 80) / 30) * 0.8 + clamp01((r - R.mechs) / 10) * 0.6} />
+            </g>
           </g>
-          {/* his shots */}
-          {HSHOTS.map((s, i) => { const e = target(s); if (!e || m < s || m > s + 8) return null; const tx = wx(e) + 2900 - cam + (e.kind === 'mech' ? 520 * (1 - progress(s, e.app, 34)) : 0);
-            return <LaserBolt key={i} from={g} to={[tx - 40, aimY(e) + (i % 3 - 1) * 20]} u={(m - s) / 7} w={12} />; })}
-          {/* the ally's shots */}
-          {HSHOTS.filter((_, i) => i % 2 === 1).map((s, i) => { const e = target(s + 2); if (!e || m < s + 2 || m > s + 10) return null; const tx = wx(e) + 2900 - cam + (e.kind === 'mech' ? 520 * (1 - progress(s, e.app, 34)) : 0);
-            return <LaserBolt key={`a${i}`} from={[130 + 124, GROUND - 184]} to={[tx - 40, aimY(e) + 30]} u={(m - s - 2) / 7} w={9} col="#FFB04A" />; })}
-          {/* hits on enemies */}
-          {EN.map((e, i) => <Sparks key={`h${i}`} x={wx(e) + 2900 - cam} y={aimY(e)} t={progress(m, e.die - 2, 10)} />)}
-          {EN.filter((e) => e.kind === 'brute' || e.kind === 'mech').map((e, i) => [0, 1, 2].map((k) => <Sparks key={`s${i}${k}`} x={wx(e) + 2900 - cam - 30} y={aimY(e) + (k - 1) * 40} t={progress(m, e.die - 30 + k * 9, 8)} />))}
-          {EN.filter((e) => e.kind === 'mech' && m >= e.die).map((e, i) => <Boom key={`b${i}`} x={wx(e) + 2900 - cam} y={GROUND - 420 * (e.s ?? 1)} t={progress(m, e.die, 20)} s={2} seed={i} />)}
-          {/* enemy fire */}
-          {EN.map((e, i) => [0, 1, 2, 3].map((k) => { const s = e.app + 10 + k * 9; if (s >= e.die || m < s || m > s + 10 || e.kind === 'mech') return null;
-            const sx = wx(e) + 2900 - cam - 60; return <LaserBolt key={`e${i}${k}`} from={[sx, aimY(e) + 10]} to={[300 + 140 + rnd(k, i) * 200, GROUND - 120 - rnd(k, i + 9) * 240]} u={(m - s) / 9} col={EVIL} w={8} />; }))}
-          {/* the mechs hit him: the suit takes it */}
-          {MECH_HITS.map((h, k) => { const e = EN[7 + (k % 2)]; const sx = wx(e) + 2900 - cam - 236 * (e.s ?? 1); return <g key={`m${k}`}>
-            <LaserBolt from={[sx, GROUND - 540 * (e.s ?? 1)]} to={[320, GROUND - 200]} u={(m - h + 6) / 7} col={EVIL} w={16} />
-            <Sparks x={330} y={GROUND - 200} t={progress(m, h, 10)} col="#5FF2FF" />
-            {m >= h && m < h + 20 ? <text x={330} y={GROUND - 470 - 60 * progress(m, h, 20)} textAnchor="middle" fontFamily="Lilita One" fontSize={60} fill="#5FF2FF" stroke={NAVY} strokeWidth={8} paintOrder="stroke" opacity={1 - progress(m, h + 10, 10)}>BLOCKED</text> : null}
+          {/* the drone's bomb */}
+          {r >= R.bomb && r < R.blast ? (() => { const u = progress(r, R.bomb, R.blast - R.bomb), x = lerp(560, PIL + 20, u) - cam, y = lerp(520, GROUND - 480, u * u);
+            return <g transform={`translate(${x} ${y}) rotate(${u * 200})`}><circle r={30} fill="#2A2C40" stroke={NAVY} strokeWidth={5} /><path d="M-18 -12 Q-8 -24 8 -22" stroke="#9AA0B8" strokeWidth={6} fill="none" />
+              <rect x={-8} y={-42} width={16} height={14} fill="#5A5E78" stroke={NAVY} strokeWidth={3} /><circle cx={0} cy={-48} r={8 + 4 * Math.sin(m * 3)} fill="#FFB04A" /><circle cx={0} cy={-48} r={4} fill="#FFF6C8" /></g>; })() : null}
+          {/* hero shots */}
+          {HS.map(([s0, id], i) => { const e = E(id); if (r < s0 || r > s0 + 7) return null; const [tx, ty] = at(e);
+            return <g key={`h${i}`}><LaserBolt from={g} to={[tx - 30, ty + (i % 3 - 1) * 18]} u={(r - s0) / 6} w={12} /><Sparks x={tx - 30} y={ty + (i % 3 - 1) * 18} t={progress(r, s0 + 5, 7)} /></g>; })}
+          {/* ally shots */}
+          {AS.map(([s0, id], i) => { const e = E(id); if (r < s0 || r > s0 + 7) return null; const [tx, ty] = at(e);
+            return <g key={`a${i}`}><LaserBolt from={aG} to={[tx - 20, ty + 24]} u={(r - s0) / 6} w={9} col="#FFB04A" /><Sparks x={tx - 20} y={ty + 24} t={progress(r, s0 + 5, 7)} col="#FFD08A" /></g>; })}
+          {/* kills */}
+          {FE_.map((e) => { const [x, y] = at(e); return e.kind === 'mech' ? (r >= e.die ? <g key={`k${e.id}`}><Boom x={x} y={y} t={progress(r, e.die, 22)} s={2.4} seed={e.seed} />{r >= e.die + 4 ? <Boom x={x + 60} y={y + 120} t={progress(r, e.die + 4, 20)} s={1.6} seed={e.seed + 3} /> : null}</g> : null)
+            : <Sparks key={`k${e.id}`} x={x} y={y} t={progress(r, e.die - 1, 10)} />; })}
+          {/* grunts and the brute shoot at his cover */}
+          {FE_.filter((e) => e.kind === 'grunt' || e.kind === 'brute').map((e, i) => [0, 1, 2, 3].map((k) => { const s0 = e.app + 8 + k * 6; if (s0 >= e.die || r < s0 || r > s0 + 9) return null;
+            const [sx, sy] = at(e); const coverX = (e.kind === 'brute' ? BAR - 130 : PIL + 64) - cam, ty = GROUND - 140 - rnd(k, i + 2) * (e.kind === 'brute' ? 120 : 420);
+            return <g key={`ef${i}${k}`}><LaserBolt from={[sx - 60, sy + 10]} to={[coverX, ty]} u={(r - s0) / 7} col={EVIL} w={8} /><Sparks x={coverX} y={ty} t={progress(r, s0 + 6, 8)} col="#FFB0B0" /></g>; }))}
+          {/* the mechs' cannons rake the statue */}
+          {FE_.filter((e) => e.kind === 'mech').map((e, i) => [0, 1, 2].map((k) => { const s0 = R.mechs + 1 + k * 4 + i * 2; if (r < s0 || r > s0 + 8) return null;
+            const [mx] = at(e), sc = e.s ?? 1, ty = GROUND - 120 - rnd(k, i + 7) * 120;
+            return <g key={`mf${i}${k}`}><LaserBolt from={[mx - 236 * sc, GROUND - 540 * sc]} to={[BAR - 100 - cam, ty]} u={(r - s0) / 6} col={EVIL} w={14} /><Sparks x={BAR - 100 - cam} y={ty} t={progress(r, s0 + 5, 8)} col="#FFB0B0" /></g>; }))}
+          {/* missiles from mech 1's pod onto the statue */}
+          {[0, 1].map((k) => { const s0 = R.missile + k * 4, u = progress(r, s0, 12); if (r < s0 || u >= 1) return null;
+            const e = E('m1'), [mx] = at(e), sc = e.s ?? 1, p0: [number, number] = [mx + 110 * sc, GROUND - 600 * sc], p1: [number, number] = [BAR - cam + (k - 0.5) * 80, GROUND - 160], c: [number, number] = [(p0[0] + p1[0]) / 2, p0[1] - 320];
+            const q = (t: number, i: 0 | 1) => (1 - t) ** 2 * p0[i] + 2 * (1 - t) * t * c[i] + t * t * p1[i];
+            const dx = q(u + 0.02, 0) - q(u, 0), dy = q(u + 0.02, 1) - q(u, 1);
+            return <Missile key={`ms${k}`} f={f} x={q(u, 0)} y={q(u, 1)} ang={(Math.atan2(dy, dx) * 180) / Math.PI} />; })}
+          {/* explosions: the bomb on the pillar, the missiles on the statue */}
+          {r >= R.blast ? <Boom x={PIL - cam} y={GROUND - 480} t={progress(r, R.blast, 22)} s={2.4} seed={2} /> : null}
+          {r >= R.barBoom ? <Boom x={BAR - cam - 40} y={GROUND - 170} t={progress(r, R.barBoom, 24)} s={2.6} seed={5} /> : null}
+          {r >= R.barBoom + 4 ? <Boom x={BAR - cam + 60} y={GROUND - 110} t={progress(r, R.barBoom + 4, 22)} s={1.8} seed={8} /> : null}
+          {/* shrapnel on the suit: BLOCKED */}
+          {SHRAP.map((h, k) => { const hh = heroAt(h), hx = hh.x - cam, hy = GROUND - 200 - hh.lift; return <g key={`sh${k}`}>
+            <Sparks x={hx} y={hy} t={progress(r, h, 10)} col="#5FF2FF" />
+            {r >= h && r < h + 22 ? <text x={hx + 60} y={hy - 140 - 50 * progress(r, h, 22)} textAnchor="middle" fontFamily="Lilita One" fontSize={64} fill="#5FF2FF" stroke={NAVY} strokeWidth={8} paintOrder="stroke" opacity={1 - progress(r, h + 12, 10)}>BLOCKED</text> : null}
           </g>; })}
+          <CeilingDust f={f} k={dust} />
         </svg>
-        <Flash f={m} at={1002} col="#FFE8A0" max={0.5} />
-        <Flash f={m} at={1030} col="#FFE8A0" max={0.5} />
+        {/* the mechs beat: red vignette while we push in on his face */}
+        {r >= R.thud[0] && r < R.missile ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 40% 55%, rgba(0,0,0,0) 35%, rgba(120,0,20,0.6) 100%)', opacity: progress(r, R.thud[0], 20)}} /> : null}
+        <Flash f={m} at={T.fight + R.blast} col="#FFE8A0" max={0.6} />
+        <Flash f={m} at={T.fight + MECHS_AT} col="#FF2A3A" max={0.55} />
+        <Flash f={m} at={T.fight + R.barBoom} col="#FFE8A0" max={0.6} />
+        <Flash f={m} at={T.fight + E('m1').die} col="#FFE8A0" max={0.5} />
+        <Flash f={m} at={T.fight + E('m2').die} col="#FFE8A0" max={0.5} />
         <Flash f={m} at={T.gate - 6} col="#FFFFFF" max={0.8} />
       </AbsoluteFill>
     );
@@ -321,19 +435,24 @@ const Shot: React.FC<{m: number}> = ({m}) => {
 
 const cues = (): Cue[] => [
   ...SAY.map(([k, at]) => [at, `cyoa/vo8/${k}`, 1] as Cue),
-  [0, TT('slam'), 0.9], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
+  [0, TT('slam'), 1], [0, SFX('mk_thud'), 1], [0, SFX('mk_smash'), 0.6], [HOOK - 4, TT('whoosh'), 0.5], [HOOK + 4, SFX('engine'), 0.25], [T.grant + 2, SFX('creak'), 0.5], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
   [T.hall - 6, TT('whoosh'), 0.6], [T.allyOut, TT('whoosh'), 0.4], [T.freeze - 2, SFX('clink'), 0.6], [T.allyOut + 8, SFX('huh'), 0.5],
   [T.walk, TT('whoosh'), 0.4], ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
   [T.museum - 6, TT('whoosh'), 0.5], [T.museum + 2, TT('sparkle'), 0.4], [T.take, SFX('magic'), 0.7], [T.suitOn + 8, SFX('shield'), 0.8], [T.suitOn + 20, SFX('levelup'), 0.6],
   ...[...Array(10)].map((_, k) => [T.goldTake + k * 2, SFX('coin'), 0.35] as Cue), [T.goldTake + 22, TT('sparkle'), 0.5],
-  [T.fight - 4, SFX('alarm'), 0.45], [T.fight + 40, SFX('alarm'), 0.3],
-  ...HSHOTS.map((s) => [s, SFX('laser'), 0.3] as Cue),
-  ...EN.map((e) => [e.die, e.kind === 'mech' ? SFX('smash') : SFX('zap'), e.kind === 'mech' ? 1 : 0.6] as Cue),
-  ...EN.filter((e) => e.kind === 'mech').map((e) => [e.die + 2, SFX('collapse'), 0.6] as Cue),
-  ...EN.filter((e) => e.kind === 'drone').map((e) => [e.app, TT('whoosh'), 0.3] as Cue),
-  ...EN.filter((e) => e.kind === 'brute').map((e) => [e.app + 4, SFX('roar'), 0.6] as Cue),
-  ...[0, 1, 2, 3, 4].map((k) => [T.mechs + k * 7, SFX('thud'), 0.6] as Cue),
-  ...MECH_HITS.flatMap((h) => [[h - 6, SFX('laser'), 0.5], [h, SFX('shieldhit'), 0.9]] as Cue[]),
+  [T.fight - 4, SFX('alarm'), 0.45], [T.fight + 30, SFX('alarm'), 0.3],
+  ...HS.map(([s0]) => [T.fight + s0, SFX('laser'), 0.3] as Cue), ...AS.map(([s0]) => [T.fight + s0, SFX('laser'), 0.22] as Cue),
+  ...FE_.filter((e) => e.kind !== 'mech').map((e) => [T.fight + e.die, SFX('zap'), 0.55] as Cue),
+  ...FE_.filter((e) => e.kind === 'drone').map((e) => [T.fight + e.app, TT('whoosh'), 0.35] as Cue),
+  [T.fight + 70, SFX('roar'), 0.6],
+  [T.fight + R.bomb, SFX('fallwhistle'), 0.5], [T.fight + R.dive1, TT('whoosh'), 0.6], [T.fight + R.blast, SFX('smash'), 1], [T.fight + R.blast + 3, SFX('crack'), 0.7], [T.fight + R.blast + 10, SFX('collapse'), 0.7],
+  ...R.thud.map((t, k) => [T.fight + t, SFX('mk_thud'), 0.55 + 0.11 * k] as Cue),
+  [T.fight + MECHS_AT, SFX('sting'), 0.9], [T.fight + MECHS_AT, SFX('mk_roar'), 0.7], [T.fight + MECHS_AT + 1, SFX('thunder'), 0.6],
+  ...[0, 1, 2].map((k) => [T.fight + R.mechs + 1 + k * 4, SFX('laser'), 0.5] as Cue),
+  [T.fight + R.missile, TT('whoosh'), 0.6], [T.fight + R.missile + 4, TT('whoosh'), 0.5], [T.fight + R.dive2, TT('whoosh'), 0.6],
+  [T.fight + R.barBoom, SFX('smash'), 1], [T.fight + R.barBoom + 4, SFX('collapse'), 0.8],
+  ...SHRAP.map((h) => [T.fight + h, SFX('shieldhit'), 0.9] as Cue),
+  ...FE_.filter((e) => e.kind === 'mech').flatMap((e) => [[T.fight + e.die, SFX('smash'), 1], [T.fight + e.die + 3, SFX('collapse'), 0.6]] as Cue[]),
   [T.gate - 6, TT('whoosh'), 0.6], [T.plaque + 10, TT('slam'), 0.7], [T.card, TT('pop'), 0.7], [T.card + 4, TT('pop'), 0.6], [T.card + 8, TT('pop'), 0.6], [T.card + 14, TT('sparkle'), 0.5],
 ];
 
@@ -346,15 +465,15 @@ export const CQ08Palace: React.FC = () => {
     hp: 60, coins, level: 1, run: 2,
     weapon: 1, weaponIcon: 'blaster', weaponLabel: 'BLASTER',
     armour: suitOn ? Math.min(1, (m - T.suitOn - 14) / 8) : 0,
-    shield: suitOn ? ARMOUR - ARM_DMG * MECH_HITS.filter((h) => m >= h).length : undefined, shieldMax: suitOn ? ARMOUR : undefined,
-    shieldHit: MECH_HITS.reduce((a, h) => a + pulse(m, h, 10), 0),
+    shield: suitOn ? ARMOUR - ARM_DMG * SHRAP.filter((h) => m >= T.fight + h).length : undefined, shieldMax: suitOn ? ARMOUR : undefined,
+    shieldHit: SHRAP.reduce((a, h) => a + pulse(m, T.fight + h, 10), 0),
     chapter: 'CHAPTER 1 · THE PALACE',
   };
-  const hudOn = m >= 92;
+  const hudOn = m >= T.grant;
   return (
     <AbsoluteFill style={{background: NAVY}}>
       <Shot m={m} />
-      {ready && hudOn ? <div style={{opacity: progress(m, 92, 8)}}><Hud f={m} s={hud} /></div> : null}
+      {ready && hudOn ? <div style={{opacity: progress(m, T.grant, 8)}}><Hud f={m} s={hud} /></div> : null}
       {ready ? <>
         <Bubbles f={m} lines={LINES} />
         <HookCaps m={m} />
@@ -367,7 +486,8 @@ export const CQ08Palace: React.FC = () => {
         <EndAsk m={m} />
       </> : null}
       <Sounds cues={cues()} />
-      <Track src="cyoa/danger.wav" from={0} to={T.len} vol={0.22} />
+      <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14))
+        * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
     </AbsoluteFill>
   );
 };

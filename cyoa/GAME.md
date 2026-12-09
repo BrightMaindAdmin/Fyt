@@ -140,5 +140,5 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
   (ARMOUR slot, 50 armour points that soak hits before HP [proposed]) and 500 gold. Fight: grunts, drones, a brute, two mechs; the mechs
   take him to 20 armour, HP stays 60. The lair: two guns in glass cases (caseoh's idea): A FREEZE RAY, B LIGHTNING GUN. Open one,
   the other is vaporised.
-- Ep8 answer rule [proposed, same as Ep7]: the most-liked A or B comment by Thu 10 Dec 8pm UK, both platforms; a tie goes to the first.
+- Ep8 answer rule (Stefan, 9 Dec): the gun with the MOST COMMENTS by Thu 10 Dec 8pm UK wins (not most likes), both platforms added together, one comment per person; a tie goes to the pick whose first comment came earliest [proposed tie/dedupe rule].
 - Ep8 is the first test of the hook-voiceover opening (and of voices: two changes at once, so the 2 s result can't separate them).

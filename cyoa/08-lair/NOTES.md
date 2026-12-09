@@ -60,3 +60,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - v9 (9 Dec): ally line re-taken with no comma and its leftover 0.11 s gap squeezed out (one bubble). Every voice line loudness-normalised (-16 LUFS, in voice.py); effects duck under speech (narrator x0.3, characters x0.55) and the music dips under the hook and end lines, so "One wrong move and he dies" is clear. 29.6 s.
 - v10 (9 Dec): museum sign removed (MuseumDoor sign={false}); one blast at the door as they arrive and they're inside while the ally is still talking (no lock-shooting wait). 27.1 s.
 - v11 (9 Dec): viewer code comments show from the hook (YOUR CODE: 19 → ✔ CRACKED at the door); wall keypad, hand free, keys light, big 1/9 fly to the ENTER CODE screen; hook captions moved top, HUD waits for them. 27.1 s.
+- v12 (9 Dec): armour slot shows the King's battle suit (new 'suit' icon in kit GadgetIcon, armourIcon/armourLabel on HudState), label BATTLE SUIT.

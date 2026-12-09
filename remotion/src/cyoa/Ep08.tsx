@@ -519,7 +519,7 @@ export const CQ08Palace: React.FC = () => {
   const hud: HudState = {
     hp: 60, coins, level: 1, run: 2,
     weapon: 1, weaponIcon: 'blaster', weaponLabel: 'BLASTER',
-    armour: suitOn ? Math.min(1, (m - T.suitOn - 14) / 8) : 0,
+    armour: suitOn ? Math.min(1, (m - T.suitOn - 14) / 8) : 0, armourIcon: 'suit', armourLabel: 'BATTLE SUIT',
     shield: suitOn ? ARMOUR - ARM_DMG * SHRAP.filter((h) => m >= T.fight + h).length : undefined, shieldMax: suitOn ? ARMOUR : undefined,
     shieldHit: SHRAP.reduce((a, h) => a + pulse(m, T.fight + h, 10), 0),
     chapter: m < T.museum ? 'CHAPTER 2 · THE PALACE' : m < T.fight ? 'CHAPTER 2 · THE MUSEUM' : m < T.gate + 20 ? 'CHAPTER 2 · THE FIGHT' : 'CHAPTER 2 · THE LAIR',

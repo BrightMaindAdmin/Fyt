@@ -204,13 +204,28 @@ export const FireBlade: React.FC<{f: number; len?: number; base?: number; w?: nu
 // shield: magic shield points (bar under HP, max shieldMax); gadgetIcon: what fills the GADGET slot;
 // gadgetFull: 0..1 flashes the slot red with "FULL"; run: overrides the RUN counter
 export type HudState = {hp: number; coins: number; weapon?: number; armour?: number; gadget?: number; chapter: string; danger?: number; level?: number; levelUp?: number;
-  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: GadgetKind; gadgetFull?: number; run?: number; weaponFire?: number; weaponIcon?: GadgetKind; weaponLabel?: string};
-export type GadgetKind = 'amulet' | 'key' | 'elixir' | 'firesword' | 'blaster';
+  shield?: number; shieldMax?: number; shieldHit?: number; gadgetIcon?: GadgetKind; gadgetFull?: number; run?: number; weaponFire?: number; weaponIcon?: GadgetKind; weaponLabel?: string; armourIcon?: GadgetKind; armourLabel?: string};
+export type GadgetKind = 'amulet' | 'key' | 'elixir' | 'firesword' | 'blaster' | 'suit';
 export const LASER = '#3FF0FF';
 export const ELIXIR = '#FF4F7B';
 export const AMULET_BLUE = '#3FA9FF';
 // gadget icons in a 24x24 box
-export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'blaster' ? (
+export const GadgetIcon: React.FC<{kind: GadgetKind; f?: number}> = ({kind, f = 0}) => kind === 'suit' ? (
+  // the king's battle suit (ep 8): purple chest plate, shoulder pads, gold trim and crown, cyan core
+  <g>
+    <path d="M3 7.5 Q3 4.2 6.6 4.4 L8.6 5.2 L8 11 L3.6 11.2 Z" fill="#5A44A0" stroke={NAVY} strokeWidth={1.1} strokeLinejoin="round" />
+    <path d="M21 7.5 Q21 4.2 17.4 4.4 L15.4 5.2 L16 11 L20.4 11.2 Z" fill="#5A44A0" stroke={NAVY} strokeWidth={1.1} strokeLinejoin="round" />
+    <path d="M4 8.2 h3.6 M20 8.2 h-3.6" stroke="#5FF2FF" strokeWidth={0.8} strokeLinecap="round" opacity={0.75 + 0.25 * Math.sin(f / 4)} />
+    <path d="M7.2 4.6 L10 6.4 L14 6.4 L16.8 4.6 L17 15.5 Q17 20 12 22 Q7 20 7 15.5 Z" fill="#3B2A6E" stroke={NAVY} strokeWidth={1.3} strokeLinejoin="round" />
+    <path d="M8.4 7 L10.4 8.2 L13.6 8.2 L15.6 7 L15.8 15.2 Q15.8 18.8 12 20.4 Q8.2 18.8 8.2 15.2 Z" fill="#7C66C8" opacity={0.55} />
+    <path d="M7.2 4.6 L10 6.4 L14 6.4 L16.8 4.6" fill="none" stroke={GOLD} strokeWidth={1.1} strokeLinejoin="round" />
+    <path d="M9.6 9 L10.4 10.6 L12 9.4 L13.6 10.6 L14.4 9 L14 12 L10 12 Z" fill={GOLD} stroke={NAVY} strokeWidth={0.6} strokeLinejoin="round" />
+    <circle cx={12} cy={15} r={2.4 + 0.3 * Math.sin(f / 4)} fill="#5FF2FF" opacity={0.45} />
+    <circle cx={12} cy={15} r={1.5} fill="#C8FCFF" stroke={NAVY} strokeWidth={0.7} />
+    <path d="M9 18 h6" stroke="#5FF2FF" strokeWidth={0.8} strokeDasharray="1.4 1" strokeLinecap="round" />
+    <path d="M8.6 6.6 Q8.4 10 8.8 13" fill="none" stroke="#fff" strokeWidth={0.7} strokeLinecap="round" opacity={0.5} />
+  </g>
+) : kind === 'blaster' ? (
   <g transform="rotate(-20 12 12)">
     <circle cx={21.4} cy={9.6} r={2.4 + 0.5 * Math.sin(f / 3)} fill={LASER} opacity={0.55} />
     <rect x={14.5} y={8.2} width={7} height={2.8} rx={1.2} fill="#9AA6C0" stroke={NAVY} strokeWidth={1} />
@@ -321,11 +336,12 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                 border: v > 0 ? `4px solid ${key === 'weapon' && s.weaponFire ? (Math.sin(f / 3) > 0 ? '#FF8A2A' : '#FFD23A') : ring}` : '4px dashed rgba(255,255,255,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: key === 'weapon' && s.weaponFire ? `0 0 ${22 + 14 * Math.sin(f / 4) + 40 * (1 - clamp01(s.weaponFire))}px #FF7A1A` : v > 0 ? `0 0 ${24 * (1 - clamp01(v * 2 - 1)) + 8 + 20 * full}px ${ring}` : 'none',
                 transform: `scale(${sc}) translateX(${Math.sin(f * 2.4) * 6 * full}px)`}}>
-                <svg width={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} height={(key === 'gadget' && s.gadgetIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} viewBox="0 0 24 24" style={{overflow: 'visible'}}>
+                <svg width={(key === 'gadget' && s.gadgetIcon) || (key === 'armour' && s.armourIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} height={(key === 'gadget' && s.gadgetIcon) || (key === 'armour' && s.armourIcon) || (key === 'weapon' && (s.weaponFire || s.weaponIcon)) ? 80 : 58} viewBox="0 0 24 24" style={{overflow: 'visible'}}>
                   {v > 0
                     ? key === 'weapon' && s.weaponIcon ? <GadgetIcon kind={s.weaponIcon} f={f} />
                     : key === 'weapon' && s.weaponFire ? <GadgetIcon kind="firesword" f={f} />
                     : key === 'gadget' && s.gadgetIcon ? <GadgetIcon kind={s.gadgetIcon} f={f} />
+                    : key === 'armour' && s.armourIcon ? <GadgetIcon kind={s.armourIcon} f={f} />
                       : <path d={filled} fill={key === 'weapon' ? (s.weaponFire ? '#FF8A2A' : '#E8EEF6') : STEEL} stroke={NAVY} strokeWidth={1.4} strokeLinejoin="round" />
                     : <path d={empty} fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth={2} strokeLinejoin="round" />}
                 </svg>
@@ -335,7 +351,7 @@ export const Hud: React.FC<{f: number; s: HudState; slideIn?: boolean}> = ({f, s
                   <span style={{...txt(34, '#FFFFFF', 6), background: RED, border: '4px solid #fff', borderRadius: 12, padding: '4px 10px'}}>FULL</span>
                 </div>
               ) : null}
-              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: key === 'weapon' && s.weaponFire ? '#FF9A3A' : v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{key === 'weapon' && s.weaponLabel ? s.weaponLabel : key === 'weapon' && s.weaponFire ? 'FIRE SWORD' : name}</span>
+              <span style={{fontFamily: 'Lilita One', fontSize: 22, color: key === 'weapon' && s.weaponFire ? '#FF9A3A' : v > 0 ? GOLD : 'rgba(255,255,255,0.75)', letterSpacing: 1}}>{key === 'weapon' && s.weaponLabel ? s.weaponLabel : key === 'armour' && s.armourLabel && v > 0 ? s.armourLabel : key === 'weapon' && s.weaponFire ? 'FIRE SWORD' : name}</span>
             </div>
           );
         })}

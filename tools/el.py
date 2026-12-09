@@ -6,6 +6,7 @@ import json, os, urllib.request, urllib.error, base64
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.elevenlabs.io/v1"
+MODEL = "eleven_v4"  # always (Stefan, 30 Nov + 9 Dec 2026)
 
 
 def episode(path):
@@ -49,8 +50,13 @@ def post(endpoint, body, timeout=300):
 def tts_with_timestamps(cfg, text, previous_text="", next_text=""):
     """Speech in the episode voice, with per-character timestamps. Returns (mp3 bytes, alignment dict)."""
     v = cfg["voice"]
-    body = {"text": text, "model_id": v["model_id"], "voice_settings": v["settings"]}
-    if v["model_id"] == "eleven_v3":  # v3 takes no request stitching context; tags in the text steer delivery
+    # Stefan's standing rule: every voice is eleven_v4. Any other model in a config is overridden (set EL_OLD_MODEL=1 only to
+    # re-voice a locked pre-v4 episode exactly as it was).
+    model = v["model_id"] if os.environ.get("EL_OLD_MODEL") else MODEL
+    if model != v["model_id"]:
+        print(f"el.py: {v['model_id']} -> {MODEL} (always v4)")
+    body = {"text": text, "model_id": model, "voice_settings": v["settings"]}
+    if model in ("eleven_v3", "eleven_v4"):  # no request stitching context; tags in the text steer delivery
         previous_text = next_text = ""
     if previous_text:
         body["previous_text"] = previous_text

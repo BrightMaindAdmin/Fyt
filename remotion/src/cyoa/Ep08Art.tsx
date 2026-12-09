@@ -226,7 +226,7 @@ export const PalaceHall: React.FC<{f: number; cam: number; len?: number; alarm?:
 // the museum door: steel vault door in a carved frame. lock 1 = fully locked (chains, padlocks, laser grid). open 0..1 swings it.
 // boom 0..1 = the blast that breaks it. x = centre, in world coords.
 // =====================================================================================================
-export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: number; boom?: number}> = ({f, x, lock = 1, open = 0, boom = 0}) => {
+export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: number; boom?: number; sign?: boolean}> = ({f, x, lock = 1, open = 0, boom = 0, sign = true}) => {
   const W = 420, H = 620, top = GROUND - H, o = ease(open);
   const broken = boom > 0.15;
   return (
@@ -286,7 +286,7 @@ export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: n
         <path d="M0 -50 L48 34 H-48 Z" fill="#FFD23A" {...sw(5)} /><path d="M0 -20 V10" stroke={NAVY} strokeWidth={9} strokeLinecap="round" /><circle cx={0} cy={22} r={5} fill={NAVY} />
       </g>) : null}
       {/* the sign (v8: big hanging marquee so the place reads at a glance): chains, glow, crown, bulbs, two lines */}
-      <g transform={`translate(${x} ${top - 6})`}>
+      {sign ? <g transform={`translate(${x} ${top - 6})`}>
         {[-250, 250].map((cx) => <g key={cx}>{[...Array(12)].map((_, k) => <ellipse key={k} cx={cx} cy={-110 - k * 40} rx={9} ry={16} fill="none" stroke="#C8A040" strokeWidth={6} />)}</g>)}
         <ellipse cx={0} cy={0} rx={420} ry={150} fill="url(#a8spot)" opacity={0.9} />
         <rect x={-340} y={-100} width={680} height={200} rx={24} fill="#8A1A3A" {...sw(8)} />
@@ -298,7 +298,7 @@ export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: n
         {[-44, 0, 44].map((cx) => <circle key={cx} cx={cx} cy={-138 + (cx === 0 ? -6 : 0)} r={8} fill={EVIL} stroke={NAVY} strokeWidth={3} />)}
         <text x={0} y={-22} textAnchor="middle" fontFamily="Lilita One" fontSize={50} fill="#FFFFFF" stroke={NAVY} strokeWidth={9} paintOrder="stroke" letterSpacing={4}>THE KING'S</text>
         <text x={0} y={62} textAnchor="middle" fontFamily="Lilita One" fontSize={96} fill="#FFD84A" stroke={NAVY} strokeWidth={11} paintOrder="stroke" letterSpacing={4}>MUSEUM</text>
-      </g>
+      </g> : null}
       {/* the blast */}
       {boom > 0 && boom < 1 ? <g>
         <circle cx={x} cy={top + H / 2} r={80 + 500 * easeOut(boom)} fill="#FFE8A0" opacity={0.8 * (1 - boom)} />

@@ -27,7 +27,7 @@ const HOOK = 40; // the hook line starts after the STOP freeze
 const T = (() => {
   const grant = HOOK + tAt0('nar_hook', 'One') - 4, k1 = HOOK + 10, k2 = grant - 12, open = grant + 4, enter = grant + 10, hall = enter + 24; // the door opens as "One wrong move" starts
   const allyOut = hall + 6, guard = hall + 12, gShot = hall + 22, gDie = hall + 32, freeze = hall + 34;
-  const allyLine = freeze + VF('hero_freeze') + 2, run = allyLine + 4, arrive = run + 40, shot = Math.max(arrive + 8, allyLine + VF('ally_easy')), boom = shot + 10, museum = boom + 22; // a fast run, then he shoots the locks while the ally finishes
+  const allyLine = freeze + VF('hero_freeze') + 2, run = allyLine + 4, arrive = run + 40, shot = arrive + 4, boom = shot + 10, museum = boom + 20; // a fast run, one blast, and they're in while the ally is still talking
   const take = museum + 16, suitOn = take + 6, gold = suitOn + 14, goldTake = gold + 10, fight = goldTake + 24;
   const gate = fight + 224, plaque = gate + 36, careful = gate + 54, endVO = careful + VF('ally_careful') + 4;
   return {k1, k2, grant, open, enter, hall, allyOut, guard, gShot, gDie, freeze, allyLine, run, arrive, shot, boom, museum,
@@ -106,7 +106,7 @@ const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduc
 const AND_T = tAt('ally_easy', 'and I');
 const LINES: Line[] = [
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
-  {at: T.allyLine, text: 'I want the king gone too and I know where he keeps his treasure.', x: 700, bx: 600, y: 885, size: 44, until: T.allyLine + VF('ally_easy') + 6},
+  {at: T.allyLine, text: 'I want the king gone too and I know where he keeps his treasure.', x: 560, bx: 560, y: 885, size: 44, until: Math.min(T.allyLine + VF('ally_easy') + 6, T.museum + 8)},
   {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
   {at: T.fight + R.mechLine, text: 'They have... MECHS?!', x: 380, bx: 540, y: 560, size: 80, until: T.fight + R.mechLine + VF('hero_mechs') + 12},
   {at: T.careful, text: 'Careful. Open one, and the other gets vaporised.', x: 640, bx: 600, y: 770, size: 48, until: T.careful + VF('ally_careful') + 4},
@@ -287,7 +287,7 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           <Defs /><Art7Defs /><Art8Defs />
           <PalaceHall f={f} cam={cam} />
           <g transform={`translate(${-cam} 0)`}>
-            <MuseumDoor f={f} x={1850} lock={m < T.boom ? 1 : 0} boom={progress(m, T.boom, 22)} open={progress(m, T.boom + 6, 14)} />
+            <MuseumDoor f={f} x={1850} sign={false} lock={m < T.boom ? 1 : 0} boom={progress(m, T.boom, 22)} open={progress(m, T.boom + 6, 14)} />
             {/* the guard chasing the ally */}
             <g transform={`translate(0 ${m < T.guard + 14 ? -Math.abs(Math.sin(m * 0.6)) * 10 : 0})`}>
               <Grunt x={gx} f={f} up={progress(m, T.guard, 4)} hit={progress(m, T.gDie, 10)} fire={m > T.guard + 4 && m < T.gDie} />
@@ -522,7 +522,7 @@ export const CQ08Palace: React.FC = () => {
         <Floater f={m} at={T.suitOn + 6} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
         <Floater f={m} at={T.goldTake + 2} text="+500 GOLD" x={540} y={1580} />
         <Credit f={m} at={Math.max(T.freeze + 4, HOOK + VF('nar_hook') + 58)} until={T.allyLine + AND_T + 20} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
-        <Credit f={m} at={T.allyLine + AND_T + 26} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
+        <Credit f={m} at={T.allyLine + AND_T + 26} until={T.take} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}

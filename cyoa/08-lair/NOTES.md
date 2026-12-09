@@ -53,3 +53,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - Final: post/comment-quest-08.mp4, 43.0 s, -14.3 LUFS. Cover = 39.5 s.
 - v3 (9 Dec): bigger code-comment cards; hook + end narration x1.2, all other lines x1.08 (atempo); the mechs reveal sounds now land after the word so "MECHS" is heard.
 - v4 (9 Dec): HUD says CHAPTER 2 (run #2: Ep7 was chapter 1), sub-titled PALACE / MUSEUM / FIGHT / LAIR. Fight to lair is one continuous run (camera pans on, the lair slides in); no cut. 43.8 s. Cover = 40.4 s.
+- v5 (9 Dec): hall rebuilt for pace (Stefan picked 1, 2, 3a): the ally runs in chased by a guard, he drops the guard and swings onto the ally; during the ally's line a searchlight drone sweeps the hall while they hide behind pillars; walk-and-talk to the museum door, fires on "Watch me". Hall 12.3 s -> 9.9 s. 41.5 s total. Cover = 38.2 s.

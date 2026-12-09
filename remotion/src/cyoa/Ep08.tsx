@@ -24,9 +24,9 @@ const VF = (k: string) => Math.round(VO8[k].dur * 30); // a voice line's length 
 const HOOK = 40; // the hook line starts after the STOP freeze
 const T = {
   k1: 74, k2: 140, grant: 150, open: 156, line19: 162, enter: 194, hall: 224,
-  allyOut: 250, freeze: 256, allyLine: 288, walk: 452, never: 482, watch: 536, shot: 560, boom: 570, museum: 594,
-  armour: 622, take: 684, suitOn: 690, gold: 726, goldTake: 756, fight: 786,
-  gate: 1036, plaque: 1072, careful: 1090, endVO: 1202, card: 1202, len: 1314,
+  allyOut: 230, guard: 236, gShot: 246, gDie: 256, freeze: 258, allyLine: 288, hide: 300, drone: 312, walk: 396, never: 440, watch: 490, shot: 494, boom: 504, museum: 526,
+  armour: 554, take: 616, suitOn: 622, gold: 658, goldTake: 688, fight: 718,
+  gate: 968, plaque: 1004, careful: 1022, endVO: 1134, card: 1134, len: 1246,
 };
 export const CQ08_FRAMES = T.len;
 
@@ -101,9 +101,9 @@ const AND_T = tAt('ally_easy', 'and I');
 const LINES: Line[] = [
   {at: T.line19, text: 'Nineteen. Easy.', x: 460, bx: 470, y: 740, size: 64, until: T.line19 + VF('hero_19') + 8},
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
-  {at: T.allyLine, text: 'Easy, human! I want the king gone too...', x: 640, bx: 560, y: 700, size: 56, until: T.allyLine + AND_T},
-  {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 640, bx: 560, y: 700, size: 56, until: T.allyLine + VF('ally_easy') + 8},
-  {at: T.never, text: "Nobody's ever got in.", x: 730, bx: 660, y: 700, size: 60, until: T.never + VF('ally_never') + 4},
+  {at: T.allyLine, text: 'Easy, human! I want the king gone too...', x: 640, bx: 560, y: 540, size: 56, until: T.allyLine + AND_T},
+  {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 670, bx: 560, y: 540, size: 56, until: T.allyLine + VF('ally_easy') + 8},
+  {at: T.never, text: "Nobody's ever got in.", x: 730, bx: 640, y: 700, size: 60, until: T.never + VF('ally_never') + 4},
   {at: T.watch, text: 'Watch me.', x: 230, bx: 330, y: 740, size: 70, until: T.watch + VF('hero_watch') + 6},
   {at: T.armour, text: 'Now THAT is armour.', x: 300, bx: 400, y: 740, size: 64, until: T.armour + VF('hero_armour') + 6},
   {at: T.gold, text: "And we're taking that.", x: 520, bx: 520, y: 740, size: 60, until: T.gold + VF('hero_gold') + 10},
@@ -252,31 +252,59 @@ const Shot: React.FC<{m: number}> = ({m}) => {
       </AbsoluteFill>
     );
   }
-  // ---- the palace hall: the ally, then the museum door
+  // ---- the palace hall (v5, Stefan 9 Dec: more action, less standing): the ally runs in chased by a guard, he drops the guard and
+  //      swings onto the ally ("Don't move!"); mid-line a searchlight drone sweeps the hall and they hide behind pillars; then they
+  //      walk and talk to the museum door and he fires on "Watch me."
   if (m < T.museum) {
-    const cam = track(m, [[T.walk, 0], [T.walk + 30, 1330]]);
-    const hx = track(m, [[T.hall, -80], [T.hall + 24, 260], [T.walk, 260], [T.walk + 30, 1560]]);
-    const ax = track(m, [[T.allyOut, 800], [T.allyOut + 12, 640], [T.walk, 640], [T.walk + 30, 2060]]);
-    const push = 1 + 0.06 * ease(progress(m, T.allyLine, 90)) * (1 - ease(progress(m, T.walk - 6, 10)));
-    const aimAlly = m >= T.freeze && m < T.walk;
-    const hands = m < T.allyOut + 8 ? 0 : m < T.allyLine + AND_T ? 1 : 1 - progress(m, T.allyLine + AND_T, 8);
+    const cam = track(m, [[T.hide, 0], [T.hide + 14, 480], [T.walk, 480], [T.never, 1330]]);
+    const hx = track(m, [[T.hall, -80], [T.hall + 16, 260], [T.hide, 260], [T.hide + 14, 730], [T.walk, 730], [T.never, 1560]]);
+    const ax = track(m, [[T.allyOut, 1300], [T.allyOut + 14, 640], [T.hide, 640], [T.hide + 14, 1150], [T.walk, 1150], [T.never + 4, 2060]]);
+    const gx = track(m, [[T.guard, 1500], [T.guard + 14, 920]]);
+    const moving = (k: number, d: number) => m > k && m < k + d;
+    const allyRun = moving(T.allyOut, 14) || moving(T.hide, 14) || moving(T.walk, T.never - T.walk + 4);
+    const heroRun = moving(T.hall, 16) || moving(T.hide, 14) || moving(T.walk, T.never - T.walk);
+    const aimAt = (m >= T.gShot - 4 && m < T.hide) || (m >= T.watch - 2 && m < T.boom + 6);
+    const hands = m < T.freeze ? 0 : m < T.hide ? ease(progress(m, T.freeze, 5)) : 0;
     const firing = m >= T.shot && m < T.boom + 2;
     const g = gunTip(f, hx - cam, -95, 0, false);
+    const dx = lerp(-220, 1320, progress(m, T.drone, T.walk - 2 - T.drone)) + cam, dy = 720;
+    const hiding = m >= T.hide + 12 && m < T.walk;
+    const push = 1 + 0.05 * ease(progress(m, T.drone, 20)) * (1 - ease(progress(m, T.walk - 8, 10)));
     return (
-      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '450px 1000px'}}>
+      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 1000px'}}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
           <PalaceHall f={f} cam={cam} />
           <g transform={`translate(${-cam} 0)`}>
             <MuseumDoor f={f} x={1850} lock={m < T.boom ? 1 : 0} boom={progress(m, T.boom, 22)} open={progress(m, T.boom + 6, 14)} />
-            <Ally f={f} x={ax} dir={m >= T.walk && m < T.walk + 26 ? -1 : 1} walk={(m > T.allyOut && m < T.allyOut + 12) || (m > T.walk && m < T.walk + 28)} hands={hands}
-              emo={m < T.allyLine + AND_T ? 'scared' : m < T.walk ? 'sly' : m < T.boom ? 'serious' : 'happy'} mouth={allyMouth(m)} />
-            {m < T.allyOut + 14 ? <Pillar x={800} /> : null}
-            <Hero f={f} x={hx} look={1} emo={aimAlly ? 'determined' : m >= T.boom ? 'happy' : 'determined'} walk={(m > T.hall && m < T.hall + 24) || (m > T.walk && m < T.walk + 28)}
-              blaster={1} armF={aimAlly || (m >= T.watch && m < T.boom + 6) ? -95 : undefined} mouth={heroMouth(m)} />
+            {/* the guard chasing the ally */}
+            <g transform={`translate(0 ${m < T.guard + 14 ? -Math.abs(Math.sin(m * 0.6)) * 10 : 0})`}>
+              <Grunt x={gx} f={f} up={progress(m, T.guard, 4)} hit={progress(m, T.gDie, 10)} fire={m > T.guard + 4 && m < T.gDie} />
+            </g>
+            <Ally f={f} x={ax} dir={allyRun && m > T.hide ? -1 : 1} walk={allyRun} hands={hands}
+              emo={m < T.allyLine + AND_T ? 'scared' : m < T.never ? 'sly' : m < T.boom ? 'serious' : 'happy'} mouth={allyMouth(m)} />
+            <Hero f={f} x={hx} look={1} emo={hiding ? 'worried' : m >= T.boom ? 'happy' : 'determined'} walk={heroRun}
+              blaster={1} armF={aimAt ? -95 : hiding ? -150 : undefined} sweat={hiding} mouth={heroMouth(m)} />
+            {/* the pillars they hide behind */}
+            <Pillar x={800} />
+            <Pillar x={1150} />
+            {/* the patrol drone and its searchlight */}
+            {m >= T.drone && m < T.walk ? <g>
+              <path d={`M${dx - 30} ${dy + 60} L${dx + 40 - 180} ${GROUND + 20} L${dx + 40 + 180} ${GROUND + 20} L${dx + 30} ${dy + 60} Z`} fill="#FF3A4A" opacity={0.22} />
+              <path d={`M${dx - 14} ${dy + 60} L${dx + 40 - 80} ${GROUND + 14} L${dx + 40 + 80} ${GROUND + 14} L${dx + 14} ${dy + 60} Z`} fill="#FF8A8A" opacity={0.2} />
+              <ellipse cx={dx + 40} cy={GROUND + 16} rx={190} ry={34} fill="#FF6A7A" opacity={0.35} />
+              <Drone f={f} x={dx} y={dy} s={0.9} />
+            </g> : null}
           </g>
+          {/* guard misses the ally; he drops the guard */}
+          {[0, 1, 2].map((k) => { const s0 = T.guard + 6 + k * 5; if (m < s0 || m > s0 + 8) return null;
+            const ty = GROUND - 60 - k * 90; return <g key={`gb${k}`}><LaserBolt from={[gx - cam - 60, GROUND - 150]} to={[ax - cam - 160 - k * 40, ty]} u={(m - s0) / 6} col={EVIL} w={8} /><Sparks x={ax - cam - 160 - k * 40} y={ty} t={progress(m, s0 + 5, 8)} col="#FFB0B0" /></g>; })}
+          {[0, 1, 2].map((k) => { const s0 = T.gShot + k * 3; if (m < s0 || m > s0 + 8) return null;
+            return <g key={`hs${k}`}><LaserBolt from={g} to={[gx - cam - 20, GROUND - 160 + (k - 1) * 30]} u={(m - s0) / 6} w={12} /><Sparks x={gx - cam - 20} y={GROUND - 160 + (k - 1) * 30} t={progress(m, s0 + 5, 7)} /></g>; })}
+          <Sparks x={gx - cam} y={GROUND - 150} t={progress(m, T.gDie - 1, 10)} />
           {firing ? [0, 1, 2].map((k) => <LaserBolt key={k} from={g} to={[1850 - cam + (k - 1) * 60, GROUND - 310 + (k - 1) * 40]} u={(m - (T.shot + k * 4)) / 7} w={14} />) : null}
         </svg>
+        {m >= T.drone && m < T.walk ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 40%, rgba(20,0,10,0.55) 100%)', opacity: progress(m, T.drone, 10) * (1 - progress(m, T.walk - 10, 10))}} /> : null}
         <Flash f={m} at={T.boom} col="#FFE8A0" max={0.7} />
         <Flash f={m} at={T.museum - 6} col="#FFFFFF" max={0.8} />
       </AbsoluteFill>
@@ -437,8 +465,9 @@ const Shot: React.FC<{m: number}> = ({m}) => {
 const cues = (): Cue[] => [
   ...SAY.map(([k, at]) => [at, `cyoa/vo8/${k}`, 1] as Cue),
   [0, TT('slam'), 1], [0, SFX('mk_thud'), 1], [0, SFX('mk_smash'), 0.6], [HOOK - 4, TT('whoosh'), 0.5], [HOOK + 4, SFX('engine'), 0.25], [T.grant + 2, SFX('creak'), 0.5], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
-  [T.hall - 6, TT('whoosh'), 0.6], [T.allyOut, TT('whoosh'), 0.4], [T.freeze - 2, SFX('clink'), 0.6], [T.allyOut + 8, SFX('huh'), 0.5],
-  [T.walk, TT('whoosh'), 0.4], ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
+  [T.hall - 6, TT('whoosh'), 0.6], [T.allyOut, TT('whoosh'), 0.5], ...[0, 1, 2].map((k) => [T.guard + 6 + k * 5, SFX('laser'), 0.35] as Cue), ...[0, 1, 2].map((k) => [T.gShot + k * 3, SFX('laser'), 0.5] as Cue), [T.gDie, SFX('zap'), 0.6], [T.freeze - 2, SFX('clink'), 0.6],
+  [T.hide, TT('whoosh'), 0.5], [T.drone, SFX('engine'), 0.35], [T.drone + 20, SFX('hmm'), 0.25],
+  ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
   [T.museum - 6, TT('whoosh'), 0.5], [T.museum + 2, TT('sparkle'), 0.4], [T.take, SFX('magic'), 0.7], [T.suitOn + 8, SFX('shield'), 0.8], [T.suitOn + 20, SFX('levelup'), 0.6],
   ...[...Array(10)].map((_, k) => [T.goldTake + k * 2, SFX('coin'), 0.35] as Cue), [T.goldTake + 22, TT('sparkle'), 0.5],
   [T.fight - 4, SFX('alarm'), 0.45], [T.fight + 30, SFX('alarm'), 0.3],
@@ -481,14 +510,14 @@ export const CQ08Palace: React.FC = () => {
         <Cracked m={m} />
         <Floater f={m} at={T.suitOn + 16} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
         <Floater f={m} at={T.goldTake + 6} text="+500 GOLD" x={540} y={1360} />
-        <Credit f={m} at={T.allyOut + 10} until={T.walk - 4} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
-        <Credit f={m} at={T.walk + 30} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
+        <Credit f={m} at={T.freeze + 4} until={T.walk - 4} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
+        <Credit f={m} at={T.never} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}
       <Sounds cues={cues()} />
       <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14))
-        * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT + 16 ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
+        * (fr >= T.drone && fr < T.walk ? lerp(1, 0.4, progress(fr, T.drone, 10)) : 1) * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT + 16 ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
     </AbsoluteFill>
   );
 };

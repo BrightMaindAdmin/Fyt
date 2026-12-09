@@ -333,11 +333,12 @@ const Shot: React.FC<{m: number}> = ({m}) => {
   }
   // ---- inside the museum: the suit and the gold
   if (m < T.fight) {
-    const hx = track(m, [[T.museum, -80], [T.museum + 18, 300], [T.gold - 4, 300], [T.gold + 10, 640]]);
-    const ax = track(m, [[T.museum, -240], [T.museum + 20, 130]]);
+    const hx = track(m, [[T.museum, -80], [T.museum + 18, 300], [T.gold - 4, 300], [T.gold + 10, 640], [T.fight - 11, 640], [T.fight, 1280]]); // runs out right, into the corridor
+    const ax = track(m, [[T.museum, -240], [T.museum + 20, 130], [T.fight - 13, 130], [T.fight, 1200]]);
+    const whip = progress(m, T.fight - 6, 6); // whip pan out
     const suit = progress(m, T.suitOn, 30);
     return (
-      <AbsoluteFill>
+      <AbsoluteFill style={whip > 0 ? {transform: `translateX(${-220 * whip * whip}px) scale(${1 + 0.45 * whip})`, filter: `blur(${16 * whip}px)`} : undefined}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
           <PalaceHall f={f} cam={2600} />
@@ -352,11 +353,10 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           {/* gold streaming into his pockets */}
           {m >= T.goldTake && m < T.goldTake + 26 ? [...Array(14)].map((_, i) => { const u = progress(m, T.goldTake + i * 1.5, 10);
             return u > 0 && u < 1 ? <ellipse key={i} cx={lerp(900 + (rnd(i, 3) - 0.5) * 240, hx, u)} cy={lerp(GROUND - 80 - rnd(i, 4) * 120, GROUND - 160, u) - 120 * Math.sin(Math.PI * u)} rx={16} ry={8} fill="#FFD84A" stroke="#B87A10" strokeWidth={3} /> : null; }) : null}
-          <Ally f={f} x={ax} dir={-1} walk={m < T.museum + 20} emo="happy" mouth={allyMouth(m)} />
-          <Hero f={f} x={hx} look={1} emo={m >= T.suitOn ? 'happy' : 'wow'} walk={(m > T.museum && m < T.museum + 18) || (m > T.gold - 4 && m < T.gold + 10)} blaster={1} suit={suit} mouth={heroMouth(m)} />
+          <Ally f={f} x={ax} dir={m >= T.fight - 13 ? 1 : -1} walk={m < T.museum + 20 || m >= T.fight - 13} emo="happy" mouth={allyMouth(m)} />
+          <Hero f={f} x={hx} look={1} emo={m >= T.suitOn ? 'happy' : 'wow'} walk={(m > T.museum && m < T.museum + 18) || (m > T.gold - 4 && m < T.gold + 10) || m >= T.fight - 11} blaster={1} suit={suit} mouth={heroMouth(m)} />
         </svg>
         <Flash f={m} at={T.suitOn + 8} col="#5FF2FF" max={0.5} />
-        <Flash f={m} at={T.fight - 4} col="#FF3A4A" max={0.5} />
       </AbsoluteFill>
     );
   }
@@ -384,7 +384,7 @@ const Shot: React.FC<{m: number}> = ({m}) => {
       </g>); };
     const diving = (r >= R.dive1 && r < R.land1) || (r >= R.dive2 && r < R.land2);
     return (
-      <AbsoluteFill style={{transform: `translate(${Math.sin(m * 3.3) * shake}px, ${Math.cos(m * 2.7) * shake * 0.6}px) scale(${zoom})`, transformOrigin: `${380}px ${GROUND - 230}px`}}>
+      <AbsoluteFill style={{filter: r < 6 ? `blur(${16 * (1 - r / 6)}px)` : undefined, transform: `translate(${Math.sin(m * 3.3) * shake + (r < 6 ? 220 * (1 - r / 6) ** 2 : 0)}px, ${Math.cos(m * 2.7) * shake * 0.6}px) scale(${zoom * (r < 6 ? 1 + 0.45 * (1 - r / 6) : 1)})`, transformOrigin: `${380}px ${GROUND - 230}px`}}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
           <clipPath id="f8floor"><rect x={-2000} y={-2000} width={9000} height={2000 + GROUND + 4} /></clipPath>
@@ -495,7 +495,7 @@ const cues = (): Cue[] => [
   ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
   [T.museum - 6, TT('whoosh'), 0.5], [T.museum + 2, TT('sparkle'), 0.4], [T.take, SFX('magic'), 0.7], [T.suitOn + 8, SFX('shield'), 0.8], [T.suitOn + 20, SFX('levelup'), 0.6],
   ...[...Array(10)].map((_, k) => [T.goldTake + k * 2, SFX('coin'), 0.35] as Cue), [T.goldTake + 22, TT('sparkle'), 0.5],
-  [T.fight - 4, SFX('alarm'), 0.45], [T.fight + 30, SFX('alarm'), 0.3],
+  [T.fight - 6, TT('whoosh'), 0.7], [T.fight + 2, SFX('alarm'), 0.45], [T.fight + 30, SFX('alarm'), 0.3],
   ...HS.map(([s0]) => [T.fight + s0, SFX('laser'), 0.3] as Cue), ...AS.map(([s0]) => [T.fight + s0, SFX('laser'), 0.22] as Cue),
   ...FE_.filter((e) => e.kind !== 'mech').map((e) => [T.fight + e.die, SFX('zap'), 0.55] as Cue),
   ...FE_.filter((e) => e.kind === 'drone').map((e) => [T.fight + e.app, TT('whoosh'), 0.35] as Cue),

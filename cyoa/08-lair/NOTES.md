@@ -33,8 +33,13 @@ Art rule (Stefan, 8 Dec, permanent): every object is built from many shapes. The
 - B: LIGHTNING GUN (electric yellow: lightning chains through crowds)
 
 ## Voices
-Samples in `voices/` (eleven_v3): narrator (oliver / adam / wfstrong), hero (liam / ewan / charlie), ally (callum / harry / callum alien-pitched).
-Waiting on Stefan's picks.
+Picked (Stefan, 9 Dec): narrator WF Strong (hKUnzqLzU3P9IVhYHREu), hero Liam (TX3LPaxmHKxFdv7VOQHJ),
+ally Callum (N2lVS1w4EtoT3dr4eOWO) pitched x1.22 with a flanger. `python3 cyoa/08-lair/voice.py [keys]` writes
+remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-sync). Narrator: multilingual v2 at speed 1.2
+(v3 ignores speed); the hook is 2.87 s.
 
-## Still needed from Stefan
-Screenshots: two or three "19" comments, the ally-alien idea, and the glass-cases idea.
+## Comment cards (remotion/public/cyoa/votes/, sources in votes/)
+- Codes (opening side cards): ep7_code_caseoh (TikTok "Its 19"), ep7_code_eggman (YouTube, the working-out)
+- Ally idea: ep7_idea_zzz ("Can I become an Aileen friend")
+- Steal from the king (museum): ep7_idea_eggman ("have him steal something valuable from the alien king")
+- Two weapons, choose one (glass cases): ep7_idea_caseoh

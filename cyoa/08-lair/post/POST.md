@@ -1,12 +1,12 @@
 # Comment Quest: episode 8 post pack. Post Wed 9 Dec 2026, 8pm UK (after the Ep7 answers close)
 
 **Episode 7 result:** everyone cracked the code (19). The door opens.
-**Episode 8 answers close:** Thu 10 Dec 2026, 8pm UK. The most-liked comment with A or B decides which gun he takes (TikTok + YouTube together). A tie goes to the first one posted.
+**Episode 8 answers close:** Thu 10 Dec 2026, 8pm UK. The most-liked comment naming a gun (freeze ray or lightning gun) decides which one he takes (TikTok + YouTube together). A tie goes to the first one posted.
 **Ideas:** viewers also comment what should happen next. Stefan picks which ideas to use, and they get credited on screen.
 
 | Video | Cover |
 |---|---|
-| `comment-quest-08.mp4` (41.5 s) | `cover.png` (the two guns + "WHICH GUN DOES HE TAKE?") |
+| `comment-quest-08.mp4` (38.3 s) | `cover.png` (the two guns + "WHICH GUN DOES HE TAKE?") |
 
 **Rule for every caption, pinned comment and reply: never describe what happens in the episode.** Say "watch to the end". Never say which gun is better.
 
@@ -17,12 +17,12 @@
 2. **Cover:** `cover.png`.
 3. **Caption:**
    ```
-   One wrong move and he dies 😬 Watch to the end and pick his gun: A or B? 👇 #commentquest #interactive #game #choices #space #fyp
+   One wrong move and he dies 😬 Watch to the end and pick his gun: freeze ray or lightning gun? 👇 #commentquest #interactive #game #choices #space #fyp
    ```
 4. **Settings:** comments on, Duet/Stitch on, "AI-generated content" label off.
 5. Post, then add and **pin** this comment:
    ```
-   🔫 Comment A or B + what should happen next. The most-liked choice by Thursday 8pm UK is the gun he takes (ties go to the first). Best ideas get used and credited on screen 👀 YouTube comments count too
+   🔫 Comment the gun you pick (freeze ray or lightning gun) + what should happen next. The most-liked choice by Thursday 8pm UK is the gun he takes (ties go to the first). Best ideas get used and credited on screen 👀 YouTube comments count too
    ```
 
 ## YouTube Shorts
@@ -33,7 +33,7 @@
    ```
 3. **Description:**
    ```
-   Comment Quest episode 8. The comments control the hero: watch to the end, then comment A or B and what should happen next. The most-liked choice by Thursday 8pm UK is the gun he takes. Ties go to the first. Best ideas get used and credited on screen. TikTok comments count too.
+   Comment Quest episode 8. The comments control the hero: watch to the end, then comment the gun you pick (freeze ray or lightning gun) and what should happen next. The most-liked choice by Thursday 8pm UK is the gun he takes. Ties go to the first. Best ideas get used and credited on screen. TikTok comments count too.
    #commentquest #interactive #choices #space
    ```
 4. **Audience:** No, it's not made for kids. **Visibility:** Public.
@@ -88,14 +88,14 @@ Don't say what their idea is or where it appears.
 
 ## Replies on episode 8 (while the answers come in)
 **Rules:** never say which gun is better or what will happen, never write "your call". Say "most likes decides". Reply to everyone, fastest in the first hour.
-- **A or B + an idea:**
+- **Gun + an idea:**
   ```
   Locked in 🔒 and that idea is noted 👀
   ```
   ```
   Bold pick 👀 Get the likes and he takes it. Idea noted too
   ```
-- **A or B only:**
+- **Gun only:**
   ```
   Locked in 🔒 Most likes by Thursday 8pm decides. What should happen next?
   ```
@@ -104,31 +104,31 @@ Don't say what their idea is or where it appears.
   ```
 - **Idea only:**
   ```
-  Love it 👀 A or B though? 🔫
+  Love it 👀 Freeze ray or lightning gun though? 🔫
   ```
 - **No pick and no idea:**
   ```
-  🙌 Freeze ray or lightning gun? Comment A or B
+  🙌 Freeze ray or lightning gun? Comment your pick
   ```
   ```
-  Appreciate it 🔥 He needs a gun. Comment A or B, most likes decides
+  Appreciate it 🔥 He needs a gun. Comment freeze ray or lightning gun, most likes decides
   ```
 - **"Both!":**
   ```
-  Only one survives 😬 A or B?
+  Only one survives 😬 Freeze ray or lightning gun?
   ```
 - **About the voices** ("love the voices"):
   ```
   New this episode 🎙️ Glad you like them
   ```
-- **People arguing A vs B:** leave it alone, and don't take a side.
+- **People arguing freeze vs lightning:** leave it alone, and don't take a side.
 - **Negative:**
   ```
   Fair, not for everyone 😅 Thanks for watching
   ```
 
 ## Thursday 10 Dec, 8pm
-- Screenshot the top-liked A/B comments on both platforms, plus any ideas you want to use, and send them to Claude.
+- Screenshot the top-liked gun comments on both platforms, plus any ideas you want to use, and send them to Claude.
 
 ## Data to send Claude
 - **Thu 10 Dec, about 8pm:** episode 7 at 48 h (YouTube "Stayed to watch", views, subs; TikTok 2 s retention, average watch time).

@@ -24,15 +24,15 @@ const VF = (k: string) => Math.round(VO8[k].dur * 30); // a voice line's length 
 const HOOK = 40; // the hook line starts after the STOP freeze
 const T = {
   k1: 74, k2: 140, grant: 150, open: 156, line19: 162, enter: 194, hall: 224,
-  allyOut: 230, guard: 236, gShot: 246, gDie: 256, freeze: 258, allyLine: 288, hide: 300, drone: 312, walk: 396, never: 440, watch: 490, shot: 494, boom: 504, museum: 526,
-  armour: 554, take: 616, suitOn: 622, gold: 658, goldTake: 688, fight: 718,
-  gate: 968, plaque: 1004, careful: 1022, endVO: 1134, card: 1134, len: 1246,
+  allyOut: 230, guard: 236, gShot: 246, gDie: 256, freeze: 258, allyLine: 286, run: 300, arrive: 444, shot: 446, boom: 456, museum: 478,
+  armour: 506, take: 568, suitOn: 574, gold: 610, goldTake: 640, fight: 670,
+  gate: 884, plaque: 920, careful: 938, endVO: 1050, card: 1050, len: 1150,
 };
 export const CQ08_FRAMES = T.len;
 
 // ---- the fight, in frames r from T.fight and world x (the hall background sits at +FX) ----
 const FX = 2900;
-const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [100, 112, 124, 138, 150], mechLine: 126, mechs: 166, missile: 172, barBoom: 184, dive2: 178, land2: 200, end: 236};
+const R = {here: 2, bomb: 46, blast: 54, dive1: 48, land1: 68, thud: [98, 112, 126], mechLine: 104, mechs: 132, missile: 136, barBoom: 148, dive2: 142, land2: 164, end: 214};
 const MECHS_AT = R.mechLine + tAt0('hero_mechs', 'MECHS'); // the reveal lands on the word
 function tAt0(key: string, word: string) { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); }
 type FE = {id: string; kind: 'grunt' | 'drone' | 'brute' | 'mech'; x: number; app: number; die: number; s?: number; seed: number};
@@ -43,8 +43,8 @@ const FE_: FE[] = [
   {id: 'd1', kind: 'drone', x: 560, app: 30, die: 56, seed: 3},
   {id: 'br', kind: 'brute', x: 1560, app: 68, die: 100, seed: 4},
   {id: 'd2', kind: 'drone', x: 1440, app: 72, die: 90, seed: 5},
-  {id: 'm2', kind: 'mech', x: 1650, app: 128, die: 226, s: 0.62, seed: 1},
-  {id: 'm1', kind: 'mech', x: 1480, app: 124, die: 216, s: 0.78, seed: 0},
+  {id: 'm2', kind: 'mech', x: 1650, app: 100, die: 190, s: 0.62, seed: 1},
+  {id: 'm1', kind: 'mech', x: 1480, app: 96, die: 180, s: 0.78, seed: 0},
 ];
 const E = (id: string) => FE_.find((e) => e.id === id)!;
 const PIL = 430, BAR = 1200, BAR_S = 0.85;
@@ -61,10 +61,11 @@ const ePos = (e: FE, r: number): [number, number] => {
 // shots: [fight frame, target id]
 const HS: [number, string][] = [[19, 'g1'], [22, 'g1'], [26, 'g2'], [29, 'g2'], [41, 'g3'], [44, 'g3'],
   [77, 'br'], [80, 'd2'], [83, 'br'], [86, 'br'], [89, 'br'], [92, 'br'], [95, 'br'],
-  [201, 'm1'], [204, 'm1'], [207, 'm1'], [210, 'm1'], [213, 'm1'], [217, 'm2'], [220, 'm2'], [223, 'm2']];
-const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [203, 'm1'], [209, 'm1'], [215, 'm2'], [221, 'm2']];
+  [104, 'm1'], [108, 'm2'], [112, 'm1'], [116, 'm1'], [120, 'm2'], [124, 'm1'], [128, 'm2'],
+  [166, 'm1'], [169, 'm1'], [172, 'm1'], [175, 'm1'], [178, 'm1'], [182, 'm2'], [185, 'm2'], [188, 'm2']];
+const AS: [number, string][] = [[16, 'g1'], [27, 'g2'], [36, 'g3'], [48, 'd1'], [52, 'd1'], [78, 'd2'], [84, 'd2'], [96, 'br'], [106, 'm1'], [114, 'm2'], [122, 'm1'], [130, 'm2'], [168, 'm1'], [174, 'm1'], [182, 'm2'], [186, 'm2']];
 // shrapnel that hits him mid-dive (the suit takes it: armour 50 -> 30)
-const SHRAP = [188, 194];
+const SHRAP = [152, 158];
 const ARMOUR = 50, ARM_DMG = 10;
 // the hero in the fight: world x, crouch (px down, clipped at the floor), lift, roll (deg), arm angle
 const heroAt = (r: number) => {
@@ -74,7 +75,7 @@ const heroAt = (r: number) => {
   }
   if (r < R.land1) { const u = progress(r, R.dive1, R.land1 - R.dive1); return {x: lerp(540, 980, ease(u)), cy: 0, lift: 300 * Math.sin(Math.PI * u), rot: 360 * ease(u), armF: -150, walk: false, peek: false}; }
   if (r < R.dive2) {
-    const cy = r < 72 ? 70 : r < 76 ? lerp(70, 0, (r - 72) / 4) : r < 98 ? 0 : r < 102 ? lerp(0, 70, (r - 98) / 4) : 70;
+    const cy = r < 72 ? 70 : r < 76 ? lerp(70, 0, (r - 72) / 4) : 0;
     return {x: 980, cy, lift: 0, rot: 0, armF: cy < 30 ? -95 : -150, walk: false, peek: cy < 30};
   }
   if (r < R.land2) { const u = progress(r, R.dive2, R.land2 - R.dive2); return {x: lerp(980, 800, ease(u)), cy: 0, lift: 260 * Math.sin(Math.PI * u), rot: -360 * ease(u), armF: -150, walk: false, peek: false}; }
@@ -93,7 +94,7 @@ const mouthOf = (key: string, at: number, m: number) => {
   return /[aeiou]/.test(c) ? 0.75 + 0.25 * Math.sin(m * 1.7) : /[a-z]/.test(c) ? 0.3 : 0;
 };
 const tAt = (key: string, word: string) => { const v = VO8[key], i = v.chars.join('').indexOf(word); return i < 0 ? 0 : Math.round(v.start[i] * 30); };
-const SAY: [string, number][] = [['nar_stop', 0], ['nar_hook', HOOK], ['hero_19', T.line19], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine], ['ally_never', T.never], ['hero_watch', T.watch],
+const SAY: [string, number][] = [['nar_stop', 0], ['nar_hook', HOOK], ['hero_19', T.line19], ['hero_freeze', T.freeze], ['ally_easy', T.allyLine],
   ['hero_armour', T.armour], ['hero_gold', T.gold], ['ally_here', T.fight + R.here], ['hero_mechs', T.fight + R.mechLine], ['ally_careful', T.careful], ['nar_end', T.endVO]];
 const heroMouth = (m: number) => SAY.filter(([k]) => k.startsWith('hero')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
 const allyMouth = (m: number) => SAY.filter(([k]) => k.startsWith('ally')).reduce((a, [k, at]) => Math.max(a, mouthOf(k, at, m)), 0);
@@ -103,8 +104,6 @@ const LINES: Line[] = [
   {at: T.freeze, text: "Don't move!", x: 300, bx: 380, y: 740, size: 70, until: T.freeze + VF('hero_freeze') + 6},
   {at: T.allyLine, text: 'Easy, human! I want the king gone too...', x: 640, bx: 560, y: 540, size: 56, until: T.allyLine + AND_T},
   {at: T.allyLine + AND_T, text: '...and I know where he keeps his treasure.', x: 670, bx: 560, y: 540, size: 56, until: T.allyLine + VF('ally_easy') + 8},
-  {at: T.never, text: "Nobody's ever got in.", x: 730, bx: 640, y: 700, size: 60, until: T.never + VF('ally_never') + 4},
-  {at: T.watch, text: 'Watch me.', x: 230, bx: 330, y: 740, size: 70, until: T.watch + VF('hero_watch') + 6},
   {at: T.armour, text: 'Now THAT is armour.', x: 300, bx: 400, y: 740, size: 64, until: T.armour + VF('hero_armour') + 6},
   {at: T.gold, text: "And we're taking that.", x: 520, bx: 520, y: 740, size: 60, until: T.gold + VF('hero_gold') + 10},
   {at: T.fight + R.here, text: 'Here they come!', x: 150, bx: 340, y: 700, size: 64, until: T.fight + R.here + VF('ally_here') + 8},
@@ -172,19 +171,31 @@ const Cracked: React.FC<{m: number}> = ({m}) => {
     </div>
   );
 };
+// a big location title, so the place reads at a glance (the in-world sign is small)
+const PlaceStamp: React.FC<{m: number; at: number; until: number; text: string}> = ({m, at, until, text}) => {
+  if (m < at || m > until + 8) return null;
+  const sc = m < at + 6 ? lerp(2.2, 1, ease(progress(m, at, 6))) : 1 + 0.02 * Math.sin(m / 5);
+  return (
+    <div style={{position: 'absolute', top: 1255, width: '100%', display: 'flex', justifyContent: 'center', opacity: 1 - progress(m, until, 8)}}>
+      <div style={{transform: `scale(${sc}) rotate(-2deg)`, background: '#2A1640', border: `8px solid ${GOLD}`, borderRadius: 22, padding: '10px 34px', boxShadow: `0 0 40px rgba(255,200,60,0.6), 0 10px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 18}}>
+        <span style={txt(54, '#FFFFFF', 8)}>🔒</span><span style={txt(78, '#FFD84A', 11)}>{text}</span>
+      </div>
+    </div>
+  );
+};
 const EndAsk: React.FC<{m: number}> = ({m}) => {
   if (m < T.card) return null;
-  const btn = (letter: string, name: string, col: string, d: number) => (
+  const btn = (icon: string, name: string, col: string, d: number) => (
     <div style={{transform: `scale(${pop(m, T.card + d, 8) * (1 + 0.05 * Math.max(0, Math.sin((m - T.card) / 7 + d)))})`, background: '#140A22', border: `7px solid ${col}`, borderRadius: 28, padding: '12px 22px',
       boxShadow: `0 0 30px ${col}, 0 10px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 14}}>
-      <span style={{...txt(84, col, 10)}}>{letter}</span><span style={txt(44, '#FFFFFF', 7)}>{name}</span>
+      <span style={txt(60, col, 8)}>{icon}</span><span style={txt(50, col, 8)}>{name}</span>
     </div>
   );
   return (
     <div style={{position: 'absolute', top: 1300, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24}}>
       <span style={{...txt(76, GOLD, 11), transform: `scale(${pop(m, T.card, 8)})`}}>WHICH GUN DOES HE TAKE?</span>
-      <div style={{display: 'flex', gap: 20}}>{btn('A', 'FREEZE RAY', ICE, 4)}{btn('B', 'LIGHTNING GUN', VOLT, 8)}</div>
-      <span style={{...txt(62, '#FFFFFF', 9), transform: `scale(${pop(m, T.card + 14, 8) * (1 + 0.03 * Math.sin(m / 6))})`}}>COMMENT A OR B ⬇</span>
+      <div style={{display: 'flex', gap: 20}}>{btn('❄️', 'FREEZE RAY', ICE, 4)}{btn('⚡', 'LIGHTNING GUN', VOLT, 8)}</div>
+      <span style={{...txt(62, '#FFFFFF', 9), transform: `scale(${pop(m, T.card + 14, 8) * (1 + 0.03 * Math.sin(m / 6))})`}}>COMMENT THE GUN YOU PICK ⬇</span>
       <span style={{...txt(40, '#FFFFFF', 7), transform: `scale(${pop(m, T.card + 20, 8)})`}}>+ what should happen next</span>
     </div>
   );
@@ -252,26 +263,24 @@ const Shot: React.FC<{m: number}> = ({m}) => {
       </AbsoluteFill>
     );
   }
-  // ---- the palace hall (v5, Stefan 9 Dec: more action, less standing): the ally runs in chased by a guard, he drops the guard and
-  //      swings onto the ally ("Don't move!"); mid-line a searchlight drone sweeps the hall and they hide behind pillars; then they
-  //      walk and talk to the museum door and he fires on "Watch me."
+  // ---- the palace hall (v6, Stefan 9 Dec: no standing about): the ally runs in chased by a guard, he drops the guard and swings onto
+  //      the ally ("Don't move!"); the ally talks while they run to the museum, he drops two more guards on the run, then blasts the door.
   if (m < T.museum) {
-    const cam = track(m, [[T.hide, 0], [T.hide + 14, 480], [T.walk, 480], [T.never, 1330]]);
-    const hx = track(m, [[T.hall, -80], [T.hall + 16, 260], [T.hide, 260], [T.hide + 14, 730], [T.walk, 730], [T.never, 1560]]);
-    const ax = track(m, [[T.allyOut, 1300], [T.allyOut + 14, 640], [T.hide, 640], [T.hide + 14, 1150], [T.walk, 1150], [T.never + 4, 2060]]);
+    const cam = track(m, [[T.run, 0], [T.arrive, 1330]]);
+    const hx = track(m, [[T.hall, -80], [T.hall + 16, 260], [T.run, 260], [T.arrive, 1560]]);
+    const ax = track(m, [[T.allyOut, 1300], [T.allyOut + 14, 640], [T.run, 640], [T.arrive + 4, 2060]]);
     const gx = track(m, [[T.guard, 1500], [T.guard + 14, 920]]);
     const moving = (k: number, d: number) => m > k && m < k + d;
-    const allyRun = moving(T.allyOut, 14) || moving(T.hide, 14) || moving(T.walk, T.never - T.walk + 4);
-    const heroRun = moving(T.hall, 16) || moving(T.hide, 14) || moving(T.walk, T.never - T.walk);
-    const aimAt = (m >= T.gShot - 4 && m < T.hide) || (m >= T.watch - 2 && m < T.boom + 6);
-    const hands = m < T.freeze ? 0 : m < T.hide ? ease(progress(m, T.freeze, 5)) : 0;
+    const allyRun = moving(T.allyOut, 14) || moving(T.run, T.arrive - T.run + 4);
+    const heroRun = moving(T.hall, 16) || moving(T.run, T.arrive - T.run);
+    const RG = [{x: 1000, app: T.run + 30, die: T.run + 44}, {x: 1420, app: T.run + 84, die: T.run + 98}]; // guards on the run (world x)
+    const onRunShot = RG.some((r) => m >= r.app + 2 && m < r.die + 4);
+    const aimAt = (m >= T.gShot - 4 && m < T.run) || onRunShot || (m >= T.shot - 3 && m < T.boom + 6);
+    const hands = m < T.freeze ? 0 : m < T.run ? ease(progress(m, T.freeze, 5)) : 0;
     const firing = m >= T.shot && m < T.boom + 2;
-    const g = gunTip(f, hx - cam, -95, 0, false);
-    const dx = lerp(-220, 1320, progress(m, T.drone, T.walk - 2 - T.drone)) + cam, dy = 720;
-    const hiding = m >= T.hide + 12 && m < T.walk;
-    const push = 1 + 0.05 * ease(progress(m, T.drone, 20)) * (1 - ease(progress(m, T.walk - 8, 10)));
+    const g = gunTip(f, hx - cam, -95, 0, heroRun);
     return (
-      <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 1000px'}}>
+      <AbsoluteFill>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Defs /><Art7Defs /><Art8Defs />
           <PalaceHall f={f} cam={cam} />
@@ -281,20 +290,11 @@ const Shot: React.FC<{m: number}> = ({m}) => {
             <g transform={`translate(0 ${m < T.guard + 14 ? -Math.abs(Math.sin(m * 0.6)) * 10 : 0})`}>
               <Grunt x={gx} f={f} up={progress(m, T.guard, 4)} hit={progress(m, T.gDie, 10)} fire={m > T.guard + 4 && m < T.gDie} />
             </g>
-            <Ally f={f} x={ax} dir={allyRun && m > T.hide ? -1 : 1} walk={allyRun} hands={hands}
-              emo={m < T.allyLine + AND_T ? 'scared' : m < T.never ? 'sly' : m < T.boom ? 'serious' : 'happy'} mouth={allyMouth(m)} />
-            <Hero f={f} x={hx} look={1} emo={hiding ? 'worried' : m >= T.boom ? 'happy' : 'determined'} walk={heroRun}
-              blaster={1} armF={aimAt ? -95 : hiding ? -150 : undefined} sweat={hiding} mouth={heroMouth(m)} />
-            {/* the pillars they hide behind */}
-            <Pillar x={800} />
-            <Pillar x={1150} />
-            {/* the patrol drone and its searchlight */}
-            {m >= T.drone && m < T.walk ? <g>
-              <path d={`M${dx - 30} ${dy + 60} L${dx + 40 - 180} ${GROUND + 20} L${dx + 40 + 180} ${GROUND + 20} L${dx + 30} ${dy + 60} Z`} fill="#FF3A4A" opacity={0.22} />
-              <path d={`M${dx - 14} ${dy + 60} L${dx + 40 - 80} ${GROUND + 14} L${dx + 40 + 80} ${GROUND + 14} L${dx + 14} ${dy + 60} Z`} fill="#FF8A8A" opacity={0.2} />
-              <ellipse cx={dx + 40} cy={GROUND + 16} rx={190} ry={34} fill="#FF6A7A" opacity={0.35} />
-              <Drone f={f} x={dx} y={dy} s={0.9} />
-            </g> : null}
+            {RG.map((r, i) => <Grunt key={i} x={r.x} f={f} up={progress(m, r.app, 6)} hit={progress(m, r.die, 10)} fire={m > r.app + 6 && m < r.die} />)}
+            <Ally f={f} x={ax} dir={allyRun && m > T.run ? -1 : 1} walk={allyRun} hands={hands} aim={m > T.run && m < T.arrive ? 0.5 : 0}
+              emo={m < T.allyLine + AND_T ? 'scared' : m < T.arrive ? 'sly' : m < T.boom ? 'serious' : 'happy'} mouth={allyMouth(m)} />
+            <Hero f={f} x={hx} look={1} emo={m >= T.boom ? 'happy' : 'determined'} walk={heroRun}
+              blaster={1} armF={aimAt ? -95 : undefined} mouth={heroMouth(m)} />
           </g>
           {/* guard misses the ally; he drops the guard */}
           {[0, 1, 2].map((k) => { const s0 = T.guard + 6 + k * 5; if (m < s0 || m > s0 + 8) return null;
@@ -302,9 +302,12 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           {[0, 1, 2].map((k) => { const s0 = T.gShot + k * 3; if (m < s0 || m > s0 + 8) return null;
             return <g key={`hs${k}`}><LaserBolt from={g} to={[gx - cam - 20, GROUND - 160 + (k - 1) * 30]} u={(m - s0) / 6} w={12} /><Sparks x={gx - cam - 20} y={GROUND - 160 + (k - 1) * 30} t={progress(m, s0 + 5, 7)} /></g>; })}
           <Sparks x={gx - cam} y={GROUND - 150} t={progress(m, T.gDie - 1, 10)} />
+          {/* guards popping up on the run: he drops each without stopping */}
+          {RG.map((r, i) => [0, 1, 2].map((k) => { const s0 = r.app + 3 + k * 3; if (m < s0 || m > s0 + 8) return null;
+            return <g key={`rg${i}${k}`}><LaserBolt from={g} to={[r.x - cam - 20, GROUND - 160 + (k - 1) * 30]} u={(m - s0) / 6} w={12} /><Sparks x={r.x - cam - 20} y={GROUND - 160 + (k - 1) * 30} t={progress(m, s0 + 5, 7)} /></g>; }))}
+          {RG.map((r, i) => <Sparks key={`rk${i}`} x={r.x - cam} y={GROUND - 150} t={progress(m, r.die - 1, 10)} />)}
           {firing ? [0, 1, 2].map((k) => <LaserBolt key={k} from={g} to={[1850 - cam + (k - 1) * 60, GROUND - 310 + (k - 1) * 40]} u={(m - (T.shot + k * 4)) / 7} w={14} />) : null}
         </svg>
-        {m >= T.drone && m < T.walk ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%, rgba(0,0,0,0) 40%, rgba(20,0,10,0.55) 100%)', opacity: progress(m, T.drone, 10) * (1 - progress(m, T.walk - 10, 10))}} /> : null}
         <Flash f={m} at={T.boom} col="#FFE8A0" max={0.7} />
         <Flash f={m} at={T.museum - 6} col="#FFFFFF" max={0.8} />
       </AbsoluteFill>
@@ -352,14 +355,14 @@ const Shot: React.FC<{m: number}> = ({m}) => {
     const thudK = R.thud.reduce((a, t) => a + pulse(r, t, 10) * (0.5 + 0.12 * R.thud.indexOf(t)), 0);
     const boomK = [R.blast, R.barBoom, R.barBoom + 4, E('m1').die, E('m2').die].reduce((a, t) => a + pulse(r, t, 12), 0) + SHRAP.reduce((a, t) => a + 0.5 * pulse(r, t, 8), 0);
     const shake = thudK * 16 + boomK * 14;
-    const zoom = r >= R.mechLine && r < MECHS_AT ? 1 + 0.85 * ease(progress(r, R.mechLine, 14)) : r >= MECHS_AT && r < MECHS_AT + 6 ? lerp(1.85, 1, ease(progress(r, MECHS_AT, 6))) : 1;
-    const dust = Math.min(1, R.thud.reduce((a, t) => a + (r >= t ? 0.6 * (1 - progress(r, t, 40)) : 0), 0) + (r >= R.thud[0] && r < R.barBoom ? 0.25 : 0));
+    const zoom = 1;
+    const dust = Math.min(1, R.thud.reduce((a, t) => a + (r >= t ? 0.6 * (1 - progress(r, t, 40)) : 0), 0) + (r >= R.thud[0] && r < R.barBoom ? 0.15 : 0));
     const at = (e: FE): [number, number] => { const [x, y] = ePos(e, r); return [x - cam, y]; };
     const live = (e: FE) => r >= e.app && r < e.die + 26;
     const heroEl = (k: number, rr: number, op: number) => { const h = heroAt(rr); return (
       <g key={k} opacity={op} transform={`translate(0 ${-h.lift}) rotate(${h.rot} ${h.x} ${GROUND - 170 + h.cy})`}>
-        <Hero f={f} x={h.x} y={GROUND + h.cy} look={1} emo={r >= R.mechLine - 4 && r < R.missile ? 'shock' : 'determined'} walk={h.walk} blaster={1} armF={h.armF} suit={1}
-          sweat={r >= R.mechLine && r < R.missile} mouth={heroMouth(m)} />
+        <Hero f={f} x={h.x} y={GROUND + h.cy} look={1} emo={r >= R.mechLine && r < R.mechLine + 40 ? 'shock' : 'determined'} walk={h.walk} blaster={1} armF={h.armF} suit={1}
+          sweat={r >= R.mechLine && r < R.land2} mouth={heroMouth(m)} />
       </g>); };
     const diving = (r >= R.dive1 && r < R.land1) || (r >= R.dive2 && r < R.land2);
     return (
@@ -427,10 +430,7 @@ const Shot: React.FC<{m: number}> = ({m}) => {
           </g>; })}
           <CeilingDust f={f} k={dust} />
         </svg>
-        {/* the mechs beat: red vignette while we push in on his face */}
-        {r >= R.thud[0] && r < R.missile ? <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(circle at 40% 55%, rgba(0,0,0,0) 35%, rgba(120,0,20,0.6) 100%)', opacity: progress(r, R.thud[0], 20)}} /> : null}
         <Flash f={m} at={T.fight + R.blast} col="#FFE8A0" max={0.6} />
-        <Flash f={m} at={T.fight + MECHS_AT} col="#FF2A3A" max={0.55} />
         <Flash f={m} at={T.fight + R.barBoom} col="#FFE8A0" max={0.6} />
         <Flash f={m} at={T.fight + E('m1').die} col="#FFE8A0" max={0.5} />
         <Flash f={m} at={T.fight + E('m2').die} col="#FFE8A0" max={0.5} />
@@ -466,7 +466,7 @@ const cues = (): Cue[] => [
   ...SAY.map(([k, at]) => [at, `cyoa/vo8/${k}`, 1] as Cue),
   [0, TT('slam'), 1], [0, SFX('mk_thud'), 1], [0, SFX('mk_smash'), 0.6], [HOOK - 4, TT('whoosh'), 0.5], [HOOK + 4, SFX('engine'), 0.25], [T.grant + 2, SFX('creak'), 0.5], [T.k1, SFX('blip1'), 0.7], [T.k2, SFX('blip2'), 0.7], [T.grant, SFX('mk_unlock'), 0.8], [T.open, TT('whoosh'), 0.7], [T.open + 2, SFX('clank'), 0.5],
   [T.hall - 6, TT('whoosh'), 0.6], [T.allyOut, TT('whoosh'), 0.5], ...[0, 1, 2].map((k) => [T.guard + 6 + k * 5, SFX('laser'), 0.35] as Cue), ...[0, 1, 2].map((k) => [T.gShot + k * 3, SFX('laser'), 0.5] as Cue), [T.gDie, SFX('zap'), 0.6], [T.freeze - 2, SFX('clink'), 0.6],
-  [T.hide, TT('whoosh'), 0.5], [T.drone, SFX('engine'), 0.35], [T.drone + 20, SFX('hmm'), 0.25],
+  [T.run, TT('whoosh'), 0.5], ...[T.run + 30, T.run + 84].flatMap((a) => [[a, TT('pop'), 0.4], ...[0, 1, 2].map((k) => [a + 3 + k * 3, SFX('laser'), 0.4]), [a + 14, SFX('zap'), 0.55]] as Cue[]), [T.arrive - 14, SFX('clank'), 0.5],
   ...[0, 1, 2].map((k) => [T.shot + k * 4, SFX('laser'), 0.6] as Cue), [T.boom, SFX('smash'), 0.9], [T.boom + 2, SFX('collapse'), 0.6], [T.boom + 4, SFX('rattle'), 0.5],
   [T.museum - 6, TT('whoosh'), 0.5], [T.museum + 2, TT('sparkle'), 0.4], [T.take, SFX('magic'), 0.7], [T.suitOn + 8, SFX('shield'), 0.8], [T.suitOn + 20, SFX('levelup'), 0.6],
   ...[...Array(10)].map((_, k) => [T.goldTake + k * 2, SFX('coin'), 0.35] as Cue), [T.goldTake + 22, TT('sparkle'), 0.5],
@@ -477,9 +477,9 @@ const cues = (): Cue[] => [
   [T.fight + 70, SFX('roar'), 0.6],
   [T.fight + R.bomb, SFX('fallwhistle'), 0.5], [T.fight + R.dive1, TT('whoosh'), 0.6], [T.fight + R.blast, SFX('smash'), 1], [T.fight + R.blast + 3, SFX('crack'), 0.7], [T.fight + R.blast + 10, SFX('collapse'), 0.7],
   ...R.thud.map((t, k) => [T.fight + t, SFX('mk_thud'), 0.55 + 0.11 * k] as Cue),
-  [T.fight + MECHS_AT, TT('whoosh'), 0.35], [T.fight + MECHS_AT + 16, SFX('sting'), 0.8], [T.fight + MECHS_AT + 18, SFX('mk_roar'), 0.6], [T.fight + MECHS_AT + 20, SFX('thunder'), 0.45],
+  [T.fight + R.mechs - 4, SFX('mk_roar'), 0.35],
   ...[0, 1, 2].map((k) => [T.fight + R.mechs + 1 + k * 4, SFX('laser'), 0.25] as Cue),
-  [T.fight + R.missile, TT('whoosh'), 0.6], [T.fight + R.missile + 4, TT('whoosh'), 0.5], [T.fight + R.dive2, TT('whoosh'), 0.6],
+  [T.fight + R.missile, TT('whoosh'), 0.25], [T.fight + R.missile + 4, TT('whoosh'), 0.2], [T.fight + R.dive2, TT('whoosh'), 0.6],
   [T.fight + R.barBoom, SFX('smash'), 1], [T.fight + R.barBoom + 4, SFX('collapse'), 0.8],
   ...SHRAP.map((h) => [T.fight + h, SFX('shieldhit'), 0.9] as Cue),
   ...FE_.filter((e) => e.kind === 'mech').flatMap((e) => [[T.fight + e.die, SFX('smash'), 1], [T.fight + e.die + 3, SFX('collapse'), 0.6]] as Cue[]),
@@ -510,14 +510,15 @@ export const CQ08Palace: React.FC = () => {
         <Cracked m={m} />
         <Floater f={m} at={T.suitOn + 16} text="+ KING'S BATTLE SUIT" x={540} y={1360} col="#5FF2FF" />
         <Floater f={m} at={T.goldTake + 6} text="+500 GOLD" x={540} y={1360} />
-        <Credit f={m} at={T.freeze + 4} until={T.walk - 4} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
-        <Credit f={m} at={T.never} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} />
+        <Credit f={m} at={T.freeze + 4} until={T.allyLine + AND_T} text="NEW ALLY: YOUR IDEA" img="cyoa/votes/ep7_idea_zzz.png" w={700} />
+        <Credit f={m} at={T.allyLine + AND_T + 6} until={T.museum + 60} text="ROB THE KING: YOUR IDEA" img="cyoa/votes/ep7_idea_eggman.png" w={760} top={1470} />
+        <PlaceStamp m={m} at={T.arrive - 16} until={T.museum + 30} text="THE KING'S MUSEUM" />
         <Credit f={m} at={T.gate + 30} until={T.card - 4} text="TWO WEAPONS: YOUR IDEA" img="cyoa/votes/ep7_idea_caseoh.png" w={700} />
         <EndAsk m={m} />
       </> : null}
       <Sounds cues={cues()} />
       <Audio src={staticFile('cyoa/danger.wav')} volume={(fr) => 0.22 * Math.min(progress(fr, HOOK - 4, 10), 1 - progress(fr, T.len - 14, 14))
-        * (fr >= T.drone && fr < T.walk ? lerp(1, 0.4, progress(fr, T.drone, 10)) : 1) * (fr >= T.fight + R.thud[0] && fr < T.fight + MECHS_AT + 16 ? lerp(1, 0.25, progress(fr, T.fight + R.thud[0], 12)) : 1)} />
+       } />
     </AbsoluteFill>
   );
 };

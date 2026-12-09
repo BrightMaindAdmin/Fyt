@@ -674,12 +674,17 @@ export const GlassCase: React.FC<{f: number; x: number; side: 'A' | 'B'; open?: 
         <rect x={-136} y={-256} width={272} height={30} rx={6} fill="#7A5AA8" {...sw(5)} />
         <path d="M-136 -242 h272" stroke={GOLD} strokeWidth={4} />
         <path d="M-100 -210 V-50 M100 -210 V-50" stroke="#3A2458" strokeWidth={5} />
-        {/* letter plate + name */}
+        {/* emblem plate + name */}
         <circle cx={0} cy={-150} r={52} fill={col} opacity={0.25} />
         <circle cx={0} cy={-150} r={42} fill="url(#a8gold)" {...sw(6)} />
-        <text x={0} y={-130} textAnchor="middle" fontFamily="Lilita One" fontSize={64} fill={NAVY}>{side}</text>
-        <rect x={-104} y={-86} width={208} height={40} rx={8} fill="#1A0E2A" stroke={col} strokeWidth={4} />
-        <text x={0} y={-56} textAnchor="middle" fontFamily="Lilita One" fontSize={28} fill={col}>{side === 'A' ? 'FREEZE RAY' : 'LIGHTNING GUN'}</text>
+        {/* emblem: a snowflake for the freeze ray, a bolt for the lightning gun (no A/B: viewers comment the gun's name) */}
+        {side === 'A' ? <g transform="translate(0 -150)">
+          {[0, 60, 120].map((a) => <g key={a} transform={`rotate(${a})`}><path d="M0 -28 V28" stroke={NAVY} strokeWidth={7} strokeLinecap="round" />
+            <path d="M-9 -20 L0 -11 L9 -20 M-9 20 L0 11 L9 20" stroke={NAVY} strokeWidth={5} fill="none" strokeLinecap="round" /></g>)}
+          <circle r={6} fill={ICE} stroke={NAVY} strokeWidth={3} />
+        </g> : <path d="M6 -184 L-18 -146 L-2 -146 L-10 -114 L18 -156 L2 -156 Z" fill={VOLT} stroke={NAVY} strokeWidth={5} strokeLinejoin="round" />}
+        <rect x={-128} y={-92} width={256} height={50} rx={10} fill="#1A0E2A" stroke={col} strokeWidth={5} />
+        <text x={0} y={-55} textAnchor="middle" fontFamily="Lilita One" fontSize={34} fill={col}>{side === 'A' ? 'FREEZE RAY' : 'LIGHTNING GUN'}</text>
         {/* glow inside the case */}
         <ellipse cx={0} cy={-266} rx={110} ry={16} fill={col} opacity={0.5} />
         <path d={`M-110 -266 L-90 -600 L90 -600 L110 -266 Z`} fill={col} opacity={0.08 + 0.04 * Math.sin(f / 3)} />

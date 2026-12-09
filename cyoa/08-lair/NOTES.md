@@ -62,3 +62,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
 - v11 (9 Dec): viewer code comments show from the hook (YOUR CODE: 19 → ✔ CRACKED at the door); wall keypad, hand free, keys light, big 1/9 fly to the ENTER CODE screen; hook captions moved top, HUD waits for them. 27.1 s.
 - v12 (9 Dec): armour slot shows the King's battle suit (new 'suit' icon in kit GadgetIcon, armourIcon/armourLabel on HudState), label BATTLE SUIT.
 - v13 (9 Dec): museum→fight is a run-out + whip pan (they sprint off right, blur pan, run in from the left); red flash/cut removed; same length. Narrator samples in voices/nar2/ (clyde, george, daniel, arnold, adam; 0 = current).
+- 9 Dec: Stefan kept the current narrator (WF Strong). v13 is the locked cut.

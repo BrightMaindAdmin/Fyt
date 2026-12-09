@@ -26,7 +26,7 @@ const T = {
   k1: 74, k2: 140, grant: 150, open: 156, line19: 162, enter: 194, hall: 224,
   allyOut: 250, freeze: 256, allyLine: 288, walk: 452, never: 482, watch: 536, shot: 560, boom: 570, museum: 594,
   armour: 622, take: 684, suitOn: 690, gold: 726, goldTake: 756, fight: 786,
-  gate: 1026, plaque: 1048, careful: 1066, endVO: 1178, card: 1178, len: 1290,
+  gate: 1036, plaque: 1072, careful: 1090, endVO: 1202, card: 1202, len: 1314,
 };
 export const CQ08_FRAMES = T.len;
 
@@ -406,26 +406,29 @@ const Shot: React.FC<{m: number}> = ({m}) => {
         <Flash f={m} at={T.fight + R.barBoom} col="#FFE8A0" max={0.6} />
         <Flash f={m} at={T.fight + E('m1').die} col="#FFE8A0" max={0.5} />
         <Flash f={m} at={T.fight + E('m2').die} col="#FFE8A0" max={0.5} />
-        <Flash f={m} at={T.gate - 6} col="#FFFFFF" max={0.8} />
       </AbsoluteFill>
     );
   }
   // ---- the lair doors and the two glass cases
-  const hx = track(m, [[T.gate, -80], [T.gate + 26, 460]]);
-  const ax = track(m, [[T.gate, -240], [T.gate + 30, 640]]);
+  // one continuous run from the fight: they keep their screen spots, the camera pans on through the hall and the lair slides in
+  const pan = track(m, [[T.gate, 1700 - (FX + 600 - 3500)], [T.gate + 34, 0]]);
+  const hx = track(m, [[T.gate, 800 - 600], [T.gate + 34, 460]]);
+  const ax = track(m, [[T.gate, 700 - 600], [T.gate + 38, 640]]);
   const glowA = m >= T.card ? Math.max(0, Math.sin((m - T.card) / 7)) : 0, glowB = m >= T.card ? Math.max(0, -Math.sin((m - T.card) / 7)) : 0;
   return (
     <AbsoluteFill>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <Defs /><Art7Defs /><Art8Defs />
-        <PalaceHall f={f} cam={5200} />
+        <PalaceHall f={f} cam={5200 - pan} />
+        <g transform={`translate(${pan} 0)`}>
         <LairGate f={f} x={540} plaque={progress(m, T.plaque, 14)} />
         <circle cx={220} cy={GROUND - 380} r={200} fill="url(#a8ice)" opacity={0.6 * glowA} />
         <circle cx={860} cy={GROUND - 380} r={200} fill="url(#a8volt)" opacity={0.6 * glowB} />
         <GlassCase f={f} x={220} side="A" s={0.82} />
         <GlassCase f={f} x={860} side="B" s={0.82} />
-        <Ally f={f} x={ax} dir={m < T.gate + 30 ? -1 : 1} walk={m < T.gate + 30} emo={m >= T.careful ? 'serious' : 'happy'} mouth={allyMouth(m)} s={0.9} />
-        <Hero f={f} x={hx} look={m >= T.card ? Math.sin((m - T.card) / 7) : 1} emo={m >= T.careful ? 'worried' : 'wow'} walk={m < T.gate + 26} blaster={1} suit={1} mouth={heroMouth(m)} scale={0.92} />
+        </g>
+        <Ally f={f} x={ax} dir={m < T.gate + 38 ? -1 : 1} walk={m < T.gate + 38} emo={m >= T.careful ? 'serious' : 'happy'} mouth={allyMouth(m)} s={lerp(1, 0.9, progress(m, T.gate, 38))} />
+        <Hero f={f} x={hx} look={m >= T.card ? Math.sin((m - T.card) / 7) : 1} emo={m >= T.careful ? 'worried' : 'wow'} walk={m < T.gate + 34} blaster={1} suit={1} mouth={heroMouth(m)} scale={lerp(1, 0.92, progress(m, T.gate, 34))} />
       </svg>
     </AbsoluteFill>
   );
@@ -465,7 +468,7 @@ export const CQ08Palace: React.FC = () => {
     armour: suitOn ? Math.min(1, (m - T.suitOn - 14) / 8) : 0,
     shield: suitOn ? ARMOUR - ARM_DMG * SHRAP.filter((h) => m >= T.fight + h).length : undefined, shieldMax: suitOn ? ARMOUR : undefined,
     shieldHit: SHRAP.reduce((a, h) => a + pulse(m, T.fight + h, 10), 0),
-    chapter: 'CHAPTER 1 · THE PALACE',
+    chapter: m < T.museum ? 'CHAPTER 2 · THE PALACE' : m < T.fight ? 'CHAPTER 2 · THE MUSEUM' : m < T.gate + 20 ? 'CHAPTER 2 · THE FIGHT' : 'CHAPTER 2 · THE LAIR',
   };
   const hudOn = m >= T.grant;
   return (

@@ -6,7 +6,7 @@
 
 | Video | Cover |
 |---|---|
-| `comment-quest-08.mp4` (43.0 s) | `cover.png` (the two guns + "WHICH GUN DOES HE TAKE?") |
+| `comment-quest-08.mp4` (43.8 s) | `cover.png` (the two guns + "WHICH GUN DOES HE TAKE?") |
 
 **Rule for every caption, pinned comment and reply: never describe what happens in the episode.** Say "watch to the end". Never say which gun is better.
 

@@ -52,3 +52,4 @@ remotion/public/cyoa/vo8/<key>.wav + lines.json (character start times for lip-s
   music ducked), missiles blow the statue, he dives clear (shrapnel: BLOCKED x2, armour 50 -> 30), they drop both mechs.
 - Final: post/comment-quest-08.mp4, 43.0 s, -14.3 LUFS. Cover = 39.5 s.
 - v3 (9 Dec): bigger code-comment cards; hook + end narration x1.2, all other lines x1.08 (atempo); the mechs reveal sounds now land after the word so "MECHS" is heard.
+- v4 (9 Dec): HUD says CHAPTER 2 (run #2: Ep7 was chapter 1), sub-titled PALACE / MUSEUM / FIGHT / LAIR. Fight to lair is one continuous run (camera pans on, the lair slides in); no cut. 43.8 s. Cover = 40.4 s.

@@ -13,7 +13,7 @@ const SKIN = '#F4C9A0', TUNIC = '#3E9A5E', TUNIC_D = '#357A4D', STEEL = '#C3CBD8
 export type Emo = 'neutral' | 'happy' | 'wow' | 'think' | 'worried' | 'shock' | 'determined';
 export type HeroProps = {
   f: number; x: number; y?: number; walk?: boolean; tiptoe?: boolean; look?: number; emo?: Emo; mouth?: number;
-  armF?: number; swordRot?: number; sword?: number; armour?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
+  armF?: number; swordRot?: number; sword?: number; armour?: number; suit?: number; sweat?: boolean; jump?: number; scale?: number; opacity?: number;
   fire?: number; // 0..1: the blade turns into the fire sword (orange blade + flickering flames)
   blaster?: number; // 0..1: holds a laser blaster (points along aim degrees, 0 = right)
   aim?: number;
@@ -26,7 +26,7 @@ export const gunTip = (f: number, x: number, armF: number, aim = 0, walk = false
   const mx = hx + 88 * Math.cos(B) + 5 * Math.sin(B), my = hy + 88 * Math.sin(B) - 5 * Math.cos(B); // muzzle (80,-5) + a little past the tip
   return [x + scale * mx, y + scale * my];
 };
-export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0, blaster = 0, aim = 0}) => {
+export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tiptoe = false, look = 0, emo = 'neutral', mouth = 0, armF, swordRot, sword = 0, armour = 0, suit = 0, sweat = false, jump = 0, scale = 1, opacity = 1, fire = 0, blaster = 0, aim = 0}) => {
   const ph = f * (tiptoe ? 0.3 : 0.62);
   const swing = walk ? Math.sin(ph) * (tiptoe ? 16 : 28) : 0;
   const bob = (walk ? -Math.abs(Math.sin(ph)) * (tiptoe ? 6 : 10) : Math.sin(f / 7) * 2) - jump - (tiptoe ? 6 : 0);
@@ -49,6 +49,10 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
     : emo === 'determined' ? <path d={`M${mx - 16} -246 h32`} stroke={NAVY} strokeWidth={6} strokeLinecap="round" />
     : <path d={think ? `M${mx - 12} -244 q12 -6 24 0` : `M${mx - 14} -248 q14 10 28 0`} fill="none" stroke={NAVY} strokeWidth={5} strokeLinecap="round" />;
   const aS = pop(armour > 0 ? 6 * armour : 0, 0, 6) || 0; // armour pops on (armour: 0..1 progress)
+  // the king's high-tech suit (ep 8): purple plates, gold trim, cyan glow lines. suit 0..1 = pieces snapping on, legs first
+  const sP = (k: number) => (suit > 0 ? pop(clamp01(suit * 1.6 - k * 0.15) * 6, 0, 6) || 0 : 0);
+  const glow = 0.75 + 0.25 * Math.sin(f / 4);
+  const S1 = '#3B2A6E', S2 = '#5A44A0', S3 = '#7C66C8', SG = '#5FF2FF';
   const arm = (side: number, rot: number, col: string, held: boolean) => (
     <g transform={`translate(${side * 52} -200) rotate(${rot})`}>
       {held && sword > 0 ? (
@@ -71,8 +75,16 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
         </g>
       ) : null}
       <rect x={-15} y={0} width={30} height={92} rx={15} fill={col} {...OL} />
+      {sP(3) > 0 ? <g transform={`translate(0 46) scale(${sP(3)}) translate(0 -46)`}>
+        <rect x={-19} y={-4} width={38} height={34} rx={12} fill={S2} {...OL} strokeWidth={4} />
+        <path d="M-12 4 h24" stroke={S3} strokeWidth={4} strokeLinecap="round" />
+        <rect x={-20} y={40} width={40} height={50} rx={10} fill={S1} {...OL} strokeWidth={4} />
+        <path d="M-20 52 h40 M-20 72 h40" stroke={GOLD} strokeWidth={4} />
+        <path d="M-8 60 h16" stroke={SG} strokeWidth={5} strokeLinecap="round" opacity={glow} />
+      </g> : null}
       {aS > 0 ? <rect x={-17} y={30} width={34} height={36} rx={8} fill={STEEL} {...OL} strokeWidth={4} transform={`scale(${aS})`} /> : null}
-      <circle cx={0} cy={96} r={20} fill="#FF9B3D" {...OL} />
+      <circle cx={0} cy={96} r={20} fill={sP(3) > 0.5 ? S2 : '#FF9B3D'} {...OL} />
+      {sP(3) > 0.5 ? <path d="M-10 90 h20" stroke={SG} strokeWidth={4} strokeLinecap="round" opacity={glow} /> : null}
     </g>
   );
   return (
@@ -84,11 +96,33 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
           <g key={s} transform={`translate(${s * 24} -96) rotate(${s * swing})`}>
             <rect x={-18} y={0} width={36} height={86} rx={16} fill="#4B4A7A" {...OL} />
             <path d="M-24 66 h46 a14 14 0 0 1 14 14 v12 h-60 Z" fill="#6B4423" {...OL} />
+            {sP(0) > 0 ? <g transform={`translate(0 50) scale(${sP(0)}) translate(0 -50)`}>
+              <rect x={-21} y={2} width={42} height={40} rx={12} fill={S2} {...OL} strokeWidth={4} />
+              <path d="M-14 12 h28" stroke={S3} strokeWidth={4} strokeLinecap="round" />
+              <circle cx={0} cy={44} r={13} fill={S1} {...OL} strokeWidth={4} /><circle cx={0} cy={44} r={5} fill={SG} opacity={glow} />
+              <path d="M-26 62 h48 a16 16 0 0 1 16 16 v14 h-64 Z" fill={S1} {...OL} />
+              <path d="M-22 70 h40" stroke={GOLD} strokeWidth={4} /><path d="M-18 82 h52" stroke={SG} strokeWidth={4} opacity={glow} strokeLinecap="round" />
+            </g> : null}
           </g>
         ))}
         <g transform={`translate(0 -90) scale(1 ${breathe}) translate(0 90)`}>
           <rect x={-60} y={-215} width={120} height={132} rx={36} fill={TUNIC} {...OL} />
           <path d="M-60 -150 Q0 -128 60 -150" fill="none" stroke="#2E7A49" strokeWidth={5} />
+          {sP(1) > 0 ? <g transform={`translate(0 -150) scale(${sP(1)}) translate(0 150)`}>
+            <path d="M-64 -206 Q0 -236 64 -206 L60 -104 Q0 -92 -60 -104 Z" fill={S1} {...OL} />
+            <path d="M-52 -198 Q0 -222 52 -198 L48 -150 Q0 -138 -48 -150 Z" fill={S2} {...OL} strokeWidth={4} />
+            <path d="M-40 -194 Q0 -210 40 -194" stroke={S3} strokeWidth={5} fill="none" strokeLinecap="round" />
+            {[0, 1, 2].map((k) => <rect key={k} x={-36 + (k % 2) * 4} y={-144 + k * 13} width={72 - (k % 2) * 8} height={10} rx={5} fill={S2} stroke={NAVY} strokeWidth={3} />)}
+            <path d="M-60 -170 L-30 -150 M60 -170 L30 -150" stroke={GOLD} strokeWidth={5} strokeLinecap="round" />
+            <circle cx={0} cy={-172} r={30} fill={SG} opacity={0.25 * glow} />
+            <circle cx={0} cy={-172} r={19} fill={S1} {...OL} strokeWidth={4} />
+            <circle cx={0} cy={-172} r={12} fill={SG} opacity={glow} /><circle cx={-4} cy={-176} r={4} fill="#fff" />
+            {[-1, 1].map((d) => <g key={d}>
+              <ellipse cx={d * 64} cy={-200} rx={34} ry={26} fill={S2} {...OL} />
+              <path d={`M${d * 40} -212 Q${d * 64} -230 ${d * 92} -204`} stroke={GOLD} strokeWidth={5} fill="none" strokeLinecap="round" />
+              <path d={`M${d * 48} -196 h${d * 30}`} stroke={SG} strokeWidth={4} opacity={glow} strokeLinecap="round" />
+            </g>)}
+          </g> : null}
           {aS > 0 ? (
             <g transform={`translate(0 -150) scale(${aS}) translate(0 150)`}>
               <path d="M-62 -205 Q0 -232 62 -205 L58 -128 Q0 -112 -58 -128 Z" fill={STEEL} {...OL} />
@@ -99,11 +133,25 @@ export const Hero: React.FC<HeroProps> = ({f, x, y = GROUND, walk = false, tipto
           ) : null}
           <rect x={-60} y={-118} width={120} height={20} fill="#6B4423" {...OL} strokeWidth={5} />
           <rect x={-14} y={-121} width={28} height={26} rx={4} fill={GOLD} {...OL} strokeWidth={4} />
+          {sP(1) > 0.5 ? <><rect x={-62} y={-120} width={124} height={22} rx={6} fill={S1} {...OL} strokeWidth={4} /><path d="M-50 -109 h100" stroke={SG} strokeWidth={4} strokeDasharray="10 8" opacity={glow} />
+            <path d="M0 -124 l14 14 l-14 14 l-14 -14 Z" fill={GOLD} {...OL} strokeWidth={4} /></> : null}
           <g transform={`translate(${look * 6} 0)`}>
             <circle cx={-72} cy={-288} r={16} fill={SKIN} {...OL} />
             <circle cx={72} cy={-288} r={16} fill={SKIN} {...OL} />
             <circle cx={0} cy={-290} r={76} fill={SKIN} {...OL} />
             <path d="M-78 -296 Q-82 -380 0 -372 Q82 -380 78 -296 Q60 -340 30 -330 Q10 -352 -12 -330 Q-46 -346 -78 -296 Z" fill="#6A3E24" {...OL} />
+            {sP(2) > 0 ? <g transform={`translate(0 -300) scale(${sP(2)}) translate(0 300)`}>
+              <path d="M-90 -262 Q-100 -400 0 -398 Q100 -400 90 -262 L74 -262 Q78 -360 0 -364 Q-78 -360 -74 -262 Z" fill={S1} {...OL} />
+              <path d="M-70 -350 Q0 -392 70 -350" stroke={S3} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <path d="M-16 -398 L0 -430 L16 -398 Z" fill={GOLD} {...OL} strokeWidth={4} />
+              <path d="M-80 -330 Q0 -370 80 -330" stroke={GOLD} strokeWidth={5} fill="none" />
+              {[-1, 1].map((d) => <g key={d}>
+                <circle cx={d * 84} cy={-286} r={24} fill={S2} {...OL} strokeWidth={5} />
+                <circle cx={d * 84} cy={-286} r={11} fill={SG} opacity={glow} />
+                <path d={`M${d * 96} -300 L${d * 118} -350`} stroke={NAVY} strokeWidth={5} strokeLinecap="round" /><circle cx={d * 118} cy={-354} r={6} fill={SG} stroke={NAVY} strokeWidth={3} />
+              </g>)}
+              <path d="M-74 -270 Q-60 -250 -40 -246 M74 -270 Q60 -250 40 -246" stroke={S1} strokeWidth={14} strokeLinecap="round" fill="none" />
+            </g> : null}
             {aS > 0 ? (
               <g transform={`translate(0 -330) scale(${aS}) translate(0 330)`}>
                 <path d="M-84 -300 Q-88 -392 0 -390 Q88 -392 84 -300 Z" fill={STEEL} {...OL} />

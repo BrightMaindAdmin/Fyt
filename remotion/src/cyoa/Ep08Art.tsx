@@ -38,7 +38,7 @@ export const Ally: React.FC<{f: number; x: number; y?: number; dir?: number; mou
   const blink = (f % 71) > 67 ? 0.15 : 1;
   const H = ease(hands);
   const arm = (side: number) => {
-    const rot = lerp(side * 10 + (walk ? side * swing * 0.6 : 0), side * 150, H) + (side < 0 ? -70 * aim * (1 - H) : 0);
+    const rot = lerp(side * 10 + (walk ? side * swing * 0.6 : 0), side * 150, H) + (side < 0 ? 80 * aim * (1 - H) : 0);
     return (
       <g transform={`translate(${side * -44} -196) rotate(${rot})`}>
         <path d="M-12 0 Q-16 40 -10 80 L10 80 Q16 40 12 0 Z" fill="url(#a8ally)" {...sw(5)} />
@@ -50,7 +50,7 @@ export const Ally: React.FC<{f: number; x: number; y?: number; dir?: number; mou
           {[-14, 0, 14].map((fx, i) => <path key={`i${i}`} d={`M${fx * 0.5} 0 Q${fx} 16 ${fx * 1.3} 26`} stroke="#3FC6B0" strokeWidth={7} strokeLinecap="round" fill="none" />)}
           <circle r={15} fill="url(#a8ally)" {...sw(4)} />
         </g>
-        {side < 0 && aim > 0.05 ? <g transform={`translate(0 104) rotate(${-rot - 90 * dir * 0})`} opacity={aim}>
+        {side < 0 && aim > 0.05 ? <g transform={`translate(0 104) rotate(${-rot}) scale(-1 1)`} opacity={aim}>
           <path d="M-14 -14 h50 a10 10 0 0 1 10 10 v10 h-60 Z" fill="#E8A040" {...sw(4)} />
           <rect x={40} y={-10} width={26} height={10} rx={4} fill="#9AA6C0" {...sw(3)} />
           <path d="M-8 6 h18 l-4 22 h-16 Z" fill="#6A3A2A" {...sw(3)} />
@@ -159,7 +159,7 @@ const Banner: React.FC<{x: number; y: number; f: number; h?: number}> = ({x, y, 
     </g>
   );
 };
-const Pillar: React.FC<{x: number; h?: number}> = ({x, h = 900}) => (
+export const Pillar: React.FC<{x: number; h?: number}> = ({x, h = 900}) => (
   <g>
     <rect x={x - 64} y={GROUND - h} width={128} height={h} fill="url(#a8stone)" {...sw(6)} />
     {[...Array(6)].map((_, i) => <path key={i} d={`M${x - 64} ${GROUND - h + 140 + i * 130} h128`} stroke="#3A2458" strokeWidth={4} />)}
@@ -174,7 +174,7 @@ const Pillar: React.FC<{x: number; h?: number}> = ({x, h = 900}) => (
     <circle cx={x} cy={GROUND - h / 2} r={8} fill="#E8C8FF" />
   </g>
 );
-export const PalaceHall: React.FC<{f: number; cam: number; len?: number; alarm?: number}> = ({f, cam, len = 4000, alarm = 0}) => (
+export const PalaceHall: React.FC<{f: number; cam: number; len?: number; alarm?: number}> = ({f, cam, len = 8000, alarm = 0}) => (
   <g>
     <rect x={-10} y={-10} width={1100} height={1940} fill="url(#a8wall)" />
     {/* far layer: arches with windows onto the battle (parallax 0.5) */}
@@ -235,13 +235,7 @@ export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: n
       <path d={`M${x - W / 2 - 70} ${GROUND} V${top - 20} Q${x} ${top - 170} ${x + W / 2 + 70} ${top - 20} V${GROUND} Z`} fill="#5A3A80" {...sw(8)} />
       <path d={`M${x - W / 2 - 46} ${GROUND} V${top - 6} Q${x} ${top - 136} ${x + W / 2 + 46} ${top - 6} V${GROUND}`} fill="none" stroke={GOLD} strokeWidth={8} />
       {[...Array(7)].map((_, i) => { const a = Math.PI * (0.12 + 0.76 * (i / 6)); return <path key={i} d={`M${x - Math.cos(a) * (W / 2 + 60)} ${top + 10 - Math.sin(a) * 120} l${-Math.cos(a) * 26} ${-Math.sin(a) * 20}`} stroke="#3A2458" strokeWidth={6} />; })}
-      <g transform={`translate(${x} ${top - 220})`}>
-        <rect x={-300} y={-62} width={600} height={124} rx={18} fill="#2A1640" {...sw(7)} />
-        <rect x={-286} y={-48} width={572} height={96} rx={12} fill="none" stroke={GOLD} strokeWidth={5} />
-        {[-1, 1].map((d) => <g key={d}><circle cx={d * 312} cy={0} r={22} fill={GOLD} {...sw(5)} /><circle cx={d * 312} cy={0} r={8} fill="#8A1A3A" /></g>)}
-        <text x={0} y={20} textAnchor="middle" fontFamily="Lilita One" fontSize={58} fill="#FFD84A" stroke={NAVY} strokeWidth={8} paintOrder="stroke" letterSpacing={2}>THE KING'S MUSEUM</text>
-        {[-200, 200].map((cx, i) => <circle key={i} cx={cx} cy={-62} r={8} fill="#FFE8A0" opacity={0.6 + 0.4 * Math.sin(f / 3 + i)} />)}
-      </g>
+
       {/* the room behind (dark, gold glints) */}
       <rect x={x - W / 2} y={top} width={W} height={H} fill="#140A22" />
       {open > 0 ? <g opacity={o}>{[...Array(14)].map((_, i) => <circle key={i} cx={x - W / 2 + 30 + rnd(i, 3) * (W - 60)} cy={GROUND - 30 - rnd(i, 4) * 200} r={4 + rnd(i, 5) * 6} fill="#FFD84A" opacity={0.5 + 0.5 * Math.sin(f / 3 + i)} />)}
@@ -291,6 +285,14 @@ export const MuseumDoor: React.FC<{f: number; x: number; lock?: number; open?: n
       {lock > 0 && !broken ? [-1, 1].map((d) => <g key={d} transform={`translate(${x + d * (W / 2 + 140)} ${GROUND - 300})`}>
         <path d="M0 -50 L48 34 H-48 Z" fill="#FFD23A" {...sw(5)} /><path d="M0 -20 V10" stroke={NAVY} strokeWidth={9} strokeLinecap="round" /><circle cx={0} cy={22} r={5} fill={NAVY} />
       </g>) : null}
+      {/* the sign */}
+      <g transform={`translate(${x} ${top - 40})`}>
+        <rect x={-300} y={-62} width={600} height={124} rx={18} fill="#2A1640" {...sw(7)} />
+        <rect x={-286} y={-48} width={572} height={96} rx={12} fill="none" stroke={GOLD} strokeWidth={5} />
+        {[-1, 1].map((d) => <g key={d}><circle cx={d * 312} cy={0} r={22} fill={GOLD} {...sw(5)} /><circle cx={d * 312} cy={0} r={8} fill="#8A1A3A" /></g>)}
+        <text x={0} y={20} textAnchor="middle" fontFamily="Lilita One" fontSize={58} fill="#FFD84A" stroke={NAVY} strokeWidth={8} paintOrder="stroke" letterSpacing={2}>THE KING'S MUSEUM</text>
+        {[-200, 200].map((cx, i) => <circle key={i} cx={cx} cy={-62} r={8} fill="#FFE8A0" opacity={0.6 + 0.4 * Math.sin(f / 3 + i)} />)}
+      </g>
       {/* the blast */}
       {boom > 0 && boom < 1 ? <g>
         <circle cx={x} cy={top + H / 2} r={80 + 500 * easeOut(boom)} fill="#FFE8A0" opacity={0.8 * (1 - boom)} />
@@ -737,7 +739,7 @@ export const LairGate: React.FC<{f: number; x: number; plaque?: number}> = ({f, 
         {[-40, -20, 0, 20, 40].map((tx) => <path key={tx} d={`M${tx - 8} 64 l8 14 l8 -14`} fill="#fff" stroke={NAVY} strokeWidth={2} />)}
       </g>
       {/* hanging plaque */}
-      {plaque > 0 ? <g transform={`translate(${x} ${top + 300 - 200 * (1 - easeOut(plaque))}) rotate(${Math.sin(f / 10) * 2})`} opacity={clamp01(plaque * 3)}>
+      {plaque > 0 ? <g transform={`translate(${x} ${top + 170 - 200 * (1 - easeOut(plaque))}) scale(0.9) rotate(${Math.sin(f / 10) * 2})`} opacity={clamp01(plaque * 3)}>
         <path d="M-200 -70 L-260 -320 M200 -70 L260 -320" stroke="#9AA0B8" strokeWidth={8} fill="none" strokeDasharray="14 6" />
         <rect x={-330} y={-70} width={660} height={140} rx={16} fill="#2A1640" {...sw(7)} />
         <rect x={-314} y={-54} width={628} height={108} rx={10} fill="none" stroke={GOLD} strokeWidth={5} />

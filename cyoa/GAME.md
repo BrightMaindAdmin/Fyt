@@ -130,3 +130,15 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Ground battle: he takes 4 hits of -10 (Stefan, 8 Dec), so he reaches the lair door on **60 HP**. A wrong answer's damage comes off 60.
 - King's line: "You will bow before me!" (Stefan).
 - Ep7 answer rule: the most-liked comment with a code by Wed 9 Dec 8pm UK is what he types (both platforms; ties go to the first). Wrong-code damage decided when building Ep8.
+
+## Ep7 result / Ep8 built (Wed 9 Dec)
+- Every code comment said 19 (caseoh on TikTok, Starved_Eggman on YouTube), so the door opens. No damage: he enters on 60 HP.
+- Ep8 format change (Stefan, 8 Dec): character voices (ElevenLabs) + speech bubbles. Every episode opens on immediate action
+  under a hook voiceover for new viewers ("STOP! Our hero needs your help. One wrong move, and he dies!"). No vote recap at the start;
+  the deciding comments show as small side cards.
+- Story: a rebel alien ally (Zzz's idea), THE KING'S MUSEUM (Eggman: steal something valuable from the king): the king's battle suit
+  (ARMOUR slot, 50 armour points that soak hits before HP [proposed]) and 500 gold. Fight: grunts, drones, a brute, two mechs; the mechs
+  take him to 20 armour, HP stays 60. The lair: two guns in glass cases (caseoh's idea): A FREEZE RAY, B LIGHTNING GUN. Open one,
+  the other is vaporised.
+- Ep8 answer rule [proposed, same as Ep7]: the most-liked A or B comment by Thu 10 Dec 8pm UK, both platforms; a tie goes to the first.
+- Ep8 is the first test of the hook-voiceover opening (and of voices: two changes at once, so the 2 s result can't separate them).

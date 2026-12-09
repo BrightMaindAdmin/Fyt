@@ -39,3 +39,4 @@ for key, who, text in LINES:
     print(key, round(dur, 2))
 old = json.load(open(OUT + 'lines.json')) if only else {}
 old.update(meta); json.dump(old, open(OUT + 'lines.json', 'w'))
+# afterwards: ally_easy was sped up x1.15 (atempo) and remotion/src/cyoa/vo8lines.ts regenerated from lines.json (see NOTES.md)

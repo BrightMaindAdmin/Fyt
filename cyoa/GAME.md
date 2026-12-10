@@ -142,3 +142,6 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
   the other is vaporised.
 - Ep8 answer rule (Stefan, 9 Dec): the gun with the MOST COMMENTS by Thu 10 Dec 8pm UK wins (not most likes), both platforms added together, one comment per person; a tie goes to the pick whose first comment came earliest [proposed tie/dedupe rule].
 - Ep8 is the first test of the hook-voiceover opening (and of voices: two changes at once, so the 2 s result can't separate them).
+- Ep8 YouTube (Stefan, Thu 10 Dec ~09:12, ~13.5 h in): 624 engaged views, **55.2% stayed to watch (best ever; previous best ep6 42.6%)**,
+  avg view duration 0:28 on a 27.1 s video (>100%, it loops), 7 likes, 0 shares. Views climbed to ~600 by ~22:00 on 9 Dec, then went flat.
+  Read: the hook-voiceover + voices opening improved retention by ~13 points; reach stalled after the first push (ep5 had 1,072 at 48 h; ep6 1.1k at 2.5 h). Retention curve not ready yet.

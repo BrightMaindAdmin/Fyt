@@ -145,3 +145,7 @@ Result: board did not beat the "YOU CHOSE" card (54% vs 58% on ep3). Ep5 tests a
 - Ep8 YouTube (Stefan, Thu 10 Dec ~09:12, ~13.5 h in): 624 engaged views, **55.2% stayed to watch (best ever; previous best ep6 42.6%)**,
   avg view duration 0:28 on a 27.1 s video (>100%, it loops), 7 likes, 0 shares. Views climbed to ~600 by ~22:00 on 9 Dec, then went flat.
   Read: the hook-voiceover + voices opening improved retention by ~13 points; reach stalled after the first push (ep5 had 1,072 at 48 h; ep6 1.1k at 2.5 h). Retention curve not ready yet.
+- Ep8 more (Thu 10 Dec ~09:15): YouTube 1.2k views (624 engaged), 95.9% Shorts feed, 2.4% search (unrelated terms), flat since ~2 h after posting.
+  TikTok 70 views (all in hour 1), avg 9.91 s of 27 s, 17.1% full, 2 likes, 3 comments, 0 follows; "most viewers stopped at 0:01" (the grey STOP freeze).
+  Comments: only 3. Read: retention up on YouTube, but the first second still loses TikTok, the comment ask isn't converting, and reach stops after the first test batch.
+  Ep9 test [proposed]: STOP hook over moving action (no grey freeze); emoji vote (comment ❄️ or ⚡ style), asked mid-video and at the end.
